@@ -212,10 +212,16 @@ export function fightOut(t: Tester, maxRounds = 400): string {
   for (let i = 0; i < maxRounds; i++) {
     if (t.p.isDown) break;
     if (!t.p.target && !mobsInRoom(t.p.roomId).some(m => m.targetId === t.p.id)) break;
+    // One exchange: the character's blow, then each creature's answer. The engine spaces
+    // these out in real time; if both clocks were simply zeroed together, a blow that landed
+    // would push the creature's turn back every time and it would hardly ever get one.
     t.p.nextAttackAt = 0;
+    for (const m of mobsInRoom(t.p.roomId)) m.nextAttackAt = Number.MAX_SAFE_INTEGER;
+    combat.combatTick();
     for (const m of mobsInRoom(t.p.roomId)) m.nextAttackAt = 0;
     combat.combatTick();
   }
+  for (const m of mobsInRoom(t.p.roomId)) if (m.nextAttackAt === Number.MAX_SAFE_INTEGER) m.nextAttackAt = 0;
   return t.since(from);
 }
 

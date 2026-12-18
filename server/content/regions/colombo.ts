@@ -424,8 +424,8 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_point', region: 'colombo', title: 'Mutwal Point', terrain: 'beach', fish: 'harbour', xy: [1, 3],
-    desc: 'A spit of sand and black rock where the brown Kelani pushes out into the green sea, and the two waters meet in a long wavering line. Terns dive along it. Dead coral lies heaped along the tide-mark, and driftwood brought down from the hills by the river — whole trees sometimes — is stranded on the bar. It is the best place near the town to wet a line. The village lies south.',
-    descNight: 'The river mouth by night: a wide, moving darkness, and a line of pale surf on the bar. Something large rolls and sighs out in the channel. The village lies south.',
+    desc: 'A spit of sand and black rock where the brown Kelani pushes out into the green sea, and the two waters meet in a long wavering line. Terns dive along it. Dead coral lies heaped along the tide-mark, and driftwood brought down from the hills by the river — whole trees sometimes — is stranded on the bar. It is the best place near the town to wet a line. Fishermen’s canoes cross the bar to the north bank, where the old Dutch canal road sets out for Negombo. The village lies south.',
+    descNight: 'The river mouth by night: a wide, moving darkness, and a line of pale surf on the bar. Something large rolls and sighs out in the channel. A canoe’s lantern is crossing to the north bank. The village lies south.',
     exits: { south: 'colombo_mutwal' },
     details: {
       river: 'The Kelani, coming down from Adam’s Peak with the red earth of the hills in it. They wash gems out of its upper gravels.',

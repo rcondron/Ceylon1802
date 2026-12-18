@@ -154,6 +154,8 @@ export function tryAnswer(p: Player, arg: string): boolean {
   const f = visibleFeatures(p, room).find(x => x.answer && !ch.getFlag(p, x.answer.flag))
     ?? visibleFeatures(p, room).find(x => x.answer);
   if (!f?.answer) return false;
+  // A lock, an inscription or a carved riddle has to be seen before it can be answered.
+  if (!canSee(p)) { p.send('error', TOO_DARK); return true; }
   if (ch.getFlag(p, f.answer.flag)) { p.send('text', 'You have already answered this.'); return true; }
   const said = normalize(arg);
   if (!said) { p.send('text', 'ANSWER <your answer>'); return true; }

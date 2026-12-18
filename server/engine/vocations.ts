@@ -18,6 +18,9 @@ import { exitOf, world } from './world';
 
 /* eslint-disable @typescript-eslint/no-var-requires */
 const combatMod = () => require('./combat') as typeof import('./combat');
+
+/** "The cinnamon bushes have…", "the tideline has…": node names are written to be read mid-sentence. */
+const hasHave = (name: string): string => (/[^s]s$/.test(name) ? 'have' : 'has');
 const moveMod = () => require('./commands/movement') as typeof import('./commands/movement');
 /* eslint-enable @typescript-eslint/no-var-requires */
 
@@ -323,7 +326,7 @@ function nodeCharges(roomId: Id, def: NodeDef): number {
 export function nodeLines(p: Player, room: RoomDef): string[] {
   return nodeDefsHere(p, room).map(def => {
     const left = nodeCharges(room.id, def);
-    return left > 0 ? `${cap(def.desc)} (${def.verb.toUpperCase()})` : `${cap(def.name)} here has been worked out for now.`;
+    return left > 0 ? `${cap(def.desc)} (${def.verb.toUpperCase()})` : `${cap(def.name)} here ${hasHave(def.name)} been worked out for now.`;
   });
 }
 
@@ -369,7 +372,7 @@ export function gather(p: Player, verb: string, arg: string): boolean {
     p.send('error', have ? `You need your ${items.bareName(have)} in hand for that. (GET it out, or WIELD it.)` : `You need ${toolName(def.tool)} in hand for that.`);
     return true;
   }
-  if (nodeCharges(room.id, def) <= 0) { p.send('error', `${cap(def.name)} here has been worked out for now. Give it time.`); return true; }
+  if (nodeCharges(room.id, def) <= 0) { p.send('error', `${cap(def.name)} here ${hasHave(def.name)} been worked out for now. Give it time.`); return true; }
   if (!needStamina(p, def.stamina)) return true;
   if (p.target) { p.send('error', 'Not while you are fighting!'); return true; }
 
@@ -712,7 +715,7 @@ export function skin(p: Player, arg: string): void {
   const knife = items.heldTool(p.id, 'skinning_knife') ?? items.heldTool(p.id, 'knife');
   if (!knife) { p.send('error', 'You need a knife in hand to skin and butcher a carcass.'); return; }
   const proper = (knife.def.tool ?? []).includes('skinning_knife');
-  p.send('text', `You kneel and set to work on the ${def.name} with your ${items.bareName(knife)}...`);
+  p.send('text', `You kneel and set to work on ${combatMod().mobName(def)} with your ${items.bareName(knife)}...`);
   toRoom(p.roomId, 'text', `${p.name} begins skinning a carcass.`, p);
   work(p, 4, () => {
     if (!items.getItem(carcass.id)) { p.send('text', 'The carcass is gone.'); return; }
@@ -1011,7 +1014,7 @@ export function craft(p: Player, arg: string): void {
   }
   const out = world.items.get(recipe.output) as ItemDef;
   if (!needStamina(p, 3)) return;
-  p.send('text', `You set to work on ${out.name}...`);
+  p.send('text', `You set to work making ${withArticle(out.name, out.article)}...`);
   toRoom(p.roomId, 'text', `${p.name} is hard at work making something.`, p);
   const roomId = p.roomId;
   work(p, recipe.time ?? 3, () => {

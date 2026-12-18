@@ -380,7 +380,12 @@ export function acceptQuest(p: Player, arg: string): void {
   else quest = pool.find(q => q.id === p.session.offered) ?? (pool.length === 1 ? pool[0] : undefined);
   if (!quest) { p.send('error', `Accept which? ${pool.map(q => q.name).join(', ')}.`); return; }
   const giver = quest.giver ? world.npcs.get(quest.giver) : undefined;
-  if (giver) p.send('npc', `**${giver.name}** nods. "Good. I'll be here when it's done."`);
+  if (giver) {
+    const elsewhere = quest.turnIn && quest.turnIn !== quest.giver ? world.npcs.get(quest.turnIn) : undefined;
+    p.send('npc', elsewhere
+      ? `**${giver.name}** nods. "Good. When it's done, it is ${elsewhere.name} you will want."`
+      : `**${giver.name}** nods. "Good. I'll be here when it's done."`);
+  }
   quests.startQuest(p, quest.id);
   delete p.session.offered;
 }

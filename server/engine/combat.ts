@@ -85,13 +85,15 @@ export function ensureSpawns(roomId: Id): void {
     const key = `${roomId}#${idx}`;
     const alive = here.filter(m => m.spawnKey === key).length;
     if (alive >= s.max || !spawnAllowed(room, s)) return;
-    if (first) {
-      for (let i = alive; i < s.max; i++) if (chance((s.chance ?? 1) * 0.75)) spawnMob(s.creature, roomId, false, key);
+    const due = spawnTimers.get(key);
+    if (first || due === undefined) {
+      // The first time anyone comes here — or the first time this spawn's condition holds, as
+      // when night falls on a place first seen by day — the creatures are simply there.
+      const seen = !first && playersInRoom(roomId).length > 0;
+      for (let i = alive; i < s.max; i++) if (chance((s.chance ?? 1) * 0.75)) spawnMob(s.creature, roomId, seen, key);
       spawnTimers.set(key, now + s.respawn * 1000);
       return;
     }
-    const due = spawnTimers.get(key);
-    if (due === undefined) { spawnTimers.set(key, now + s.respawn * 1000); return; }
     if (now >= due) {
       spawnTimers.set(key, now + s.respawn * 1000);
       if (chance(s.chance ?? 1)) spawnMob(s.creature, roomId, playersInRoom(roomId).length > 0, key);
