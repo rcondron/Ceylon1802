@@ -162,7 +162,7 @@ function rollPlayerDamage(p: Player, w: Wielded): { dmg: number; crit: boolean }
   dmg = ch.statusMod(p, 'damage', dmg);
   if (p.sp <= 0) dmg *= 0.6;
   if (p.ambush) dmg *= 1.6;
-  const crit = chance((4 + ch.attr(p, 'perception') * 0.4 + ch.luck(p) / 3 + (p.aiming ? 10 : 0)) / 100);
+  const crit = chance((4 + ch.attr(p, 'perception') * 0.4 + ch.skillRank(p, 'tactics') * 0.08 + ch.luck(p) / 3 + (p.aiming ? 10 : 0)) / 100);
   if (crit) dmg *= 1.6;
   return { dmg: Math.max(1, Math.round(dmg)), crit };
 }
@@ -171,6 +171,16 @@ const VERBS: Record<DamageType, [string, string]> = {
   slash: ['slash', 'slashes'], pierce: ['stab', 'stabs'], crush: ['strike', 'strikes'], bite: ['bite', 'bites'],
   claw: ['claw', 'claws'], shot: ['shoot', 'shoots'], fire: ['burn', 'burns'], venom: ['sting', 'stings'],
 };
+
+/** Share of damage of a type that gets through a creature's natural resistance (above 1 if it is vulnerable). */
+function mobResist(def: CreatureDef, type: DamageType): number {
+  return clamp(1 - (def.resist?.[type] ?? 0), 0.1, 2);
+}
+
+/** "bite" → "bites", "slash" → "slashes". */
+function thirdPerson(verb: string): string {
+  return /(s|sh|ch|x|z)$/.test(verb) ? `${verb}es` : `${verb}s`;
+}
 
 function severity(dmg: number, maxHp: number): string {
   const f = dmg / Math.max(1, maxHp);
@@ -271,7 +281,8 @@ function playerAttack(p: Player): void {
   if (spec.ranged && !spec.ranged.firearm) {
     const ammo = takeAmmo(p, spec.ranged.ammo);
     if (!ammo) {
-      p.send('combat', `You reach for ${spec.ranged.ammo === 'arrow' ? 'an arrow' : 'a dart'} and find none!`);
+      const kind = world.itemsByTag.get(spec.ranged.ammo)?.[0];
+      p.send('combat', `You reach for ${kind ? withArticle(kind.name, kind.article) : 'ammunition'} and find none!`);
       p.nextAttackAt = now + 3000;
       spec = UNARMED;
     } else {
@@ -339,8 +350,7 @@ function playerAttack(p: Player): void {
   let dmg = roll.dmg + ammoBonus;
   if (handicapped) dmg = Math.round(dmg * 0.6);
   if (mob) {
-    const resist = mob.def.resist?.[spec.type] ?? 1;
-    dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * resist));
+    dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * mobResist(mob.def, spec.type)));
   } else if (foe) {
     dmg = Math.max(1, Math.round((dmg - rand(0, armorSoak(foe))) * (1 - armorResist(foe, spec.type))));
     // Player fights are gentler: nobody is cut down in two blows.
@@ -349,6 +359,7 @@ function playerAttack(p: Player): void {
   const wasAmbush = p.ambush;
   p.aiming = false; p.ambush = false;
   ch.gainSkill(p, spec.skill, 3, level * 2.5);
+  if (roll.crit || wasAmbush || p.stance !== 'balanced') ch.gainSkill(p, 'tactics', roll.crit ? 3 : 1, level * 2.5);
 
   const maxHp = mob ? mob.maxHp : ch.maxHp(foe as Player);
   const how = severity(dmg, maxHp);
@@ -417,7 +428,7 @@ export function throwWeapon(p: Player, inst: items.Inst, mob: Mob | undefined, f
   if (crit) dmg *= 1.6;
   ch.gainSkill(p, 'throwing', 3, level * 2.5);
   if (mob) {
-    dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * (mob.def.resist?.[spec.type] ?? 1)));
+    dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * mobResist(mob.def, spec.type)));
     p.send('combat', `${crit ? '**A telling throw!** Your' : 'Your'} ${name} strikes ${targetName} — ${severity(dmg, mob.maxHp)}. (${dmg})`);
     woundMob(p, mob, dmg, spec.type, crit);
   } else if (foe) {
@@ -529,7 +540,7 @@ function mobAttack(mob: Mob, p: Player): void {
   const attack = def.attacks?.length ? weightedPick(def.attacks, a => a.weight ?? 1) : undefined;
   const dmgRange = attack?.dmg ?? def.attack;
   const type = attack?.type ?? def.damageType ?? 'bite';
-  const name = attack?.name ?? VERBS[type][1];
+  const verb = !attack ? `${VERBS[type][1]} you` : attack.name.includes(' ') ? `catches you with ${withArticle(attack.name)}` : `${thirdPerson(attack.name)} you`;
   const hitChance = clamp(50 + (mobAccuracy(def) - playerDefense(p)) * 2.2, 8, 95);
   p.lastCombatAt = now;
   if (!p.target && !p.isDown && p.pose !== 'sleeping') {
@@ -542,7 +553,7 @@ function mobAttack(mob: Mob, p: Player): void {
   }
   const defSkill = shieldOf(p) || wielded(p).spec.parry ? 'defense' : 'dodge';
   if (rand(1, 100) > hitChance) {
-    p.send('combat', `${cap(mobName(mob))} ${attack ? `tries to ${attack.name.replace(/s$/, '')} you` : 'lunges at you'} and misses.`);
+    p.send('combat', attack ? `${cap(mobName(mob))} misses you with ${withArticle(attack.name)}.` : `${cap(mobName(mob))} lunges at you and misses.`);
     ch.gainSkill(p, defSkill, 2, def.level * 2.5);
     return;
   }
@@ -551,7 +562,7 @@ function mobAttack(mob: Mob, p: Player): void {
   const how = severity(dmg, ch.maxHp(p));
   const line = attack?.msg
     ? attack.msg.replace('{creature}', cap(mobName(mob))).replace('{target}', 'you')
-    : `${cap(mobName(mob))} ${name} you`;
+    : `${cap(mobName(mob))} ${verb}`;
   p.send('combat', `${line} — ${how}. (${dmg})`);
   ch.gainSkill(p, defSkill, 1, def.level * 2.5);
   if (attack?.status && chance(attack.status[2])) ch.addStatus(p, attack.status[0], attack.status[1]);

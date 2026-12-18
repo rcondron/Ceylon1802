@@ -46,7 +46,7 @@ export function isEventActive(defId: Id): boolean {
   return active.some(a => a.def.id === defId);
 }
 /** Combined multiplier from all running events for a modifier key. */
-export function eventMod(key: 'xp' | 'gather' | 'fish' | 'price' | 'gems'): number {
+export function eventMod(key: 'xp' | 'gather' | 'fish' | 'price' | 'gems' | 'sell'): number {
   let m = 1;
   for (const a of active) m *= a.def.mods?.[key] ?? 1;
   return m;
@@ -120,6 +120,7 @@ export function endEvent(ev: ActiveEvent): void {
       summary = `\n${podium.join('  •  ')}`;
       scores.forEach((s, i) => {
         const prize = (def.prizes ?? []).find(pz => pz.rank === i + 1);
+        if (i === 0) setRecord({ id: s.character_id, name: s.character_name }, 'events_won', 1, def.name, 'sum');
         if (prize) award(s.character_id, prize, `**${def.name}:** you placed ${ordinal(i + 1)}!`);
         else if (def.participation) award(s.character_id, def.participation, `**${def.name}:** thank you for taking part.`);
       });
@@ -286,7 +287,7 @@ export function scoreEvent(p: Player, type: NonNullable<EventDef['score']>['type
   }
 }
 
-export function setRecord(p: Player, board: string, score: number, detail: string, mode: 'max' | 'set' | 'sum'): boolean {
+export function setRecord(p: { id: string; name: string }, board: string, score: number, detail: string, mode: 'max' | 'set' | 'sum'): boolean {
   const row = db.prepare('SELECT score FROM records WHERE board = ? AND character_id = ?').get(board, p.id) as { score: number } | undefined;
   const now = Date.now();
   if (!row) {

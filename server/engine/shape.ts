@@ -71,7 +71,7 @@ const SPECS: Record<PackKind, Spec> = {
     req: { name: str, desc: str, type: oneOf(ITEM_TYPES), weight: num, value: num },
     opt: {
       keywords: listOf(str), tags: listOf(str), tool: listOf(str), stations: listOf(str), stack: num, bulk: num, tier: num, level: num,
-      slot: str, plural: str, read: str, seed: str, fixed: bool, bound: bool, unique: bool, quality: bool, nosell: bool, decay: num,
+      slot: str, plural: str, read: str, seed: str, fill: str, fixed: bool, bound: bool, unique: bool, quality: bool, nosell: bool, decay: num,
       hands: v => v === 1 || v === 2,
       weapon: v => {
         if (!obj(v)) return false;

@@ -155,7 +155,7 @@ export function itemDetails(p: Player, inst: items.Inst): string {
     if (items.isOpen(inst)) {
       const inside = items.contentsOf(inst);
       out.push(inside.length ? `${c.surface ? 'On' : 'In'} it: ${listJoin(inside.map(i => items.nameOf(i, { notes: true })))}.` : `It is empty.`);
-      out.push(`(Holds ${Math.round(items.loadOf(inst) * 10) / 10} of ${c.capacity}.)`);
+      out.push(`(Holds ${Math.round(items.loadOf(inst) * 10) / 10} of ${items.capacityOf(inst)}.)`);
     }
   }
   if (def.light) {
@@ -282,9 +282,9 @@ export function lookIn(p: Player, text: string): void {
   if (!items.isOpen(inst)) { p.send('text', `${cap(items.nameOf(inst, { article: 'the' }))} is ${inst.state.locked ? 'locked' : 'closed'}. (${inst.state.locked ? 'UNLOCK' : 'OPEN'} it first.)`); return; }
   const inside = items.contentsOf(inst);
   const c = inst.def.container;
-  if (!inside.length) { p.send('inventory', `${cap(items.nameOf(inst, { article: 'the' }))} is empty. (Room for ${c.capacity}.)`); return; }
+  if (!inside.length) { p.send('inventory', `${cap(items.nameOf(inst, { article: 'the' }))} is empty. (Room for ${items.capacityOf(inst)}.)`); return; }
   const lines = inside.map(i => `  ${items.nameOf(i, { notes: true })}`);
-  p.send('inventory', `${c.surface ? 'On' : 'In'} ${items.nameOf(inst, { article: 'the' })} (${Math.round(items.loadOf(inst) * 10) / 10} of ${c.capacity} filled):\n${lines.join('\n')}`);
+  p.send('inventory', `${c.surface ? 'On' : 'In'} ${items.nameOf(inst, { article: 'the' })} (${Math.round(items.loadOf(inst) * 10) / 10} of ${items.capacityOf(inst)} filled):\n${lines.join('\n')}`);
 }
 
 export function lookAt(p: Player, raw: string): void {

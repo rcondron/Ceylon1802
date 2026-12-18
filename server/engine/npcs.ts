@@ -484,7 +484,7 @@ export function offerPrice(p: Player, npc: NpcDef, inst: items.Inst): number {
     g.n = Math.max(0, g.n - recovered); g.at += recovered * 120000;
     rate *= clamp(1 - g.n * 0.02, 0.5, 1);
   }
-  v *= rate * events.marketFactor(regionOf(p), def.tags) * (1 + Math.max(0, discount(p, npc)));
+  v *= rate * events.marketFactor(regionOf(p), def.tags) * events.eventMod('sell') * (1 + Math.max(0, discount(p, npc)));
   return Math.max(0, Math.floor(v));
 }
 

@@ -104,6 +104,8 @@ export interface Cond {
   holding?: string;
   /** Item (id or tag:) is worn. */
   wearing?: string;
+  /** Carries a tool with this capability ("knife", "rope", "crowbar"…). */
+  tool?: string;
   /** Faction reputation >= n. */
   rep?: [Id, number];
   repBelow?: [Id, number];
@@ -458,6 +460,8 @@ export interface ItemDef {
   };
   /** Tent / shelter data. */
   shelter?: { capacity: number; storage: number; hours: number; rest: number };
+  /** An empty vessel: what it becomes when FILLed at fresh water or a well. */
+  fill?: Id;
   /** Suggested level (shown in shops, used for loot scaling). */
   level?: number;
 }
@@ -633,6 +637,7 @@ export interface CreatureDef {
   speed?: number;
   behavior: Behavior;
   attacks?: CreatureAttack[];
+  /** Share of each damage type shrugged off: 0.5 halves it, a negative number means it hurts more. */
   resist?: Partial<Record<DamageType, number>>;
   xp: number;
   loot?: LootEntry[];
@@ -913,7 +918,8 @@ export interface EventDef {
   /** Extra spawns while running. */
   spawns?: { room: Id; creature: Id; max: number; respawn?: number }[];
   /** Global modifiers while running. */
-  mods?: { xp?: number; gather?: number; fish?: number; price?: number; gems?: number };
+  /** `price` scales what shops ask; `sell` scales what they pay. */
+  mods?: { xp?: number; gather?: number; fish?: number; price?: number; gems?: number; sell?: number };
   /** Lines NPCs may bark while it runs. */
   gossip?: string[];
 }

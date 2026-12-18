@@ -299,6 +299,8 @@ export function changeRep(p: Player, faction: Id, delta: number, quiet = false):
   const def = world.factions.get(faction);
   if (!def || !delta) return;
   const before = repOf(p, faction);
+  // A practised diplomat makes more of every good turn.
+  if (delta > 0) { delta = Math.max(1, Math.round(delta * (1 + skillRank(p, 'diplomacy') / 200))); gainSkill(p, 'diplomacy', 2 + delta); }
   const after = clamp(before + delta, -100, 100);
   storeRep(p, faction, after);
   if (!quiet) {
@@ -326,8 +328,10 @@ export function discover(p: Player, key: string, title: string, xp: number): boo
   db.prepare('INSERT OR IGNORE INTO character_journal (character_id, key, title, at) VALUES (?, ?, ?, ?)').run(p.id, key, title, Date.now());
   p.send('quest', `*Discovery: ${title}.*`);
   if (xp > 0) gainXp(p, xp);
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  /* eslint-disable @typescript-eslint/no-var-requires */
   (require('./quests') as typeof import('./quests')).questEvent(p, 'discover', key, 1);
+  (require('./events') as typeof import('./events')).setRecord(p, 'discoveries', 1, title, 'sum');
+  /* eslint-enable @typescript-eslint/no-var-requires */
   return true;
 }
 

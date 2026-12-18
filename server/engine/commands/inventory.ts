@@ -5,7 +5,7 @@ import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { players, toRoom, type Player } from '../state';
 import { cap, findAll, findMatch, listJoin, matchesWords, money, parseMoney, parseTarget, type TargetSpec } from '../text';
-import { SLOT_LABEL, WEAR_SLOTS, type HandSlot, type WearSlot } from '../types';
+import { SLOT_LABEL, WEAR_SLOTS, type HandSlot, type ItemDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { world } from '../world';
 import { tryFeatureAction } from './features';
@@ -620,7 +620,7 @@ function consume(p: Player, arg: string, verb: string): void {
   items.setQty(inst, inst.qty - 1);
   const past = proper === 'eat' ? 'eat' : proper === 'drink' ? 'drink' : proper === 'apply' ? 'apply' : proper;
   p.send('text', c.msg ?? `You ${past} ${name}.`);
-  toRoom(p.roomId, 'text', `${p.name} ${past}s ${name}.`, p);
+  toRoom(p.roomId, 'text', `${p.name} ${past === 'apply' ? 'applies' : `${past}s`} ${name}.`, p);
   if (c.heal) { const before = p.hp; p.hp = Math.min(ch.maxHp(p), p.hp + c.heal * (inst.def.type === 'medicine' ? 1 + ch.skillRank(p, 'medicine') / 200 : 1)); if (p.hp > before) p.send('status', `You feel better. (+${Math.round(p.hp - before)} health)`); }
   if (c.stamina) p.sp = Math.min(ch.maxSp(p), p.sp + c.stamina);
   if (c.focus) p.fp = Math.min(ch.maxFp(p), p.fp + c.focus);
@@ -692,10 +692,34 @@ function light(p: Player, arg: string, on: boolean): void {
   toRoom(p.roomId, 'text', `${p.name} lights ${a(inst)}.`, p);
 }
 
+/** Fresh water within reach: a river, a tank, or a well. */
+function freshWaterHere(p: Player): boolean {
+  const room = world.rooms.get(p.roomId);
+  if (!room) return false;
+  if (['river', 'lake', 'swamp'].includes(room.terrain)) return true;
+  if (voc.stationsHere(room.id).has('well')) return true;
+  return (room.flags ?? []).includes('water') && !['sea', 'beach', 'underwater'].includes(room.terrain);
+}
+
 function refill(p: Player, arg: string): void {
+  // Water vessels first: FILL GOURD at a well or a stream.
+  const vessels = items.carriedDeep(p.id).filter(i => i.def.fill && world.items.has(i.def.fill));
+  const vessel = arg.trim() ? findMatch(parseTarget(arg), vessels, i => items.matchNames(i)) : undefined;
   const pool = items.carriedDeep(p.id).filter(i => i.def.light?.fuel);
+  if (vessel || (!arg.trim() && !pool.length && vessels.length)) {
+    const v = vessel ?? vessels[0];
+    if (!freshWaterHere(p)) { p.send('error', 'There is no fresh water here. Find a well, a stream or a tank.'); return; }
+    const n = v.qty;
+    const full = world.items.get(v.def.fill as string) as ItemDef;
+    const name = items.nameOf(v, { qty: n });
+    items.setQty(v, 0);
+    const res = items.giveItem(ch.receiver(p), full.id, n);
+    p.send('text', `You fill ${name} with clean water.${items.givePhrase(res)}`);
+    toRoom(p.roomId, 'text', `${p.name} fills ${n === 1 ? 'a water vessel' : 'some water vessels'}.`, p);
+    return;
+  }
   const lamp = arg.trim() ? findMatch(parseTarget(arg), pool, i => items.matchNames(i)) : pool[0];
-  if (!lamp?.def.light?.fuel) { p.send('error', 'You have no lamp that takes oil.'); return; }
+  if (!lamp?.def.light?.fuel) { p.send('error', vessels.length ? 'Fill what? (FILL <vessel> at fresh water, or REFILL <lamp> with oil.)' : 'You have no lamp that takes oil, and no empty vessel to fill.'); return; }
   if (items.consumeCarried(p.id, lamp.def.light.fuel, 1) < 1) { p.send('error', `You have no ${items.refLabel(lamp.def.light.fuel)} to fill it with.`); return; }
   lamp.state.fuel = lamp.def.light.minutes;
   items.saveState(lamp);
@@ -765,7 +789,7 @@ register(['light', 'ignite'], (p, arg) => {
   light(p, arg, true);
 }, { cat: 'Hands & inventory', usage: 'LIGHT <torch or lamp> — needs a tinderbox or a flame. LIGHT FIRE builds a campfire.' });
 register(['extinguish', 'douse', 'snuff'], (p, arg) => light(p, arg, false), { cat: 'Hands & inventory', usage: 'EXTINGUISH [light].' });
-register(['refill', 'fill'], (p, arg) => refill(p, arg), { cat: 'Hands & inventory', usage: 'REFILL <lamp> — with oil you carry.' });
+register(['refill', 'fill'], (p, arg) => refill(p, arg), { cat: 'Hands & inventory', usage: 'REFILL <lamp> — with oil you carry. FILL <gourd> — with water, at a well, stream or tank.' });
 register(['empty'], (p, arg) => empty(p, arg), { cat: 'Hands & inventory', usage: 'EMPTY <container> [INTO <container>].' });
 register(['purse', 'coins', 'money', 'wealth'], p => {
   p.send('inventory', `Your purse holds ${money(p.coins)}.${p.bank ? ` You have ${money(p.bank)} on deposit.` : ''}\n(12 challis make a fanam; 12 fanams make a rix-dollar.)`);

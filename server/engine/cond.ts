@@ -88,6 +88,7 @@ export function check(cond: Cond | undefined, ctx: Ctx): boolean {
   }
   if (cond.lacksItem !== undefined && items.countCarried(p.id, cond.lacksItem) > 0) return false;
   if (cond.holding !== undefined && !items.isHolding(p.id, cond.holding)) return false;
+  if (cond.tool !== undefined && !items.carriedTool(p.id, cond.tool)) return false;
   if (cond.wearing !== undefined && !items.isWearing(p.id, cond.wearing)) return false;
   if (cond.rep && ch.repOf(p, cond.rep[0]) < cond.rep[1]) return false;
   if (cond.repBelow && ch.repOf(p, cond.repBelow[0]) >= cond.repBelow[1]) return false;
@@ -159,6 +160,7 @@ function applyOne(e: Effect, ctx: Ctx): void {
       const name = res.inst ? items.nameOf(res.inst, { qty }) : def.name;
       p.send('loot', `You receive ${name}.${items.givePhrase(res)}`);
       questsMod().questEvent(p, 'have', id, 0);
+      if ((def.tags ?? []).includes('pearl')) eventsMod().setRecord(p, 'pearls', qty, def.name, 'sum');
     }
   }
   if (e.coins) {

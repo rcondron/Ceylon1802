@@ -173,7 +173,7 @@ export function pitchTent(p: Player): void {
     items.setQty(tent, tent.qty - 1);
     const s = addStructure('tent', p, def.id, seconds);
     if (world.items.has('tent_chest')) {
-      const chest = items.createItem('tent_chest', 1, { room: p.roomId }, { open: true, owner: p.id, name: `kit chest in ${p.name}'s tent` }, `tent:${s.id}`);
+      const chest = items.createItem('tent_chest', 1, { room: p.roomId }, { open: true, owner: p.id, name: `kit chest in ${p.name}'s tent`, cap: spec.storage }, `tent:${s.id}`);
       void chest;
     }
     p.send('text', `Your ${def.name} is up. It will stand for about ${fmtDuration(seconds)}. Inside there is a kit chest for your things, and you will rest far better under cover. (REST or SLEEP here; STRIKE TENT to take it down.)`);
@@ -570,8 +570,9 @@ export function reel(p: Player): void {
   }
   const e = state.entry as FishEntry;
   const def = world.items.get(e.item) as ItemDef;
-  p.sp = Math.max(0, p.sp - (2 + Math.round(state.lb / 4)));
-  const res = ch.skillCheck(p, 'fishing', e.difficulty + state.lb / 3, toolBonus(rod) + 12);
+  // A heavier fish pulls harder, but not in proportion: a shark is not a hundred mullet.
+  p.sp = Math.max(0, p.sp - Math.min(25, 2 + Math.round(Math.sqrt(state.lb))));
+  const res = ch.skillCheck(p, 'fishing', e.difficulty + Math.sqrt(state.lb) * 1.2, toolBonus(rod) + 12);
   if (!res.success) {
     delete p.session.fishing;
     p.send('text', res.margin < -35 ? '**The line parts with a crack!** Whatever that was, it was strong.' : 'You heave — and the hook pulls free. It got away.');
@@ -816,8 +817,8 @@ export function cutGem(p: Player, arg: string): void {
   work(p, 6, () => {
     if (!items.getItem(rough.id) || rough.ownerId !== p.id) return;
     p.fp -= focus;
-    const difficulty = rough.def.gem!.hardness * 4 + style.extra;
-    const res = ch.skillCheck(p, 'lapidary', difficulty, focus);
+    const difficulty = Math.round(rough.def.gem!.hardness * 3 - 6 + style.extra);
+    const res = ch.skillCheck(p, 'lapidary', difficulty, focus + 10);
     const ct = Math.max(0.1, Math.round((rough.state.ct ?? 1) * style.keep * 10) / 10);
     const roughQ = rough.state.q ?? 50;
     items.setQty(rough, rough.qty - 1);
@@ -992,6 +993,7 @@ export function craft(p: Player, arg: string): void {
     const state: items.InstState = {};
     if (gem) {
       state.gem = gem.defId; state.gemQ = gem.state.q ?? 50;
+      state.gemV = Math.round(items.valueOf(gem) / Math.max(1, gem.qty));
       items.setQty(gem, gem.qty - 1);
     }
     for (const [ref, n] of recipe.inputs) {

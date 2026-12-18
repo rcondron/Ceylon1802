@@ -229,6 +229,9 @@ export function validateWorld(w: World): WorldReport {
           if (Array.isArray(val)) need(`${where}.skill`, w.skills, val[0], 'skill');
           else if (typeof val === 'string') need(`${where}.skill`, w.skills, val, 'skill');
           break;
+        case 'tool':
+          if (typeof val === 'string' && !toolTags.has(val)) err(`${where}.tool`, `no item provides tool "${val}"`);
+          break;
         case 'attr':
           if (Array.isArray(val) && !(ATTRS as readonly string[]).includes(String(val[0]))) err(`${where}.attr`, `unknown attribute "${String(val[0])}"`);
           break;
@@ -302,6 +305,7 @@ export function validateWorld(w: World): WorldReport {
       if (i.weapon.ranged && !(w.itemsByTag.get(i.weapon.ranged.ammo) ?? []).length) err(where, `no ammunition carries tag "${i.weapon.ranged.ammo}"`);
     }
     if (i.consume?.leaves) needItem(`${where}.consume.leaves`, i.consume.leaves);
+    if (i.fill) needItem(`${where}.fill`, i.fill);
     if (i.light?.fuel) needItem(`${where}.light.fuel`, i.light.fuel);
     if (i.seed) need(`${where}.seed`, w.crops, i.seed, 'crop');
     if (i.gem?.cutInto) needItem(`${where}.gem.cutInto`, i.gem.cutInto);

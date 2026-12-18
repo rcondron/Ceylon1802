@@ -35,6 +35,8 @@ export interface InstState {
   /** Gem set in a piece of jewelry: item id and quality. */
   gem?: string;
   gemQ?: number;
+  /** Worth of the set stone when it went into the piece (size and polish included). */
+  gemV?: number;
   polish?: number;
   /** Custom name / description (fixtures, crafted pieces). */
   name?: string;
@@ -49,6 +51,8 @@ export interface InstState {
   hidden?: number;
   /** Maker's name. */
   maker?: string;
+  /** Capacity override for this one container (tent kit chests take their size from the tent). */
+  cap?: number;
   [k: string]: unknown;
 }
 
@@ -274,6 +278,10 @@ export function carriedDeep(pid: string): Inst[] {
 export function bulkOf(def: ItemDef): number {
   return Math.max(0.05, def.bulk ?? def.weight);
 }
+/** How much bulk a container holds. */
+export function capacityOf(container: Inst): number {
+  return container.state.cap ?? container.def.container?.capacity ?? 0;
+}
 export function loadOf(container: Inst): number {
   let total = 0;
   for (const c of contentsOf(container)) total += bulkOf(c.def) * c.qty;
@@ -317,8 +325,9 @@ export function fitError(container: Inst, item: Inst, qty = item.qty): string | 
   }
   if (!fixedStore && item.def.hands === 2) return `${cap(nameOf(item, { article: 'the' }))} is far too bulky for that.`;
   const unit = bulkOf(item.def);
-  if (unit > (spec.maxBulk ?? spec.capacity)) return `${cap(nameOf(item, { article: 'the' }))} is too big to fit in ${nameOf(container, { article: 'the' })}.`;
-  if (loadOf(container) + unit * qty > spec.capacity + 1e-9) {
+  const capacity = capacityOf(container);
+  if (unit > (spec.maxBulk ?? capacity)) return `${cap(nameOf(item, { article: 'the' }))} is too big to fit in ${nameOf(container, { article: 'the' })}.`;
+  if (loadOf(container) + unit * qty > capacity + 1e-9) {
     return `There is not enough room in ${nameOf(container, { article: 'the' })}.`;
   }
   return null;
@@ -327,7 +336,7 @@ export function fitError(container: Inst, item: Inst, qty = item.qty): string | 
 export function fitCount(container: Inst, item: Inst): number {
   const spec = container.def.container;
   if (!spec || fitError(container, item, 1)) return 0;
-  const room = spec.capacity - loadOf(container);
+  const room = capacityOf(container) - loadOf(container);
   return Math.min(item.qty, Math.floor((room + 1e-9) / bulkOf(item.def)));
 }
 
@@ -454,7 +463,7 @@ export function valueOf(inst: Inst): number {
   if (inst.state.polish) v *= 1 + 0.15 * inst.state.polish;
   if (inst.state.gem) {
     const gem = world.items.get(inst.state.gem);
-    if (gem) v += gem.value * qualityFactor(inst.state.gemQ) * 1.2;
+    if (gem) v += (inst.state.gemV ?? gem.value * qualityFactor(inst.state.gemQ)) * 1.2;
   }
   return Math.max(0, Math.round(v)) * inst.qty;
 }
@@ -468,9 +477,18 @@ export function refLabel(ref: string): string {
   if (ref.startsWith('tag:')) return ref.slice(4).replace(/_/g, ' ');
   return world.items.get(ref)?.name ?? ref;
 }
+/**
+ * Can this instance be used up to satisfy `ref`? A generic requirement ("any fish",
+ * "any cut gem") never swallows a one-of-a-kind or legendary thing by accident.
+ */
+function spendable(i: Inst, ref: string): boolean {
+  if (!matchesRef(i, ref)) return false;
+  if (!ref.startsWith('tag:') || ref === 'tag:legendary') return true;
+  return !i.def.unique && !(i.def.tags ?? []).includes('legendary');
+}
 export function countCarried(pid: string, ref: string): number {
   let n = 0;
-  for (const i of carriedDeep(pid)) if (matchesRef(i, ref)) n += i.qty;
+  for (const i of carriedDeep(pid)) if (spendable(i, ref)) n += i.qty;
   return n;
 }
 export function findCarried(pid: string, ref: string): Inst | undefined {
@@ -494,8 +512,10 @@ export function carriedTool(pid: string, tool: string): Inst | undefined {
 /** Remove up to `qty` matching items from a character. Hands are used first. Returns the number removed. */
 export function consumeCarried(pid: string, ref: string, qty: number): number {
   let left = qty;
-  const all = carriedDeep(pid).filter(i => matchesRef(i, ref));
-  all.sort((a, b) => Number(!!b.ownerId) - Number(!!a.ownerId));
+  const all = carriedDeep(pid).filter(i => spendable(i, ref));
+  // Things in hand go first; for generic requirements, the least valuable match goes first.
+  const unit = (i: Inst) => (ref.startsWith('tag:') ? valueOf(i) / Math.max(1, i.qty) : 0);
+  all.sort((a, b) => Number(!!b.ownerId) - Number(!!a.ownerId) || unit(a) - unit(b));
   for (const i of all) {
     if (left <= 0) break;
     const take = Math.min(left, i.qty);
