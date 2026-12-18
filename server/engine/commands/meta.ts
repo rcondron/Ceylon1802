@@ -170,9 +170,11 @@ function discoveries(p: Player): void {
 }
 
 function reputation(p: Player): void {
-  const lines = [...world.factions.values()].map(f => {
+  const all = [...world.factions.values()];
+  const wide = Math.max(...all.map(f => f.name.length)) + 1;
+  const lines = all.map(f => {
     const v = ch.repOf(p, f.id);
-    return `  ${f.name.padEnd(30)} ${ch.repRank(v).padEnd(11)} ${v > 0 ? '+' : ''}${v}`;
+    return `  ${f.name.padEnd(wide)} ${ch.repRank(v).padEnd(11)} ${v > 0 ? '+' : ''}${v}`;
   });
   p.send('status', '```\n**How you stand with the powers of the island**\n' + lines.join('\n') + '\n```\n(Deeds for one side are often noticed by its rivals.)');
 }

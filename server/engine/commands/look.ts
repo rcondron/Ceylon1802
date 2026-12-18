@@ -116,7 +116,10 @@ export function showRoom(p: Player, full = false): void {
 
   const feats = visibleFeatures(p, room);
   if (feats.length) lines.push(`Of note here: ${listJoin(feats.map(f => `**${f.name}**`))}.`);
-  const fixtures = visibleFixtures(p);
+  // A carcass cannot be carried off, but it lies where it fell rather than standing about like furniture.
+  const fixed = visibleFixtures(p);
+  const fixtures = fixed.filter(f => !f.state.creature);
+  const carcasses = fixed.filter(f => f.state.creature);
   if (fixtures.length) lines.push(`Standing here: ${listJoin(fixtures.map(f => items.nameOf(f, { notes: true })))}.`);
   const uses = [...voc.stationsHere(room.id)].map(s => STATION_USE[s]).filter(Boolean);
   if (uses.length) lines.push(`Here you could ${listJoin(uses, 'or')}.`);
@@ -126,7 +129,7 @@ export function showRoom(p: Player, full = false): void {
   lines.push(...voc.projectLines(p, room));
   lines.push(...voc.structureLines(p, room.id));
 
-  const loose = items.looseInRoom(room.id);
+  const loose = [...carcasses, ...items.looseInRoom(room.id)];
   if (loose.length) lines.push(`Lying here: ${listJoin(loose.slice(0, 14).map(i => items.nameOf(i, { notes: true })))}${loose.length > 14 ? ', and more besides' : ''}.`);
   for (const npc of npcs.npcsInRoom(room.id)) {
     const doing = npcs.npcActivity(npc);
@@ -227,11 +230,14 @@ function describeNpc(p: Player, npcId: string): string {
   if (npc.services?.transport?.length) hints.push('carries passengers (TRAVEL)');
   if (npc.services?.game) hints.push('is always ready for a game (PLAY)');
   if (hints.length) lines.push(`This one ${listJoin(hints)}.`);
+  const pr = npcs.pronouns(npc);
   if (mem.met) {
     const a = mem.affinity;
-    lines.push(a >= 60 ? 'They count you a friend.' : a >= 30 ? 'They seem to like you.' : a <= -30 ? 'They do not care for you at all.' : a <= -10 ? 'They are cool towards you.' : 'They know you by sight.');
+    const they = cap(pr.they);
+    lines.push(a >= 60 ? `${they} count${pr.s} you a friend.` : a >= 30 ? `${they} seem${pr.s} to like you.` : a <= -30 ? `${they} ${pr.do} not care for you at all.`
+      : a <= -10 ? `${they} ${pr.are} cool towards you.` : `${they} know${pr.s} you by sight.`);
   }
-  lines.push('(TALK to them to start a conversation.)');
+  lines.push(`(TALK to ${pr.them} to start a conversation.)`);
   return lines.join('\n');
 }
 

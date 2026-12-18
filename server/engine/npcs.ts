@@ -86,6 +86,17 @@ export function npcNames(npc: NpcDef): string[] {
 const lastBark = new Map<Id, number>();
 const lastHail = new Map<string, number>();
 
+export interface Pronouns { they: string; them: string; their: string; s: string; are: string; do: string }
+const PRONOUNS: Record<'he' | 'she' | 'they', Pronouns> = {
+  he: { they: 'he', them: 'him', their: 'his', s: 's', are: 'is', do: 'does' },
+  she: { they: 'she', them: 'her', their: 'her', s: 's', are: 'is', do: 'does' },
+  they: { they: 'they', them: 'them', their: 'their', s: '', are: 'are', do: 'do' },
+};
+/** The words narration uses for this person; `s`, `are` and `do` make the verb agree ("he counts", "they count"). */
+export function pronouns(npc: NpcDef): Pronouns {
+  return PRONOUNS[npc.pronoun ?? 'they'];
+}
+
 /** Runs every 20 seconds: move NPCs along their schedules and let them talk. */
 export function tickNpcs(): void {
   const hour = gameTime().hour;
@@ -96,7 +107,7 @@ export function tickNpcs(): void {
     const was = shift.get(npc.id);
     shift.set(npc.id, spot.entry);
     if (spot.room === prev) { doing.set(npc.id, spot.doing); continue; }
-    if (prev) toRoom(prev, 'text', spot.entry?.leave ?? `${npc.name} ${spot.room ? 'heads off' : 'takes their leave for the day'}.`);
+    if (prev) toRoom(prev, 'text', spot.entry?.leave ?? `${npc.name} ${spot.room ? 'heads off' : `takes ${pronouns(npc).their} leave for the day`}.`);
     setLocation(npc, spot.room, spot.doing);
     // Someone coming back from an absence (an entry with no room) is announced by that entry's `arrive` line.
     if (spot.room) toRoom(spot.room, 'text', spot.entry?.arrive ?? (was && !was.room ? was.arrive : undefined) ?? `${npc.name} arrives.`);
@@ -416,7 +427,7 @@ export function giveToNpc(p: Player, npc: NpcDef, inst: items.Inst, qty: number)
   const gifts = npc.gifts ?? {};
   const key = Object.keys(gifts).find(k => items.matchesRef(inst, k));
   if (!key) {
-    p.send('npc', `**${npc.name}** shakes their head. "Keep it. I've no use for that."`);
+    p.send('npc', `**${npc.name}** shakes ${pronouns(npc).their} head. "Keep it. I've no use for that."`);
     return false;
   }
   const g = gifts[key];

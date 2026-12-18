@@ -37,7 +37,7 @@ export const creatures: CreatureDef[] = [
   // ───────────── Vermin and small game ─────────────
   creature('wharf_rat', 'wharf rat', 1, 'territorial', 'A sleek brown rat the size of a kitten, grown bold on spilled rice.',
     { damageType: 'bite', tags: [...beast, 'vermin'], loot: [{ item: 'rat_tail', chance: 0.85 }], nocorpse: true, death: 'The rat squeals and lies still.' }),
-  creature('bandicoot', 'bandicoot rat', 2, 'territorial', 'A big, bristling field rat with a snout like a pig’s. It can clear a seed-bed in a night.',
+  creature('bandicoot', 'bandicoot rat', 2, 'passive', 'A big, bristling field rat with a snout like a pig’s. It can clear a seed-bed in a night.',
     { damageType: 'bite', tags: [...beast, 'vermin'], loot: [{ item: 'rat_tail', chance: 0.9 }], nocorpse: true }),
   creature('land_crab', 'land crab', 1, 'passive', 'A purple-backed crab that sidles off with one claw raised like a fencer.',
     { damageType: 'claw', tags: beast, loot: [{ item: 'crab_meat', chance: 0.6 }], nocorpse: true }),

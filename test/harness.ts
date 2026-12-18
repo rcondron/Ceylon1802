@@ -31,6 +31,18 @@ console.error = (...args: unknown[]): void => {
   realError(...args);
 };
 
+// The engine reads the wall clock through Date.now(), so a test can let real time "pass"
+// (crops ripen, cooldowns run out, the game clock moves on) without waiting for it.
+const realNow = Date.now.bind(Date);
+let skew = 0;
+Date.now = (): number => realNow() + skew;
+
+/** Let this many real seconds go by, then run every timer once. */
+export function wait(seconds: number): void {
+  skew += seconds * 1000;
+  tickAll();
+}
+
 let booted = false;
 export function boot(): void {
   if (booted) return;
@@ -101,6 +113,7 @@ export class Tester {
   ready(): this {
     this.p.busyUntil = 0;
     this.p.nextAttackAt = 0;
+    this.p.chatTimes = [];
     if (this.p.data.cooldowns) this.p.data.cooldowns = {};
     return this;
   }

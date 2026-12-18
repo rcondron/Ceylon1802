@@ -158,17 +158,28 @@ export function weatherNow(climate: Climate): Weather {
   return weatherAt(climate, gameMinutes());
 }
 
-const WEATHER_TEXT: Record<Weather, { day: string; night: string }> = {
-  clear: { day: 'The sky is a hard, bright blue.', night: 'The stars are thick overhead.' },
-  cloudy: { day: 'Heavy clouds drift in from the sea.', night: 'Cloud hides the stars.' },
-  rain: { day: 'Warm rain falls steadily.', night: 'Rain drums down in the dark.' },
+const WEATHER_TEXT: Record<Weather, { day: string; night: string; dawn?: string; dusk?: string }> = {
+  clear: {
+    day: 'The sky is a hard, bright blue.', night: 'The stars are thick overhead.',
+    dawn: 'The eastern sky is paling from grey to pearl.', dusk: 'The sun is going down red, and the whole sky is rose and gold.',
+  },
+  cloudy: {
+    day: 'Heavy clouds drift in from the sea.', night: 'Cloud hides the stars.',
+    dawn: 'A grey dawn is coming up under low cloud.', dusk: 'The clouds are lit from beneath, the colour of old copper.',
+  },
+  rain: { day: 'Warm rain falls steadily.', night: 'Rain drums down in the dark.', dusk: 'Rain falls steadily through the failing light.' },
   storm: { day: 'A monsoon storm lashes down; thunder rolls.', night: 'Lightning splits the night and rain comes in sheets.' },
-  mist: { day: 'Cold mist hangs in the air.', night: 'Mist lies thick and cold.' },
-  heat: { day: 'The air shimmers with dry heat.', night: 'The night air is warm and still.' },
+  mist: { day: 'Cold mist hangs in the air.', night: 'Mist lies thick and cold.', dawn: 'Dawn mist lies white in every hollow.' },
+  heat: {
+    day: 'The air shimmers with dry heat.', night: 'The night air is warm and still.',
+    dawn: 'The dawn air is already warm.', dusk: 'The heat is going out of the day at last.',
+  },
 };
 
 export function weatherText(w: Weather, t: GameTime = gameTime()): string {
-  return t.timeOfDay === 'night' ? WEATHER_TEXT[w].night : WEATHER_TEXT[w].day;
+  const text = WEATHER_TEXT[w];
+  if (t.timeOfDay === 'night') return text.night;
+  return (t.timeOfDay === 'dawn' ? text.dawn : t.timeOfDay === 'dusk' ? text.dusk : undefined) ?? text.day;
 }
 
 export function clockText(t: GameTime = gameTime()): string {

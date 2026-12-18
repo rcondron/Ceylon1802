@@ -81,7 +81,8 @@ function deliver(p: Player, prize: { coins?: number; xp?: number; items?: [Id, n
     got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : ''));
   }
   p.send('event', `${message}${got.length ? ` You receive ${listJoin(got)}.` : ''}`);
-  if (prize.xp) ch.gainXp(p, prize.xp);
+  // A prize is worth more to a seasoned hand, but never more than a good part of a level.
+  if (prize.xp) ch.gainXp(p, Math.min(Math.round(prize.xp * (1 + p.level / 10)), Math.round(ch.xpToNext(p.level) * 0.6)));
   if (prize.title) ch.addTitle(p, prize.title);
   ch.savePlayer(p);
 }
@@ -115,17 +116,23 @@ export function endEvent(ev: ActiveEvent): void {
   if (def.score) {
     const scores = db.prepare('SELECT character_id, character_name, score, detail FROM event_scores WHERE event_id = ? AND score > 0 ORDER BY score DESC, updated_at ASC')
       .all(ev.row.id) as { character_id: string; character_name: string; score: number; detail: string | null }[];
+    // Only a score that reaches the event's mark can take a prize; the rest are thanked for taking part.
+    const mark = def.score.min ?? 0;
+    const placed = scores.filter(s => s.score >= mark);
     if (scores.length) {
-      const podium = scores.slice(0, 3).map((s, i) => `${['First', 'Second', 'Third'][i]}: ${s.character_name} (${fmtScore(s.score, def)}${s.detail ? `, ${s.detail}` : ''})`);
-      summary = `\n${podium.join('  •  ')}`;
-      scores.forEach((s, i) => {
+      const podium = placed.slice(0, 3).map((s, i) => `${['First', 'Second', 'Third'][i]}: ${s.character_name} (${fmtScore(s.score, def)}${s.detail ? `, ${s.detail}` : ''})`);
+      summary = placed.length ? `\n${podium.join('  •  ')}` : `\nNo one reached the mark of ${fmtScore(mark, def)}, so the purse is held over.`;
+      placed.forEach((s, i) => {
         const prize = (def.prizes ?? []).find(pz => pz.rank === i + 1);
         if (i === 0) setRecord({ id: s.character_id, name: s.character_name }, 'events_won', 1, def.name, 'sum');
         if (prize) award(s.character_id, prize, `**${def.name}:** you placed ${ordinal(i + 1)}!`);
         else if (def.participation) award(s.character_id, def.participation, `**${def.name}:** thank you for taking part.`);
       });
-      ch.logDeed('event', `${scores[0].character_name} won ${def.name}.`);
-      addRumor(`${scores[0].character_name} carried off the honours at ${def.name}.`, 'event');
+      if (def.participation) for (const s of scores) if (s.score < mark) award(s.character_id, def.participation, `**${def.name}:** thank you for taking part.`);
+      if (placed.length) {
+        ch.logDeed('event', `${placed[0].character_name} won ${def.name}.`);
+        addRumor(`${placed[0].character_name} carried off the honours at ${def.name}.`, 'event');
+      }
     } else {
       summary = '\nNo one took part this time.';
     }
@@ -139,7 +146,9 @@ function ordinal(n: number): string {
 
 function fmtScore(score: number, def: EventDef): string {
   const n = Math.round(score * 10) / 10;
-  return `${n} ${def.score?.label ?? 'points'}`;
+  const label = def.score?.label ?? 'points';
+  // Labels are written in the plural ("bouts won", "stones washed"); one of them drops the s.
+  return `${n} ${n === 1 ? label.replace(/^(\w+[^s\W])s\b/, '$1') : label}`;
 }
 
 function spawnEventCreatures(ev: ActiveEvent): void {
@@ -332,6 +341,7 @@ export function scoresText(p: Player, arg: string): string {
     rows.forEach((r, i) => out.push(`  ${i + 1}. ${r.character_name}${r.character_id === p.id ? ' (you)' : ''} — ${fmtScore(r.score, ev.def)}${r.detail ? ` (${r.detail})` : ''}`));
     const prizes = (ev.def.prizes ?? []).map(pz => `${ordinal(pz.rank)}: ${[pz.coins ? money(pz.coins) : '', ...(pz.items ?? []).map(([id]) => world.items.get(id)?.name ?? id), pz.title ? `title "${pz.title}"` : ''].filter(Boolean).join(', ')}`);
     if (prizes.length) out.push(`  Prizes — ${prizes.join('; ')}`);
+    if (ev.def.score.min) out.push(`  (To take a prize you must reach at least ${fmtScore(ev.def.score.min, ev.def)}.)`);
   }
   return out.join('\n');
 }

@@ -53,6 +53,19 @@ function toolBonus(tool: items.Inst | undefined): number {
   return tool ? ((tool.def.tier ?? 1) - 1) * 4 : 0;
 }
 
+/**
+ * Quest progress and competition scores for a haul. A character should hear what they got before
+ * they hear what it counted towards, so the credit is collected and paid out after the result line.
+ */
+type Credit = () => void;
+function gathered(p: Player, item: Id, qty: number, tags: string[] | undefined, score = true): Credit {
+  return () => {
+    quests.questEvent(p, 'gather', item, qty, { tags });
+    quests.questEvent(p, 'have', item, 0, { tags });
+    if (score) events.scoreEvent(p, 'gather', item, qty, tags);
+  };
+}
+
 function receive(p: Player, defId: Id, qty: number, state: items.InstState = {}): { name: string; note: string } {
   const res = items.giveItem(ch.receiver(p), defId, qty, state);
   const name = res.inst ? items.nameOf(res.inst, { qty }) : (world.items.get(defId)?.name ?? defId);
@@ -379,6 +392,7 @@ export function gather(p: Player, verb: string, arg: string): boolean {
     const bonus = events.eventMod('gather');
     const drops = items.rollLoot(def.yields, rank, e => check(e.if, { p }), ch.luck(p));
     const got: string[] = [];
+    const credit: Credit[] = [];
     let note = '';
     for (const d of drops) {
       const idef = world.items.get(d.item);
@@ -386,12 +400,11 @@ export function gather(p: Player, verb: string, arg: string): boolean {
       const qty = Math.max(1, Math.round(d.qty * (bonus > 1 && chance(bonus - 1) ? 2 : 1) + (res.margin > 40 && (idef.stack ?? 1) > 1 ? 1 : 0)));
       const r = receive(p, d.item, qty, items.freshState(idef, 35 + res.margin / 2));
       got.push(r.name); note = r.note || note;
-      quests.questEvent(p, 'gather', d.item, qty, { tags: idef.tags });
-      quests.questEvent(p, 'have', d.item, 0, { tags: idef.tags });
-      events.scoreEvent(p, 'gather', d.item, qty, idef.tags);
+      credit.push(gathered(p, d.item, qty, idef.tags));
     }
     if (!got.length) { p.send('text', def.fail ?? 'Nothing worth keeping comes of it.'); ch.gainSkill(p, def.skill, 2, def.difficulty); return; }
     p.send('loot', `${def.success ?? 'Your work pays off.'} You get ${listJoin(got)}.${note}${state.charges <= 0 ? ` That is the last of it here for now.` : ''}`);
+    for (const pay of credit) pay();
     ch.gainSkill(p, def.skill, 6 + def.difficulty / 8, def.difficulty);
     ch.gainXp(p, def.xp, true);
   });
@@ -427,18 +440,18 @@ export function forage(p: Player): void {
     if (!res.success) { p.send('text', 'You turn up nothing of use.'); ch.gainSkill(p, 'foraging', 2, difficulty); return; }
     const drops = items.rollTable(table, rank, e => check(e.if, { p }), ch.luck(p));
     const got: string[] = [];
+    const credit: Credit[] = [];
     let note = '';
     for (const d of drops) {
       const idef = world.items.get(d.item);
       if (!idef) continue;
       const r = receive(p, d.item, d.qty, items.freshState(idef));
       got.push(r.name); note = r.note || note;
-      quests.questEvent(p, 'gather', d.item, d.qty, { tags: idef.tags });
-      quests.questEvent(p, 'have', d.item, 0, { tags: idef.tags });
-      events.scoreEvent(p, 'gather', d.item, d.qty, idef.tags);
+      credit.push(gathered(p, d.item, d.qty, idef.tags));
     }
     if (!got.length) { p.send('text', 'You turn up nothing of use.'); return; }
     p.send('loot', `You find ${listJoin(got)}.${note}`);
+    for (const pay of credit) pay();
     ch.gainSkill(p, 'foraging', 6, difficulty);
     ch.gainXp(p, 4, true);
   });
@@ -669,29 +682,29 @@ export function checkSnare(p: Player): void {
   const table = world.lootTables.get(`snare_${world.rooms.get(p.roomId)?.terrain}`) ?? world.lootTables.get('snare_game');
   const odds = clamp(0.35 + rank * 0.006 + (baited ? 0.2 : 0) + Math.min(0.15, waited / 6000), 0.1, 0.95);
   const lines: string[] = [];
+  const credit: Credit[] = [];
   if (table && chance(odds)) {
     for (const d of items.rollTable(table, rank)) {
       const idef = world.items.get(d.item);
       if (!idef) continue;
       const r = receive(p, d.item, d.qty, items.freshState(idef));
       lines.push(`The snare has taken ${r.name}!${r.note}`);
-      quests.questEvent(p, 'gather', d.item, d.qty, { tags: idef.tags });
-      quests.questEvent(p, 'have', d.item, 0, { tags: idef.tags });
+      credit.push(gathered(p, d.item, d.qty, idef.tags, false));
     }
-    ch.gainSkill(p, 'hunting', 10, 15);
-    ch.gainXp(p, 8, true);
+    credit.push(() => { ch.gainSkill(p, 'hunting', 10, 15); ch.gainXp(p, 8, true); });
   } else {
     lines.push('The snare is sprung but empty — something was too quick, or too clever.');
-    ch.gainSkill(p, 'hunting', 3, 15);
+    credit.push(() => ch.gainSkill(p, 'hunting', 3, 15));
   }
   if (s.def_id && chance(0.85)) { const r = receive(p, s.def_id, 1); lines.push(`You recover the snare.${r.note}`); }
   else lines.push('The cord is chewed through and useless.');
   p.send('loot', lines.join(' '));
+  for (const pay of credit) pay();
 }
 
 export function skin(p: Player, arg: string): void {
   const words = arg.toLowerCase().split(/\s+/).filter(Boolean);
-  const pool = [...items.looseInRoom(p.roomId), ...items.heldBy(p.id)].filter(i => i.state.creature);
+  const pool = items.inRoom(p.roomId).filter(i => i.state.creature);
   const carcass = pool.find(i => matchesWords(words, items.matchNames(i)));
   if (!carcass) { p.send('error', 'There is no carcass here to skin.'); return; }
   const def = world.creatures.get(carcass.state.creature as string);
@@ -704,10 +717,11 @@ export function skin(p: Player, arg: string): void {
   work(p, 4, () => {
     if (!items.getItem(carcass.id)) { p.send('text', 'The carcass is gone.'); return; }
     const rank = ch.skillRank(p, 'hunting');
-    const res = ch.skillCheck(p, 'hunting', def.level * 2.2, (proper ? 8 : -6) + toolBonus(knife));
+    const res = ch.skillCheck(p, 'hunting', def.level * 2.2, (proper ? 14 : 0) + toolBonus(knife));
     items.destroyItem(carcass);
     const drops = items.rollLoot(def.skin ?? [], rank, undefined, ch.luck(p));
     const got: string[] = [];
+    const credit: Credit[] = [];
     let note = '';
     for (const d of drops) {
       const idef = world.items.get(d.item);
@@ -716,10 +730,10 @@ export function skin(p: Player, arg: string): void {
       if (!res.success && isHide) continue;
       const r = receive(p, d.item, d.qty, items.freshState(idef, 40 + res.margin / 2));
       got.push(r.name); note = r.note || note;
-      quests.questEvent(p, 'gather', d.item, d.qty, { tags: idef.tags });
-      quests.questEvent(p, 'have', d.item, 0, { tags: idef.tags });
+      credit.push(gathered(p, d.item, d.qty, idef.tags, false));
     }
-    p.send('loot', got.length ? `${res.success ? 'You make a clean job of it' : 'You make a ragged job of it and spoil the hide'}: ${listJoin(got)}.${note}` : 'You hack it about so badly that nothing is worth keeping.');
+    p.send('loot', got.length ? `${res.success ? 'You make a clean job of it' : 'You make a ragged job of it and spoil the hide'}: ${listJoin(got)}.${note}` : 'Your knife slips and tears, and the hide comes away in rags, good for nothing.');
+    for (const pay of credit) pay();
     ch.gainSkill(p, 'hunting', 6 + def.level / 2, def.level * 2.2);
   });
 }
@@ -761,6 +775,7 @@ export function washGravel(p: Player): void {
     const got: string[] = [];
     let note = '';
     let gems = 0;
+    const credit: Credit[] = [];
     for (const d of drops) {
       const idef = world.items.get(d.item);
       if (!idef) continue;
@@ -770,12 +785,11 @@ export function washGravel(p: Player): void {
         const r = receive(p, d.item, isGem ? 1 : d.qty, isGem ? gemState(idef, rank, luck) : {});
         got.push(r.name); note = r.note || note;
       }
-      quests.questEvent(p, 'gather', d.item, d.qty, { tags: idef.tags });
-      quests.questEvent(p, 'have', d.item, 0, { tags: idef.tags });
-      events.scoreEvent(p, 'gather', d.item, d.qty, idef.tags);
+      credit.push(gathered(p, d.item, d.qty, idef.tags));
     }
     if (!got.length) { p.send('text', 'Nothing but quartz sand and river pebbles. You tip it out.'); return; }
     p.send('loot', `Something glints among the dark pebbles left in the basket! You pick out ${listJoin(got)}.${note}${gems ? ' (APPRAISE it to judge its worth.)' : ''}`);
+    for (const pay of credit) pay();
     if (gems) { events.setRecord(p, 'gems_found', gems, '', 'sum'); ch.gainXp(p, 10 * gems, true); }
   });
 }
@@ -1077,7 +1091,7 @@ export function plotLines(p: Player, room: RoomDef): string[] {
     const g = growth(row, crop);
     if (g > 4) { db.prepare('DELETE FROM plots WHERE room_id = ? AND slot = ?').run(row.room_id, row.slot); continue; }
     const whose = row.owner_id === p.id ? 'Your' : `${row.owner_name}'s`;
-    out.push(`${whose} ${crop.name}: ${crop.stages[stageOf(g)]}${g >= 1 && row.owner_id === p.id ? ' (HARVEST)' : ''}`);
+    out.push(`${whose} ${crop.name}: ${crop.stages[stageOf(g)].replace(/[.!]$/, '')}.${g >= 1 && row.owner_id === p.id ? ' (HARVEST)' : ''}`);
   }
   const free = room.plots - out.length;
   out.push(free > 0 ? `${free} plot${free === 1 ? ' lies' : 's lie'} fallow, ready for planting. (PLANT <seed>)` : 'Every plot here is under crop.');
@@ -1145,6 +1159,7 @@ export function harvestCrops(p: Player): boolean {
   if (!ripe.length) { p.send('text', 'Nothing of yours here is ripe yet.'); return true; }
   const rank = ch.skillRank(p, 'farming');
   const got: string[] = [];
+  const credit: Credit[] = [];
   let note = '';
   for (const r of ripe) {
     const crop = world.crops.get(r.crop_id) as CropDef;
@@ -1154,15 +1169,12 @@ export function harvestCrops(p: Player): boolean {
     got.push(res.name); note = res.note || note;
     if (chance(0.5)) { const s = receive(p, crop.seed, 1); got.push(s.name); }
     db.prepare('DELETE FROM plots WHERE room_id = ? AND slot = ?').run(r.room_id, r.slot);
-    const pdef = world.items.get(crop.produce);
-    quests.questEvent(p, 'gather', crop.produce, qty, { tags: pdef?.tags });
-    quests.questEvent(p, 'have', crop.produce, 0, { tags: pdef?.tags });
-    events.scoreEvent(p, 'gather', crop.produce, qty, pdef?.tags);
-    ch.gainSkill(p, 'farming', 12, (crop.rank ?? 0) + 10);
-    ch.gainXp(p, crop.xp, true);
+    credit.push(gathered(p, crop.produce, qty, world.items.get(crop.produce)?.tags));
+    credit.push(() => { ch.gainSkill(p, 'farming', 12, (crop.rank ?? 0) + 10); ch.gainXp(p, crop.xp, true); });
   }
   p.send('loot', `You bring in your crop: ${listJoin(got)}.${note}`);
   toRoom(p.roomId, 'text', `${p.name} gathers in a harvest.`, p);
+  for (const pay of credit) pay();
   return true;
 }
 
@@ -1191,7 +1203,7 @@ export function projectLines(p: Player, room: RoomDef): string[] {
     if (worldFlag(pr.flag)) { out.push(pr.done); continue; }
     if (!check(pr.if, { p })) continue;
     const st = projectState(pr.id);
-    const needs = pr.needs.map(n => `${Math.min(st.have[n.item] ?? 0, n.qty)}/${n.qty} ${items.refLabel(n.item)}`);
+    const needs = pr.needs.map(n => `${Math.min(st.have[n.item] ?? 0, n.qty)}/${n.qty} ${items.refLabel(n.item, n.qty)}`);
     out.push(`${pr.site} *[${pr.name}: ${needs.join(', ')}; labor ${Math.min(st.labor, pr.labor)}/${pr.labor}. CONTRIBUTE <item> or BUILD.]*`);
   }
   return out;

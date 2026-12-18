@@ -10,7 +10,7 @@ import { topic } from '../kit';
 export const colomboVillagers: NpcDef[] = [
   // ─────────────────────────────── Mutwal ───────────────────────────────
   {
-    id: 'colombo_fisherman', name: 'Old Juse', short: 'a leathery old fisherman with a saint’s medal on a string', keywords: ['fisherman', 'juse', 'fernando', 'old', 'man'],
+    id: 'colombo_fisherman', name: 'Old Juse', short: 'a leathery old fisherman with a saint’s medal on a string', pronoun: 'he', keywords: ['fisherman', 'juse', 'fernando', 'old', 'man'],
     desc: 'Juse Fernando: seventy if he is a day, burned and salted to the colour and texture of a dried fish, with knees that creak and hands that never stop. He mends net with a bone needle, by feel, his eyes on the water. A saint’s medal on a string rests in the white hair of his chest.',
     room: 'colombo_mutwal', doing: 'sits in the shade of a drawn-up canoe, mending net with a bone needle', faction: 'fishers',
     greeting: [
@@ -65,7 +65,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── Grandpass ───────────────────────────────
   {
-    id: 'colombo_potter', name: 'Gunaya', short: 'a clay-spattered potter, grey to the elbows', keywords: ['potter', 'gunaya', 'guna', 'kumbal'],
+    id: 'colombo_potter', name: 'Gunaya', short: 'a clay-spattered potter with arms grey to the elbow', pronoun: 'he', keywords: ['potter', 'gunaya', 'guna', 'kumbal'],
     desc: 'A thin, cheerful man spattered to the eyebrows with grey clay, squatting at a wheel he spins with a stick. A pot rises under his hands as if it were growing. Behind him the kiln breathes smoke, and rows of water-jars stand drying like a silent crowd.',
     room: 'colombo_grandpass', doing: 'is throwing a water-jar on a wheel spun with a stick', faction: 'merchants',
     schedule: [{ from: 19, to: 5, room: 'colombo_grandpass', doing: 'squats by the kiln mouth in the dark, feeding it a billet at a time' }],
@@ -109,7 +109,7 @@ export const colomboVillagers: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_olinda_woman', name: 'Ran Menike', short: 'a laughing woman with jasmine in her hair', keywords: ['woman', 'ran', 'menike', 'player', 'olinda'],
+    id: 'colombo_olinda_woman', name: 'Ran Menike', short: 'a laughing woman with jasmine in her hair', pronoun: 'she', keywords: ['woman', 'ran', 'menike', 'player', 'olinda'],
     desc: 'A handsome, laughing woman of thirty-five with jasmine in her hair, sitting on a verandah step with a carved wooden board across her knees — two rows of seven cups — and a heap of scarlet seeds with black eyes. She plays against herself when nobody else will, and seems to be losing.',
     room: 'colombo_grandpass', doing: 'sits on a verandah step, dropping scarlet seeds round a carved board', faction: 'merchants',
     schedule: [{ from: 20, to: 6, room: '', leave: 'Ran Menike pours her seeds into a bag, tucks the board under her arm, and goes in to her cooking.', arrive: 'Ran Menike comes out onto the verandah with her board and her bag of seeds.' }],
@@ -150,7 +150,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── The paddy and the shrine ───────────────────────────────
   {
-    id: 'colombo_farmer', name: 'Punchi Appuhamy', short: 'a weathered farmer in a palm-leaf hat', keywords: ['farmer', 'punchi', 'appuhamy', 'cultivator', 'goviya'],
+    id: 'colombo_farmer', name: 'Punchi Appuhamy', short: 'a weathered farmer in a palm-leaf hat', pronoun: 'he', keywords: ['farmer', 'punchi', 'appuhamy', 'cultivator', 'goviya'],
     desc: 'A small, weathered man the colour of his own paddy-mud, in a loincloth and a palm-leaf hat, leaning on a mammoty worn bright at the edge. He studies the sky, the water and you with the same unhurried suspicion.',
     room: 'colombo_paddy', doing: 'stands knee-deep in a flooded field, leaning on his mammoty and studying the water', faction: 'sangha',
     schedule: [{ from: 19, to: 5, room: 'colombo_paddy', doing: 'sits in a watch-hut on stilts above the field, singing tunelessly to keep the pigs off' }],
@@ -201,7 +201,7 @@ export const colomboVillagers: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_grandmother', name: 'Loku Achchi', short: 'an ancient woman, folded up small as a bird', keywords: ['grandmother', 'achchi', 'loku', 'old', 'woman', 'riddler', 'granny'],
+    id: 'colombo_grandmother', name: 'Loku Achchi', short: 'an ancient woman as small and bright-eyed as a bird', pronoun: 'she', keywords: ['grandmother', 'achchi', 'loku', 'old', 'woman', 'riddler', 'granny'],
     desc: '“Big Grandmother”: so old that nobody in the village remembers her as anything else, folded up small on a mat under the bo tree with a betel-pounder in her lap. Her face is a map of wrinkles, and every one of them turns upward.',
     room: 'colombo_shrine', doing: 'sits on a mat under the bo tree, pounding betel in a little brass mortar', faction: 'sangha',
     schedule: [{ from: 20, to: 5, room: '', leave: 'A great-grandchild comes to lead Loku Achchi home; she goes, still talking.', arrive: 'Loku Achchi arrives on the arm of a great-grandchild and is lowered, complaining cheerfully, onto her mat.' }],
@@ -249,7 +249,7 @@ export const colomboVillagers: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_monk', name: 'the Venerable Sumana', short: 'a shaven monk in a faded saffron robe', keywords: ['monk', 'sumana', 'venerable', 'priest', 'hamuduruwo', 'bhikkhu'],
+    id: 'colombo_monk', name: 'the Venerable Sumana', short: 'a shaven monk in a faded saffron robe', pronoun: 'he', keywords: ['monk', 'sumana', 'venerable', 'priest', 'hamuduruwo', 'bhikkhu'],
     desc: 'A slight, shaven-headed monk of about forty in a robe the colour of a ripe mango, faded by washing. He holds a palm-leaf fan and moves without hurry or noise. His glance is direct, mild and rather amused, as if the world were a pupil who might yet do well.',
     room: 'colombo_shrine', doing: 'is sweeping fallen bo leaves from the sand of the shrine court with a long broom', faction: 'sangha',
     schedule: [
@@ -307,7 +307,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── Colpetty ───────────────────────────────
   {
-    id: 'colombo_tapper', name: 'Girigoris', short: 'a wiry, grinning toddy-tapper, all sinew and scar', keywords: ['tapper', 'girigoris', 'toddy', 'climber'],
+    id: 'colombo_tapper', name: 'Girigoris', short: 'a wiry, grinning toddy-tapper', pronoun: 'he', keywords: ['tapper', 'girigoris', 'toddy', 'climber'],
     desc: 'A wiry, grinning man made entirely of sinew and scar, in a loincloth and a leather belt hung with a broad knife, a mallet of bone and a blackened clay pot. The soles of his feet are as hard as hooves. He looks at the crowns of the palms the way a sailor looks at rigging.',
     room: 'colombo_colpetty', doing: 'is halfway up a toddy palm, singing, a clay pot swinging at his hip', faction: 'merchants',
     schedule: [{ from: 19, to: 5, room: 'colombo_colpetty', doing: 'squats by the still-shed fire, tending a bubbling pot and sampling the result' }],
@@ -363,7 +363,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── Slave Island ───────────────────────────────
   {
-    id: 'colombo_subedar', name: 'Subedar Tuan Kassim', short: 'a straight-backed Malay officer with a grey moustache', keywords: ['subedar', 'kassim', 'tuan', 'malay', 'officer', 'swordsman'],
+    id: 'colombo_subedar', name: 'Subedar Tuan Kassim', short: 'a straight-backed Malay officer with a grey moustache', pronoun: 'he', keywords: ['subedar', 'kassim', 'tuan', 'malay', 'officer', 'swordsman'],
     desc: 'A compact, straight-backed man of fifty with a clipped grey moustache, in the green jacket of the Malay Regiment, a patterned cloth bound round his head. A kris with a hilt of dark horn rides at the small of his back, and he stands as a drawn bow stands — at rest, and not at all relaxed.',
     room: 'colombo_slave_island', doing: 'stands on a verandah watching his men at drill, hands clasped behind him', faction: 'crown',
     schedule: [
@@ -425,7 +425,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── The cinnamon gardens ───────────────────────────────
   {
-    id: 'colombo_peeler', name: 'Simon de Zoysa Arachchi', short: 'a lean, upright headman with counting eyes', keywords: ['arachchi', 'peeler', 'simon', 'zoysa', 'overseer', 'headman'],
+    id: 'colombo_peeler', name: 'Simon de Zoysa Arachchi', short: 'a lean, upright headman with counting eyes', pronoun: 'he', keywords: ['arachchi', 'peeler', 'simon', 'zoysa', 'overseer', 'headman'],
     desc: 'An arachchi — headman — of the cinnamon peelers: a lean, upright, watchful man of fifty with a brass-bound staff of office and a peeling knife in his belt worn thin with whetting. His hands smell permanently of the bark, and his eyes count the bushes as he talks.',
     room: 'colombo_gardens', doing: 'walks the rows with a brass-bound staff, counting shoots and watching the peelers', faction: 'cinnamon',
     schedule: [{ from: 19, to: 5, room: 'colombo_gardens', doing: 'sits in the door of the peeling-shed among bundled quills, with a lantern and a tally-stick' }],
@@ -475,7 +475,7 @@ export const colomboVillagers: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_hunter', name: 'Ukku Rala', short: 'a spare, quiet hunter with a creased brown face', keywords: ['hunter', 'ukku', 'rala', 'tracker', 'watcher'],
+    id: 'colombo_hunter', name: 'Ukku Rala', short: 'a spare, quiet hunter with a creased brown face', pronoun: 'he', keywords: ['hunter', 'ukku', 'rala', 'tracker', 'watcher'],
     desc: 'A spare, slow-moving man with a hunter’s stillness and a face creased by a lifetime of looking into leaf-shadow. He carries a plain bow, a quiver of reed arrows and a short broad knife, and wears nothing that could rustle. He is paid to keep the pigs and deer off the cinnamon, and appears to do so by thinking about it.',
     room: 'colombo_gardens', doing: 'squats at the edge of the scrub with a bow across his knees, watching the tree-line', faction: 'cinnamon',
     schedule: [
@@ -534,7 +534,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── The cove ───────────────────────────────
   {
-    id: 'colombo_fence', name: 'Kalu Rodrigo', short: 'a dark, easy man with a gold tooth', keywords: ['kalu', 'rodrigo', 'smuggler', 'fence', 'stranger', 'trader'],
+    id: 'colombo_fence', name: 'Kalu Rodrigo', short: 'a dark, easy man with a gold tooth', pronoun: 'he', keywords: ['kalu', 'rodrigo', 'smuggler', 'fence', 'stranger', 'trader'],
     desc: 'A dark, broad, easy-moving man of forty with a gold tooth, a seaman’s knife and a boatman’s shoulders, dressed a little better than anyone on a beach at night has reason to be. He smiles readily. His eyes do not join in until they have finished adding you up.',
     room: 'colombo_cove', doing: 'sits on an upturned canoe, a shuttered lantern at his feet, watching the sea', faction: 'smugglers',
     schedule: [

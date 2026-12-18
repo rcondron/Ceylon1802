@@ -10,7 +10,7 @@ import * as voc from '../vocations';
 import { world } from '../world';
 import { tryFeatureAction } from './features';
 import { canSee } from './movement';
-import { register } from './registry';
+import { findCommand, register } from './registry';
 import { canUseFixture, findNpc, findPlayerHere, reachableContainers, splitOn, stowedItems, visibleFixtures } from './util';
 
 /**
@@ -22,6 +22,8 @@ import { canUseFixture, findNpc, findPlayerHere, reachableContainers, splitOn, s
  */
 
 const HAND_NAME: Record<HandSlot, string> = { right_hand: 'right hand', left_hand: 'left hand' };
+/** A strongbox is kept by a banker, not carried: putting things in it and taking them out are DEPOSIT and WITHDRAW. */
+const STRONGBOX = /^(?:my |the )?(?:strongbox|strong box|vault)$/i;
 const FULL_HANDS = 'Your hands are full. (DROP something, STOW it in a container you carry, or WEAR it.)';
 
 function the(i: items.Inst, qty?: number): string {
@@ -144,6 +146,7 @@ function get(p: Player, arg: string): void {
   const parts = splitOn(arg, ['from', 'out of', 'off']);
   if (parts) {
     const cont = findMatch(parseTarget(parts[1]), reachableContainers(p), i => items.matchNames(i));
+    if (!cont && STRONGBOX.test(parts[1].trim())) { findCommand('withdraw')?.run(p, parts[0], 'withdraw'); return; }
     if (!cont) { p.send('error', dark ? DARK : 'You see no such container here.'); return; }
     if (!items.isOpen(cont)) { p.send('error', `${cap(the(cont))} is ${cont.state.locked ? 'locked' : 'closed'}.`); return; }
     getFrom(p, items.contentsOf(cont), parseTarget(parts[0]), cont, `There is nothing like that in ${the(cont)}.`);
@@ -168,6 +171,8 @@ function get(p: Player, arg: string): void {
   if (fixed) { p.send('error', `${cap(the(fixed))} is not something you can pick up.`); return; }
   const worn = findMatch(spec, items.wornBy(p.id), i => items.matchNames(i));
   if (worn) { p.send('text', `You are wearing ${the(worn)}. (REMOVE it to take it in hand.)`); return; }
+  const held = findMatch(spec, items.heldBy(p.id), i => items.matchNames(i));
+  if (held) { p.send('text', `You already have ${the(held)} in your ${HAND_NAME[held.slot as HandSlot] ?? 'hand'}.`); return; }
   p.send('error', 'You see nothing like that here.');
 }
 
@@ -221,6 +226,7 @@ function put(p: Player, arg: string): void {
   const parts = splitOn(arg, ['in', 'into', 'inside', 'on', 'onto']);
   if (!parts) { p.send('text', 'Put what where? (PUT <thing> IN <container>)'); return; }
   const cont = findMatch(parseTarget(parts[1]), reachableContainers(p), i => items.matchNames(i));
+  if (!cont && STRONGBOX.test(parts[1].trim())) { findCommand('deposit')?.run(p, parts[0], 'deposit'); return; }
   if (!cont) { p.send('error', 'You see no such container.'); return; }
   const spec = parseTarget(parts[0]);
   const held = items.heldBy(p.id).filter(i => i !== cont);

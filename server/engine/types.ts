@@ -578,6 +578,8 @@ export interface NpcDef {
   name: string;
   /** Short description before the player learns the name: "a wiry dock foreman". */
   short?: string;
+  /** How the narration refers to them once named. Defaults to "they". */
+  pronoun?: 'he' | 'she' | 'they';
   keywords?: string[];
   desc: string;
   /** Home room. */
@@ -920,6 +922,8 @@ export interface EventDef {
     label: string;
     /** Only counts in these regions/rooms. */
     region?: Id;
+    /** The least score that can take a prize: below it an entrant gets the participation reward only. */
+    min?: number;
   };
   prizes?: { rank: number; coins?: number; items?: [Id, number][]; title?: string; xp?: number }[];
   /** Given to everyone who scored. */

@@ -154,6 +154,18 @@ function throwCowries(): number {
   return n;
 }
 
+/** "his", "her" or "their", for the opponent across the board. */
+function their(g: Base): string {
+  const who = world.npcs.get(g.npcId)?.pronoun;
+  return who === 'he' ? 'his' : who === 'she' ? 'her' : 'their';
+}
+
+/** Where a counter that has just moved ends up: "to square 7", "home". */
+function movedTo(pos: number, bold = false): string {
+  if (pos === HOME) return bold ? '**home**' : 'home';
+  return `to square ${pos}${SAFE.has(pos) ? ' (a safe house)' : ''}`;
+}
+
 function where(pos: number): string {
   if (pos === HOME) return 'home';
   if (pos === -1) return 'waiting to be called in';
@@ -235,7 +247,7 @@ function panchaResolve(p: Player, g: PanchaState, idx: number, lead: string): vo
   const from = g.me[idx];
   const cut = applyMove(g.me, g.them, idx, v);
   g.awaiting = 'throw';
-  let line = `${lead ? `${lead} ` : ''}Your counter ${idx + 1} ${from === -1 ? 'is called onto the board and lands' : 'moves'} ${g.me[idx] === HOME ? '**home**' : where(g.me[idx])}.`;
+  let line = `${lead ? `${lead} ` : ''}Your counter ${idx + 1} ${from === -1 ? `is called onto the board and lands ${where(g.me[idx])}` : `moves ${movedTo(g.me[idx], true)}`}.`;
   if (cut) line += ` **You cut ${g.npcName}'s counter — back to the start it goes!**`;
   if (g.me.every(x => x === HOME)) { finish(p, g, true, `${line} Both your counters are home — you have won!`); return; }
   const again = (cut || SPECIAL.has(v)) && g.chain < 2;
@@ -268,7 +280,7 @@ function panchaNpc(p: Player, g: PanchaState): void {
     const idx = moves.sort((a, b) => score(b) - score(a))[0];
     const from = g.them[idx];
     const cut = applyMove(g.them, g.me, idx, v);
-    lines.push(`${g.npcName} throws: ${throwWord(v)}. ${from === -1 ? 'A counter is called onto the board and lands' : 'A counter moves'} ${g.them[idx] === HOME ? 'home' : where(g.them[idx])}.${cut ? ' **Your counter is cut — back to the start!**' : ''}`);
+    lines.push(`${g.npcName} throws: ${throwWord(v)}. ${from === -1 ? `A counter is called onto the board and lands ${where(g.them[idx])}` : `A counter moves ${movedTo(g.them[idx])}`}.${cut ? ' **Your counter is cut — back to the start!**' : ''}`);
     if (g.them.every(x => x === HOME)) {
       finish(p, g, false, `${lines.join('\n')}\nBoth of ${g.npcName}'s counters are home. You have lost.`);
       return;
@@ -418,10 +430,10 @@ function riddleAnswer(p: Player, g: RiddleState, arg: string): void {
   if (g.tries >= 3) {
     delete p.session.game;
     ch.setCooldown(p, `riddle:${g.npcId}`, 120);
-    p.send('npc', `${g.npcName} shakes their head, smiling. "No, no. Sleep on it — I shall not tell you. Ask me again another time."`);
+    p.send('npc', `${g.npcName} shakes ${their(g)} head, smiling. "No, no. Sleep on it — I shall not tell you. Ask me again another time."`);
     return;
   }
-  p.send('npc', `${g.npcName} shakes their head. "Not that. Think again."${g.tries === 1 && r.hint ? ' (HINT if you are stuck.)' : ''}`);
+  p.send('npc', `${g.npcName} shakes ${their(g)} head. "Not that. Think again."${g.tries === 1 && r.hint ? ' (HINT if you are stuck.)' : ''}`);
 }
 
 function riddleHint(p: Player, g: RiddleState): void {

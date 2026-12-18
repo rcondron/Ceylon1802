@@ -37,8 +37,9 @@ function attackMob(p: Player, mob: Mob): void {
   const bar = mobBar(p, mob);
   if (bar) { p.send('error', bar); return; }
   const fromHiding = p.hidden;
+  const ranged = !!combat.wielded(p).spec.ranged;
   combat.engageMob(p, mob);
-  p.send('combat', fromHiding ? `You spring from hiding at ${combat.mobName(mob)}!` : `You attack ${combat.mobName(mob)}!`);
+  p.send('combat', fromHiding ? (ranged ? `Unseen, you mark down ${combat.mobName(mob)}.` : `You spring from hiding at ${combat.mobName(mob)}!`) : `You attack ${combat.mobName(mob)}!`);
   toRoom(p.roomId, 'combat', `${p.name} attacks ${combat.mobName(mob)}!`, p);
 }
 
@@ -104,7 +105,10 @@ function aim(p: Player, arg: string): void {
   const w = combat.wielded(p);
   const throwable = items.heldBy(p.id).some(i => i.def.weapon?.thrown);
   if (!w.spec.ranged && !throwable) { p.send('error', 'You hold nothing to aim. (A bow, a blowpipe, a firelock — or a blade balanced for throwing.)'); return; }
-  if (arg.trim()) attack(p, arg);
+  if (arg.trim()) {
+    attack(p, arg);
+    if (!p.target) return;
+  }
   if (p.aiming) { p.send('text', 'You are already taking aim.'); return; }
   p.aiming = true;
   p.nextAttackAt = Math.max(p.nextAttackAt, Date.now()) + 1500;
@@ -147,7 +151,7 @@ function duel(p: Player, arg: string): void {
   const m = arg.trim().match(/^(\S+)(?:\s+(?:for\s+)?(.+))?$/i);
   if (!m) {
     const rating = p.data.rating ?? 1000;
-    p.send('text', `DUEL <player> [stake] — challenge someone here to a friendly bout (nobody is truly hurt; the loser yields at the last blow).\nYour duelling record: ${p.data.duelsWon ?? 0} won, ${p.data.duelsLost ?? 0} lost, rating ${rating}.`);
+    p.send('text', `DUEL <player> [stake] — challenge someone here to a friendly bout. It goes to whoever first plainly has the better of it; nobody is struck down.\nYour duelling record: ${p.data.duelsWon ?? 0} won, ${p.data.duelsLost ?? 0} lost, rating ${rating}.`);
     return;
   }
   const other = findPlayerHere(p, m[1]);
@@ -254,17 +258,18 @@ function hide(p: Player): void {
   const room = world.rooms.get(p.roomId);
   if (!room) return;
   const watchers = playersInRoom(p.roomId).filter(o => o !== p && !o.isDown).length + mobsInRoom(p.roomId).length;
-  let difficulty = 8 + watchers * 5;
+  let difficulty = 2 + Math.min(watchers, 4) * 3;
   if (['jungle', 'forest', 'swamp'].includes(room.terrain)) difficulty -= 6;
   else if (['cave', 'ruin', 'mine'].includes(room.terrain)) difficulty -= 3;
   else if (['plain', 'beach', 'field', 'road'].includes(room.terrain)) difficulty += 4;
   if (isDark(room)) difficulty -= 6;
   if (items.heldBy(p.id).some(i => i.state.lit)) difficulty += 10;
+  if (voc.hasFire(p.roomId) && !isDark(room)) difficulty += 2;
   const res = ch.skillCheck(p, 'stealth', difficulty);
   ch.gainSkill(p, 'stealth', res.success ? 4 : 2, difficulty);
   if (!res.success) {
     ch.setCooldown(p, 'hide', 6);
-    p.send('text', 'You look for cover, but there is nowhere here that would hide you just now.');
+    p.send('text', 'You try to slip out of sight, but you are too slow about it — every eye here knows exactly where you are. (Give it a moment and try again.)');
     return;
   }
   p.hidden = true;

@@ -113,7 +113,7 @@ register(['forage', 'scavenge'], p => { if (!notWhileFighting(p)) voc.forage(p);
 register(['fish', 'cast', 'angle'], p => voc.fish(p), { cat: WORK, usage: 'FISH — cast a line (rod in hand) or a net. Wait for the bite, then REEL.' });
 register(['reel', 'hook'], p => voc.reel(p), { cat: WORK, usage: 'REEL — strike when a fish bites, and keep reeling to land it.', busy: true });
 register(['track', 'spoor'], p => { if (!notWhileFighting(p)) voc.track(p); }, { cat: WORK, usage: 'TRACK — read the ground for game nearby.' });
-register(['snare', 'trap'], p => { if (!notWhileFighting(p)) voc.setSnare(p); }, { cat: WORK, usage: 'SNARE — set a snare (in hand) on a game trail. CHECK it later.' });
+register(['snare', 'trap', 'set', 'lay'], p => { if (!notWhileFighting(p)) voc.setSnare(p); }, { cat: WORK, usage: 'SNARE (or SET SNARE) — set a snare (in hand) on a game trail. CHECK it later.' });
 register(['check'], (p, arg) => {
   if (!arg.trim() || /snare|trap/i.test(arg)) { voc.checkSnare(p); return; }
   if (!tryFeatureAction(p, 'check', arg)) p.send('text', 'Check what? (CHECK SNARE)');

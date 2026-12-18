@@ -1,4 +1,4 @@
-import { boot, enter, engineErrors, fightOut, setHour, spawn, tickAll, withRandom, world, type Tester } from './harness';
+import { boot, enter, engineErrors, fightOut, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
 import fs from 'fs';
 
 /**
@@ -18,6 +18,8 @@ import fs from 'fs';
  *   !level <n>   !coins <n>      set level or purse
  *   !hour <0-23>                 turn the clock forward to that hour
  *   !tick [n]                    run every server timer n times
+ *   !wait <seconds>              let that much real time pass (crops, cooldowns, the game clock)
+ *   !rounds [n]                  n three-second beats of combat and recovery
  *   !fight                       fight until the room is clear
  *   !random <0..1|off>           fix every dice roll (0 = low, 0.99 = high)
  *   !relog                       leave the game and come back in
@@ -59,7 +61,8 @@ for (const raw of lines) {
     console.log(`\n${line}`);
     switch (word) {
       case 'spawn': {
-        me = spawn(rest[0], { background: rest[1] });
+        const admin = rest.includes('admin');
+        me = spawn(rest[0], { background: rest.slice(1).find(w => w !== 'admin'), admin });
         cast.set(rest[0].toLowerCase(), me);
         show('  ', me.all());
         break;
@@ -83,6 +86,13 @@ for (const raw of lines) {
       case 'tick': {
         const n = parseInt(rest[0] ?? '1', 10) || 1;
         act(() => { for (let i = 0; i < n; i++) tickAll(); });
+        show('  ', current().since(marks.get(current()) ?? 0));
+        break;
+      }
+      case 'wait': act(() => wait(Number(rest[0] ?? '60') || 60)); show('  ', current().since(marks.get(current()) ?? 0)); break;
+      case 'rounds': {
+        const n = parseInt(rest[0] ?? '1', 10) || 1;
+        act(() => { for (let i = 0; i < n; i++) wait(3); });
         show('  ', current().since(marks.get(current()) ?? 0));
         break;
       }

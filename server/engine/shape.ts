@@ -97,7 +97,7 @@ const SPECS: Record<PackKind, Spec> = {
         && ((v as { do?: unknown }).do === undefined || effects((v as { do?: unknown }).do))),
     },
     opt: {
-      short: str, doing: str, faction: str, persona: str, keywords: listOf(str), fallback: listOf(str), knowledge: listOf(str), secrets: listOf(str),
+      short: str, doing: str, faction: str, persona: str, pronoun: oneOf(['he', 'she', 'they']), keywords: listOf(str), fallback: listOf(str), knowledge: listOf(str), secrets: listOf(str),
       barks: listOf(v => str(v) || (obj(v) && str((v as { text?: unknown }).text))),
       schedule: listOf(v => obj(v) && num((v as { from?: unknown }).from) && num((v as { to?: unknown }).to) && typeof (v as { room?: unknown }).room === 'string'),
       gifts: v => obj(v) && Object.values(v as object).every(g => obj(g) && str((g as { text?: unknown }).text) && num((g as { affinity?: unknown }).affinity)),
@@ -178,7 +178,8 @@ const SPECS: Record<PackKind, Spec> = {
       director: bool, region: str, gossip: listOf(str), mods: obj,
       schedule: v => obj(v) && num((v as { hour?: unknown }).hour) && num((v as { hours?: unknown }).hours),
       score: v => obj(v) && oneOf(['catch', 'kill', 'gather', 'craft', 'win', 'points', 'sell'])((v as { type?: unknown }).type)
-        && oneOf(['sum', 'max'])((v as { mode?: unknown }).mode) && str((v as { label?: unknown }).label),
+        && oneOf(['sum', 'max'])((v as { mode?: unknown }).mode) && str((v as { label?: unknown }).label)
+        && ((v as { min?: unknown }).min === undefined || num((v as { min?: unknown }).min)),
       prizes: listOf(v => obj(v) && num((v as { rank?: unknown }).rank)
         && ((v as { items?: unknown }).items === undefined || listOf(pair(str, num))((v as { items?: unknown }).items))),
       participation: obj,

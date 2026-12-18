@@ -80,6 +80,8 @@ export interface DuelState {
   opponentId: string;
   wager: number;
   startsAt: number;
+  /** Health at or below which this fighter is beaten (set when the bout begins). */
+  floor?: number;
   active: boolean;
 }
 

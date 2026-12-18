@@ -8,7 +8,7 @@ import {
   type Mob, type Player,
 } from './state';
 import { STATUSES } from './statuses';
-import { cap, chance, clamp, money, pick, rand, weightedPick, withArticle } from './text';
+import { cap, chance, clamp, listJoin, money, pick, rand, weightedPick, withArticle } from './text';
 import type { CreatureDef, DamageType, Id, ItemDef, RoomDef, SpawnDef, WeaponSpec } from './types';
 import { exitOf, world } from './world';
 
@@ -22,6 +22,7 @@ const questsMod = () => require('./quests') as typeof import('./quests');
 const eventsMod = () => require('./events') as typeof import('./events');
 const moveMod = () => require('./commands/movement') as typeof import('./commands/movement');
 const vocMod = () => require('./vocations') as typeof import('./vocations');
+const npcsMod = () => require('./npcs') as typeof import('./npcs');
 /* eslint-enable @typescript-eslint/no-var-requires */
 
 const UNARMED: WeaponSpec = { skill: 'unarmed', dmg: [1, 4], type: 'crush', speed: 2.4 };
@@ -330,6 +331,8 @@ function playerAttack(p: Player): void {
     toRoom(p.roomId, 'combat', `**CRACK!** ${p.name}'s ${items.bareName(w.inst)} goes off in a cloud of white smoke.`, p);
   }
 
+  // Anything that looses a missile "shoots", whatever kind of wound it makes.
+  const shot = !!spec.ranged;
   const targetName = mob ? mobName(mob) : (foe as Player).name;
   const defense = mob ? mobDefense(mob.def) : playerDefense(foe as Player);
   const hitChance = clamp(55 + (accuracy - defense) * 2.2, 8, 96);
@@ -338,8 +341,8 @@ function playerAttack(p: Player): void {
   const level = mob ? mob.def.level : (foe as Player).level;
 
   if (rand(1, 100) > hitChance) {
-    p.send('combat', fired ? `Your shot goes wide of ${targetName}.` : `You ${spec === UNARMED ? 'swing at' : `${verb} at`} ${targetName} and miss.`);
-    if (foe) foe.send('combat', `${p.name} ${fired ? 'fires at you and misses' : 'attacks you and misses'}.`);
+    p.send('combat', shot ? `Your shot goes wide of ${targetName}.` : `You ${spec === UNARMED ? 'swing at' : `${verb} at`} ${targetName} and miss.`);
+    if (foe) foe.send('combat', `${p.name} ${fired ? 'fires at you and misses' : shot ? 'shoots at you and misses' : 'attacks you and misses'}.`);
     ch.gainSkill(p, spec.skill, 1, level * 2.5);
     if (foe) ch.gainSkill(foe, shieldOf(foe) || wielded(foe).spec.parry ? 'defense' : 'dodge', 2, p.level * 2.5);
     p.aiming = false; p.ambush = false;
@@ -362,14 +365,15 @@ function playerAttack(p: Player): void {
   if (roll.crit || wasAmbush || p.stance !== 'balanced') ch.gainSkill(p, 'tactics', roll.crit ? 3 : 1, level * 2.5);
 
   const maxHp = mob ? mob.maxHp : ch.maxHp(foe as Player);
-  const how = severity(dmg, maxHp);
+  const plain = severity(dmg, maxHp);
+  const how = roll.crit && plain === 'a scratch' ? 'a light hit' : plain;
   const lead = wasAmbush ? 'Striking from hiding, you' : roll.crit ? '**A telling blow!** You' : 'You';
-  p.send('combat', `${lead} ${fired ? 'shoot' : verb} ${targetName} with your ${weaponName} — ${how}. (${dmg})`);
+  p.send('combat', `${lead} ${shot ? 'shoot' : verb} ${targetName} with your ${weaponName} — ${how}. (${dmg})`);
 
   if (mob) {
     woundMob(p, mob, dmg, spec.type, roll.crit);
   } else if (foe) {
-    foe.send('combat', `${p.name} ${fired ? 'shoots' : VERBS[spec.type][1]} you with ${w.inst && spec !== UNARMED ? `${p.name === foe.name ? 'a' : 'their'} ${weaponName}` : 'bare fists'} — ${how}. (${dmg})`);
+    foe.send('combat', `${p.name} ${shot ? 'shoots' : VERBS[spec.type][1]} you with ${w.inst && spec !== UNARMED ? `${p.name === foe.name ? 'a' : 'their'} ${weaponName}` : 'bare fists'} — ${how}. (${dmg})`);
     toRoom(p.roomId, 'combat', `${p.name} lands ${how} on ${foe.name}.`, [p, foe]);
     ch.gainSkill(foe, 'dodge', 1, p.level * 2.5);
     hurtPlayer(foe, dmg, p);
@@ -450,21 +454,24 @@ function rallyPack(mob: Mob, p: Player): void {
   }
 }
 
-function mobFlee(mob: Mob): void {
+/** A creature runs for it: out of a fight, or (startled) at the mere sight of someone. Hunters can follow the way it went. */
+function mobFlee(mob: Mob, startled = false): void {
   const room = world.rooms.get(mob.roomId);
   if (!room) return;
-  const ways = Object.keys(room.exits ?? {}).map(d => exitOf(room, d)).filter((e): e is NonNullable<typeof e> => !!e)
-    .map(e => world.rooms.get(e.to)).filter((r): r is RoomDef => !!r && r.region === room.region && !(r.flags ?? []).some(f => f === 'safe' || f === 'indoors' || f === 'sacred'));
+  const ways = Object.keys(room.exits ?? {}).map(dir => ({ dir, to: world.rooms.get(exitOf(room, dir)?.to ?? '') }))
+    .filter((w): w is { dir: string; to: RoomDef } => !!w.to && w.to.region === room.region && !(w.to.flags ?? []).some(f => f === 'safe' || f === 'indoors' || f === 'sacred'));
   for (const pl of playersInRoom(mob.roomId)) {
     if (pl.target?.kind === 'mob' && pl.target.uid === mob.uid) stopFighting(pl);
   }
   if (!ways.length) {
-    toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} breaks away and vanishes.`);
+    toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} ${startled ? 'startles and is gone into cover' : 'breaks away and vanishes'}.`);
     removeMob(mob);
     return;
   }
-  const dest = pick(ways);
-  toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} breaks away and flees!`);
+  const way = pick(ways);
+  const dest = way.to;
+  const off = way.dir === 'up' ? 'upward' : way.dir === 'down' ? 'downward' : `to the ${way.dir}`;
+  toRoom(mob.roomId, startled ? 'text' : 'combat', startled ? `${cap(mobName(mob))} startles and bolts away ${off}.` : `${cap(mobName(mob))} breaks off and flees ${off}!`);
   moveMob(mob, dest.id);
   mob.targetId = null;
   mob.noticed.clear();
@@ -517,10 +524,10 @@ function killMob(mob: Mob, killer: Player): void {
     const inst = items.place(items.createItem(d.item, d.qty, { nowhere: true }, items.freshState(idef)), { room: roomId });
     names.push(items.nameOf(inst, { qty: d.qty }));
   }
-  if (names.length) toRoom(roomId, 'loot', `It leaves behind ${names.join(', ')}.`);
+  if (names.length) toRoom(roomId, 'loot', `It leaves behind ${listJoin(names)}.`);
   if (!def.nocorpse && world.items.has('carcass')) {
     items.createItem('carcass', 1, { room: roomId }, {
-      creature: def.id, name: `carcass of ${withArticle(def.name, def.article)}`,
+      creature: def.id, name: `${def.name} carcass`,
       desc: `The remains of ${withArticle(def.name, def.article)}.${def.skin?.length ? ' With a skinning knife, a hunter could make use of it (SKIN CARCASS).' : ''}`,
     });
   }
@@ -577,14 +584,14 @@ export function hurtPlayer(p: Player, dmg: number, by: Player | null, mob?: Mob)
   p.hp -= dmg;
   p.dirty = true;
   if (p.pose === 'sleeping' || p.pose === 'resting') p.pose = 'standing';
-  if (p.hp > 0) return;
 
-  // Duels stop at the last blow: nobody is truly struck down.
-  if (by && p.duel?.active && p.duel.opponentId === by.id) {
-    p.hp = 1;
+  // Duels stop when one fighter is plainly beaten: nobody is truly struck down.
+  if (by && p.duel?.active && p.duel.opponentId === by.id && p.hp <= (p.duel.floor ?? 0)) {
+    p.hp = Math.max(1, p.hp);
     endDuel(by, p, 'won');
     return;
   }
+  if (p.hp > 0) return;
   downPlayer(p, by, mob);
 }
 
@@ -604,8 +611,9 @@ export function downPlayer(p: Player, by: Player | null, mob?: Mob): void {
     if (o.target?.kind === 'player' && o.target.id === p.id) stopFighting(o);
   }
   if (by && by !== p) {
-    // Lawless ground: the victor helps themselves to a little of the loser's purse.
-    const taken = Math.min(Math.floor(p.coins * 0.1), p.level * 36);
+    // On lawless ground the victor helps themselves to a little of the loser's purse; a bout on the sand of an arena is only sport.
+    const lawless = (world.rooms.get(p.roomId)?.flags ?? []).includes('pvp');
+    const taken = lawless ? Math.min(Math.floor(p.coins * 0.1), p.level * 36) : 0;
     if (taken > 0) {
       ch.addCoins(p, -taken); ch.addCoins(by, taken);
       by.send('loot', `You take ${money(taken)} from ${p.name}'s purse.`);
@@ -663,15 +671,19 @@ export function startDuel(a: Player, b: Player, wager: number): void {
   b.duel = { opponentId: a.id, wager, startsAt, active: false };
   if (wager > 0) { ch.addCoins(a, -wager); ch.addCoins(b, -wager); }
   toRoom(a.roomId, 'combat', `**${a.name} and ${b.name} square off for a duel${wager ? ` — ${money(wager)} a side` : ''}!** It begins in five seconds.`);
-  const begin = () => {
-    if (!a.duel || !b.duel || a.duel.opponentId !== b.id) return;
-    if (a.roomId !== b.roomId) { cancelDuel(a, 'The duel is off.'); return; }
-    a.duel.active = true; b.duel.active = true;
-    toRoom(a.roomId, 'combat', '**Fight!**');
-    engagePlayer(a, b);
-    engagePlayer(b, a);
-  };
-  a.later(5000, begin);
+}
+
+/** The five seconds are up: the bout begins (called from the combat tick, so it survives anything a timer would not). */
+function beginDuel(a: Player): void {
+  const b = a.duel ? players.get(a.duel.opponentId) : undefined;
+  if (!a.duel || !b?.duel || b.duel.opponentId !== a.id) { cancelDuel(a, 'The duel is off.'); return; }
+  if (a.roomId !== b.roomId || a.isDown || b.isDown) { cancelDuel(a, 'The duel is off.'); return; }
+  a.duel.active = true; b.duel.active = true;
+  // A bout is to the point where one fighter plainly has the better of it, not to the last drop of blood.
+  for (const f of [a, b]) if (f.duel) f.duel.floor = Math.max(1, Math.round(f.hp - ch.maxHp(f) * 0.4));
+  toRoom(a.roomId, 'combat', '**Fight!**');
+  engagePlayer(a, b);
+  engagePlayer(b, a);
 }
 
 function refund(p: Player): void {
@@ -720,6 +732,9 @@ function fireKeepsBeastsOff(roomId: Id, def: CreatureDef): boolean {
 /** Runs twice a second: player swings, creature behaviour. */
 export function combatTick(): void {
   const now = Date.now();
+  for (const p of [...players.values()]) {
+    if (p.duel && !p.duel.active && now >= p.duel.startsAt) beginDuel(p);
+  }
   for (const p of players.values()) {
     if (!p.target || p.isDown) continue;
     if (p.duel && !p.duel.active && p.target.kind === 'player') continue;
@@ -755,14 +770,16 @@ export function combatTick(): void {
       // Not fighting: notice and react to players according to temperament.
       const b = mob.def.behavior;
       if (b === 'passive') continue;
+      // Wild things keep their distance where people are about their work; only the truly dangerous start a fight in company.
+      if (b !== 'skittish' && b !== 'aggressive' && b !== 'boss' && npcsMod().npcsInRoom(roomId).length > 0) continue;
       for (const p of present) {
         if (p.hidden) continue;
         const first = mob.noticed.get(p.id);
         if (b === 'skittish') {
+          // Shy game gives a newcomer a few moments; a practised hunter moves so as to be given rather more.
           if (first === undefined) mob.noticed.set(p.id, now);
-          else if (now - first > 3500) {
-            toRoom(roomId, 'text', `${cap(mobName(mob))} startles and bolts for cover.`);
-            mobFlee(mob);
+          else if (now - first > 6000 + ch.skillRank(p, 'hunting') * 150) {
+            mobFlee(mob, true);
             break;
           }
           continue;
@@ -776,7 +793,7 @@ export function combatTick(): void {
             : `${cap(mobName(mob))} fixes its eyes on you.`);
           continue;
         }
-        const patience = b === 'territorial' ? 12000 : 3500;
+        const patience = b === 'territorial' ? 20000 : 3500;
         if (now - first >= patience) {
           mob.targetId = p.id;
           mob.threat.set(p.id, mob.threat.get(p.id) ?? 0);
