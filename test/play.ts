@@ -1,4 +1,4 @@
-import { boot, enter, engineErrors, fightOut, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
+import { boot, ch, enter, engineErrors, fightOut, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
 import fs from 'fs';
 
 /**
@@ -15,7 +15,7 @@ import fs from 'fs';
  *   !goto <room id>              move without walking
  *   !give <item id> [qty]        conjure an item
  *   !skill <skill id> <rank>     set a skill
- *   !level <n>   !coins <n>      set level or purse
+ *   !level <n>   !coins <n>      set level (restored to full health) or purse
  *   !hour <0-23>                 turn the clock forward to that hour
  *   !tick [n]                    run every server timer n times
  *   !wait <seconds>              let that much real time pass (crops, cooldowns, the game clock)
@@ -80,7 +80,7 @@ for (const raw of lines) {
         break;
       }
       case 'skill': current().setSkill(rest[0], parseInt(rest[1] ?? '0', 10) || 0); break;
-      case 'level': current().p.level = parseInt(rest[0] ?? '1', 10) || 1; break;
+      case 'level': { const t = current(); t.p.level = parseInt(rest[0] ?? '1', 10) || 1; t.p.hp = ch.maxHp(t.p); t.p.sp = ch.maxSp(t.p); t.p.fp = ch.maxFp(t.p); break; }
       case 'coins': current().p.coins = parseInt(rest[0] ?? '0', 10) || 0; break;
       case 'hour': setHour(parseInt(rest[0] ?? '0', 10) || 0); show('  ', current().since(marks.get(current()) ?? 0)); break;
       case 'tick': {

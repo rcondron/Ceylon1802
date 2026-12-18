@@ -90,7 +90,9 @@ export function ensureSpawns(roomId: Id): void {
       // The first time anyone comes here — or the first time this spawn's condition holds, as
       // when night falls on a place first seen by day — the creatures are simply there.
       const seen = !first && playersInRoom(roomId).length > 0;
-      for (let i = alive; i < s.max; i++) if (chance((s.chance ?? 1) * 0.75)) spawnMob(s.creature, roomId, seen, key);
+      // A lair is never found empty by chance: its one slow-returning occupant is always at home.
+      const sure = world.creatures.get(s.creature)?.behavior === 'boss' || (s.max === 1 && s.chance === undefined && s.respawn >= 900);
+      for (let i = alive; i < s.max; i++) if (chance((s.chance ?? 1) * (sure ? 1 : 0.75))) spawnMob(s.creature, roomId, seen, key);
       spawnTimers.set(key, now + s.respawn * 1000);
       return;
     }
@@ -790,9 +792,10 @@ export function combatTick(): void {
         if (b !== 'boss' && b !== 'pack' && p.level >= mob.def.level + 8) continue;
         if (first === undefined) {
           mob.noticed.set(p.id, now);
+          const person = (mob.def.tags ?? []).includes('human');
           p.send('combat', b === 'territorial'
-            ? `${cap(mobName(mob))} turns to face you, warning you off. It will not suffer you here for long.`
-            : `${cap(mobName(mob))} fixes its eyes on you.`);
+            ? `${cap(mobName(mob))} turns to face you, warning you off. ${person ? 'You will not be suffered here for long.' : 'It will not suffer you here for long.'}`
+            : person ? `${cap(mobName(mob))} looks you over, and a hand goes to a weapon.` : `${cap(mobName(mob))} fixes its eyes on you.`);
           continue;
         }
         const patience = b === 'territorial' ? 20000 : 3500;

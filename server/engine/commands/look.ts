@@ -202,6 +202,7 @@ export function itemDetails(p: Player, inst: items.Inst): string {
     out.push(`Requires: ${r.join(', ')}.`);
   }
   if (inst.state.maker) out.push(`It bears the mark of its maker, ${inst.state.maker}.`);
+  if (def.fixed) return out.join('\n');
   const notes: string[] = [`Weight ${Math.round(items.weightOf(inst) * 10) / 10} lb`];
   if (def.hands === 2) notes.push('takes both hands to carry');
   if (def.bound) notes.push('cannot be given away or sold');

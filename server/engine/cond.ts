@@ -2,7 +2,7 @@ import { getWorldState, setWorldState } from '../db';
 import * as ch from './character';
 import { gameTime, weatherNow } from './clock';
 import * as items from './items';
-import { partyHere, toRoom, type Player } from './state';
+import { mobsInRoom, partyHere, toRoom, type Player } from './state';
 import { chance, fill, money } from './text';
 import type { Cond, Effect, Id, Text } from './types';
 import { world } from './world';
@@ -97,6 +97,11 @@ export function check(cond: Cond | undefined, ctx: Ctx): boolean {
   if (cond.background !== undefined && p.background !== cond.background) return false;
   if (cond.partySize !== undefined && partyHere(p).length < cond.partySize) return false;
   if (cond.event !== undefined && !eventsMod().isEventActive(cond.event)) return false;
+  if (cond.mobHere !== undefined) {
+    const ref = cond.mobHere;
+    const tag = ref.startsWith('tag:') ? ref.slice(4) : null;
+    if (!mobsInRoom(p.roomId).some(m => m.hp > 0 && (tag ? (m.def.tags ?? []).includes(tag) : m.def.id === ref))) return false;
+  }
   if (cond.time !== undefined || cond.season !== undefined || cond.moon !== undefined || cond.tide !== undefined) {
     const t = gameTime();
     if (cond.time !== undefined && !oneOf(cond.time, t.timeOfDay)) return false;

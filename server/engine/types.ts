@@ -120,6 +120,8 @@ export interface Cond {
   coins?: number;
   /** Named world event is currently running. */
   event?: Id;
+  /** A living creature of this kind (id, or tag:) is in the room with the character. */
+  mobHere?: string;
   background?: string;
   /** Random chance 0..1. */
   chance?: number;
@@ -201,8 +203,8 @@ export interface RegionDef {
 export interface ExitDef {
   to: Id;
   if?: Cond;
-  /** Message when the condition fails. */
-  blocked?: string;
+  /** Message when the condition fails; variants let different obstacles speak for themselves. */
+  blocked?: Text;
   /** Not listed while the condition fails. */
   hidden?: boolean;
   /** Message shown to the traveller as they pass. */

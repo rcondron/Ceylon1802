@@ -1,7 +1,7 @@
 import * as ch from '../character';
 import { gameTime, weatherNow } from '../clock';
 import * as combat from '../combat';
-import { apply, check } from '../cond';
+import { apply, check, resolveText } from '../cond';
 import * as games from '../games';
 import * as items from '../items';
 import * as npcs from '../npcs';
@@ -135,7 +135,7 @@ export function relocate(p: Player, roomId: string, msg?: string): void {
 // ─────────────────────────────── Walking ───────────────────────────────
 
 function passable(p: Player, ex: ExitDef): string | null {
-  if (ex.if && !check(ex.if, { p })) return ex.hidden ? 'You cannot go that way.' : (ex.blocked ?? 'The way is barred to you.');
+  if (ex.if && !check(ex.if, { p })) return ex.hidden ? 'You cannot go that way.' : (resolveText(ex.blocked, { p }) || 'The way is barred to you.');
   return null;
 }
 

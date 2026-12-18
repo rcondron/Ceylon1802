@@ -50,6 +50,7 @@ export function pluralize(name: string): string {
   // Pluralise the head noun of phrases like "flask of oil" → "flasks of oil".
   const of = name.match(/^(.*?)( of .*)$/);
   if (of) return pluralize(of[1]) + of[2];
+  if (/(deer|sheep|fowl|sambar|buffalo|cattle)$/i.test(name)) return name;
   if (/(s|x|z|ch|sh)$/i.test(name)) return name + 'es';
   if (/[^aeiou]y$/i.test(name)) return name.slice(0, -1) + 'ies';
   if (/(fe)$/i.test(name)) return name.slice(0, -2) + 'ves';

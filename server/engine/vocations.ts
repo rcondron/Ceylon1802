@@ -383,7 +383,8 @@ export function gather(p: Player, verb: string, arg: string): boolean {
     p.sp = Math.max(0, p.sp - def.stamina);
     const state = nodeState.get(`${room.id}:${def.id}`);
     if (!state || state.charges <= 0) { p.send('text', 'Someone has beaten you to the last of it.'); return; }
-    const res = ch.skillCheck(p, def.skill, def.difficulty, toolBonus(tool));
+    // Like the other trades: work at your own level comes off about three times in four.
+    const res = ch.skillCheck(p, def.skill, def.difficulty, toolBonus(tool) + 10);
     if (def.hazard && chance(def.hazard.chance)) apply(def.hazard.do, { p });
     if (!res.success) {
       p.send('text', def.fail ?? 'You come away with nothing worth keeping this time.');
