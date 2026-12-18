@@ -1,1074 +1,347 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ceylon 1802 — Admin</title>
-  <style>
-    :root { --bg:#1a1a1a; --panel:#222; --text:#d4c9a8; --accent:#c49a3c; --border:#3a3a3a; --danger:#c44040; --success:#4a9a4a; --info:#4a7a9a; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Courier New',monospace; font-size:14px; }
-    h1,h2,h3 { color:var(--accent); margin-bottom:12px; }
-    .container { max-width:1100px; margin:0 auto; padding:20px; }
-    .tabs { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:8px; }
-    .tab { padding:8px 16px; background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:4px 4px 0 0; cursor:pointer; font-family:inherit; font-size:13px; }
-    .tab.active { background:var(--accent); color:#111; font-weight:bold; }
-    .tab-content { display:none; }
-    .tab-content.active { display:block; }
-    .grid { display:grid; grid-template-columns:300px 1fr; gap:20px; }
-    .list-panel { background:var(--panel); border:1px solid var(--border); border-radius:4px; max-height:70vh; overflow-y:auto; }
-    .list-item { padding:10px 12px; border-bottom:1px solid var(--border); cursor:pointer; }
-    .list-item:hover { background:#333; }
-    .list-item.selected { background:var(--accent); color:#111; }
-    .list-item-title { font-weight:bold; }
-    .list-item-sub { font-size:12px; color:var(--text); opacity:0.6; }
-    .form-panel { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:20px; max-height:70vh; overflow-y:auto; }
-    label { display:block; margin-bottom:4px; font-size:12px; color:var(--accent); }
-    input,textarea,select { display:block; width:100%; padding:8px; margin-bottom:12px; background:#2a2a2a; border:1px solid var(--border); color:var(--text); font-family:inherit; font-size:13px; border-radius:3px; }
-    textarea { min-height:80px; resize:vertical; }
-    .btn { padding:8px 16px; border:none; border-radius:3px; cursor:pointer; font-family:inherit; font-size:13px; margin-right:8px; }
-    .btn-save { background:var(--success); color:#fff; }
-    .btn-new { background:var(--accent); color:#111; }
-    .btn-delete { background:var(--danger); color:#fff; }
-    .btn-logout { background:var(--danger); color:#fff; float:right; }
-    .btn:hover { opacity:0.85; }
-    .row { display:flex; gap:12px; }
-    .row > * { flex:1; }
-    .stats-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin-bottom:20px; }
-    .stat-card { background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:16px; text-align:center; }
-    .stat-value { font-size:2em; color:var(--accent); font-weight:bold; }
-    .stat-label { font-size:12px; color:var(--text); opacity:0.7; }
-    .msg { padding:8px; margin:8px 0; border-radius:3px; font-size:13px; }
-    .msg-ok { background:#2a4a2a; color:var(--success); }
-    .msg-err { background:#4a2a2a; color:var(--danger); }
-    #login-panel { max-width:300px; margin:100px auto; text-align:center; }
-    .search-input { margin-bottom:8px; }
-    .region-rooms-list { list-style:none; margin:8px 0; }
-    .region-rooms-list a { color:var(--accent); text-decoration:none; }
-    .region-rooms-list a:hover { text-decoration:underline; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <meta name="robots" content="noindex">
+  <title>Keeper's page — Ceylon 1802</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
 </head>
-<body>
-  <div id="login-panel">
-    <h2>Admin Login</h2>
-    <input type="password" id="admin-pass" placeholder="Admin password">
-    <button class="btn btn-save" id="btn-admin-login">Login</button>
-    <div id="admin-login-err" class="msg msg-err" style="display:none;"></div>
-  </div>
-
-  <div id="admin-app" style="display:none;">
-    <div class="container">
-      <h1>Ceylon 1802 — World Admin <button class="btn btn-logout" id="btn-admin-logout">Logout</button></h1>
-
-      <div class="tabs">
-        <button class="tab active" data-tab="dashboard">Dashboard</button>
-        <button class="tab" data-tab="regions">Regions</button>
-        <button class="tab" data-tab="rooms">Rooms</button>
-        <button class="tab" data-tab="items">Items</button>
-        <button class="tab" data-tab="npcs">NPCs</button>
-        <button class="tab" data-tab="creatures">Creatures</button>
-        <button class="tab" data-tab="quests">Quests</button>
-        <button class="tab" data-tab="skills">Skills</button>
-        <button class="tab" data-tab="players">Players</button>
-        <button class="tab" data-tab="accounts">Accounts</button>
-        <button class="tab" data-tab="reports">Reports</button>
-        <button class="tab" data-tab="settings">Settings</button>
-      </div>
-
-      <div class="tab-content active" id="tab-dashboard">
-        <h2>World Overview</h2>
-        <div class="stats-grid" id="stats-grid"></div>
-        <h3>Online Players</h3>
-        <div id="online-list"></div>
-      </div>
-
-      <div class="tab-content" id="tab-rooms">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-room">+ New Room</button></div>
-        <div class="grid">
-          <div><input class="search-input" id="room-search" placeholder="Search rooms..."><div class="list-panel" id="room-list"></div></div>
-          <div class="form-panel" id="room-form"><p style="opacity:0.5;">Select or create a room</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-regions">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-region">+ New Region</button></div>
-        <div class="grid">
-          <div class="list-panel" id="region-list"></div>
-          <div class="form-panel" id="region-form"><p style="opacity:0.5;">Select or create a region</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-items">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-item">+ New Item</button></div>
-        <div class="grid">
-          <div><select class="search-input" id="item-category" style="margin-bottom:8px;"><option value="">All categories</option><option value="weapon">weapon</option><option value="armor">armor</option><option value="food">food</option><option value="tool">tool</option><option value="resource">resource</option><option value="medicine">medicine</option><option value="misc">misc</option></select><input class="search-input" id="item-search" placeholder="Search items..."><div class="list-panel" id="item-list"></div></div>
-          <div class="form-panel" id="item-form"><p style="opacity:0.5;">Select or create an item</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-npcs">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-npc">+ New NPC</button></div>
-        <div class="grid">
-          <div><input class="search-input" id="npc-search" placeholder="Search NPCs..."><div class="list-panel" id="npc-list"></div></div>
-          <div class="form-panel" id="npc-form"><p style="opacity:0.5;">Select or create an NPC</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-creatures">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-creature">+ New Creature</button></div>
-        <div class="grid">
-          <div class="list-panel" id="creature-list"></div>
-          <div class="form-panel" id="creature-form"><p style="opacity:0.5;">Select or create a creature</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-quests">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-quest">+ New Quest</button></div>
-        <div class="grid">
-          <div class="list-panel" id="quest-list"></div>
-          <div class="form-panel" id="quest-form"><p style="opacity:0.5;">Select or create a quest</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-skills">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-skill">+ New Skill</button></div>
-        <div class="grid">
-          <div class="list-panel" id="skill-list"></div>
-          <div class="form-panel" id="skill-form"><p style="opacity:0.5;">Select or create a skill</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-players">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-player">+ New Character</button></div>
-        <div class="grid">
-          <div><input class="search-input" id="player-search" placeholder="Search players..."><div class="list-panel" id="player-list"></div></div>
-          <div class="form-panel" id="player-form"><p style="opacity:0.5;">Select a player or create a character</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-accounts">
-        <div style="margin-bottom:12px;"><button class="btn btn-new" id="btn-new-account">+ New Account</button></div>
-        <div class="grid">
-          <div><input class="search-input" id="account-search" placeholder="Search by email..."><div class="list-panel" id="account-list"></div></div>
-          <div class="form-panel" id="account-form"><p style="opacity:0.5;">Select or create an account</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-reports">
-        <h2>Player Reports</h2>
-        <div style="margin-bottom:12px;">
-          <select id="report-filter" class="search-input" style="max-width:200px;display:inline-block;">
-            <option value="">All</option>
-            <option value="open" selected>Open</option>
-            <option value="resolved">Resolved</option>
-            <option value="dismissed">Dismissed</option>
-          </select>
-        </div>
-        <div class="grid">
-          <div class="list-panel" id="report-list"></div>
-          <div class="form-panel" id="report-form"><p style="opacity:0.5;">Select a report</p></div>
-        </div>
-      </div>
-
-      <div class="tab-content" id="tab-settings">
-        <h2>Admin Settings</h2>
-        <div class="form-panel" style="max-width:400px;">
-          <h3>Change Admin Password</h3>
-          <label>Current Password</label><input type="password" id="set-current-pass">
-          <label>New Password</label><input type="password" id="set-new-pass">
-          <label>Confirm New Password</label><input type="password" id="set-confirm-pass">
-          <div id="set-msg"></div>
-          <button class="btn btn-save" id="btn-change-pass">Update Password</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-  (function(){
-    let adminToken = sessionStorage.getItem('adminToken') || null;
-    const headers = () => ({ 'Content-Type':'application/json', 'X-Admin-Token': adminToken });
-
-    function tryAutoLogin() {
-      if (adminToken) {
-        document.getElementById('login-panel').style.display = 'none';
-        document.getElementById('admin-app').style.display = 'block';
-        loadDashboard();
-      }
-    }
-    tryAutoLogin();
-
-    document.getElementById('admin-pass').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-admin-login').click(); });
-    document.getElementById('btn-admin-login').addEventListener('click', async () => {
-      const pass = document.getElementById('admin-pass').value;
-      try {
-        const res = await fetch('/api/admin/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ password: pass }) });
-        const data = await res.json();
-        if (!res.ok) { showErr(data.error || 'Login failed'); return; }
-        adminToken = data.token;
-        sessionStorage.setItem('adminToken', adminToken);
-        document.getElementById('login-panel').style.display = 'none';
-        document.getElementById('admin-app').style.display = 'block';
-        loadDashboard();
-      } catch(e) { showErr('Connection error'); }
-    });
-
-    document.getElementById('btn-admin-logout').addEventListener('click', () => {
-      adminToken = null;
-      sessionStorage.removeItem('adminToken');
-      document.getElementById('admin-app').style.display = 'none';
-      document.getElementById('login-panel').style.display = '';
-      document.getElementById('admin-pass').value = '';
-    });
-
-    function showErr(msg) {
-      const el = document.getElementById('admin-login-err');
-      el.textContent = msg; el.style.display = 'block';
-      setTimeout(() => el.style.display = 'none', 4000);
-    }
-
-    // Tabs
-    document.querySelectorAll('.tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
-        loadTab(tab.dataset.tab);
-      });
-    });
-
-    function loadTab(name) {
-      const loaders = { dashboard:loadDashboard, rooms:loadRooms, regions:loadRegions, items:loadItems, npcs:loadNpcs, creatures:loadCreatures, quests:loadQuests, skills:loadSkills, players:loadPlayers, accounts:loadAccounts, reports:loadReports };
-      if (loaders[name]) loaders[name]();
-    }
-
-    async function api(path, method='GET', body=null) {
-      const opts = { method, headers: headers() };
-      if (body) opts.body = JSON.stringify(body);
-      const res = await fetch('/api/admin' + path, opts);
-      if (res.status === 401 || res.status === 403) {
-        adminToken = null; sessionStorage.removeItem('adminToken');
-        document.getElementById('admin-app').style.display = 'none';
-        document.getElementById('login-panel').style.display = '';
-        showErr('Session expired. Please login again.');
-        throw new Error('Unauthorized');
-      }
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Request failed');
-      return data;
-    }
-
-    function esc(s) { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
-
-    // Dashboard
-    async function loadDashboard() {
-      const data = await api('/analytics');
-      document.getElementById('stats-grid').innerHTML = `
-        <div class="stat-card"><div class="stat-value">${data.totalAccounts||0}</div><div class="stat-label">Accounts</div></div>
-        <div class="stat-card"><div class="stat-value">${data.totalCharacters||0}</div><div class="stat-label">Characters</div></div>
-        <div class="stat-card"><div class="stat-value">${data.totalRooms||0}</div><div class="stat-label">Rooms</div></div>
-        <div class="stat-card"><div class="stat-value">${data.totalNpcs||0}</div><div class="stat-label">NPCs</div></div>
-        <div class="stat-card"><div class="stat-value">${data.totalItems||0}</div><div class="stat-label">Items</div></div>
-        <div class="stat-card"><div class="stat-value">${data.totalQuests||0}</div><div class="stat-label">Quests</div></div>
-        <div class="stat-card"><div class="stat-value">${(data.onlinePlayers||[]).length}</div><div class="stat-label">Online Now</div></div>
-      `;
-      const ol = document.getElementById('online-list');
-      if (!data.onlinePlayers?.length) ol.innerHTML = '<p style="opacity:0.5;">No players online</p>';
-      else ol.innerHTML = data.onlinePlayers.map(p => `<div class="list-item"><span class="list-item-title">${esc(p.name)}</span> <span class="list-item-sub">in ${esc(p.roomId)}</span></div>`).join('');
-    }
-
-    function renderList(panelId, items, titleKey, subKey, searchId) {
-      const el = document.getElementById(panelId);
-      const render = (filter) => {
-        const filtered = filter ? items.filter((it,i) => {
-          const t = (it[titleKey]||it.id||'').toLowerCase();
-          const s = (String(it[subKey]||'')).toLowerCase();
-          return t.includes(filter) || s.includes(filter);
-        }) : items;
-        el.innerHTML = filtered.map((item) => {
-          const idx = items.indexOf(item);
-          return `<div class="list-item" data-index="${idx}"><div class="list-item-title">${esc(item[titleKey]||item.id)}</div><div class="list-item-sub">${esc(String(item[subKey]||''))}</div></div>`;
-        }).join('');
-      };
-      render('');
-      if (searchId) {
-        const searchEl = document.getElementById(searchId);
-        if (searchEl) searchEl.oninput = () => render(searchEl.value.toLowerCase());
-      }
-      return { el, items, render };
-    }
-
-    // ---- Rooms ----
-    let roomsCache = [];
-    async function loadRooms() {
-      if (!regionsCache.length) regionsCache = await api('/regions');
-      roomsCache = await api('/rooms');
-      const regionMap = {};
-      regionsCache.forEach(r => regionMap[r.id] = r.name);
-      const el = document.getElementById('room-list');
-      const searchEl = document.getElementById('room-search');
-      const render = (filter) => {
-        const filtered = filter ? roomsCache.filter(r => {
-          const t = (r.title||'').toLowerCase();
-          const rn = (regionMap[r.region_id]||'').toLowerCase();
-          return t.includes(filter) || rn.includes(filter);
-        }) : roomsCache;
-        el.innerHTML = filtered.map(r => {
-          const idx = roomsCache.indexOf(r);
-          return `<div class="list-item" data-index="${idx}"><div class="list-item-title">${esc(r.title||r.id)}</div><div class="list-item-sub">${esc(regionMap[r.region_id]||r.region_id)}</div></div>`;
-        }).join('');
-      };
-      render('');
-      searchEl.oninput = () => render(searchEl.value.toLowerCase());
-      el.onclick = e => { const li = e.target.closest('.list-item'); if(li) showRoomForm(roomsCache[li.dataset.index]); };
-    }
-    document.getElementById('btn-new-room').addEventListener('click', () => showRoomForm({}));
-
-    async function showRoomForm(room) {
-      if (!regionsCache.length) regionsCache = await api('/regions');
-      let exits = [], gates = [];
-      if (room.id) {
-        try {
-          const detail = await api('/rooms/' + room.id);
-          exits = detail.exits || [];
-          gates = detail.gates || [];
-        } catch(e) {}
-      }
-      const regionOptions = regionsCache.map(r => `<option value="${esc(r.id)}" ${r.id===room.region_id?'selected':''}>${esc(r.name)}</option>`).join('');
-      const f = document.getElementById('room-form');
-      f.innerHTML = `
-        <h3>${room.id ? 'Edit' : 'New'} Room</h3>
-        <label>ID</label><input id="rf-id" value="${room.id||''}" ${room.id?'readonly':''}>
-        <label>Region</label><select id="rf-region"><option value="">-- select --</option>${regionOptions}</select>
-        <label>Title</label><input id="rf-title" value="${esc(room.title||'')}">
-        <label>Long Description</label><textarea id="rf-desc">${esc(room.description_long||'')}</textarea>
-        <label>Short Description</label><input id="rf-short" value="${esc(room.description_short||'')}">
-        <div class="row">
-          <div><label>Terrain</label><select id="rf-terrain"><option>urban</option><option>jungle</option><option>coast</option><option>plantation</option><option>cave</option><option>road</option></select></div>
-          <div><label>Safe Zone</label><select id="rf-safe"><option value="0">No</option><option value="1">Yes</option></select></div>
-        </div>
-        <div class="row">
-          <div><label>Light</label><select id="rf-light"><option>bright</option><option>dim</option><option>dark</option></select></div>
-          <div><label>Weather Exposure</label><select id="rf-weather"><option>sheltered</option><option>exposed</option></select></div>
-        </div>
-        <label>Spawn Table ID</label><input id="rf-spawn" value="${room.spawn_table_id||''}">
-        <label>Room Tags (JSON)</label><input id="rf-tags" value="${typeof room.room_tags==='string'?room.room_tags:JSON.stringify(room.room_tags||[])}">
-        <label>Ambient Text (JSON)</label><textarea id="rf-ambient">${typeof room.ambient_text_pool==='string'?room.ambient_text_pool:JSON.stringify(room.ambient_text_pool||[],null,2)}</textarea>
-        <label>Interactable Objects (JSON)</label><textarea id="rf-objects">${typeof room.interactable_objects==='string'?room.interactable_objects:JSON.stringify(room.interactable_objects||[],null,2)}</textarea>
-        <label>Resource Nodes (JSON)</label><textarea id="rf-resources">${typeof room.resource_nodes==='string'?room.resource_nodes:JSON.stringify(room.resource_nodes||[],null,2)}</textarea>
-
-        <h3 style="margin-top:16px;">Exits (cardinal, within region)</h3>
-        <div id="rf-exits"></div>
-        <button class="btn btn-new" id="rf-add-exit" type="button">+ Exit</button>
-
-        <h3 style="margin-top:16px;">Gates (cross-region, keyword)</h3>
-        <div id="rf-gates"></div>
-        <button class="btn btn-new" id="rf-add-gate" type="button">+ Gate</button>
-
-        <div id="rf-msg" style="margin-top:12px;"></div>
-        <div style="margin-top:12px;">
-          <button class="btn btn-save" id="rf-save">Save Room</button>
-          ${room.id?'<button class="btn btn-delete" id="rf-del">Delete</button>':''}
-        </div>
-      `;
-      if(room.terrain_type) document.getElementById('rf-terrain').value = room.terrain_type;
-      if(room.safe_zone) document.getElementById('rf-safe').value = '1';
-      if(room.light_level) document.getElementById('rf-light').value = room.light_level;
-      if(room.weather_exposure) document.getElementById('rf-weather').value = room.weather_exposure;
-
-      const exitsDiv = document.getElementById('rf-exits');
-      const gatesDiv = document.getElementById('rf-gates');
-
-      function renderExits() {
-        exitsDiv.innerHTML = exits.map((ex, i) => `<div class="row" style="margin-bottom:6px;align-items:end;">
-          <div><label>Dir</label><input class="ex-dir" value="${esc(ex.direction||'')}" placeholder="north" style="width:80px;"></div>
-          <div><label>To Room ID</label><input class="ex-to" value="${esc(ex.to_room_id||'')}" placeholder="room uuid"></div>
-          <div><label>Desc</label><input class="ex-desc" value="${esc(ex.description||'')}"></div>
-          <div><button class="btn btn-delete ex-rm" data-i="${i}" type="button" style="margin-bottom:12px;">×</button></div>
-        </div>`).join('');
-        exitsDiv.querySelectorAll('.ex-rm').forEach(b => b.onclick = () => { exits.splice(+b.dataset.i,1); renderExits(); });
-      }
-      function renderGates() {
-        gatesDiv.innerHTML = gates.map((g, i) => `<div class="row" style="margin-bottom:6px;align-items:end;">
-          <div><label>Keywords</label><input class="gt-kw" value="${esc(g.keywords||'')}" placeholder="forge, door, shop"></div>
-          <div><label>To Room ID</label><input class="gt-to" value="${esc(g.to_room_id||'')}" placeholder="room uuid"></div>
-          <div><label>Desc</label><input class="gt-desc" value="${esc(g.description||'')}"></div>
-          <div><button class="btn btn-delete gt-rm" data-i="${i}" type="button" style="margin-bottom:12px;">×</button></div>
-        </div>`).join('');
-        gatesDiv.querySelectorAll('.gt-rm').forEach(b => b.onclick = () => { gates.splice(+b.dataset.i,1); renderGates(); });
-      }
-      renderExits();
-      renderGates();
-      document.getElementById('rf-add-exit').onclick = () => { exits.push({direction:'',to_room_id:'',description:''}); renderExits(); };
-      document.getElementById('rf-add-gate').onclick = () => { gates.push({keywords:'',to_room_id:'',description:''}); renderGates(); };
-
-      document.getElementById('rf-save').addEventListener('click', async () => {
-        const exDirs = exitsDiv.querySelectorAll('.ex-dir');
-        const exTos = exitsDiv.querySelectorAll('.ex-to');
-        const exDescs = exitsDiv.querySelectorAll('.ex-desc');
-        const savedExits = [];
-        exDirs.forEach((el,i) => { if(el.value && exTos[i].value) savedExits.push({direction:el.value,to_room_id:exTos[i].value,description:exDescs[i].value}); });
-        const gtKws = gatesDiv.querySelectorAll('.gt-kw');
-        const gtTos = gatesDiv.querySelectorAll('.gt-to');
-        const gtDescs = gatesDiv.querySelectorAll('.gt-desc');
-        const savedGates = [];
-        gtKws.forEach((el,i) => { if(el.value && gtTos[i].value) savedGates.push({keywords:el.value,to_room_id:gtTos[i].value,description:gtDescs[i].value}); });
-        try {
-          await api('/rooms', 'POST', {
-            id:document.getElementById('rf-id').value||undefined, region_id:document.getElementById('rf-region').value,
-            title:document.getElementById('rf-title').value, description_long:document.getElementById('rf-desc').value,
-            description_short:document.getElementById('rf-short').value, terrain_type:document.getElementById('rf-terrain').value,
-            safe_zone:document.getElementById('rf-safe').value==='1', light_level:document.getElementById('rf-light').value,
-            weather_exposure:document.getElementById('rf-weather').value,
-            spawn_table_id:document.getElementById('rf-spawn').value||null,
-            resource_nodes:JSON.parse(document.getElementById('rf-resources').value||'[]'),
-            room_tags:JSON.parse(document.getElementById('rf-tags').value||'[]'),
-            ambient_text_pool:JSON.parse(document.getElementById('rf-ambient').value||'[]'),
-            interactable_objects:JSON.parse(document.getElementById('rf-objects').value||'[]'),
-            exits: savedExits,
-            gates: savedGates,
-          });
-          document.getElementById('rf-msg').innerHTML='<div class="msg msg-ok">Saved!</div>'; loadRooms();
-        } catch(e) { if(e.message!=='Unauthorized') document.getElementById('rf-msg').innerHTML='<div class="msg msg-err">'+e.message+'</div>'; }
-      });
-      if (room.id) document.getElementById('rf-del').addEventListener('click', async () => {
-        if(confirm('Delete this room?')){await api('/rooms/'+room.id,'DELETE');loadRooms();f.innerHTML='<p>Deleted</p>';}
-      });
-    }
-
-    // ---- Regions ----
-    let regionsCache = [];
-    async function loadRegions() {
-      regionsCache = await api('/regions');
-      renderList('region-list', regionsCache, 'name', 'description');
-      document.getElementById('region-list').addEventListener('click', e => {
-        const li = e.target.closest('.list-item'); if (!li) return;
-        showRegionForm(regionsCache[li.dataset.index]);
-      });
-    }
-    document.getElementById('btn-new-region').addEventListener('click', () => showRegionForm({}));
-
-    async function showRegionForm(r) {
-      const f = document.getElementById('region-form');
-      let roomsSection = '';
-      if (r.id) {
-        const roomsInRegion = await api('/rooms?region_id=' + encodeURIComponent(r.id));
-        roomsSection = `
-          <label>Rooms in this region (${roomsInRegion.length})</label>
-          <ul class="region-rooms-list" id="region-rooms-list">
-            ${roomsInRegion.length ? roomsInRegion.map(room => `<li><a href="#" class="room-link" data-room-id="${esc(room.id)}">${esc(room.title || room.id)}</a></li>`).join('') : '<li style="opacity:0.6;">No rooms in this region</li>'}
-          </ul>
-        `;
-      }
-      const tagsVal = typeof r.tags === 'string' ? r.tags : JSON.stringify(r.tags || []);
-      f.innerHTML = `
-        <h3>${r.id?'Edit':'New'} Region</h3>
-        <label>ID</label><input id="rgf-id" value="${r.id||''}" ${r.id?'readonly':''}>
-        <label>Name</label><input id="rgf-name" value="${esc(r.name||'')}">
-        <label>Description</label><textarea id="rgf-desc">${esc(r.description||'')}</textarea>
-        <div class="row"><div><label>Level Min</label><input type="number" id="rgf-min" value="${r.level_range_min||1}"></div><div><label>Level Max</label><input type="number" id="rgf-max" value="${r.level_range_max||5}"></div></div>
-        <label>Tags (JSON)</label><input id="rgf-tags" value="${esc(tagsVal)}">
-        ${roomsSection}
-        <div id="rgf-msg"></div>
-        <button class="btn btn-save" id="rgf-save">Save</button>
-        ${r.id?'<button class="btn btn-delete" id="rgf-del">Delete</button>':''}
-      `;
-      document.getElementById('rgf-save').addEventListener('click', async () => {
-        try {
-          await api('/regions','POST',{id:document.getElementById('rgf-id').value||undefined,name:document.getElementById('rgf-name').value,description:document.getElementById('rgf-desc').value,level_range_min:+document.getElementById('rgf-min').value,level_range_max:+document.getElementById('rgf-max').value,tags:JSON.parse(document.getElementById('rgf-tags').value||'[]')});
-          document.getElementById('rgf-msg').innerHTML='<div class="msg msg-ok">Saved!</div>'; loadRegions();
-        } catch(e) { if(e.message!=='Unauthorized') document.getElementById('rgf-msg').innerHTML='<div class="msg msg-err">'+e.message+'</div>'; }
-      });
-      if (r.id) {
-        document.getElementById('rgf-del').addEventListener('click', async () => {
-          if(confirm('Delete this region? Rooms in it will become orphaned.')){await api('/regions/'+r.id,'DELETE');loadRegions();f.innerHTML='<p>Deleted</p>';}
-        });
-      }
-      f.querySelectorAll('.room-link').forEach(a => {
-        a.addEventListener('click', (e) => { e.preventDefault(); goToRoomAndSelect(a.dataset.roomId); });
-      });
-    }
-
-    async function goToRoomAndSelect(roomId) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
-      document.querySelector('.tab[data-tab="rooms"]').classList.add('active');
-      document.getElementById('tab-rooms').classList.add('active');
-      await loadRooms();
-      const room = roomsCache.find(ro => ro.id === roomId);
-      if (room) showRoomForm(room);
-    }
-
-    // ---- Items ----
-    let itemsCache = [];
-    function renderItemList() {
-      const searchVal = (document.getElementById('item-search').value || '').toLowerCase();
-      const categoryVal = (document.getElementById('item-category').value || '').toLowerCase();
-      const filtered = itemsCache.filter(it => {
-        const matchCat = !categoryVal || (it.category || '').toLowerCase() === categoryVal;
-        const matchSearch = !searchVal || (it.name || '').toLowerCase().includes(searchVal) || (it.category || '').toLowerCase().includes(searchVal);
-        return matchCat && matchSearch;
-      });
-      const el = document.getElementById('item-list');
-      el.innerHTML = filtered.map(item => {
-        const idx = itemsCache.indexOf(item);
-        return `<div class="list-item" data-index="${idx}"><div class="list-item-title">${esc(item.name||item.id)}</div><div class="list-item-sub">${esc(String(item.category||''))}</div></div>`;
-      }).join('');
-    }
-    async function loadItems() {
-      itemsCache = await api('/items');
-      renderItemList();
-      document.getElementById('item-search').oninput = () => renderItemList();
-      document.getElementById('item-category').onchange = () => renderItemList();
-    }
-    document.getElementById('item-list').addEventListener('click', e => {
-      const li = e.target.closest('.list-item'); if (!li) return;
-      showItemForm(itemsCache[li.dataset.index]);
-    });
-    document.getElementById('btn-new-item').addEventListener('click', () => showItemForm({}));
-
-    function showItemForm(item) {
-      const f = document.getElementById('item-form');
-      f.innerHTML = `
-        <h3>${item.id?'Edit':'New'} Item</h3>
-        <label>ID</label><input id="if-id" value="${item.id||''}" ${item.id?'readonly':''}>
-        <label>Name</label><input id="if-name" value="${esc(item.name||'')}">
-        <label>Description</label><textarea id="if-desc">${esc(item.description||'')}</textarea>
-        <div class="row">
-          <div><label>Category</label><select id="if-cat"><option>weapon</option><option>armor</option><option>food</option><option>tool</option><option>resource</option><option>medicine</option><option>misc</option></select></div>
-          <div><label>Slot</label><input id="if-slot" value="${item.slot||''}" placeholder="hand, torso, head, feet..."></div>
-        </div>
-        <div class="row">
-          <div><label>Weight</label><input type="number" step="0.1" id="if-weight" value="${item.weight||1}"></div>
-          <div><label>Value (copper)</label><input type="number" id="if-value" value="${item.value||0}"></div>
-          <div><label>Rarity</label><select id="if-rarity"><option>common</option><option>uncommon</option><option>rare</option><option>epic</option><option>legendary</option></select></div>
-        </div>
-        <div class="row">
-          <div><label>Stackable</label><select id="if-stack"><option value="0">No</option><option value="1">Yes</option></select></div>
-          <div><label>Max Stack</label><input type="number" id="if-maxstack" value="${item.max_stack||1}"></div>
-          <div><label>Durability</label><input type="number" id="if-dur" value="${item.durability_max||100}"></div>
-        </div>
-        <label>Properties (JSON)</label><textarea id="if-props">${typeof item.properties==='string'?item.properties:JSON.stringify(item.properties||{},null,2)}</textarea>
-        <label>Tags (JSON)</label><input id="if-tags" value="${typeof item.tags==='string'?item.tags:JSON.stringify(item.tags||[])}">
-        <label>Lore Text</label><textarea id="if-lore">${esc(item.lore_text||'')}</textarea>
-        <div id="if-msg"></div>
-        <button class="btn btn-save" id="if-save">Save</button>
-      `;
-      if(item.category) document.getElementById('if-cat').value=item.category;
-      if(item.rarity) document.getElementById('if-rarity').value=item.rarity;
-      if(item.stackable) document.getElementById('if-stack').value='1';
-      document.getElementById('if-save').addEventListener('click', async () => {
-        try {
-          await api('/items','POST',{
-            id:document.getElementById('if-id').value||undefined, name:document.getElementById('if-name').value,
-            description:document.getElementById('if-desc').value, category:document.getElementById('if-cat').value,
-            slot:document.getElementById('if-slot').value||null, weight:+document.getElementById('if-weight').value,
-            value:+document.getElementById('if-value').value, rarity:document.getElementById('if-rarity').value,
-            stackable:document.getElementById('if-stack').value==='1', max_stack:+document.getElementById('if-maxstack').value,
-            durability_max:+document.getElementById('if-dur').value, properties:JSON.parse(document.getElementById('if-props').value||'{}'),
-            tags:JSON.parse(document.getElementById('if-tags').value||'[]'), lore_text:document.getElementById('if-lore').value||null
-          });
-          document.getElementById('if-msg').innerHTML='<div class="msg msg-ok">Saved!</div>'; loadItems();
-        } catch(e) { if(e.message!=='Unauthorized') document.getElementById('if-msg').innerHTML='<div class="msg msg-err">'+e.message+'</div>'; }
-      });
-    }
-
-    // ---- NPCs ----
-    let npcsCache = [];
-    async function loadNpcs() {
-      npcsCache = await api('/npcs');
-      renderList('npc-list', npcsCache, 'name', 'role', 'npc-search');
-      document.getElementById('npc-list').addEventListener('click', e => {
-        const li = e.target.closest('.list-item'); if (!li) return;
-        showNpcForm(npcsCache[li.dataset.index]);
-      });
-    }
-    document.getElementById('btn-new-npc').addEventListener('click', () => showNpcForm({}));
-
-    function showNpcForm(npc) {
-      const f = document.getElementById('npc-form');
-      f.innerHTML = `
-        <h3>${npc.id?'Edit':'New'} NPC</h3>
-        <label>ID</label><input id="nf-id" value="${npc.id||''}" ${npc.id?'readonly':''}>
-        <label>Name</label><input id="nf-name" value="${esc(npc.name||'')}">
-        <div class="row"><div><label>Role</label><input id="nf-role" value="${npc.role||''}"></div><div><label>Room ID</label><input id="nf-room" value="${npc.room_id||''}"></div></div>
-        <label>Description</label><textarea id="nf-desc">${esc(npc.description||'')}</textarea>
-        <label>Speech Style</label><input id="nf-speech" value="${esc(npc.speech_style||'')}">
-        <label>Backstory</label><textarea id="nf-backstory">${esc(npc.backstory||'')}</textarea>
-        <label>Personality Traits (JSON)</label><input id="nf-personality" value="${typeof npc.personality_traits==='string'?npc.personality_traits:JSON.stringify(npc.personality_traits||[])}">
-        <label>Dialogue Tree (JSON)</label><textarea id="nf-dialogue" style="min-height:120px;">${typeof npc.dialogue_tree==='string'?npc.dialogue_tree:JSON.stringify(npc.dialogue_tree||{},null,2)}</textarea>
-        <label>Shop Inventory (JSON)</label><textarea id="nf-shop">${typeof npc.shop_inventory==='string'?npc.shop_inventory:JSON.stringify(npc.shop_inventory||[],null,2)}</textarea>
-        <label>Quest Links (JSON)</label><input id="nf-quests" value="${typeof npc.quest_links==='string'?npc.quest_links:JSON.stringify(npc.quest_links||[])}">
-        <label>AI Prompt Base</label><textarea id="nf-ai">${esc(npc.ai_prompt_base||'')}</textarea>
-        <label>Knowledge Tags (JSON)</label><input id="nf-knowledge" value="${typeof npc.knowledge_tags==='string'?npc.knowledge_tags:JSON.stringify(npc.knowledge_tags||[])}">
-        <div id="nf-msg"></div>
-        <button class="btn btn-save" id="nf-save">Save</button>
-      `;
-      document.getElementById('nf-save').addEventListener('click', async () => {
-        try {
-          await api('/npcs','POST',{
-            id:document.getElementById('nf-id').value||undefined, name:document.getElementById('nf-name').value,
-            role:document.getElementById('nf-role').value, room_id:document.getElementById('nf-room').value||null,
-            description:document.getElementById('nf-desc').value, speech_style:document.getElementById('nf-speech').value,
-            backstory:document.getElementById('nf-backstory').value,
-            personality_traits:JSON.parse(document.getElementById('nf-personality').value||'[]'),
-            dialogue_tree:JSON.parse(document.getElementById('nf-dialogue').value||'{}'),
-            shop_inventory:JSON.parse(document.getElementById('nf-shop').value||'[]'),
-            quest_links:JSON.parse(document.getElementById('nf-quests').value||'[]'),
-            ai_prompt_base:document.getElementById('nf-ai').value,
-            knowledge_tags:JSON.parse(document.getElementById('nf-knowledge').value||'[]'),
-          });
-          document.getElementById('nf-msg').innerHTML='<div class="msg msg-ok">Saved!</div>'; loadNpcs();
-        } catch(e) { if(e.message!=='Unauthorized') document.getElementById('nf-msg').innerHTML='<div class="msg msg-err">'+e.message+'</div>'; }
-      });
-    }
-
-    // ---- Creatures ----
-    let creaturesCache = [];
-    async function loadCreatures() {
-      creaturesCache = await api('/creatures');
-      renderList('creature-list', creaturesCache, 'name', 'level');
-      document.getElementById('creature-list').addEventListener('click', e => {
-        const li = e.target.closest('.list-item'); if (!li) return;
-        showCreatureForm(creaturesCache[li.dataset.index]);
-      });
-    }
-    document.getElementById('btn-new-creature').addEventListener('click', () => showCreatureForm({}));
-
-    function showCreatureForm(c) {
-      const f = document.getElementById('creature-form');
-      f.innerHTML = `
-        <h3>${c.id?'Edit':'New'} Creature</h3>
-        <label>ID</label><input id="cf-id" value="${c.id||''}" ${c.id?'readonly':''}>
-        <label>Name</label><input id="cf-name" value="${esc(c.name||'')}">
-        <label>Description</label><textarea id="cf-desc">${esc(c.description||'')}</textarea>
-        <div class="row"><div><label>Level</label><input type="number" id="cf-level" value="${c.level||1}"></div><div><label>HP</label><input type="number" id="cf-hp" value="${c.health_max||20}"></div></div>
-        <div class="row"><div><label>Atk Min</label><input type="number" id="cf-amin" value="${c.attack_min||2}"></div><div><label>Atk Max</label><input type="number" id="cf-amax" value="${c.attack_max||6}"></div><div><label>Defense</label><input type="number" id="cf-def" value="${c.defense||1}"></div></div>
-        <div class="row"><div><label>Accuracy</label><input type="number" id="cf-acc" value="${c.accuracy||60}"></div><div><label>Dodge</label><input type="number" id="cf-dodge" value="${c.dodge||10}"></div><div><label>Atk Speed</label><input type="number" step="0.5" id="cf-spd" value="${c.attack_speed||3}"></div></div>
-        <label>Behavior</label><select id="cf-behav"><option>aggressive</option><option>territorial</option><option>passive</option><option>ranged</option></select>
-        <label>XP Reward</label><input type="number" id="cf-xp" value="${c.experience_reward||10}">
-        <label>Loot Table (JSON)</label><textarea id="cf-loot">${typeof c.loot_table==='string'?c.loot_table:JSON.stringify(c.loot_table||[],null,2)}</textarea>
-        <div id="cf-msg"></div>
-        <button class="btn btn-save" id="cf-save">Save</button>
-      `;
-      if(c.behavior) document.getElementById('cf-behav').value=c.behavior;
-      document.getElementById('cf-save').addEventListener('click', async () => {
-        try {
-          await api('/creatures','POST',{
-            id:document.getElementById('cf-id').value||undefined, name:document.getElementById('cf-name').value,
-            description:document.getElementById('cf-desc').value, level:+document.getElementById('cf-level').value,
-            health_max:+document.getElementById('cf-hp').value, attack_min:+document.getElementById('cf-amin').value,
-            attack_max:+document.getElementById('cf-amax').value, defense:+document.getElementById('cf-def').value,
-            accuracy:+document.getElementById('cf-acc').value, dodge:+document.getElementById('cf-dodge').value,
-            attack_speed:+document.getElementById('cf-spd').value, behavior:document.getElementById('cf-behav').value,
-            experience_reward:+document.getElementById('cf-xp').value,
-            loot_table:JSON.parse(document.getElementById('cf-loot').value||'[]'),
-          });
-          document.getElementById('cf-msg').innerHTML='<div class="msg msg-ok">Saved!</div>'; loadCreatures();
-        } catch(e) { if(e.message!=='Unauthorized') document.getElementById('cf-msg').innerHTML='<div class="msg msg-err">'+e.message+'</div>'; }
-      });
-    }
-
-    // ---- Quests ----
-    let questsCache = [];
-    async function loadQuests() {
-      questsCache = await api('/quests');
-      renderList('quest-list', questsCache, 'name', 'category');
-      document.getElementById('quest-list').addEventListener('click', e => {
-        const li = e.target.closest('.list-item'); if (!li) return;
-        showQuestForm(questsCache[li.dataset.index]);
-      });
-    }
-    document.getElementById('btn-new-quest').addEventListener('click', () => showQuestForm({}));
-
-    function showQuestForm(q) {
-      const f = document.getElementById('quest-form');
-      f.innerHTML = `
-        <h3>${q.id?'Edit':'New'} Quest</h3>
-        <label>ID</label><input id="qf-id" value="${q.id||''}" ${q.id?'readonly':''}>
-        <label>Name</label><input id="qf-name" value="${esc(q.name||'')}">
-        <label>Description</label><textarea id="qf-desc">${esc(q.description||'')}</textarea>
-        <label>Quest Giver NPC ID</label><input id="qf-npc" value="${q.quest_giver_npc_id||''}">
-        <div class="row"><div><label>Level Req</label><input type="number" id="qf-level" value="${q.level_requirement||1}"></div><div><label>Category</label><input id="qf-cat" value="${q.category||'errand'}"></div><div><label>Repeatable</label><select id="qf-repeat"><option value="0">No</option><option value="1">Yes</option></select></div></div>
-        <label>Objectives (JSON)</label><textarea id="qf-obj">${typeof q.objectives==='string'?q.objectives:JSON.stringify(q.objectives||[],null,2)}</textarea>
-        <label>Rewards (JSON)</label><textarea id="qf-rew">${typeof q.rewards==='string'?q.rewards:JSON.stringify(q.rewards||{},null,2)}</textarea>
-        <div id="qf-msg"></div>
-        <button class="btn btn-save" id="qf-save">Save</button>
-      `;
-      if(q.repeatable) document.getElementById('qf-repeat').value='1';
-      document.getElementById('qf-save').addEventListener('click', async () => {
-        try {
-          await api('/quests','POST',{
-            id:document.getElementById('qf-id').value||undefined, name:document.getElementById('qf-name').value,
-            description:document.getElementById('qf-desc').value, quest_giver_npc_id:document.getElementById('qf-npc').value||null,
-            level_requirement:+document.getElementById('qf-level').value, category:document.getElementById('qf-cat').value,
-            repeatable:document.getElementById('qf-repeat').value==='1',
-            objectives:JSON.parse(document.getElementById('qf-obj').value||'[]'),
-            rewards:JSON.parse(document.getElementById('qf-rew').value||'{}'),
-          });
-          document.getElementById('qf-msg').innerHTML='<div class="msg msg-ok">Saved!</div>'; loadQuests();
-        } catch(e) { if(e.message!=='Unauthorized') document.getElementById('qf-msg').innerHTML='<div class="msg msg-err">'+e.message+'</div>'; }
-      });
-    }
-
-    // ---- Skills ----
-    let skillsCache = [];
-    async function loadSkills() {
-      skillsCache = await api('/skills');
-      renderList('skill-list', skillsCache, 'name', 'category');
-      document.getElementById('skill-list').addEventListener('click', e => {
-        const li = e.target.closest('.list-item'); if (!li) return;
-        showSkillForm(skillsCache[li.dataset.index]);
-      });
-    }
-    document.getElementById('btn-new-skill').addEventListener('click', () => showSkillForm({}));
-
-    function showSkillForm(s) {
-      const f = document.getElementById('skill-form');
-      f.innerHTML = `
-        <h3>${s.id?'Edit':'New'} Skill</h3>
-        <label>ID</label><input id="sf-id" value="${s.id||''}" ${s.id?'readonly':''}>
-        <label>Name</label><input id="sf-name" value="${esc(s.name||'')}">
-        <label>Category</label><input id="sf-cat" value="${s.category||''}">
-        <label>Description</label><textarea id="sf-desc">${esc(s.description||'')}</textarea>
-        <div id="sf-msg"></div>
-        <button class="btn btn-save" id="sf-save">Save</button>
-      `;
-      document.getElementById('sf-save').addEventListener('click', async () => {
-        await api('/skills','POST',{id:document.getElementById('sf-id').value||undefined,name:document.getElementById('sf-name').value,category:document.getElementById('sf-cat').value,description:document.getElementById('sf-desc').value});
-        document.getElementById('sf-msg').innerHTML='<div class="msg msg-ok">Saved!</div>'; loadSkills();
-      });
-    }
-
-    // ---- Players ----
-    let playersCache = [];
-    async function loadPlayers() {
-      playersCache = await api('/players');
-      const el = document.getElementById('player-list');
-      const searchEl = document.getElementById('player-search');
-      const render = (filter) => {
-        const filtered = filter ? playersCache.filter(p => (p.name||'').toLowerCase().includes(filter)||(p.email||'').toLowerCase().includes(filter)) : playersCache;
-        el.innerHTML = filtered.map(p => {
-          const idx = playersCache.indexOf(p);
-          return `<div class="list-item" data-index="${idx}"><div class="list-item-title">${esc(p.name)} <span class="list-item-sub">(${esc(p.email)})</span></div><div class="list-item-sub">Level ${p.level} ${p.background||''} | HP: ${p.health}/${p.health_max} | Last: ${p.last_active||'never'}</div></div>`;
-        }).join('');
-      };
-      render('');
-      if (searchEl) searchEl.oninput = () => render(searchEl.value.toLowerCase());
-      el.onclick = e => { const li = e.target.closest('.list-item'); if(li) showPlayerDetail(playersCache[li.dataset.index]); };
-    }
-    document.getElementById('btn-new-player').addEventListener('click', () => showNewPlayerForm());
-
-    function showPlayerDetail(p) {
-      const f = document.getElementById('player-form');
-      f.innerHTML = `
-        <h3>${esc(p.name)}</h3>
-        <div class="list-item-sub" style="margin-bottom:12px;">Account: ${esc(p.email)} | Level ${p.level} ${esc(p.background||'')} | HP: ${p.health}/${p.health_max}</div>
-        <div class="row"><div><label>Room ID</label><div style="font-size:12px;word-break:break-all;">${esc(p.room_id||'none')}</div></div></div>
-        <div class="row" style="margin-top:8px;">
-          <div><label>Str</label><div>${p.strength}</div></div><div><label>Agi</label><div>${p.agility}</div></div><div><label>End</label><div>${p.endurance}</div></div><div><label>Int</label><div>${p.intellect}</div></div>
-          <div><label>Per</label><div>${p.perception}</div></div><div><label>Pre</label><div>${p.presence}</div></div><div><label>Wil</label><div>${p.willpower}</div></div>
-        </div>
-        <div class="row" style="margin-top:8px;">
-          <div><label>Gold</label><div>${p.currency_gold||0}</div></div><div><label>Silver</label><div>${p.currency_silver||0}</div></div><div><label>Copper</label><div>${p.currency_copper||0}</div></div>
-        </div>
-        <div id="pf-msg" style="margin-top:12px;"></div>
-        <button class="btn btn-delete" id="pf-del" style="margin-top:12px;">Delete Character</button>
-      `;
-      document.getElementById('pf-del').addEventListener('click', async () => {
-        if (confirm('Permanently delete character "' + p.name + '"? This cannot be undone.')) {
-          await api('/characters/' + p.id, 'DELETE');
-          document.getElementById('player-form').innerHTML = '<p>Character deleted.</p>';
-          loadPlayers();
-        }
-      });
-    }
-
-    async function showNewPlayerForm() {
-      let accounts = [];
-      try { accounts = await api('/accounts'); } catch(e) {}
-      const accountOpts = accounts.map(a => `<option value="${esc(a.id)}">${esc(a.email)}${a.is_admin?' (admin)':''}</option>`).join('');
-      const f = document.getElementById('player-form');
-      f.innerHTML = `
-        <h3>New Character</h3>
-        <label>Account</label><select id="pf-account"><option value="">-- select account --</option>${accountOpts}</select>
-        <label>Name (letters only, 2-20 chars)</label><input id="pf-name" placeholder="CharacterName">
-        <label>Background</label>
-        <select id="pf-bg">
-          <option value="deckhand">Deckhand</option>
-          <option value="ships_clerk">Ship's Clerk</option>
-          <option value="traders_assistant">Trader's Assistant</option>
-          <option value="runaway_apprentice">Runaway Apprentice</option>
-          <option value="farmers_child">Farmer's Child</option>
-          <option value="former_soldier">Former Soldier</option>
-          <option value="temple_student">Temple Student</option>
-          <option value="fishermans_kin">Fisherman's Kin</option>
-        </select>
-        <div id="pf-msg"></div>
-        <button class="btn btn-save" id="pf-save">Create Character</button>
-      `;
-      document.getElementById('pf-save').addEventListener('click', async () => {
-        const accountId = document.getElementById('pf-account').value;
-        const name = document.getElementById('pf-name').value;
-        const bg = document.getElementById('pf-bg').value;
-        const msgEl = document.getElementById('pf-msg');
-        if (!accountId) { msgEl.innerHTML = '<div class="msg msg-err">Select an account</div>'; return; }
-        if (!name) { msgEl.innerHTML = '<div class="msg msg-err">Enter a name</div>'; return; }
-        try {
-          const result = await api('/accounts/' + accountId + '/characters', 'POST', { name, background: bg });
-          msgEl.innerHTML = '<div class="msg msg-ok">Character "' + esc(result.name) + '" created!</div>';
-          loadPlayers();
-        } catch(e) { if (e.message !== 'Unauthorized') msgEl.innerHTML = '<div class="msg msg-err">' + e.message + '</div>'; }
-      });
-    }
-
-    // ---- Accounts ----
-    let accountsCache = [];
-    async function loadAccounts() {
-      accountsCache = await api('/accounts');
-      const el = document.getElementById('account-list');
-      const searchEl = document.getElementById('account-search');
-      const render = (filter) => {
-        const filtered = filter ? accountsCache.filter(a => (a.email||'').toLowerCase().includes(filter)) : accountsCache;
-        el.innerHTML = filtered.map(a => {
-          const idx = accountsCache.indexOf(a);
-          const badges = [];
-          if (a.is_admin) badges.push('<span class="list-item-sub">(admin)</span>');
-          if (a.blocked) badges.push('<span style="color:var(--danger);">[BLOCKED]</span>');
-          if (a.open_report_count > 0) badges.push('<span style="color:#e8a83e;">[' + a.open_report_count + ' report' + (a.open_report_count > 1 ? 's' : '') + ']</span>');
-          return `<div class="list-item" data-index="${idx}">
-            <div class="list-item-title">${esc(a.email)} ${badges.join(' ')}</div>
-            <div class="list-item-sub">Characters: ${a.character_count || 0} | Created: ${esc(a.created_at || '—')} | Last login: ${esc(a.last_login || 'never')}</div>
-          </div>`;
-        }).join('');
-      };
-      render('');
-      if (searchEl) searchEl.oninput = () => render(searchEl.value.toLowerCase());
-      el.onclick = e => { const li = e.target.closest('.list-item'); if(li) showAccountDetail(accountsCache[li.dataset.index]); };
-    }
-    document.getElementById('btn-new-account').addEventListener('click', () => showNewAccountForm());
-
-    async function showAccountDetail(a) {
-      let chars = [];
-      let reports = [];
-      try { chars = await api('/accounts/' + a.id + '/characters'); } catch(e) {}
-      try { reports = await api('/accounts/' + a.id + '/reports'); } catch(e) {}
-      const f = document.getElementById('account-form');
-
-      const blockedBadge = a.blocked ? '<span style="color:var(--danger);font-weight:bold;"> [BLOCKED]</span>' : '';
-      const blockBtn = a.blocked
-        ? `<button class="btn btn-save" id="af-unblock">Unblock Account</button>`
-        : `<div style="margin-top:8px;"><label>Reason (optional)</label><input id="af-block-reason" placeholder="Reason for blocking"><button class="btn btn-delete" id="af-block" style="margin-top:4px;">Block Account</button></div>`;
-
-      const reportsHtml = reports.length ? reports.map(r =>
-        `<div class="list-item" style="border-left:3px solid ${r.status==='open'?'var(--danger)':r.status==='resolved'?'var(--success)':'var(--border)'};">
-          <div class="list-item-title">${esc(r.target_character_name)} — <span style="text-transform:uppercase;font-size:11px;">${esc(r.status)}</span></div>
-          <div class="list-item-sub">Reported by: ${esc(r.reporter_name||'unknown')} | ${esc(r.created_at||'')}</div>
-          <div style="margin-top:4px;font-size:13px;">${esc(r.reason)}</div>
-          ${r.admin_note ? '<div class="list-item-sub" style="margin-top:4px;">Admin note: ' + esc(r.admin_note) + '</div>' : ''}
-        </div>`
-      ).join('') : '<p style="opacity:0.5;">No reports</p>';
-
-      f.innerHTML = `
-        <h3>${esc(a.email)} ${a.is_admin ? '(admin)' : ''}${blockedBadge}</h3>
-        <div class="list-item-sub" style="margin-bottom:8px;">ID: ${esc(a.id)}</div>
-        <div class="list-item-sub" style="margin-bottom:8px;">Created: ${esc(a.created_at||'—')} | Last login: ${esc(a.last_login||'never')}</div>
-        ${a.blocked && a.blocked_reason ? '<div class="msg msg-err" style="margin-bottom:8px;">Block reason: ' + esc(a.blocked_reason) + '</div>' : ''}
-
-        <h3 style="margin-top:16px;">Block Status</h3>
-        <div id="af-block-section">${blockBtn}</div>
-        <div id="af-block-msg"></div>
-
-        <h3 style="margin-top:16px;">Reports (${reports.length})</h3>
-        <div id="af-reports">${reportsHtml}</div>
-
-        <h3 style="margin-top:16px;">Characters (${chars.length})</h3>
-        <div id="af-chars">${chars.length ? chars.map(c =>
-          `<div class="list-item" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><div class="list-item-title">${esc(c.name)}</div><div class="list-item-sub">Level ${c.level} ${esc(c.background||'')} | HP: ${c.health}/${c.health_max}</div></div>
-            <button class="btn btn-delete af-del-char" data-cid="${esc(c.id)}" data-cname="${esc(c.name)}">Delete</button>
-          </div>`
-        ).join('') : '<p style="opacity:0.5;">No characters</p>'}</div>
-        <h3 style="margin-top:16px;">Create Character on this Account</h3>
-        <label>Name (letters only, 2-20 chars)</label><input id="af-char-name" placeholder="CharacterName">
-        <label>Background</label>
-        <select id="af-char-bg">
-          <option value="deckhand">Deckhand</option>
-          <option value="ships_clerk">Ship's Clerk</option>
-          <option value="traders_assistant">Trader's Assistant</option>
-          <option value="runaway_apprentice">Runaway Apprentice</option>
-          <option value="farmers_child">Farmer's Child</option>
-          <option value="former_soldier">Former Soldier</option>
-          <option value="temple_student">Temple Student</option>
-          <option value="fishermans_kin">Fisherman's Kin</option>
-        </select>
-        <div id="af-char-msg"></div>
-        <button class="btn btn-save" id="af-char-create">Create Character</button>
-        <hr style="border-color:var(--border);margin:20px 0;">
-        <div id="af-msg"></div>
-        ${a.is_admin ? '' : '<button class="btn btn-delete" id="af-del">Delete Account &amp; All Characters</button>'}
-      `;
-
-      // Block / Unblock
-      const blockEl = document.getElementById('af-block');
-      const unblockEl = document.getElementById('af-unblock');
-      if (blockEl) {
-        blockEl.addEventListener('click', async () => {
-          const reason = document.getElementById('af-block-reason').value;
-          if (confirm('Block account "' + a.email + '"? They will not be able to log in.')) {
-            await api('/accounts/' + a.id + '/block', 'POST', { reason });
-            a.blocked = 1; a.blocked_reason = reason;
-            document.getElementById('af-block-msg').innerHTML = '<div class="msg msg-ok">Account blocked.</div>';
-            showAccountDetail(a);
-            loadAccounts();
-          }
-        });
-      }
-      if (unblockEl) {
-        unblockEl.addEventListener('click', async () => {
-          await api('/accounts/' + a.id + '/unblock', 'POST');
-          a.blocked = 0; a.blocked_reason = null;
-          document.getElementById('af-block-msg').innerHTML = '<div class="msg msg-ok">Account unblocked.</div>';
-          showAccountDetail(a);
-          loadAccounts();
-        });
-      }
-
-      document.getElementById('af-char-create').addEventListener('click', async () => {
-        const name = document.getElementById('af-char-name').value;
-        const bg = document.getElementById('af-char-bg').value;
-        const msgEl = document.getElementById('af-char-msg');
-        if (!name) { msgEl.innerHTML = '<div class="msg msg-err">Enter a name</div>'; return; }
-        try {
-          const result = await api('/accounts/' + a.id + '/characters', 'POST', { name, background: bg });
-          msgEl.innerHTML = '<div class="msg msg-ok">Character "' + esc(result.name) + '" created!</div>';
-          showAccountDetail(a);
-          loadAccounts();
-        } catch(e) { if (e.message !== 'Unauthorized') msgEl.innerHTML = '<div class="msg msg-err">' + e.message + '</div>'; }
-      });
-
-      f.querySelectorAll('.af-del-char').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (confirm('Permanently delete character "' + btn.dataset.cname + '"?')) {
-            await api('/characters/' + btn.dataset.cid, 'DELETE');
-            showAccountDetail(a);
-            loadAccounts();
-          }
-        });
-      });
-
-      const afDelBtn = document.getElementById('af-del');
-      if (afDelBtn) {
-        afDelBtn.addEventListener('click', async () => {
-          if (confirm('Permanently delete account "' + a.email + '" and all its characters? This cannot be undone.')) {
-            await api('/accounts/' + a.id, 'DELETE');
-            document.getElementById('account-form').innerHTML = '<p>Account deleted.</p>';
-            loadAccounts();
-          }
-        });
-      }
-    }
-
-    function showNewAccountForm() {
-      const f = document.getElementById('account-form');
-      f.innerHTML = `
-        <h3>New Account</h3>
-        <label>Email</label><input id="af-email" type="email" placeholder="user@example.com">
-        <label>Password (min 4 chars)</label><input id="af-pass" type="password">
-        <label>Admin?</label><select id="af-admin"><option value="0">No</option><option value="1">Yes</option></select>
-        <div id="af-msg"></div>
-        <button class="btn btn-save" id="af-save">Create Account</button>
-      `;
-      document.getElementById('af-save').addEventListener('click', async () => {
-        const email = document.getElementById('af-email').value;
-        const password = document.getElementById('af-pass').value;
-        const is_admin = document.getElementById('af-admin').value === '1';
-        const msgEl = document.getElementById('af-msg');
-        if (!email) { msgEl.innerHTML = '<div class="msg msg-err">Enter an email</div>'; return; }
-        if (!password || password.length < 4) { msgEl.innerHTML = '<div class="msg msg-err">Password must be at least 4 characters</div>'; return; }
-        try {
-          const result = await api('/accounts', 'POST', { email, password, is_admin });
-          msgEl.innerHTML = '<div class="msg msg-ok">Account created for ' + esc(result.email) + '!</div>';
-          loadAccounts();
-        } catch(e) { if (e.message !== 'Unauthorized') msgEl.innerHTML = '<div class="msg msg-err">' + e.message + '</div>'; }
-      });
-    }
-
-    // ---- Reports ----
-    let reportsCache = [];
-    async function loadReports() {
-      const status = document.getElementById('report-filter').value;
-      const query = status ? '?status=' + status : '';
-      reportsCache = await api('/reports' + query);
-      const el = document.getElementById('report-list');
-      el.innerHTML = reportsCache.map((r, idx) => {
-        const color = r.status === 'open' ? 'var(--danger)' : r.status === 'resolved' ? 'var(--success)' : 'var(--border)';
-        return `<div class="list-item" data-index="${idx}" style="border-left:3px solid ${color};">
-          <div class="list-item-title">${esc(r.target_character_name)} <span class="list-item-sub" style="text-transform:uppercase;">${esc(r.status)}</span></div>
-          <div class="list-item-sub">By: ${esc(r.reporter_name||'unknown')} | ${esc(r.created_at||'')}</div>
-        </div>`;
-      }).join('') || '<p style="opacity:0.5;padding:12px;">No reports found</p>';
-      el.onclick = e => { const li = e.target.closest('.list-item'); if(li) showReportDetail(reportsCache[li.dataset.index]); };
-    }
-    document.getElementById('report-filter').addEventListener('change', loadReports);
-
-    function showReportDetail(r) {
-      const f = document.getElementById('report-form');
-      const isOpen = r.status === 'open';
-      f.innerHTML = `
-        <h3>Report: ${esc(r.target_character_name)}</h3>
-        <div class="list-item-sub" style="margin-bottom:4px;">Status: <strong style="text-transform:uppercase;">${esc(r.status)}</strong></div>
-        <div class="list-item-sub" style="margin-bottom:4px;">Reported by: ${esc(r.reporter_name || 'unknown')}</div>
-        <div class="list-item-sub" style="margin-bottom:12px;">Date: ${esc(r.created_at || '')}</div>
-        <label>Reason</label>
-        <div style="background:#2a2a2a;padding:10px;border-radius:3px;margin-bottom:12px;white-space:pre-wrap;">${esc(r.reason)}</div>
-        ${r.admin_note ? '<label>Admin Note</label><div style="background:#2a2a2a;padding:10px;border-radius:3px;margin-bottom:12px;">' + esc(r.admin_note) + '</div>' : ''}
-        ${r.resolved_at ? '<div class="list-item-sub" style="margin-bottom:12px;">Resolved: ' + esc(r.resolved_at) + '</div>' : ''}
-        ${isOpen ? `
-          <label>Admin Note (optional)</label><input id="rf-note" placeholder="Add a note...">
-          <div id="rf-msg" style="margin-top:8px;"></div>
-          <div style="margin-top:12px;">
-            <button class="btn btn-save" id="rf-resolve">Resolve</button>
-            <button class="btn" id="rf-dismiss" style="background:var(--info);color:#fff;">Dismiss</button>
+<body class="admin">
+
+  <!-- ─────────────── Signing in ─────────────── -->
+  <main id="view-login" class="view gate" hidden>
+    <header class="masthead small">
+      <p class="masthead-year">Ceylon 1802</p>
+      <h1>The keeper's page</h1>
+    </header>
+    <section class="card">
+      <form id="form-login" novalidate>
+        <label for="login-password">Keeper password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <p class="form-hint">Set when the server first started: from ADMIN_PASSWORD, or printed once in the server's console.</p>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">Sign in</button>
+      </form>
+    </section>
+    <p class="gate-foot"><a class="link" href="/">Back to the game</a></p>
+  </main>
+
+  <!-- ─────────────── The keeper's desk ─────────────── -->
+  <div id="view-desk" hidden>
+    <header class="desk-bar">
+      <p class="desk-title">Ceylon 1802 <span>keeper's page</span></p>
+      <nav class="desk-tabs" id="tabs" aria-label="Sections">
+        <button type="button" data-tab="overview" aria-current="page">Overview</button>
+        <button type="button" data-tab="people">People</button>
+        <button type="button" data-tab="moderation">Moderation</button>
+        <button type="button" data-tab="world">World</button>
+        <button type="button" data-tab="living">Living world</button>
+        <button type="button" data-tab="ai">AI</button>
+        <button type="button" data-tab="server">Server</button>
+      </nav>
+      <button type="button" class="link" id="btn-signout">Sign out</button>
+    </header>
+
+    <p class="toast" id="toast" role="status" hidden></p>
+
+    <main class="desk">
+
+      <!-- Overview -->
+      <section id="tab-overview" class="panel">
+        <div class="stats" id="stats"></div>
+        <div class="grid two">
+          <div class="card">
+            <h2>The island today</h2>
+            <dl class="facts" id="overview-game"></dl>
           </div>
-        ` : ''}
-      `;
-      if (isOpen) {
-        document.getElementById('rf-resolve').addEventListener('click', async () => {
-          const note = document.getElementById('rf-note').value;
-          await api('/reports/' + r.id + '/resolve', 'POST', { admin_note: note });
-          document.getElementById('rf-msg').innerHTML = '<div class="msg msg-ok">Report resolved.</div>';
-          loadReports();
-        });
-        document.getElementById('rf-dismiss').addEventListener('click', async () => {
-          const note = document.getElementById('rf-note').value;
-          await api('/reports/' + r.id + '/dismiss', 'POST', { admin_note: note });
-          document.getElementById('rf-msg').innerHTML = '<div class="msg msg-ok">Report dismissed.</div>';
-          loadReports();
-        });
-      }
-    }
+          <div class="card">
+            <h2>Announce to everyone in the game</h2>
+            <form id="form-announce" class="inline-form">
+              <label for="announce-text" class="visually-hidden">Announcement</label>
+              <input id="announce-text" type="text" maxlength="400" placeholder="The server will restart at sundown…">
+              <button type="submit" class="btn">Announce</button>
+            </form>
+            <p class="form-hint">Shown at once to every player as a system message.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>In the game now</h2>
+          <div class="table-wrap"><table id="table-players"></table></div>
+        </div>
+      </section>
 
-    // ---- Settings ----
-    document.getElementById('btn-change-pass').addEventListener('click', async () => {
-      const current = document.getElementById('set-current-pass').value;
-      const newPass = document.getElementById('set-new-pass').value;
-      const confirm = document.getElementById('set-confirm-pass').value;
-      const msgEl = document.getElementById('set-msg');
-      if (!current || !newPass) { msgEl.innerHTML='<div class="msg msg-err">Fill in all fields</div>'; return; }
-      if (newPass !== confirm) { msgEl.innerHTML='<div class="msg msg-err">New passwords do not match</div>'; return; }
-      try {
-        const res = await fetch('/api/admin/change-password', { method:'POST', headers:headers(), body:JSON.stringify({ currentPassword:current, newPassword:newPass }) });
-        const data = await res.json();
-        if (!res.ok) { msgEl.innerHTML=`<div class="msg msg-err">${data.error||'Failed'}</div>`; return; }
-        msgEl.innerHTML='<div class="msg msg-ok">Password updated!</div>';
-        document.getElementById('set-current-pass').value='';
-        document.getElementById('set-new-pass').value='';
-        document.getElementById('set-confirm-pass').value='';
-      } catch(e) { msgEl.innerHTML='<div class="msg msg-err">Connection error</div>'; }
-    });
-  })();
-  </script>
+      <!-- People -->
+      <section id="tab-people" class="panel" hidden>
+        <div class="card">
+          <h2>Invitations</h2>
+          <form id="form-invite" class="inline-form">
+            <label for="invite-email" class="visually-hidden">E-mail to invite</label>
+            <input id="invite-email" type="email" placeholder="someone@example.com" required>
+            <button type="submit" class="btn primary">Invite</button>
+          </form>
+          <p class="form-hint" id="invite-note"></p>
+          <div class="table-wrap"><table id="table-invites"></table></div>
+        </div>
+        <div class="card">
+          <h2>Accounts</h2>
+          <form id="form-accounts" class="inline-form">
+            <label for="accounts-q" class="visually-hidden">Search accounts</label>
+            <input id="accounts-q" type="text" placeholder="Search by e-mail or character name">
+            <button type="submit" class="btn">Search</button>
+          </form>
+          <div class="table-wrap"><table id="table-accounts"></table></div>
+        </div>
+        <div class="card">
+          <h2>Characters</h2>
+          <form id="form-characters" class="inline-form">
+            <label for="characters-q" class="visually-hidden">Search characters</label>
+            <input id="characters-q" type="text" placeholder="Search by name or e-mail">
+            <button type="submit" class="btn">Search</button>
+          </form>
+          <div class="table-wrap"><table id="table-characters"></table></div>
+        </div>
+      </section>
+
+      <!-- Moderation -->
+      <section id="tab-moderation" class="panel" hidden>
+        <div class="card">
+          <h2>Reports from players</h2>
+          <div class="inline-form">
+            <label class="check"><input type="checkbox" id="reports-all"> Show resolved reports too</label>
+          </div>
+          <div class="table-wrap"><table id="table-reports"></table></div>
+        </div>
+        <div class="card">
+          <h2>What has been said</h2>
+          <form id="form-chat" class="inline-form">
+            <label for="chat-channel" class="visually-hidden">Channel</label>
+            <select id="chat-channel">
+              <option value="">Every channel</option>
+              <option value="say">say</option>
+              <option value="shout">shout</option>
+              <option value="ooc">ooc</option>
+              <option value="trade">trade</option>
+              <option value="party">party</option>
+              <option value="tell">tell</option>
+              <option value="whisper">whisper</option>
+              <option value="emote">emote</option>
+            </select>
+            <label for="chat-q" class="visually-hidden">Search</label>
+            <input id="chat-q" type="text" placeholder="Words or a name">
+            <button type="submit" class="btn">Search</button>
+          </form>
+          <div class="table-wrap"><table id="table-chat"></table></div>
+        </div>
+      </section>
+
+      <!-- World -->
+      <section id="tab-world" class="panel" hidden>
+        <div class="card">
+          <h2>The world's definitions</h2>
+          <p class="form-hint">Everything in the game is a definition: a room, a person, an item, a quest. Changes made here take effect at once and are kept in the database; the files that ship with the game are never altered, and any change can be reverted. A change that would break the world is refused, with the reasons.</p>
+          <p id="world-health"></p>
+        </div>
+        <div class="grid editor">
+          <div class="card">
+            <label for="world-kind">Kind</label>
+            <select id="world-kind"></select>
+            <label for="world-filter">Filter</label>
+            <input id="world-filter" type="text" placeholder="Part of an id or name">
+            <ul class="def-list" id="def-list"></ul>
+          </div>
+          <div class="card">
+            <div class="editor-head">
+              <h2 id="def-title">Choose a definition</h2>
+              <p class="form-hint" id="def-source"></p>
+            </div>
+            <label for="def-id">Id (lower_snake_case; a new id makes a new definition)</label>
+            <input id="def-id" type="text" spellcheck="false" autocomplete="off">
+            <label for="def-json">Definition (JSON)</label>
+            <textarea id="def-json" spellcheck="false" rows="22"></textarea>
+            <ul class="problems" id="def-problems" hidden></ul>
+            <div class="row">
+              <button type="button" class="btn primary" id="def-save">Save</button>
+              <button type="button" class="btn" id="def-revert">Revert to shipped</button>
+              <button type="button" class="btn danger" id="def-delete">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Changes made on this page</h2>
+          <div class="table-wrap"><table id="table-overrides"></table></div>
+        </div>
+      </section>
+
+      <!-- Living world -->
+      <section id="tab-living" class="panel" hidden>
+        <div class="grid two">
+          <div class="card">
+            <h2>Events running</h2>
+            <div id="events-active"></div>
+            <h2 class="sub">Start an event</h2>
+            <form id="form-event" class="inline-form">
+              <label for="event-id" class="visually-hidden">Event</label>
+              <select id="event-id"></select>
+              <label for="event-hours" class="visually-hidden">Game hours</label>
+              <input id="event-hours" type="number" min="0.5" max="72" step="0.5" placeholder="Game hours" class="narrow">
+              <button type="submit" class="btn primary">Start</button>
+            </form>
+            <p class="form-hint">Lengths are in game hours: one game day passes in one real hour. Leave empty for the event's usual length.</p>
+            <h2 class="sub">Coming up</h2>
+            <ul class="plain" id="events-upcoming"></ul>
+          </div>
+          <div class="card">
+            <h2>The director</h2>
+            <p class="form-hint">Every so often the director moves the world on: a rumour, a market shift, a bounty, an event. With an AI key set (see AI) it reads what players have been doing and decides; without one, a built-in director does the same work by rule.</p>
+            <form id="form-director" class="inline-form">
+              <label for="director-minutes">Minutes between beats</label>
+              <input id="director-minutes" type="number" min="3" max="240" class="narrow">
+              <button type="submit" class="btn">Set pace</button>
+              <button type="button" class="btn primary" id="btn-beat">Take a beat now</button>
+            </form>
+            <h2 class="sub">Lately</h2>
+            <ul class="plain" id="director-log"></ul>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h2>Rumours abroad</h2>
+            <form id="form-rumor" class="inline-form">
+              <label for="rumor-text" class="visually-hidden">A rumour</label>
+              <input id="rumor-text" type="text" maxlength="240" placeholder="They say a white elephant was seen above Hanwella…">
+              <button type="submit" class="btn">Start it</button>
+            </form>
+            <ul class="plain" id="rumors"></ul>
+          </div>
+          <div class="card">
+            <h2>Bounties posted</h2>
+            <ul class="plain" id="bounties"></ul>
+            <h2 class="sub">Deeds of late</h2>
+            <ul class="plain" id="deeds"></ul>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h2>Chronicle</h2>
+            <ul class="plain" id="chronicle"></ul>
+          </div>
+          <div class="card">
+            <h2>Markets and world flags</h2>
+            <pre class="raw" id="market"></pre>
+            <pre class="raw" id="world-flags"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI -->
+      <section id="tab-ai" class="panel" hidden>
+        <div class="card">
+          <h2>AI for people and the evolving world</h2>
+          <p class="form-hint">Optional. With a key from Anthropic (Claude) or OpenAI, the people of the island can answer things nobody wrote a reply for, in character and within what they know, and the director can shape events around what players are doing. Without a key the game is complete: every person has written dialogue and the built-in director runs the world.</p>
+          <p id="ai-status" class="status-line"></p>
+          <form id="form-ai" novalidate>
+            <label for="ai-provider">Provider</label>
+            <select id="ai-provider">
+              <option value="none">None — written dialogue and the built-in director only</option>
+              <option value="anthropic">Anthropic — Claude</option>
+              <option value="openai">OpenAI</option>
+            </select>
+
+            <div id="ai-fields">
+              <label for="ai-key">API key</label>
+              <input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key to set or replace it">
+              <p class="form-hint" id="ai-key-hint"></p>
+              <label class="check"><input type="checkbox" id="ai-clear"> Remove the stored key</label>
+
+              <label for="ai-model">Model</label>
+              <div class="inline-form">
+                <input id="ai-model" type="text" list="ai-models" spellcheck="false" autocomplete="off" placeholder="Leave empty for the recommended model">
+                <datalist id="ai-models"></datalist>
+                <button type="button" class="btn" id="btn-models">List models</button>
+              </div>
+              <p class="form-hint" id="ai-models-note"></p>
+
+              <fieldset>
+                <legend>Use it for</legend>
+                <label class="check"><input type="checkbox" id="ai-npc"> Conversation with the island's people (when no written reply fits)</label>
+                <label class="check"><input type="checkbox" id="ai-director"> The director (rumours, markets, bounties and events shaped by play)</label>
+              </fieldset>
+
+              <div class="grid two tight">
+                <div>
+                  <label for="ai-daily">Calls allowed per day</label>
+                  <input id="ai-daily" type="number" min="1" max="100000">
+                </div>
+                <div>
+                  <label for="ai-hourly">Per player, per hour</label>
+                  <input id="ai-hourly" type="number" min="1" max="1000">
+                </div>
+              </div>
+              <p class="form-hint" id="ai-usage"></p>
+            </div>
+
+            <p class="form-error" id="ai-error" role="alert" hidden></p>
+            <div class="row">
+              <button type="submit" class="btn primary">Save settings</button>
+              <button type="button" class="btn" id="btn-ai-test">Test the connection</button>
+            </div>
+            <p class="form-hint" id="ai-test-result"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Server -->
+      <section id="tab-server" class="panel" hidden>
+        <div class="grid two">
+          <div class="card">
+            <h2>Server</h2>
+            <dl class="facts" id="server-facts"></dl>
+            <div class="row">
+              <button type="button" class="btn" id="btn-backup">Back up the database now</button>
+            </div>
+            <p class="form-hint" id="backup-note"></p>
+          </div>
+          <div class="card">
+            <h2>Keeper password</h2>
+            <form id="form-password" novalidate>
+              <label for="pw-current">Current password</label>
+              <input id="pw-current" type="password" autocomplete="current-password" required>
+              <label for="pw-next">New password</label>
+              <input id="pw-next" type="password" autocomplete="new-password" required>
+              <p class="form-hint">Changing it signs out every other keeper session.</p>
+              <p class="form-error" id="pw-error" role="alert" hidden></p>
+              <button type="submit" class="btn primary">Change password</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <h2>What keepers have done</h2>
+          <div class="table-wrap"><table id="table-audit"></table></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="dlg-confirm">
+    <form method="dialog" id="form-confirm" novalidate>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div id="confirm-field" hidden>
+        <label for="confirm-input" id="confirm-label"></label>
+        <input id="confirm-input" type="text" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="form-error" id="confirm-error" role="alert" hidden></p>
+      <div class="row end">
+        <button type="button" class="btn" id="confirm-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="confirm-ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/admin.js" defer></script>
 </body>
 </html>

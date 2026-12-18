@@ -36,7 +36,7 @@ function help(p: Player, arg: string): void {
   if (!q) {
     const topics = [...world.help.values()].map(h => h.title);
     p.send('text', `**Help**\nType HELP <topic> to read about: ${topics.length ? listJoin(topics.map(t => `**${t}**`)) : 'the commands below'}.\n\n${commandsText(p)}`,
-      { topics: [...world.help.values()].map(h => h.id) });
+      { help: [...world.help.values()].map(h => ({ id: h.id, title: h.title })) });
     return;
   }
   const topic = world.help.get(q.replace(/\s+/g, '_'))
@@ -201,7 +201,7 @@ function where(p: Player): void {
 function quit(p: Player): void {
   if (p.target) { p.send('error', 'Not in the middle of a fight!'); return; }
   ch.savePlayer(p);
-  p.send('system', 'Your journey is saved. Ayubowan — may you live long.');
+  p.send('system', 'Your journey is saved. Ayubowan — may you live long.', { bye: 'quit' });
   p.session.quit = true;
   const conn = p.conn;
   setTimeout(() => conn?.close(), 150);

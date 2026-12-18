@@ -1,686 +1,655 @@
-// Ceylon 1802 — Client Application
-(function() {
-  'use strict';
+/* Ceylon 1802 — the player's page. No framework and no build step: this file is served as it is.
+   Text from the server is never inserted as HTML; everything is built from text nodes. */
+'use strict';
 
-  // ---- State ----
-  let accountId = null;
-  let characterId = null;
-  let email = null;
-  let isAdmin = false;
-  let ws = null;
-  let reconnectAttempts = 0;
-  let commandHistory = [];
-  let historyIndex = -1;
-  let currentRoomData = null;
-  let mapRegionId = null;
-  let mapVisited = new Set();
-  let mapEdges = [];
+(() => {
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
 
-  // Default hotkeys (customizable later)
-  let hotkeys = [
-    { label: 'Attack', cmd: 'attack' },
-    { label: 'Forage', cmd: 'forage' },
-    { label: 'Fish', cmd: 'fish' },
-    { label: 'Get All', cmd: 'get all' },
-    { label: 'Say', cmd: null },
-  ];
+  /** localStorage may be unavailable (private windows, strict settings); the game still works without it. */
+  const saved = {
+    get(key) { try { return localStorage.getItem(`ceylon1802.${key}`); } catch { return null; } },
+    set(key, value) { try { if (value === null) localStorage.removeItem(`ceylon1802.${key}`); else localStorage.setItem(`ceylon1802.${key}`, value); } catch { /* not kept */ } },
+  };
 
-  // ---- DOM Refs ----
-  const $ = (id) => document.getElementById(id);
+  const state = {
+    token: saved.get('token'),
+    meta: null,
+    account: null,
+    characterId: null,
+    ws: null,
+    wanted: false,      // we mean to be connected
+    ready: false,       // the server has let us in
+    retry: 0,
+    retryTimer: 0,
+    roomId: null,
+    history: [],
+    historyAt: -1,
+    stick: true,        // keep the log scrolled to the newest line
+  };
 
-  const screenAuth = $('screen-auth');
-  const screenChar = $('screen-character');
-  const screenGame = $('screen-game');
+  // ─────────────────────────────── Talking to the server ───────────────────────────────
 
-  const AUTH_STORAGE_KEY = 'ceylon_auth';
-
-  function setAuthStorage(accountId, email, characterId) {
+  async function api(method, path, body) {
+    let res;
     try {
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ accountId, email, characterId }));
-    } catch (e) { /* ignore quota / private */ }
-  }
-
-  function clearAuthStorage() {
-    try {
-      localStorage.removeItem(AUTH_STORAGE_KEY);
-    } catch (e) {}
-  }
-
-  function getAuthStorage() {
-    try {
-      const raw = localStorage.getItem(AUTH_STORAGE_KEY);
-      if (!raw) return null;
-      return JSON.parse(raw);
+      res = await fetch(path, {
+        method,
+        headers: { 'content-type': 'application/json', ...(state.token ? { authorization: `Bearer ${state.token}` } : {}) },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
     } catch {
-      return null;
+      return { ok: false, status: 0, data: { error: 'The server cannot be reached. Check your connection and try again.' } };
     }
+    let data = null;
+    try { data = await res.json(); } catch { data = null; }
+    if (!res.ok && (!data || typeof data.error !== 'string')) data = { error: `Something went wrong (${res.status}).` };
+    return { ok: res.ok, status: res.status, data };
   }
 
-  const loginPanel = $('auth-login');
-
-  const gameLog = $('game-log');
-  const cmdInput = $('cmd-input');
-  const roomTitle = $('room-title');
-  const exitsBar = $('exits-bar');
-  const entitiesPanel = $('entities-panel');
-  const entitiesList = $('entities-list');
-  const combatRow = $('combat-row');
-  const hotkeyBar = $('hotkey-bar');
-
-  // ---- Screen Management ----
-  function showScreen(screen) {
-    screenAuth.classList.remove('active');
-    screenChar.classList.remove('active');
-    screenGame.classList.remove('active');
-    screen.classList.add('active');
+  function setToken(token) {
+    state.token = token;
+    saved.set('token', token);
   }
 
-  // ---- Auth ----
-  $('btn-login').addEventListener('click', async () => {
-    const emailVal = $('login-email').value.trim();
-    const pass = $('login-password').value;
-    if (!emailVal || !pass) { $('login-error').textContent = 'Enter email and password'; return; }
+  // ─────────────────────────────── Views ───────────────────────────────
 
-    try {
-      const res = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailVal, password: pass }),
-      });
-      const data = await res.json();
-      if (!res.ok) { $('login-error').textContent = data.error; return; }
+  function show(view) {
+    for (const name of ['sign', 'chars', 'game']) $(`view-${name}`).hidden = name !== view;
+    if (view !== 'game') document.title = 'Ceylon 1802';
+    window.scrollTo(0, 0);
+  }
 
-      accountId = data.accountId;
-      email = data.email;
-      isAdmin = data.isAdmin;
-      showCharacterSelect(data.characters);
-    } catch (e) {
-      $('login-error').textContent = 'Connection error';
-    }
+  function fail(id, message) {
+    const node = $(id);
+    node.textContent = message || '';
+    node.hidden = !message;
+  }
+
+  /** Disable a form's button while a request is under way, so that a double tap does nothing twice. */
+  async function busy(form, work) {
+    const button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    button.disabled = true;
+    try { await work(); } finally { button.disabled = false; }
+  }
+
+  // ─────────────────────────────── Signing in ───────────────────────────────
+
+  function pickTab(which) {
+    const login = which === 'login';
+    $('tab-login').setAttribute('aria-selected', String(login));
+    $('tab-register').setAttribute('aria-selected', String(!login));
+    $('form-login').hidden = !login;
+    $('form-register').hidden = login;
+    fail('login-error');
+    fail('register-error');
+  }
+
+  async function loadMeta() {
+    const res = await api('GET', '/api/meta');
+    if (!res.ok) { $('meta-line').textContent = res.data.error; return; }
+    state.meta = res.data;
+    $('tab-register').hidden = !res.data.openRegistration;
+    $('invite-only').hidden = !!res.data.openRegistration;
+    const n = res.data.online;
+    $('meta-line').textContent = `${n === 0 ? 'Nobody is' : n === 1 ? 'One traveller is' : `${n} travellers are`} abroad in the island just now.`;
+    renderBackgrounds();
+  }
+
+  function renderBackgrounds() {
+    const list = $('background-list');
+    list.replaceChildren();
+    (state.meta?.backgrounds ?? []).forEach((b, i) => {
+      const label = el('label', 'background');
+      const radio = el('input');
+      radio.type = 'radio';
+      radio.name = 'background';
+      radio.value = b.id;
+      radio.checked = i === 0;
+      label.append(radio, el('b', '', b.name), el('span', '', b.desc));
+      list.append(label);
+    });
+  }
+
+  $('tab-login').addEventListener('click', () => pickTab('login'));
+  $('tab-register').addEventListener('click', () => pickTab('register'));
+
+  $('form-login').addEventListener('submit', ev => {
+    ev.preventDefault();
+    busy(ev.target, async () => {
+      fail('login-error');
+      const res = await api('POST', '/api/login', { email: $('login-email').value.trim(), password: $('login-password').value });
+      if (!res.ok) { fail('login-error', res.data.error); return; }
+      $('login-password').value = '';
+      signedIn(res.data);
+    });
   });
 
-  $('login-password').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btn-login').click(); });
-  $('login-email').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('login-password').focus(); });
+  $('form-register').addEventListener('submit', ev => {
+    ev.preventDefault();
+    busy(ev.target, async () => {
+      fail('register-error');
+      const res = await api('POST', '/api/register', { email: $('register-email').value.trim(), password: $('register-password').value });
+      if (!res.ok) { fail('register-error', res.data.error); return; }
+      $('register-password').value = '';
+      signedIn(res.data);
+    });
+  });
 
-  function doLogout() {
-    clearAuthStorage();
-    accountId = null;
-    characterId = null;
-    email = null;
-    isAdmin = false;
-    if (ws) ws.close();
-    ws = null;
-    showScreen(screenAuth);
+  function signedIn(data) {
+    setToken(data.token);
+    state.account = { email: data.email, isAdmin: data.isAdmin, characters: data.characters };
+    renderAccount();
+    show('chars');
   }
 
-  $('btn-logout').addEventListener('click', doLogout);
+  function signedOut(message) {
+    disconnect();
+    setToken(null);
+    state.account = null;
+    pickTab('login');
+    show('sign');
+    if (message) fail('login-error', message);
+    loadMeta();
+  }
 
-  // ---- Character Select ----
-  function showCharacterSelect(characters) {
-    showScreen(screenChar);
-    const list = $('character-list');
-    const createForm = $('character-create');
-    const createLink = $('character-create-link');
-    list.innerHTML = '';
+  async function loadAccount() {
+    const res = await api('GET', '/api/me');
+    if (!res.ok) { signedOut(res.status === 401 ? '' : res.data.error); return false; }
+    state.account = res.data;
+    renderAccount();
+    return true;
+  }
 
-    if (characters.length === 0) {
-      createForm.style.display = '';
-      createLink.style.display = 'none';
-    } else {
-      createForm.style.display = 'none';
-      createLink.style.display = '';
+  // ─────────────────────────────── Characters ───────────────────────────────
 
-      for (const char of characters) {
-        const card = document.createElement('div');
-        card.className = 'char-card';
-        card.innerHTML = `
-          <div>
-            <div class="char-card-name">${escapeHtml(char.name)}</div>
-            <div class="char-card-info">Level ${char.level} ${char.background}</div>
-          </div>
-          <div style="color:var(--accent);">Play &rarr;</div>
-        `;
-        card.addEventListener('click', () => enterGame(char.id));
-        list.appendChild(card);
+  function renderAccount() {
+    const account = state.account;
+    $('account-email').textContent = account.email;
+    $('link-admin').hidden = !account.isAdmin;
+    const list = $('char-list');
+    list.replaceChildren();
+    for (const c of account.characters) {
+      const item = el('li', 'char');
+      const meta = `Level ${c.level} ${c.background.toLowerCase()}${c.title ? `, ${c.title}` : ''} · ${c.place}${c.online ? ' · in the game now' : ''}`;
+      const enter = el('button', 'btn primary', 'Enter');
+      enter.type = 'button';
+      enter.addEventListener('click', () => enterGame(c.id));
+      const remove = el('button', 'link', 'Delete');
+      remove.type = 'button';
+      remove.addEventListener('click', () => askDelete(c));
+      const actions = el('div', 'char-actions');
+      actions.append(enter, remove);
+      item.append(el('span', 'char-name', c.name), actions, el('span', 'char-meta', meta));
+      list.append(item);
+    }
+    $('char-none').hidden = account.characters.length > 0;
+  }
+
+  $('form-char').addEventListener('submit', ev => {
+    ev.preventDefault();
+    busy(ev.target, async () => {
+      fail('char-error');
+      const background = document.querySelector('input[name="background"]:checked')?.value ?? '';
+      const res = await api('POST', '/api/characters', { name: $('char-name').value.trim(), background });
+      if (!res.ok) { fail('char-error', res.data.error); return; }
+      state.account.characters = res.data.characters;
+      $('char-name').value = '';
+      renderAccount();
+      enterGame(res.data.id);
+    });
+  });
+
+  let deleting = null;
+  function askDelete(character) {
+    deleting = character;
+    $('del-name').textContent = character.name;
+    $('del-confirm').value = '';
+    fail('del-error');
+    $('dlg-delete').showModal();
+  }
+  $('form-delete').addEventListener('submit', ev => {
+    ev.preventDefault();
+    busy(ev.target, async () => {
+      const res = await api('DELETE', `/api/characters/${encodeURIComponent(deleting.id)}`, { confirm: $('del-confirm').value });
+      if (!res.ok) { fail('del-error', res.data.error); return; }
+      state.account.characters = res.data.characters;
+      renderAccount();
+      $('dlg-delete').close();
+    });
+  });
+
+  $('btn-password').addEventListener('click', () => {
+    $('pw-current').value = '';
+    $('pw-next').value = '';
+    fail('pw-error');
+    $('dlg-password').showModal();
+  });
+  $('form-password').addEventListener('submit', ev => {
+    ev.preventDefault();
+    busy(ev.target, async () => {
+      const res = await api('POST', '/api/password', { current: $('pw-current').value, next: $('pw-next').value });
+      if (!res.ok) { fail('pw-error', res.data.error); return; }
+      setToken(res.data.token);
+      $('dlg-password').close();
+    });
+  });
+  for (const button of document.querySelectorAll('dialog [data-close]')) {
+    button.addEventListener('click', () => button.closest('dialog').close());
+  }
+
+  $('btn-signout').addEventListener('click', async () => {
+    await api('POST', '/api/logout');
+    signedOut();
+  });
+
+  // ─────────────────────────────── The log ───────────────────────────────
+
+  const log = $('log');
+  const MAX_LINES = 700;
+
+  /** `**bold**` and `*italic*`, nested either way. Anything unbalanced is shown exactly as written. */
+  function inline(text, parent) {
+    const root = document.createDocumentFragment();
+    const stack = [root];
+    let buf = '';
+    const top = () => stack[stack.length - 1];
+    const flush = () => { if (buf) { top().append(buf); buf = ''; } };
+    const toggle = tag => {
+      flush();
+      if (top().nodeName === tag) { stack.pop(); return true; }
+      if (stack.some(n => n.nodeName === tag)) return false; // crossed markers
+      const node = document.createElement(tag);
+      top().append(node);
+      stack.push(node);
+      return true;
+    };
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] !== '*') { buf += text[i]; continue; }
+      const bold = text[i + 1] === '*';
+      if (!toggle(bold ? 'B' : 'I')) { parent.append(text); return; }
+      if (bold) i++;
+    }
+    flush();
+    if (stack.length > 1) { parent.append(text); return; }
+    parent.append(root);
+  }
+
+  /** Lines of prose, with ``` fenced blocks kept in fixed-width type for the tables the game prints. */
+  function format(text, parent) {
+    const lines = text.split('\n');
+    let pre = null;
+    let para = [];
+    const flushPara = () => {
+      if (!para.length) return;
+      inline(para.join('\n'), parent);
+      para = [];
+    };
+    for (const line of lines) {
+      if (line.trim() === '```') {
+        if (pre) { pre = null; continue; }
+        flushPara();
+        pre = el('pre');
+        parent.append(pre);
+        continue;
+      }
+      if (pre) {
+        if (pre.childNodes.length) pre.append('\n');
+        inline(line, pre);
+      } else {
+        para.push(line);
       }
     }
+    flushPara();
   }
 
-  $('btn-show-create').addEventListener('click', () => {
-    $('character-create').style.display = '';
-    $('character-create-link').style.display = 'none';
-  });
-
-  $('btn-create-char').addEventListener('click', async () => {
-    const name = $('char-name').value.trim();
-    const bg = $('char-background').value;
-    if (!name) { $('char-error').textContent = 'Enter a name'; return; }
-
-    try {
-      const res = await fetch('/api/characters', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accountId, name, background: bg }),
-      });
-      const data = await res.json();
-      if (!res.ok) { $('char-error').textContent = data.error; return; }
-
-      enterGame(data.characterId);
-    } catch (e) {
-      $('char-error').textContent = 'Connection error';
+  function addLine(type, text) {
+    if (!text) return null;
+    const node = el('div', `m m-${type}`);
+    if (type === 'room') {
+      const m = /^\*\*(.+?)\*\*\n?/.exec(text);
+      if (m) {
+        node.append(el('span', 'title', m[1]));
+        text = text.slice(m[0].length);
+      }
     }
-  });
-
-  // ---- WebSocket / Game Entry ----
-  function enterGame(charId) {
-    characterId = charId;
-    setAuthStorage(accountId, email, characterId);
-    showScreen(screenGame);
-    gameLog.innerHTML = '';
-    connectWebSocket();
+    format(text, node);
+    log.append(node);
+    while (log.childElementCount > MAX_LINES) log.firstElementChild.remove();
+    if (state.stick) log.scrollTop = log.scrollHeight;
+    else $('btn-more').hidden = false;
+    return node;
   }
 
-  function connectWebSocket() {
-    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    ws = new WebSocket(`${protocol}//${location.host}/ws`);
+  log.addEventListener('scroll', () => {
+    state.stick = log.scrollHeight - log.scrollTop - log.clientHeight < 48;
+    if (state.stick) $('btn-more').hidden = true;
+  });
+  $('btn-more').addEventListener('click', () => {
+    log.scrollTop = log.scrollHeight;
+    $('btn-more').hidden = true;
+  });
 
+  // ─────────────────────────────── The connection ───────────────────────────────
+
+  function setConn(stateName, label) {
+    $('conn').dataset.state = stateName;
+    $('conn').setAttribute('aria-label', label);
+  }
+
+  function enterGame(characterId) {
+    state.characterId = characterId;
+    state.wanted = true;
+    state.retry = 0;
+    state.roomId = null;
+    log.replaceChildren();
+    $('chips').hidden = true;
+    $('ways').replaceChildren();
+    $('pack').replaceChildren(el('p', 'dim', 'Press Refresh to see what you carry.'));
+    show('game');
+    connect();
+    if (matchMedia('(min-width: 62rem)').matches) $('cmd').focus();
+  }
+
+  function connect() {
+    clearTimeout(state.retryTimer);
+    if (!state.wanted) return;
+    setConn('wait', 'Connecting');
+    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+    state.ws = ws;
+    state.ready = false;
     ws.addEventListener('open', () => {
-      reconnectAttempts = 0;
-      ws.send(JSON.stringify({ type: 'auth', accountId, characterId }));
+      ws.send(JSON.stringify({ type: 'auth', token: state.token, characterId: state.characterId }));
     });
-
-    ws.addEventListener('message', (event) => {
-      const msg = JSON.parse(event.data);
-      handleMessage(msg);
+    ws.addEventListener('message', ev => {
+      if (state.ws !== ws) return;
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch { return; }
+      if (msg && typeof msg === 'object') handle(msg);
     });
-
     ws.addEventListener('close', () => {
-      appendLog('system', '*Connection lost. Reconnecting...*');
-      if (reconnectAttempts < 5) {
-        reconnectAttempts++;
-        setTimeout(connectWebSocket, 1000 * reconnectAttempts);
-      } else {
-        appendLog('error', 'Unable to reconnect. Please refresh.');
-      }
+      if (state.ws !== ws) return;
+      state.ws = null;
+      state.ready = false;
+      if (!state.wanted) return;
+      setConn('off', 'Not connected');
+      if (state.retry === 0) addLine('note', 'The connection has dropped. Trying to reach the island again…');
+      const wait = Math.min(15000, 1000 * 2 ** Math.min(state.retry, 4));
+      state.retry++;
+      state.retryTimer = setTimeout(connect, wait);
     });
-
-    ws.addEventListener('error', () => {});
+    ws.addEventListener('error', () => { /* 'close' follows */ });
   }
 
-  function sendCommand(cmd) {
-    const trimmed = cmd.trim();
-    if (!trimmed) return;
+  function disconnect() {
+    state.wanted = false;
+    clearTimeout(state.retryTimer);
+    const ws = state.ws;
+    state.ws = null;
+    state.ready = false;
+    if (ws) { try { ws.close(); } catch { /* already closed */ } }
+  }
 
-    if (trimmed.toLowerCase() === 'logout') {
-      appendLog('command', '> logout');
-      doLogout();
+  /** The server closed the connection on purpose: say why, and offer the way back. */
+  function farewell(reason) {
+    disconnect();
+    setConn('off', 'Not connected');
+    if (reason === 'quit') { backToCharacters(); return; }
+    const node = addLine('note', '');
+    const holder = node ?? el('div', 'm m-note');
+    if (!node) log.append(holder);
+    const button = el('button', 'btn small', 'Back to your characters');
+    button.type = 'button';
+    button.addEventListener('click', backToCharacters);
+    holder.append(button);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function backToCharacters() {
+    disconnect();
+    closeSide();
+    if (await loadAccount()) show('chars');
+  }
+
+  function handle(msg) {
+    const data = msg.data && typeof msg.data === 'object' ? msg.data : null;
+    if (data?.auth === false) { signedOut(msg.content || 'Please sign in again.'); return; }
+    if (data?.ready) {
+      state.ready = true;
+      state.retry = 0;
+      setConn('on', 'Connected');
       return;
     }
-
-    if (!ws || ws.readyState !== WebSocket.OPEN) return;
-    appendLog('command', '> ' + trimmed);
-    ws.send(JSON.stringify({ type: 'command', input: trimmed }));
-
-    // Add to history
-    if (commandHistory[0] !== trimmed) {
-      commandHistory.unshift(trimmed);
-      if (commandHistory.length > 50) commandHistory.pop();
-    }
-    historyIndex = -1;
+    if (msg.type === 'vitals') { if (data) showVitals(data); return; }
+    if (typeof msg.content === 'string' && msg.content) addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
+    if (data?.room) showRoom(data.room);
+    if (data?.topics) showChips(`Ask ${data.npc} about`, data.topics.map(t => ({ label: t, cmd: `ask about ${t}` })));
+    if (data?.help) showChips('Help on', data.help.map(h => ({ label: h.title, cmd: `help ${h.id}` })));
+    if (data?.inventory) showPack(data.inventory);
+    if (data?.bye) farewell(data.bye);
   }
 
-  // ---- Message Handling ----
-  function handleMessage(msg) {
-    if (msg.type !== 'room') appendLog(msg.type, msg.content);
-
-    if (msg.type === 'room' && msg.data) {
-      currentRoomData = msg.data;
-      updateMapData(msg.data);
-      updateRoomUI(msg.data);
-      appendLog('text', msg.content);
-    }
-
-    // Update stats from status messages
-    if (msg.data?.character) {
-      updateStats(msg.data.character);
-    }
-  }
-
-  function updateRoomUI(data) {
-    roomTitle.textContent = data.title || '';
-
-    // Room description under title (in same box; tap box to collapse)
-    const titleBox = $('room-title-box');
-    const descText = $('room-description-text');
-    const descRow = titleBox.querySelector('.room-desc-row');
-    if (data.description) {
-      descText.innerHTML = formatContent(data.description);
-      descText.style.display = '';
-      if (descRow) descRow.classList.remove('compass-only');
-    } else {
-      descText.innerHTML = '';
-      descText.style.display = 'none';
-      if (descRow) descRow.classList.add('compass-only');
-    }
-    // Keep collapsed state: do not toggle titleBox.classList so user's choice persists across room changes
-
-    // Exits: order N, S, E, W, NW, NE, SW, SE then others
-    const EXIT_ORDER = ['north', 'south', 'east', 'west', 'northwest', 'northeast', 'southwest', 'southeast'];
-    const exits = data.exits || [];
-    const sorted = [...exits].sort((a, b) => {
-      const ia = EXIT_ORDER.indexOf(a.direction.toLowerCase());
-      const ib = EXIT_ORDER.indexOf(b.direction.toLowerCase());
-      if (ia === -1 && ib === -1) return (a.direction < b.direction ? -1 : 1);
-      if (ia === -1) return 1;
-      if (ib === -1) return -1;
-      return ia - ib;
-    });
-
-    exitsBar.innerHTML = '';
-    const chipsWrap = document.createElement('div');
-    chipsWrap.className = 'exits-chips-wrap';
-    for (const exit of sorted) {
-      const chip = document.createElement('button');
-      chip.className = 'exit-chip';
-      chip.textContent = exit.direction;
-      chip.addEventListener('click', () => sendCommand(exit.direction));
-      chipsWrap.appendChild(chip);
-    }
-    exitsBar.appendChild(chipsWrap);
-
-    // Compass: 3x3 grid, highlight available directions; map button in center
-    const compassMount = $('room-compass-mount');
-    const btnMap = $('btn-map');
-    const oldCompass = compassMount.querySelector('.exits-compass');
-    if (oldCompass) {
-      if (btnMap && oldCompass.contains(btnMap)) btnMap.remove();
-      oldCompass.remove();
-    }
-    const compassDirOrder = ['northwest', 'north', 'northeast', 'west', null, 'east', 'southwest', 'south', 'southeast'];
-    const exitSet = new Set(exits.map(e => e.direction.toLowerCase()));
-    const compass = document.createElement('div');
-    compass.className = 'exits-compass';
-    compass.setAttribute('aria-label', 'Compass');
-    const arrows = { north: '↑', south: '↓', east: '→', west: '←', northeast: '↗', northwest: '↖', southeast: '↘', southwest: '↙' };
-    compassDirOrder.forEach(d => {
-      const cell = document.createElement('span');
-      if (d === null) {
-        cell.className = 'compass-cell compass-center compass-map-cell';
-        if (btnMap) cell.appendChild(btnMap);
-      } else {
-        cell.className = 'compass-cell' + (exitSet.has(d) ? ' compass-available' : ' compass-unavailable');
-        cell.textContent = arrows[d] || '';
-        cell.title = d;
-      }
-      compass.appendChild(cell);
-    });
-    compassMount.appendChild(compass);
-
-    // Entities
-    const npcs = data.npcs || [];
-    const creatures = data.creatures || [];
-    const players = data.players || [];
-
-    if (npcs.length + creatures.length + players.length > 0) {
-      entitiesPanel.classList.remove('hidden');
-      entitiesList.innerHTML = '';
-
-      for (const npc of npcs) {
-        const chip = document.createElement('button');
-        chip.className = 'entity-chip npc';
-        chip.textContent = npc.name;
-        chip.addEventListener('click', () => showEntityMenu(npc.name, 'npc'));
-        entitiesList.appendChild(chip);
-      }
-
-      for (const c of creatures) {
-        const chip = document.createElement('button');
-        chip.className = 'entity-chip creature';
-        chip.textContent = c.name;
-        chip.addEventListener('click', () => showEntityMenu(c.name, 'creature'));
-        entitiesList.appendChild(chip);
-      }
-
-      for (const p of players) {
-        const chip = document.createElement('button');
-        chip.className = 'entity-chip player';
-        chip.textContent = p.name;
-        chip.addEventListener('click', () => showEntityMenu(p.name, 'player'));
-        entitiesList.appendChild(chip);
-      }
-    } else {
-      entitiesPanel.classList.add('hidden');
-    }
-
-    // Show combat row when creatures present
-    if (creatures.length > 0 || !data.safeZone) {
-      if (combatRow) combatRow.classList.remove('hidden');
-    } else {
-      if (combatRow) combatRow.classList.add('hidden');
-    }
-  }
-
-  function showEntityMenu(name, type) {
-    if (type === 'npc') {
-      cmdInput.value = `${name}: `;
-    } else if (type === 'creature') {
-      cmdInput.value = `attack ${name}`;
-    } else if (type === 'player') {
-      cmdInput.value = `whisper ${name} `;
-    }
-    cmdInput.focus();
-  }
-
-  let statsTimeout = null;
-  function updateStats(char) {
-    const bar = $('player-stats');
-    $('stat-hp').textContent = `HP: ${char.health}/${char.health_max}`;
-    $('stat-sp').textContent = `SP: ${char.stamina}/${char.stamina_max}`;
-    $('stat-level').textContent = `Lv: ${char.level}`;
-
-    const hpPct = char.health / char.health_max;
-    $('stat-hp').style.color = hpPct > 0.5 ? 'var(--success)' : hpPct > 0.25 ? 'var(--accent)' : 'var(--danger)';
-
-    bar.style.display = '';
-    clearTimeout(statsTimeout);
-    statsTimeout = setTimeout(() => { bar.style.display = 'none'; }, 8000);
-  }
-
-  // ---- Map ----
-  const DIR_DELTA = { north: [0, 1], south: [0, -1], east: [1, 0], west: [-1, 0], northeast: [1, 1], northwest: [-1, 1], southeast: [1, -1], southwest: [-1, -1], up: [0, 0], down: [0, 0], in: [0, 0], out: [0, 0] };
-
-  function updateMapData(data) {
-    if (!data.regionId) return;
-    if (data.regionId !== mapRegionId) {
-      mapRegionId = data.regionId;
-      mapVisited = new Set();
-      mapEdges = [];
-    }
-    mapVisited.add(data.roomId);
-    const exits = data.exits || [];
-    const edgeKey = (a, b) => a + '|' + b;
-    const have = new Set(mapEdges.map(e => edgeKey(e.from, e.to)));
-    for (const ex of exits) {
-      if (ex.to_room_id && !have.has(edgeKey(data.roomId, ex.to_room_id))) {
-        have.add(edgeKey(data.roomId, ex.to_room_id));
-        mapEdges.push({ from: data.roomId, to: ex.to_room_id, direction: ex.direction });
-      }
-    }
-  }
-
-  function layoutMap(currentRoomId) {
-    const pos = new Map();
-    const queue = [{ id: currentRoomId, x: 0, y: 0 }];
-    const seen = new Set([currentRoomId]);
-    pos.set(currentRoomId, [0, 0]);
-    while (queue.length > 0) {
-      const { id, x, y } = queue.shift();
-      for (const e of mapEdges) {
-        if (e.from !== id) continue;
-        if (!mapVisited.has(e.to)) continue;
-        const delta = DIR_DELTA[e.direction.toLowerCase()] || [0, 0];
-        const nx = x + delta[0];
-        const ny = y + delta[1];
-        if (seen.has(e.to)) continue;
-        seen.add(e.to);
-        pos.set(e.to, [nx, ny]);
-        queue.push({ id: e.to, x: nx, y: ny });
-      }
-    }
-    return pos;
-  }
-
-  function renderMap() {
-    const modal = $('map-modal');
-    const canvas = $('map-canvas');
-    const wrap = $('map-canvas-wrap');
-    const titleEl = $('map-modal-title');
-    if (!modal || !canvas || !wrap || !currentRoomData) return;
-    const currentRoomId = currentRoomData.roomId;
-    titleEl.textContent = currentRoomData.regionName ? `Map — ${currentRoomData.regionName}` : 'Map';
-    const positions = layoutMap(currentRoomId);
-
-    const rect = wrap.getBoundingClientRect();
-    const w = Math.floor(rect.width) || 300;
-    const h = Math.floor(rect.height) || 300;
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-panel').trim() || '#222';
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    const vals = Array.from(positions.values());
-    if (vals.length === 0) {
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-dim').trim() || '#8a7e65';
-      ctx.font = '14px "Courier New", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('No map data yet.', w / 2, h / 2);
+  function send(input, echo = true) {
+    const line = input.trim();
+    if (!line) return;
+    if (!state.ws || state.ws.readyState !== WebSocket.OPEN || !state.ready) {
+      addLine('note', 'Not connected just now — your words were not sent.');
       return;
     }
+    if (echo) addLine('echo', line);
+    state.stick = true;
+    log.scrollTop = log.scrollHeight;
+    $('btn-more').hidden = true;
+    state.ws.send(JSON.stringify({ type: 'command', input: line }));
+  }
 
-    const cell = 32;
-    const box = 14;
-    const cs = getComputedStyle(document.documentElement);
-    const accent = cs.getPropertyValue('--accent').trim() || '#c49a3c';
-    const border = cs.getPropertyValue('--border').trim() || '#3a3a3a';
-    const textDim = cs.getPropertyValue('--text-dim').trim() || '#8a7e65';
-    const bgPanel = bg;
+  // ─────────────────────────────── What the server tells us about ───────────────────────────────
 
-    const toCanvas = (gx, gy) => [w / 2 + gx * cell, h / 2 - gy * cell];
+  const pct = (value, max) => `${max > 0 ? Math.max(0, Math.min(100, Math.round((value / max) * 100))) : 0}%`;
 
-    // Draw lines between visited rooms
-    for (const e of mapEdges) {
-      const a = positions.get(e.from);
-      const b = positions.get(e.to);
-      if (!a || !b) continue;
-      const [x1, y1] = toCanvas(a[0], a[1]);
-      const [x2, y2] = toCanvas(b[0], b[1]);
-      ctx.strokeStyle = border;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
+  function showVitals(v) {
+    $('hud-hp').style.width = $('bar-hp').style.width = pct(v.hp, v.hpMax);
+    $('hud-sp').style.width = $('bar-sp').style.width = pct(v.sp, v.spMax);
+    $('hud-fp').style.width = $('bar-fp').style.width = pct(v.fp, v.fpMax);
+    $('bar-xp').style.width = pct(v.xp, v.xpNext);
+    $('num-hp').textContent = `${v.hp} / ${v.hpMax}`;
+    $('num-sp').textContent = `${v.sp} / ${v.spMax}`;
+    $('num-fp').textContent = `${v.fp} / ${v.fpMax}`;
+    $('num-xp').textContent = `${v.xp} / ${v.xpNext}`;
+    $('lbl-level').textContent = `Level ${v.level}`;
+    const state_ = v.down ? 'senseless · ' : v.hidden ? 'hidden · ' : v.pose && v.pose !== 'standing' ? `${v.pose} · ` : '';
+    $('hud-text').textContent = `${state_}Lv ${v.level} · ${v.purse}`;
+    $('hud').setAttribute('aria-label', `Health ${v.hp} of ${v.hpMax}, stamina ${v.sp} of ${v.spMax}, focus ${v.fp} of ${v.fpMax}. Open the character panel.`);
+
+    $('side-name').textContent = v.name;
+    $('side-title').textContent = v.title || '';
+    $('clock').textContent = `${v.clock} · ${v.weather}`;
+    $('purse').textContent = v.purse;
+    $('burden').textContent = `Carrying ${v.weight} lb of ${v.cap} lb`;
+
+    for (const [id, held] of [['hand-right', v.right], ['hand-left', v.left]]) {
+      $(id).textContent = held || 'empty';
+      $(id).classList.toggle('empty', !held);
     }
 
-    // Draw stubs + ? for unvisited exits from visited rooms
-    const unknownDrawn = new Set();
-    for (const e of mapEdges) {
-      if (mapVisited.has(e.to)) continue;
-      const fromPos = positions.get(e.from);
-      if (!fromPos) continue;
-      const delta = DIR_DELTA[e.direction.toLowerCase()];
-      if (!delta || (delta[0] === 0 && delta[1] === 0)) continue;
-      const stubKey = fromPos[0] + delta[0] + ',' + (fromPos[1] + delta[1]);
-      if (unknownDrawn.has(stubKey)) continue;
-      unknownDrawn.add(stubKey);
-      const [x1, y1] = toCanvas(fromPos[0], fromPos[1]);
-      const stubLen = cell * 0.6;
-      const dx = delta[0], dy = -delta[1];
-      const len = Math.sqrt(dx * dx + dy * dy);
-      const ex = x1 + (dx / len) * stubLen;
-      const ey = y1 + (dy / len) * stubLen;
-      ctx.strokeStyle = textDim;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(ex, ey);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = textDim;
-      ctx.font = 'bold 12px "Courier New", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('?', ex, ey);
+    const statuses = $('statuses');
+    statuses.replaceChildren(...(v.statuses ?? []).map(s => el('li', s.good ? 'good' : '', s.name)));
+
+    $('target').hidden = !v.target;
+    if (v.target) {
+      $('target-name').textContent = v.target.name;
+      $('target-bar').style.width = `${Math.max(0, Math.min(100, v.target.pct))}%`;
     }
 
-    // Draw visited room boxes
-    for (const [id, p] of positions.entries()) {
-      const [cx, cy] = toCanvas(p[0], p[1]);
-      const isCurrent = id === currentRoomId;
-      ctx.fillStyle = isCurrent ? accent : bgPanel;
-      ctx.strokeStyle = isCurrent ? accent : border;
-      ctx.lineWidth = isCurrent ? 2 : 1;
-      ctx.fillRect(cx - box / 2, cy - box / 2, box, box);
-      ctx.strokeRect(cx - box / 2, cy - box / 2, box, box);
+    const party = v.party ?? [];
+    $('party-section').hidden = party.length === 0;
+    $('party').replaceChildren(...party.map(m => {
+      const item = el('li');
+      const meter = el('span', 'meter hp');
+      const fill = el('i');
+      fill.style.width = `${Math.max(0, Math.min(100, m.pct))}%`;
+      meter.append(fill);
+      item.append(el('span', '', m.name), meter);
+      return item;
+    }));
+  }
+
+  function showRoom(room) {
+    $('room-title').textContent = room.title;
+    $('room-region').textContent = room.region + (room.safe ? ' · safe ground' : '');
+    document.title = `${room.title} — Ceylon 1802`;
+    if (room.id !== state.roomId) {
+      state.roomId = room.id;
+      $('chips').hidden = true;
+    }
+    const ways = $('ways');
+    ways.replaceChildren();
+    if (!room.exits.length) ways.append(el('span', 'ways-none', 'No obvious way out'));
+    for (const exit of room.exits) {
+      const button = el('button', exit.gate ? 'gate' : '', exit.label);
+      button.type = 'button';
+      button.dataset.cmd = exit.gate ? `go ${exit.dir}` : exit.dir;
+      ways.append(button);
     }
   }
 
-  function openMapModal() {
-    const modal = $('map-modal');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-    renderMap();
-  }
-
-  function closeMapModal() {
-    const modal = $('map-modal');
-    if (modal) modal.classList.add('hidden');
-  }
-
-  if ($('btn-map')) $('btn-map').addEventListener('click', openMapModal);
-  if ($('map-modal-close')) $('map-modal-close').addEventListener('click', closeMapModal);
-
-  // ---- Log Output ----
-  const MAX_LOG_ENTRIES = 300;
-
-  function appendLog(type, content) {
-    const entry = document.createElement('div');
-    entry.className = `log-entry type-${type}`;
-    entry.innerHTML = formatContent(content);
-    gameLog.appendChild(entry);
-
-    // Prune old entries
-    while (gameLog.children.length > MAX_LOG_ENTRIES) {
-      gameLog.removeChild(gameLog.firstChild);
+  /** A row of one-tap suggestions above the command line: things to ask the person you are talking to, help topics. */
+  function showChips(heading, choices) {
+    const chips = $('chips');
+    chips.replaceChildren();
+    if (!choices.length) { chips.hidden = true; return; }
+    chips.append(el('span', 'chips-who', heading));
+    for (const choice of choices) {
+      const button = el('button', '', choice.label);
+      button.type = 'button';
+      button.dataset.cmd = choice.cmd;
+      chips.append(button);
     }
-
-    // Auto-scroll
-    gameLog.scrollTop = gameLog.scrollHeight;
+    chips.hidden = false;
+    chips.scrollLeft = 0;
   }
 
-  function formatContent(text) {
-    if (!text) return '';
-    // Convert markdown-style bold/italic
-    let html = escapeHtml(text);
-    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-    html = html.replace(/\n/g, '<br>');
-    return html;
+  function packNode(item) {
+    const li = el('li');
+    li.append(item.name);
+    if (item.container && !item.open) li.append(el('span', 'shut', ' (closed)'));
+    if (item.contents?.length) {
+      const ul = el('ul');
+      ul.append(...item.contents.map(packNode));
+      li.append(ul);
+    }
+    return li;
   }
 
-  function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+  function showPack(inv) {
+    const pack = $('pack');
+    pack.replaceChildren();
+    const worn = el('ul');
+    for (const item of inv.worn) worn.append(packNode(item));
+    if (inv.worn.length) pack.append(worn);
+    else pack.append(el('p', 'dim', 'You are wearing nothing worth the name.'));
+    for (const [label, held] of [['Right hand', inv.right], ['Left hand', inv.left]]) {
+      if (!held || !held.contents?.length) continue;
+      pack.append(el('p', 'slot', `${label}: ${held.name}`));
+      const ul = el('ul');
+      ul.append(...held.contents.map(packNode));
+      pack.append(ul);
+    }
   }
 
-  // ---- Input Handling ----
-  $('btn-send').addEventListener('click', () => {
-    sendCommand(cmdInput.value);
-    cmdInput.value = '';
+  // ─────────────────────────────── Typing and tapping ───────────────────────────────
+
+  const cmd = $('cmd');
+
+  $('form-cmd').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const line = cmd.value.trim();
+    if (!line) return;
+    if (state.history[state.history.length - 1] !== line) {
+      state.history.push(line);
+      if (state.history.length > 60) state.history.shift();
+    }
+    state.historyAt = -1;
+    cmd.value = '';
+    send(line);
   });
 
-  cmdInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      sendCommand(cmdInput.value);
-      cmdInput.value = '';
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (historyIndex < commandHistory.length - 1) {
-        historyIndex++;
-        cmdInput.value = commandHistory[historyIndex];
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (historyIndex > 0) {
-        historyIndex--;
-        cmdInput.value = commandHistory[historyIndex];
-      } else {
-        historyIndex = -1;
-        cmdInput.value = '';
-      }
-    }
+  cmd.addEventListener('keydown', ev => {
+    if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+    if (!state.history.length) return;
+    ev.preventDefault();
+    if (ev.key === 'ArrowUp') state.historyAt = state.historyAt < 0 ? state.history.length - 1 : Math.max(0, state.historyAt - 1);
+    else if (state.historyAt < 0) return;
+    else state.historyAt++;
+    if (state.historyAt >= state.history.length) { state.historyAt = -1; cmd.value = ''; return; }
+    cmd.value = state.history[state.historyAt];
+    cmd.setSelectionRange(cmd.value.length, cmd.value.length);
   });
 
-  // Arrow keys: north, south, east, west (only when input is not focused)
-  const ARROW_MAP = { ArrowUp: 'north', ArrowDown: 'south', ArrowLeft: 'west', ArrowRight: 'east' };
-  // Keypad 1-9 movement
-  const KEYPAD_MAP = { '7': 'northwest', '8': 'north', '9': 'northeast', '4': 'west', '5': 'look', '6': 'east', '1': 'southwest', '2': 'south', '3': 'southeast' };
-  document.addEventListener('keydown', (e) => {
-    if (!screenGame.classList.contains('active')) return;
-    if (document.activeElement === cmdInput) return;
-    const cmd = ARROW_MAP[e.key] || (e.key && e.key.length === 1 ? KEYPAD_MAP[e.key] : null);
-    if (cmd) {
-      e.preventDefault();
-      sendCommand(cmd);
-    }
+  // Any button carrying data-cmd types that command for you.
+  $('view-game').addEventListener('click', ev => {
+    const button = ev.target instanceof Element ? ev.target.closest('button[data-cmd]') : null;
+    if (!button) return;
+    send(button.dataset.cmd);
+    if (button.closest('#side') && !matchMedia('(min-width: 62rem)').matches) closeSide();
   });
 
-  // ---- Button Handlers ----
-  // Action buttons
-  document.querySelectorAll('.action-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cmd = btn.getAttribute('data-cmd');
-      if (cmd) sendCommand(cmd);
-    });
+  // Start typing anywhere and the words go to the command line.
+  document.addEventListener('keydown', ev => {
+    if ($('view-game').hidden || ev.ctrlKey || ev.metaKey || ev.altKey || ev.key.length !== 1) return;
+    const active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.closest('dialog'))) return;
+    cmd.focus();
   });
 
-  // ---- Hotkey Bar ----
-  function renderHotkeys() {
-    if (!hotkeyBar) return;
-    hotkeyBar.innerHTML = '';
-    for (const hk of hotkeys) {
-      const btn = document.createElement('button');
-      btn.className = 'hotkey-btn';
-      btn.textContent = hk.label;
-      btn.addEventListener('click', () => {
-        if (hk.label === 'Say') {
-          const msg = prompt('What do you want to say?');
-          if (msg != null && msg.trim()) sendCommand('"' + msg.trim() + '"');
-        } else {
-          sendCommand(hk.cmd);
-        }
-      });
-      hotkeyBar.appendChild(btn);
-    }
+  function openSide() {
+    $('side').classList.add('open');
+    $('scrim').hidden = false;
+    $('btn-side').setAttribute('aria-expanded', 'true');
+    $('btn-side-close').focus();
   }
-
-  // Room title row (title + chevron): click to collapse/expand description row
-  const roomTitleRow = $('room-title-row');
-  const roomTitleBox = $('room-title-box');
-  if (roomTitleRow && roomTitleBox) {
-    roomTitleRow.addEventListener('click', () => roomTitleBox.classList.toggle('collapsed'));
+  function closeSide() {
+    $('side').classList.remove('open');
+    $('scrim').hidden = true;
+    $('btn-side').setAttribute('aria-expanded', 'false');
   }
+  $('btn-side').addEventListener('click', openSide);
+  $('hud').addEventListener('click', openSide);
+  $('btn-side-close').addEventListener('click', closeSide);
+  $('scrim').addEventListener('click', closeSide);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSide(); });
 
-  renderHotkeys();
-
-  // ---- Mobile Keyboard Management ----
-  // Prevent page bounce on iOS
-  document.body.addEventListener('touchmove', (e) => {
-    if (e.target === gameLog || gameLog.contains(e.target)) return;
-    // Allow scrolling in game log only
-  }, { passive: true });
-
-  // Refocus handling — don't steal focus from input
-  gameLog.addEventListener('click', () => {
-    // Don't auto-focus input when scrolling log
+  $('btn-leave').addEventListener('click', () => {
+    closeSide();
+    if (state.ready) send('quit');
+    else backToCharacters();
   });
 
-  // Restore session from storage on load (persists until logout)
-  (function tryRestoreAuth() {
-    const auth = getAuthStorage();
-    if (auth && auth.accountId && auth.characterId) {
-      accountId = auth.accountId;
-      email = auth.email || '';
-      characterId = auth.characterId;
-      showScreen(screenGame);
-      gameLog.innerHTML = '';
-      connectWebSocket();
-    }
+  const SIZES = ['normal', 'large', 'small'];
+  function applySize(size) {
+    if (size === 'normal') delete document.documentElement.dataset.size;
+    else document.documentElement.dataset.size = size;
+  }
+  $('btn-text').addEventListener('click', () => {
+    const now = document.documentElement.dataset.size ?? 'normal';
+    const next = SIZES[(SIZES.indexOf(now) + 1) % SIZES.length];
+    applySize(next);
+    saved.set('size', next === 'normal' ? null : next);
+    if (state.stick) log.scrollTop = log.scrollHeight;
+  });
+  applySize(SIZES.includes(saved.get('size')) ? saved.get('size') : 'normal');
+
+  // ─────────────────────────────── Start ───────────────────────────────
+
+  (async () => {
+    await loadMeta();
+    if (state.token && await loadAccount()) show('chars');
+    else if (!state.token) show('sign');
   })();
-
 })();

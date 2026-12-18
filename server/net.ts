@@ -57,7 +57,8 @@ function enterGame(client: Client, account: AccountRow, characterId: string): vo
     const old = p.conn;
     p.conn = null;
     if (old) {
-      try { old.send({ type: 'system', content: 'This character has been opened from another window. This connection is now closed.' }); old.close(); } catch { /* gone */ }
+      // `bye` tells the page that the connection was closed on purpose, so that it does not try to come back.
+      try { old.send({ type: 'system', content: 'This character has been opened from another window. This connection is now closed.', data: { bye: 'moved' } }); old.close(); } catch { /* gone */ }
     }
   } else {
     const loaded = ch.loadPlayer(characterId);
@@ -133,7 +134,7 @@ export function depart(p: Player, note = 'has left'): void {
 export function dropCharacter(characterId: string, reason: string): boolean {
   const p = players.get(characterId);
   if (!p) return false;
-  p.send('system', reason);
+  p.send('system', reason, { bye: 'removed' });
   depart(p, 'is gone');
   return true;
 }

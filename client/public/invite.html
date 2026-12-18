@@ -1,86 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Ceylon 1802 — Accept Invite</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <meta name="robots" content="noindex">
+  <title>Your invitation — Ceylon 1802</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="screen active">
-    <div class="auth-container">
-      <h1 class="game-title">Ceylon 1802</h1>
-      <p class="subtitle">A Text Adventure in the Age of Spice</p>
+  <main class="view gate">
+    <header class="masthead">
+      <p class="masthead-year">Anno 1802</p>
+      <h1>Ceylon</h1>
+      <p class="masthead-line">You have been invited to the island.</p>
+    </header>
 
-      <div id="invite-loading" class="auth-panel">
-        <p style="color:var(--text-dim);">Loading invite...</p>
-      </div>
+    <section class="card" id="invite-card" hidden>
+      <h2>Choose a password</h2>
+      <form id="form-invite" novalidate>
+        <label for="invite-email">E-mail</label>
+        <input id="invite-email" type="email" autocomplete="username" readonly>
+        <label for="invite-password">Password</label>
+        <input id="invite-password" type="password" autocomplete="new-password" required aria-describedby="invite-hint">
+        <p class="form-hint" id="invite-hint">At least eight characters. A sentence you can remember is better than a short jumble.</p>
+        <p class="form-error" id="invite-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">Accept and come ashore</button>
+      </form>
+    </section>
 
-      <div id="invite-form" class="auth-panel hidden">
-        <p id="invite-msg" style="margin-bottom:12px;color:var(--text-dim);"></p>
-        <input type="password" id="invite-password" placeholder="Choose a password (4+ chars)" autocomplete="new-password">
-        <input type="password" id="invite-confirm" placeholder="Confirm password" autocomplete="new-password">
-        <button id="btn-accept" class="btn-primary">Create Account & Enter</button>
-        <div id="invite-error" class="error-msg"></div>
-      </div>
+    <section class="card" id="invite-bad" hidden>
+      <h2>This invitation cannot be used</h2>
+      <p class="form-hint" id="invite-bad-text"></p>
+      <p class="form-hint"><a class="link" href="/">Go to the sign-in page</a></p>
+    </section>
 
-      <div id="invite-done" class="auth-panel hidden">
-        <p style="color:var(--success);">Account created! Redirecting to login...</p>
-      </div>
-
-      <div id="invite-invalid" class="auth-panel hidden">
-        <p style="color:var(--danger);">This invite link is invalid or has already been used.</p>
-        <a href="/" class="btn-link" style="margin-top:12px;display:inline-block;">Go to Login</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-  (function() {
-    const token = window.location.pathname.split('/invite/')[1];
-    if (!token) { showInvalid(); return; }
-
-    const $ = (id) => document.getElementById(id);
-
-    function showInvalid() {
-      $('invite-loading').classList.add('hidden');
-      $('invite-invalid').classList.remove('hidden');
-    }
-
-    fetch('/api/invite/' + encodeURIComponent(token))
-      .then(r => r.json().then(d => ({ ok: r.ok, data: d })))
-      .then(({ ok, data }) => {
-        if (!ok) { showInvalid(); return; }
-        $('invite-loading').classList.add('hidden');
-        $('invite-form').classList.remove('hidden');
-        $('invite-msg').textContent = 'You\'ve been invited! Set a password for ' + data.email;
-
-        $('btn-accept').addEventListener('click', async () => {
-          const pass = $('invite-password').value;
-          const confirm = $('invite-confirm').value;
-          if (!pass || pass.length < 4) { $('invite-error').textContent = 'Password must be at least 4 characters'; return; }
-          if (pass !== confirm) { $('invite-error').textContent = 'Passwords do not match'; return; }
-
-          try {
-            const res = await fetch('/api/invite/accept', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ token: token, password: pass }),
-            });
-            const result = await res.json();
-            if (!res.ok) { $('invite-error').textContent = result.error; return; }
-            $('invite-form').classList.add('hidden');
-            $('invite-done').classList.remove('hidden');
-            setTimeout(() => { window.location.href = '/'; }, 2000);
-          } catch (e) {
-            $('invite-error').textContent = 'Connection error';
-          }
-        });
-
-        $('invite-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btn-accept').click(); });
-      })
-      .catch(() => showInvalid());
-  })();
-  </script>
+    <p class="gate-foot" id="invite-wait">Looking for your invitation…</p>
+  </main>
+  <script src="/invite.js" defer></script>
 </body>
 </html>
