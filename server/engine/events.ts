@@ -515,14 +515,17 @@ export function proceduralBeat(): void {
   const region = pick(regions);
   const tag = pick(MARKET_TAGS);
   const up = chance(0.5);
+  const applied: string[] = [];
   setMarket(region.id, tag, up ? 1 + rand(15, 45) / 100 : 1 - rand(15, 35) / 100);
   addRumor(up ? `${cap(tag)} is fetching high prices in ${region.name} — the buyers cannot get enough.`
     : `The ${region.name} market is glutted with ${tag}; it is going for a song.`, 'market');
+  applied.push(`market: ${tag} ${up ? 'dear' : 'cheap'} in ${region.name}`);
 
   if (chance(0.6)) {
     const deeds = ch.recentDeeds(5).filter(d => d.kind !== 'event');
     if (deeds.length && chance(0.5)) addRumor(`People are talking: ${pick(deeds).text}`, 'deeds');
     else addRumor(pick(RUMOR_TEMPLATES).replace('{town}', region.name).replace('{good}', tag).replace('{mood}', pick(['grumbling', 'prospering', 'feuding', 'hoarding'])), 'world');
+    applied.push('a new rumour');
   }
 
   if (activeBounties().length < 3 && chance(0.7)) {
@@ -536,11 +539,19 @@ export function proceduralBeat(): void {
       const pool = [...world.items.values()].filter(i => ['material', 'food'].includes(i.type) && i.value > 0 && i.value <= 60 && !i.bound && (i.stack ?? 1) > 1);
       if (pool.length) quest = makeBounty({ kind: 'supply', target: pick(pool).id, qty: rand(4, 10) });
     }
-    if (quest) postBounty(quest, 24, 'director');
+    if (quest) { postBounty(quest, 24, 'director'); applied.push(`bounty: ${quest.name}`); }
   }
 
   const surprises = [...world.events.values()].filter(e => e.director && !isEventActive(e.id));
-  if (surprises.length && chance(0.2) && !active.some(a => a.def.director)) startEvent(pick(surprises).id);
+  if (surprises.length && chance(0.2) && !active.some(a => a.def.director)) {
+    const surprise = pick(surprises);
+    if (startEvent(surprise.id)) applied.push(`event: ${surprise.name}`);
+  }
+
+  // The keeper's page shows what the director has been doing, whichever director it was.
+  const log = getWorldState<{ at: number; applied: string[]; summary: string }[]>('director_log', []);
+  log.push({ at: Date.now(), applied, summary: `Built-in director — ${applied.join('; ')}.` });
+  setWorldState('director_log', log.slice(-30));
 }
 
 let lastBeat = 0;

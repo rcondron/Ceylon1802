@@ -204,7 +204,7 @@
       fact('Date', `${o.game.date}, ${o.game.clock}`),
       fact('Season', o.game.season),
       fact('Events running', o.events.length ? o.events.join(', ') : 'none'),
-      fact('World', `${o.world.counts.rooms} rooms, ${o.world.counts.npcs} people, ${o.world.counts.items} kinds of item, ${o.world.counts.quests} quests in ${o.world.counts.regions} regions`),
+      fact('World', `${o.world.counts.rooms} rooms, ${o.world.counts.npcs} people, ${o.world.counts.items} kinds of item, ${o.world.counts.quests} quests in ${o.world.counts.regions} region${o.world.counts.regions === 1 ? '' : 's'}`),
       fact('Keeper changes', `${o.world.overrides} definition(s) changed on this page`),
       fact('AI', o.ai.ready ? `${o.ai.provider}, ${o.ai.model} — ${o.ai.usedToday} of ${o.ai.dailyCap} calls used today` : o.ai.provider === 'none' ? 'off (written dialogue and the built-in director)' : `not ready: ${o.ai.problem}`),
     ].flat());
@@ -375,8 +375,9 @@
     const health = $('world-health');
     health.replaceChildren(
       data.errorCount ? tag(`${data.errorCount} problem(s)`, 'bad') : tag('No problems', 'good'),
+      ' ',
       tag(`${data.warningCount} warning(s)`),
-      data.errorCount ? h('span', { class: 'dim', text: ` ${data.errors.slice(0, 3).join(' · ')}` }) : null,
+      data.errorCount ? h('span', { class: 'dim', text: ` ${data.errors.slice(0, 3).join(' · ')}` }) : '',
     );
     const select = $('world-kind');
     if (!select.options.length) {
@@ -630,8 +631,7 @@
     error.hidden = true;
     const res = await api('POST', '/password', { current: $('pw-current').value, next: $('pw-next').value });
     if (!res.ok) {
-      // A wrong current password answers 401 like an expired session; stay on the page and say so.
-      if (res.status === 401 && token === null) return;
+      if (res.status === 401) return;
       error.textContent = res.data.error;
       error.hidden = false;
       return;

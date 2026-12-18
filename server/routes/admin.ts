@@ -74,7 +74,7 @@ adminRouter.post('/logout', h((req, res) => {
 }));
 
 adminRouter.post('/password', h(async (req, res) => {
-  if (!(await checkAdminPassword(req.body?.current))) { bad(res, 'The current password is not right.', 401); return; }
+  if (!(await checkAdminPassword(req.body?.current))) { bad(res, 'The current password is not right.', 403); return; }
   const err = passwordError(req.body?.next);
   if (err) { bad(res, err); return; }
   await setAdminPassword(req.body.next as string);

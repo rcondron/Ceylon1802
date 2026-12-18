@@ -189,7 +189,7 @@ test('signing up, signing in and keeping characters', async () => {
   assert.equal(again.json.characters[0].name, 'Quillon');
 
   // Changing the password signs every other device out and hands this one a fresh session.
-  assert.equal((await call('POST', '/api/password', { current: 'nope', next: 'another long password 77' }, token)).status, 401);
+  assert.equal((await call('POST', '/api/password', { current: 'nope', next: 'another long password 77' }, token)).status, 403);
   assert.equal((await call('POST', '/api/password', { current: PASSWORD, next: 'short' }, token)).status, 400);
   const changed = await call('POST', '/api/password', { current: PASSWORD, next: 'another long password 77' }, token);
   assert.equal(changed.status, 200);
@@ -549,7 +549,7 @@ test('keeper: an AI key can be stored but is never shown again', async () => {
 test('keeper: the password can be changed, which ends every other keeper session', async () => {
   const kt = await keeperToken();
   const other = await keeperToken();
-  assert.equal((await call('POST', '/api/admin/password', { current: 'wrong', next: 'a new keeper password 9' }, kt)).status, 401);
+  assert.equal((await call('POST', '/api/admin/password', { current: 'wrong', next: 'a new keeper password 9' }, kt)).status, 403);
   assert.equal((await call('POST', '/api/admin/password', { current: KEEPER_PASSWORD, next: 'short' }, kt)).status, 400);
   const changed = await call('POST', '/api/admin/password', { current: KEEPER_PASSWORD, next: 'a new keeper password 9' }, kt);
   assert.equal(changed.status, 200);

@@ -169,7 +169,7 @@ apiRouter.post('/password', requireAccount, h(async (req, res) => {
   const account = req.account as AccountRow;
   const wait = throttle(`password:${account.id}`, 6);
   if (wait) { tooMany(res, wait); return; }
-  if (!(await verifyPassword(String(req.body?.current ?? ''), account.password_hash))) { res.status(401).json({ error: 'Your current password is not right.' }); return; }
+  if (!(await verifyPassword(String(req.body?.current ?? ''), account.password_hash))) { res.status(403).json({ error: 'Your current password is not right.' }); return; }
   const err = passwordError(req.body?.next);
   if (err) { res.status(400).json({ error: err }); return; }
   db.prepare('UPDATE accounts SET password_hash = ? WHERE id = ?').run(await hashPassword(req.body.next as string), account.id);
