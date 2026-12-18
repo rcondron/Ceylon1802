@@ -510,7 +510,12 @@ function giveCoins(p: Player, amount: number, toText: string): void {
 
 function give(p: Player, arg: string): void {
   const parts = splitOn(arg, ['to']);
-  if (!parts) { p.send('text', 'Give what to whom? (GIVE <thing> TO <someone>)'); return; }
+  if (!parts) {
+    // GIVE <thing> with nobody named: an altar or offering place here may take it.
+    if (arg.trim() && tryFeatureAction(p, 'give', arg)) return;
+    p.send('text', 'Give what to whom? (GIVE <thing> TO <someone>)');
+    return;
+  }
   const [what, whom] = parts;
   const spec = parseTarget(what);
   let inst = findMatch(spec, items.heldBy(p.id), i => items.matchNames(i));
@@ -523,7 +528,7 @@ function give(p: Player, arg: string): void {
   const qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : 1;
   const npc = findNpc(p, whom);
   if (npc) {
-    if (inst.def.bound) { p.send('error', `You cannot part with ${the(inst)}.`); return; }
+    if (inst.def.bound && !npcs.wantsItem(p, npc, inst)) { p.send('error', `You cannot part with ${the(inst)} — not to ${npc.name}, at any rate.`); return; }
     if (!npcs.giveToNpc(p, npc, inst, qty)) p.send('text', `${npc.name} has no use for that, and hands it back.`);
     return;
   }
@@ -548,7 +553,12 @@ function give(p: Player, arg: string): void {
 function offer(p: Player, arg: string): void {
   // OFFER <thing> TO <player> FOR <price>
   const m = arg.match(/^(.+?)\s+to\s+(\S+)\s+for\s+(.+)$/i);
-  if (!m) { p.send('text', 'Offer what, to whom, for how much? (OFFER <thing> TO <player> FOR <price>, e.g. OFFER SAPPHIRE TO ARJUN FOR 3 RIX)'); return; }
+  if (!m) {
+    // OFFER <thing> at a shrine or altar is an offering, not a sale.
+    if (arg.trim() && tryFeatureAction(p, 'offer', arg)) return;
+    p.send('text', 'Offer what, to whom, for how much? (OFFER <thing> TO <player> FOR <price>, e.g. OFFER SAPPHIRE TO ARJUN FOR 3 RIX)');
+    return;
+  }
   const spec = parseTarget(m[1]);
   const inst = findMatch(spec, items.heldBy(p.id), i => items.matchNames(i));
   if (!inst) { p.send('error', 'Hold what you want to sell in your hand first.'); return; }
@@ -683,8 +693,8 @@ function light(p: Player, arg: string, on: boolean): void {
   if (fuelLeft <= 0) { p.send('text', `${cap(the(inst))} is out of ${inst.def.light.fuel ? 'oil. (REFILL it.)' : 'life.'}`); return; }
   const room = world.rooms.get(p.roomId);
   if ((room?.flags ?? []).includes('underwater')) { p.send('text', 'Not under water!'); return; }
-  const flame = voc.hasFire(p.roomId) || items.ownedBy(p.id).some(i => i.state.lit) || !!items.carriedTool(p.id, 'tinderbox');
-  if (!flame) { p.send('error', 'You have nothing to light it with. (A tinderbox, or a fire.)'); return; }
+  const flame = voc.stationsHere(p.roomId).has('fire') || items.ownedBy(p.id).some(i => i.state.lit) || !!items.carriedTool(p.id, 'tinderbox');
+  if (!flame) { p.send('error', 'You have nothing to light it with. (A tinderbox — or any fire, hearth or brazier where you stand.)'); return; }
   inst.state.lit = true;
   inst.state.fuel = fuelLeft;
   items.saveState(inst);

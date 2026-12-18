@@ -13,7 +13,8 @@ export function isDone(p: Player, questId: Id): boolean {
   return !!q && (q.status === 'done' || q.times > 0);
 }
 
-function unlocked(p: Player, quest: QuestDef, obj: ObjectiveDef): boolean {
+/** Is this objective open to work on yet (its `after` objective, if any, is complete)? */
+export function unlocked(p: Player, quest: QuestDef, obj: ObjectiveDef): boolean {
   if (!obj.after) return true;
   const prev = quest.objectives.find(o => o.id === obj.after);
   return !prev || objectiveStatus(p, quest, prev).done;
@@ -25,6 +26,8 @@ export function objectiveStatus(p: Player, quest: QuestDef, obj: ObjectiveDef): 
   let have = state?.progress[obj.id] ?? 0;
   if (obj.type === 'have') have = items.countCarried(p.id, obj.target);
   else if (obj.type === 'skill') have = ch.baseSkill(p, obj.target);
+  // Something already in the journal does not have to be found a second time.
+  else if (obj.type === 'discover' && p.journal.has(obj.target)) have = need;
   have = Math.min(have, need);
   return { have, need, done: have >= need };
 }
@@ -75,6 +78,18 @@ export function startQuest(p: Player, questId: Id): boolean {
   ch.saveQuest(p, questId);
   const lines = quest.objectives.filter(o => unlocked(p, quest, o)).map(o => `  ${objectiveLine(p, quest, o)}`);
   p.send('quest', `**New quest: ${quest.name}**\n${quest.desc}\n${lines.join('\n')}`);
+  // Whatever the giver lends or entrusts is handed over once only, however often the quest is taken up.
+  if (quest.grant?.length && !ch.getFlag(p, `granted_${questId}`)) {
+    ch.setFlag(p, `granted_${questId}`);
+    const got: string[] = [];
+    for (const [id, qty] of quest.grant) {
+      const def = world.items.get(id);
+      if (!def) continue;
+      const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 50));
+      got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : res.stowed ? ' (stowed)' : ''));
+    }
+    if (got.length) p.send('loot', `You are given ${listJoin(got)}.`);
+  }
   maybeAutoComplete(p, quest);
   return true;
 }
@@ -118,6 +133,7 @@ export function questEvent(p: Player, type: ObjectiveDef['type'], id: string, qt
       p.send('quest', `*${quest.name}: ${o.text}${need > 1 ? ` (${state.progress[o.id]}/${need})` : ''}${state.progress[o.id] >= need ? ' — done' : ''}*`);
       // Reveal follow-on objectives.
       if (state.progress[o.id] >= need) {
+        if (o.done) p.send('text', o.done);
         for (const next of quest.objectives) {
           if (next.after === o.id) p.send('quest', `*${quest.name}: next — ${next.text}*`);
         }
@@ -147,6 +163,7 @@ export function advanceObjective(p: Player, questId: Id, objectiveId: string, by
   ch.saveQuest(p, questId);
   p.send('quest', `*${quest.name}: ${o.text}${need > 1 ? ` (${state.progress[o.id]}/${need})` : ''}${state.progress[o.id] >= need ? ' — done' : ''}*`);
   if (state.progress[o.id] >= need) {
+    if (o.done) p.send('text', o.done);
     for (const next of quest.objectives) if (next.after === o.id) p.send('quest', `*${quest.name}: next — ${next.text}*`);
   }
   if (isReady(p, questId) && !maybeAutoComplete(p, quest)) {

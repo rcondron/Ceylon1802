@@ -1,5 +1,5 @@
 import type {
-  ContainerSpec, DamageType, Id, ItemDef, ItemType, WeaponSpec, WearSlot,
+  ContainerSpec, DamageType, Id, ItemDef, ItemType, Text, TopicDef, WeaponSpec, WearSlot,
 } from '../engine/types';
 
 /**
@@ -122,4 +122,12 @@ export function fish(id: Id, name: string, weight: number, value: number, desc: 
     ...x,
     tags: addTags(['fish'], x.tags),
   };
+}
+
+/**
+ * A conversation topic. `keys` are the words that raise it, separated by `|`; the first is
+ * the one shown in the topic menu ("work|job|employment").
+ */
+export function topic(keys: string, text: Text, x: Partial<TopicDef> = {}): TopicDef {
+  return { keys: keys.split('|'), text, ...x };
 }

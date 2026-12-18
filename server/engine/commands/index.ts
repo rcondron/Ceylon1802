@@ -17,6 +17,7 @@ import './social';
 import './meta';
 
 import { social } from './comms';
+import { tryFeatureAction } from './features';
 import { workVerb } from './trades';
 
 /** Turns a line typed by a player into action. */
@@ -27,6 +28,10 @@ const GAME_ONLY = new Set(['resign', 'forfeit', 'sow', 'roll', 'hint']);
 function run(p: Player, verb: string, arg: string): void {
   // A board game or riddle in progress takes first claim on its own verbs.
   if (games.inGame(p) && !p.isDown && games.gameCommand(p, verb, arg)) return;
+
+  // Something in the room that answers to this verb by name (RING BELL, SEARCH CANNON,
+  // SHOOT TARGET) has first claim, even where the verb is also an ordinary command.
+  if (arg && !p.isDown && p.pose !== 'sleeping' && !p.target && p.busyUntil <= Date.now() && tryFeatureAction(p, verb, arg, true)) return;
 
   const cmd = findCommand(verb);
   if (!cmd || (cmd.opts.admin && !p.isAdmin)) {

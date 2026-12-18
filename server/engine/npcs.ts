@@ -23,11 +23,14 @@ const aiMod = () => require('./ai') as typeof import('./ai');
 const location = new Map<Id, Id>();
 const doing = new Map<Id, string | undefined>();
 const byRoom = new Map<Id, Set<Id>>();
+type Shift = NonNullable<NpcDef['schedule']>[number];
+/** The schedule entry each NPC is currently following (none = at their usual post). */
+const shift = new Map<Id, Shift | undefined>();
 
-function scheduledSpot(npc: NpcDef, hour: number): { room: Id; doing?: string; entry?: NonNullable<NpcDef['schedule']>[number] } {
+function scheduledSpot(npc: NpcDef, hour: number): { room: Id; doing?: string; entry?: Shift } {
   for (const s of npc.schedule ?? []) {
     const within = s.from <= s.to ? hour >= s.from && hour < s.to : hour >= s.from || hour < s.to;
-    if (within) return { room: s.room, doing: s.doing, entry: s };
+    if (within) return { room: s.room, doing: s.doing ?? (s.room === npc.room ? npc.doing : undefined), entry: s };
   }
   return { room: npc.room, doing: npc.doing };
 }
@@ -45,10 +48,11 @@ function setLocation(npc: NpcDef, room: Id, activity?: string): void {
 }
 
 export function initNpcs(): void {
-  location.clear(); doing.clear(); byRoom.clear();
+  location.clear(); doing.clear(); byRoom.clear(); shift.clear();
   const hour = gameTime().hour;
   for (const npc of world.npcs.values()) {
     const spot = scheduledSpot(npc, hour);
+    shift.set(npc.id, spot.entry);
     setLocation(npc, spot.room, spot.doing);
   }
 }
@@ -89,10 +93,13 @@ export function tickNpcs(): void {
     if (!npc.schedule?.length) continue;
     const spot = scheduledSpot(npc, hour);
     const prev = location.get(npc.id) ?? '';
+    const was = shift.get(npc.id);
+    shift.set(npc.id, spot.entry);
     if (spot.room === prev) { doing.set(npc.id, spot.doing); continue; }
     if (prev) toRoom(prev, 'text', spot.entry?.leave ?? `${npc.name} ${spot.room ? 'heads off' : 'takes their leave for the day'}.`);
     setLocation(npc, spot.room, spot.doing);
-    if (spot.room) toRoom(spot.room, 'text', spot.entry?.arrive ?? `${npc.name} arrives.`);
+    // Someone coming back from an absence (an entry with no room) is announced by that entry's `arrive` line.
+    if (spot.room) toRoom(spot.room, 'text', spot.entry?.arrive ?? (was && !was.room ? was.arrive : undefined) ?? `${npc.name} arrives.`);
   }
 
   const now = Date.now();
@@ -364,6 +371,19 @@ export function acceptQuest(p: Player, arg: string): void {
 
 // ─────────────────────────────── Gifts and deliveries ───────────────────────────────
 
+/** Would this NPC take the item, as a quest delivery or as a gift? Things a character cannot otherwise part with may only go to someone who wants them. */
+export function wantsItem(p: Player, npc: NpcDef, inst: items.Inst): boolean {
+  for (const [questId, state] of p.quests) {
+    if (state.status !== 'active') continue;
+    const quest = world.quests.get(questId);
+    for (const o of quest?.objectives ?? []) {
+      if (o.type === 'deliver' && o.to === npc.id && items.matchesRef(inst, o.target) && (o.qty ?? 1) > (state.progress[o.id] ?? 0)
+        && quests.unlocked(p, quest as QuestDef, o)) return true;
+    }
+  }
+  return Object.keys(npc.gifts ?? {}).some(k => items.matchesRef(inst, k));
+}
+
 /** GIVE <item> TO <npc>. Returns true if the NPC took it. */
 export function giveToNpc(p: Player, npc: NpcDef, inst: items.Inst, qty: number): boolean {
   const ctx = { p, npcId: npc.id };
@@ -373,7 +393,7 @@ export function giveToNpc(p: Player, npc: NpcDef, inst: items.Inst, qty: number)
     const quest = world.quests.get(questId);
     if (!quest) continue;
     for (const o of quest.objectives) {
-      if (o.type !== 'deliver' || o.to !== npc.id || !items.matchesRef(inst, o.target)) continue;
+      if (o.type !== 'deliver' || o.to !== npc.id || !items.matchesRef(inst, o.target) || !quests.unlocked(p, quest, o)) continue;
       const need = (o.qty ?? 1) - (state.progress[o.id] ?? 0);
       if (need <= 0) continue;
       const n = Math.min(need, qty, inst.qty);
@@ -434,6 +454,13 @@ function stockOf(npc: NpcDef, e: ShopEntry): number {
   const gained = Math.floor((now - s.at) / per);
   if (gained > 0) { s.qty = Math.min(e.stock, s.qty + gained); s.at += gained * per; }
   return s.qty;
+}
+
+/** Does this NPC do business with this character at all? Says why not when they will not. */
+export function willServe(p: Player, npc: NpcDef): boolean {
+  if (!npc.serve || check(npc.serve.if, { p, npcId: npc.id })) return true;
+  say(p, npc, npc.serve.else);
+  return false;
 }
 
 export function shopOpen(npc: NpcDef): boolean {

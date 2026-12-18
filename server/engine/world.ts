@@ -337,7 +337,7 @@ export function validateWorld(w: World): WorldReport {
         if (!t.if) keys.add(k);
       }
     }
-    walk(where, { greeting: n.greeting, topics: n.topics, barks: n.barks, gifts: n.gifts, shop: n.shop, services: n.services }, 'npcs');
+    walk(where, { greeting: n.greeting, topics: n.topics, barks: n.barks, gifts: n.gifts, shop: n.shop, services: n.services, serve: n.serve }, 'npcs');
   }
 
   // Creatures
@@ -380,6 +380,7 @@ export function validateWorld(w: World): WorldReport {
         default: break;
       }
     }
+    for (const [item] of q.grant ?? []) needItem(`${where}.grant`, item);
     for (const [item] of q.rewards.items ?? []) needItem(`${where}.rewards`, item);
     for (const item of q.rewards.choice ?? []) needItem(`${where}.rewards.choice`, item);
     for (const [f] of q.rewards.rep ?? []) need(`${where}.rewards.rep`, w.factions, f, 'faction');

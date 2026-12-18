@@ -67,7 +67,7 @@ const NO_SHOP = 'Nobody here is buying or selling. (Look for traders in markets 
 function shopkeeper(p: Player, name: string): NpcDef | null {
   const npc = pickNpc(p, name, n => !!n.shop);
   if (!npc || !npc.shop) { p.send('error', name ? 'They are not a trader.' : NO_SHOP); return null; }
-  return npc;
+  return npcs.willServe(p, npc) ? npc : null;
 }
 
 function list(p: Player, arg: string): void {
@@ -126,7 +126,7 @@ function value(p: Player, arg: string): void {
 function service(p: Player, name: string, want: (n: NpcDef) => boolean, none: string): NpcDef | null {
   const npc = pickNpc(p, name, want);
   if (!npc || !want(npc)) { p.send('error', none); return null; }
-  return npc;
+  return npcs.willServe(p, npc) ? npc : null;
 }
 
 function travel(p: Player, arg: string): void {

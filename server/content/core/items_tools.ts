@@ -25,6 +25,7 @@ export const tools: ItemDef[] = [
   tool('bee_smoker', 'smoke pot', ['smoker'], 1.5, 30, 'A clay pot with a pierced lid, packed with green leaves over coals, to drowse bees.', { keywords: ['smoker', 'pot'] }),
 
   // ───────────── Fishing ─────────────
+  tool('hand_line', 'hand-line', ['fishing_rod'], 0.4, 10, 'A coil of stout line on a wooden winder, with a hook and a pebble of lead: the whole tackle of half the island’s fishermen.', { tier: 0, keywords: ['line', 'handline', 'winder'] }),
   tool('bamboo_rod', 'bamboo fishing rod', ['fishing_rod'], 1.5, 30, 'A whippy cane rod with a twisted-fibre line and an iron hook.', { tier: 1, keywords: ['rod', 'pole'] }),
   tool('kitul_rod', 'kitul fishing rod', ['fishing_rod'], 1.8, 320, 'A rod split from the black heartwood of the kitul palm, supple as a whip and near unbreakable.',
     { tier: 2, level: 8, keywords: ['rod', 'pole'] }),

@@ -150,7 +150,7 @@ export const BACKGROUNDS: Record<string, BackgroundDef> = Object.fromEntries(([
     attrs: { endurance: 1, agility: 1, perception: 2 },
     skills: { fishing: 10, diving: 6, navigation: 4, throwing: 4, cooking: 3 },
     wear: ['cotton_shirt', 'cotton_sarong', 'straw_hat', 'canvas_sack'],
-    kit: [['fishing_spear', 1], ['fishing_line', 1], ['dried_fish', 3], ['water_gourd', 1]],
+    kit: [['fishing_spear', 1], ['hand_line', 1], ['dried_fish', 3], ['water_gourd', 1]],
     coins: 55,
   },
 ] as BackgroundDef[]).map(b => [b.id, b]));

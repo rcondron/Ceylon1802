@@ -68,8 +68,12 @@ function runAction(p: Player, room: RoomDef, f: FeatureDef, a: ActionDef, index:
   ch.sendVitals(p);
 }
 
-/** Try a verb against the features of the room. Returns true if a feature handled it. */
-export function tryFeatureAction(p: Player, verb: string, arg: string): boolean {
+/**
+ * Try a verb against the features of the room. Returns true if a feature handled it.
+ * With `namedOnly`, only a feature (or puzzle step) that the player actually named counts:
+ * that is how SHOOT TARGET or SEARCH CANNON reach a feature ahead of the ordinary command.
+ */
+export function tryFeatureAction(p: Player, verb: string, arg: string, namedOnly = false): boolean {
   const room = world.rooms.get(p.roomId);
   if (!room) return false;
   const words = contentWords(arg);
@@ -121,7 +125,9 @@ export function tryFeatureAction(p: Player, verb: string, arg: string): boolean 
       }
       const named = rest.length > 0 && matchesWords(rest, featureNames(f));
       if (rest.length > 0 && !named) return;
-      const score = named ? 2 : 1;
+      if (namedOnly && !named) return;
+      // Naming the feature counts most; after that, prefer the action whose item is already in hand.
+      const score = (named ? 2 : 1) + (a.item && items.isHolding(p.id, a.item) ? 0.5 : 0);
       if (!best || score > best.score) best = { f, a, i, score };
     });
   }

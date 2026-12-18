@@ -565,7 +565,10 @@ export interface ScheduleEntry {
   room: Id;
   /** Shown in the room listing: "is hammering at the anvil". */
   doing?: string;
-  /** Messages when leaving / arriving. */
+  /**
+   * `leave` is shown where the NPC was as they set off for this entry's room; `arrive` is shown in this
+   * entry's room as they get there. For an absence (room ""), `arrive` is shown when they come back.
+   */
   leave?: string;
   arrive?: string;
 }
@@ -593,6 +596,8 @@ export interface NpcDef {
   gifts?: Record<string, { text: string; affinity: number; do?: Effect[] }>;
   /** Reaction lines. */
   react?: { weapon?: string; night?: string; returning?: string; friend?: string; disliked?: string };
+  /** Whom this NPC will trade with, teach, carry or otherwise serve; everyone else gets the `else` line. */
+  serve?: { if: Cond; else: string };
   shop?: ShopDef;
   services?: NpcServices;
   /** Personality and voice, used for AI replies and as authoring notes. */
@@ -686,6 +691,8 @@ export interface ObjectiveDef {
   after?: string;
   /** `have` objectives: keep the items instead of handing them over at turn-in. */
   keep?: boolean;
+  /** A line of narration shown at the moment the objective is completed (what the person said, what you found). */
+  done?: string;
 }
 
 export interface QuestRewards {
@@ -719,6 +726,8 @@ export interface QuestDef {
   /** Spoken on completion. */
   complete: string;
   if?: Cond;
+  /** Things handed over the first time the quest is accepted: tools lent, a letter to carry. */
+  grant?: [Id, number][];
   objectives: ObjectiveDef[];
   rewards: QuestRewards;
   /** Seconds before it can be taken again. */

@@ -102,6 +102,7 @@ const SPECS: Record<PackKind, Spec> = {
       schedule: listOf(v => obj(v) && num((v as { from?: unknown }).from) && num((v as { to?: unknown }).to) && typeof (v as { room?: unknown }).room === 'string'),
       gifts: v => obj(v) && Object.values(v as object).every(g => obj(g) && str((g as { text?: unknown }).text) && num((g as { affinity?: unknown }).affinity)),
       react: obj,
+      serve: v => obj(v) && obj((v as { if?: unknown }).if) && str((v as { else?: unknown }).else),
       shop: v => obj(v) && listOf(s => str(s) || (obj(s) && str((s as { item?: unknown }).item)))((v as { sells?: unknown }).sells),
       services: v => {
         if (!obj(v)) return false;
@@ -138,7 +139,7 @@ const SPECS: Record<PackKind, Spec> = {
           && (r.choice === undefined || listOf(str)(r.choice)) && (r.xp === undefined || num(r.xp)) && (r.coins === undefined || num(r.coins));
       },
     },
-    opt: { giver: str, turnIn: str, next: str, progress: str, repeat: num, if: obj },
+    opt: { giver: str, turnIn: str, next: str, progress: str, repeat: num, if: obj, grant: listOf(pair(str, num)) },
   },
   recipes: {
     req: { name: str, skill: str, rank: num, category: str, inputs: listOf(pair(str, num)), output: str, xp: num },
