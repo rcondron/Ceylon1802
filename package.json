@@ -11,6 +11,7 @@
     "start": "node dist/server/index.js",
     "seed": "tsx server/seed.ts",
     "validate": "tsx server/tools/validate.ts",
+    "catalog": "tsx server/tools/catalog.ts",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "node --import tsx --test \"test/*.test.ts\"",
     "play": "tsx test/play.ts"

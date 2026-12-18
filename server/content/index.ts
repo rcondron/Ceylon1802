@@ -52,18 +52,27 @@ const core: ContentPack[] = [
   living,
 ];
 
+const wanted = (process.env.CONTENT_PACKS ?? '').split(',').map(s => s.trim()).filter(s => s && s !== 'core');
+/** True when only some of the regions are loaded (authoring one region in isolation). */
+export const PARTIAL = wanted.length > 0;
+
 /* eslint-disable @typescript-eslint/no-var-requires */
-function loadRegionFiles(): Record<string, ContentPack> {
+/** Every file in regions/ that exports a pack; when regions are named, only those files are even opened. */
+function loadRegionFiles(): [string, ContentPack][] {
   const dir = path.join(__dirname, 'regions');
-  const out: Record<string, ContentPack> = {};
+  const out: [string, ContentPack][] = [];
   if (!fs.existsSync(dir)) return out;
+  const found = new Set<string>();
   for (const file of fs.readdirSync(dir).sort()) {
     const m = /^([a-z0-9_]+)\.(ts|js)$/.exec(file);
-    if (!m || file.endsWith('.d.ts')) continue;
+    if (!m || file.endsWith('.d.ts') || found.has(m[1])) continue;
+    if (PARTIAL && !wanted.includes(m[1])) continue;
+    found.add(m[1]);
     const mod = require(path.join(dir, file)) as { pack?: ContentPack; default?: ContentPack };
     const pack = mod.pack ?? mod.default;
-    if (pack) out[m[1]] = pack;
+    if (pack) out.push([m[1], pack]);
   }
+  for (const name of wanted) if (!found.has(name)) console.warn(`[content] CONTENT_PACKS names an unknown region "${name}"`);
   return out;
 }
 
@@ -74,12 +83,7 @@ function loadTravel(): { links: Link[]; pack?: ContentPack } {
 }
 /* eslint-enable @typescript-eslint/no-var-requires */
 
-const allRegions = loadRegionFiles();
-const wanted = (process.env.CONTENT_PACKS ?? '').split(',').map(s => s.trim()).filter(s => s && s !== 'core');
-/** True when only some of the regions are loaded (authoring one region in isolation). */
-export const PARTIAL = wanted.length > 0;
-const regionPacks = Object.entries(allRegions).filter(([name]) => !PARTIAL || wanted.includes(name));
-for (const name of wanted) if (!allRegions[name]) console.warn(`[content] CONTENT_PACKS names an unknown region "${name}"`);
+const regionPacks = loadRegionFiles();
 
 const travel = loadTravel();
 export const packs: ContentPack[] = [...core, ...regionPacks.map(([, pack]) => pack), ...(travel.pack ? [travel.pack] : [])];

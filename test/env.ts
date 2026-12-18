@@ -8,4 +8,5 @@ process.env.ADMIN_PASSWORD = 'keeper-test-password';
 process.env.OPEN_REGISTRATION = '1';
 delete process.env.ANTHROPIC_API_KEY;
 delete process.env.OPENAI_API_KEY;
-delete process.env.CONTENT_PACKS;
+// The tests run on the whole world. TEST_PACKS narrows it, for trying one region with `npm run play`.
+if (process.env.TEST_PACKS) process.env.CONTENT_PACKS = process.env.TEST_PACKS; else delete process.env.CONTENT_PACKS;
