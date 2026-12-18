@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import { Router, type Response } from 'express';
+import { Router, type NextFunction, type Request, type RequestHandler, type Response } from 'express';
 import { v4 as uuid } from 'uuid';
 import {
   clearThrottle, clientIp, createSession, destroySession, destroySessionsFor, emailError, hashPassword, passwordError,
@@ -17,6 +17,15 @@ import { dropCharacter } from '../net';
 /** The player-facing HTTP API: signing in, invitations, and managing characters. */
 
 export const apiRouter = Router();
+
+type Handler = (req: AuthedRequest, res: Response) => unknown | Promise<unknown>;
+
+/** Express 4 does not catch rejected promises; this hands them to the error handler instead of leaving the request hanging. */
+function h(fn: Handler): RequestHandler {
+  return (req: Request, res: Response, next: NextFunction) => {
+    Promise.resolve().then(() => fn(req as AuthedRequest, res)).catch(next);
+  };
+}
 
 /** Compared against when the account does not exist, so that timing does not reveal which e-mails are registered. */
 const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 10);
@@ -47,7 +56,7 @@ function tooMany(res: Response, seconds: number): void {
   res.status(429).json({ error: `Too many attempts. Try again in ${Math.max(1, Math.ceil(seconds / 60))} minute(s).` });
 }
 
-apiRouter.get('/meta', (_req, res) => {
+apiRouter.get('/meta', h((_req, res) => {
   res.json({
     name: 'Ceylon 1802',
     openRegistration: config.openRegistration,
@@ -55,9 +64,9 @@ apiRouter.get('/meta', (_req, res) => {
     backgrounds: ch.listBackgrounds().map(b => ({ id: b.id, name: b.name, desc: b.desc })),
     world: { regions: world.regions.size, rooms: world.rooms.size },
   });
-});
+}));
 
-apiRouter.post('/login', async (req, res) => {
+apiRouter.post('/login', h(async (req, res) => {
   const email = String(req.body?.email ?? '').toLowerCase().trim();
   const password = req.body?.password;
   if (!email || typeof password !== 'string' || !password) { res.status(400).json({ error: 'E-mail and password are required.' }); return; }
@@ -72,19 +81,19 @@ apiRouter.post('/login', async (req, res) => {
   }
   clearThrottle(`login:${email}`);
   signIn(res, account);
-});
+}));
 
-apiRouter.post('/logout', requireAccount, (req: AuthedRequest, res) => {
+apiRouter.post('/logout', requireAccount, h((req, res) => {
   destroySession(req.token);
   res.json({ ok: true });
-});
+}));
 
-apiRouter.get('/me', requireAccount, (req: AuthedRequest, res) => {
+apiRouter.get('/me', requireAccount, h((req, res) => {
   const account = req.account as AccountRow;
   res.json({ email: account.email, isAdmin: !!account.is_admin, characters: characterList(account.id) });
-});
+}));
 
-apiRouter.post('/register', async (req, res) => {
+apiRouter.post('/register', h(async (req, res) => {
   if (!config.openRegistration) { res.status(403).json({ error: 'Registration is by invitation only.' }); return; }
   const email = String(req.body?.email ?? '').toLowerCase().trim();
   const password = req.body?.password;
@@ -96,7 +105,7 @@ apiRouter.post('/register', async (req, res) => {
   const id = uuid();
   db.prepare('INSERT INTO accounts (id, email, password_hash) VALUES (?, ?, ?)').run(id, email, await hashPassword(password as string));
   signIn(res, db.prepare('SELECT * FROM accounts WHERE id = ?').get(id) as AccountRow);
-});
+}));
 
 // ── Invitations ──
 
@@ -109,14 +118,14 @@ function findInvite(token: unknown): InviteRow | null {
   return row ?? null;
 }
 
-apiRouter.get('/invite/:token', (req, res) => {
+apiRouter.get('/invite/:token', h((req, res) => {
   if (throttle(`invite:${clientIp(req)}`, 30)) { res.status(429).json({ error: 'Too many attempts. Try again later.' }); return; }
   const invite = findInvite(req.params.token);
   if (!invite) { res.status(404).json({ error: 'This invitation is not valid, has been used, or has expired.' }); return; }
   res.json({ email: invite.email });
-});
+}));
 
-apiRouter.post('/invite/accept', async (req, res) => {
+apiRouter.post('/invite/accept', h(async (req, res) => {
   if (throttle(`invite:${clientIp(req)}`, 30)) { res.status(429).json({ error: 'Too many attempts. Try again later.' }); return; }
   const invite = findInvite(req.body?.token);
   if (!invite) { res.status(404).json({ error: 'This invitation is not valid, has been used, or has expired.' }); return; }
@@ -131,18 +140,18 @@ apiRouter.post('/invite/accept', async (req, res) => {
     db.prepare('UPDATE invites SET accepted = 1 WHERE id = ?').run(invite.id);
   })();
   signIn(res, db.prepare('SELECT * FROM accounts WHERE id = ?').get(id) as AccountRow);
-});
+}));
 
 // ── Characters ──
 
-apiRouter.post('/characters', requireAccount, (req: AuthedRequest, res) => {
+apiRouter.post('/characters', requireAccount, h((req, res) => {
   const account = req.account as AccountRow;
   const result = ch.createCharacter(account.id, String(req.body?.name ?? ''), String(req.body?.background ?? ''));
   if (result.error || !result.id) { res.status(400).json({ error: result.error ?? 'Could not create that character.' }); return; }
   res.json({ id: result.id, characters: characterList(account.id) });
-});
+}));
 
-apiRouter.delete('/characters/:id', requireAccount, (req: AuthedRequest, res) => {
+apiRouter.delete('/characters/:id', requireAccount, h((req, res) => {
   const account = req.account as AccountRow;
   const row = db.prepare('SELECT id, name FROM characters WHERE id = ? AND account_id = ?').get(req.params.id, account.id) as { id: string; name: string } | undefined;
   if (!row) { res.status(404).json({ error: 'No such character.' }); return; }
@@ -154,9 +163,9 @@ apiRouter.delete('/characters/:id', requireAccount, (req: AuthedRequest, res) =>
   ch.deleteCharacter(row.id);
   reloadStructures();
   res.json({ characters: characterList(account.id) });
-});
+}));
 
-apiRouter.post('/password', requireAccount, async (req: AuthedRequest, res) => {
+apiRouter.post('/password', requireAccount, h(async (req, res) => {
   const account = req.account as AccountRow;
   const wait = throttle(`password:${account.id}`, 6);
   if (wait) { tooMany(res, wait); return; }
@@ -167,4 +176,4 @@ apiRouter.post('/password', requireAccount, async (req: AuthedRequest, res) => {
   // Every other device is signed out; this one gets a fresh session.
   destroySessionsFor(account.id);
   res.json({ ok: true, token: createSession(account.id, 'player') });
-});
+}));

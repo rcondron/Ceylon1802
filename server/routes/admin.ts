@@ -122,8 +122,8 @@ adminRouter.get('/accounts', h((req, res) => {
     SELECT a.id, a.email, a.created_at, a.last_login, a.is_admin, a.blocked, a.blocked_reason, (a.password_hash LIKE 'locked:%') AS locked,
       (SELECT GROUP_CONCAT(c.name || ' (' || c.level || ')', ', ') FROM characters c WHERE c.account_id = a.id) AS characters
     FROM accounts a
-    WHERE (?1 IS NULL OR a.email LIKE ?1 ESCAPE '\\' OR EXISTS (SELECT 1 FROM characters c WHERE c.account_id = a.id AND c.name LIKE ?1 ESCAPE '\\'))
-    ORDER BY COALESCE(a.last_login, a.created_at) DESC LIMIT 500`).all(q) as Record<string, unknown>[];
+    WHERE (@q IS NULL OR a.email LIKE @q ESCAPE '\\' OR EXISTS (SELECT 1 FROM characters c WHERE c.account_id = a.id AND c.name LIKE @q ESCAPE '\\'))
+    ORDER BY COALESCE(a.last_login, a.created_at) DESC LIMIT 500`).all({ q }) as Record<string, unknown>[];
   const online = new Set([...players.values()].map(p => p.accountId));
   res.json({
     accounts: rows.map(r => ({
@@ -262,8 +262,8 @@ adminRouter.get('/characters', h((req, res) => {
   const rows = db.prepare(`
     SELECT c.id, c.name, c.level, c.background, c.room_id, c.coins, c.bank, c.created_at, c.last_active, c.play_seconds, a.email
     FROM characters c JOIN accounts a ON a.id = c.account_id
-    WHERE (?1 IS NULL OR c.name LIKE ?1 ESCAPE '\\' OR a.email LIKE ?1 ESCAPE '\\')
-    ORDER BY COALESCE(c.last_active, c.created_at) DESC LIMIT 500`).all(q) as Record<string, unknown>[];
+    WHERE (@q IS NULL OR c.name LIKE @q ESCAPE '\\' OR a.email LIKE @q ESCAPE '\\')
+    ORDER BY COALESCE(c.last_active, c.created_at) DESC LIMIT 500`).all({ q }) as Record<string, unknown>[];
   res.json({
     characters: rows.map(r => {
       const live = players.get(r.id as string);
@@ -284,7 +284,7 @@ adminRouter.get('/reports', h((req, res) => {
   const rows = db.prepare(`
     SELECT r.id, r.target_account_id, r.target_character_name, r.reason, r.status, r.admin_note, r.created_at, r.resolved_at,
       (SELECT name FROM characters WHERE id = r.reporter_character_id) AS reporter
-    FROM reports r WHERE (?1 IS NULL OR r.status = ?1) ORDER BY r.created_at DESC LIMIT 300`).all(status) as Record<string, unknown>[];
+    FROM reports r WHERE (@status IS NULL OR r.status = @status) ORDER BY r.created_at DESC LIMIT 300`).all({ status }) as Record<string, unknown>[];
   res.json({
     reports: rows.map(r => ({
       id: r.id, reporter: r.reporter ?? '(deleted)', target: r.target_character_name, targetAccountId: r.target_account_id, reason: r.reason,
@@ -307,8 +307,8 @@ adminRouter.get('/chat', h((req, res) => {
   const q = like(req.query.q);
   const rows = db.prepare(`
     SELECT id, channel, character_name, message, room_id, timestamp FROM chat_log
-    WHERE (?1 IS NULL OR channel = ?1) AND (?2 IS NULL OR message LIKE ?2 ESCAPE '\\' OR character_name LIKE ?2 ESCAPE '\\')
-    ORDER BY id DESC LIMIT ?3`).all(channel, q, intParam(req.query.limit, 200, 1, 1000)) as Record<string, unknown>[];
+    WHERE (@channel IS NULL OR channel = @channel) AND (@q IS NULL OR message LIKE @q ESCAPE '\\' OR character_name LIKE @q ESCAPE '\\')
+    ORDER BY id DESC LIMIT @limit`).all({ channel, q, limit: intParam(req.query.limit, 200, 1, 1000) }) as Record<string, unknown>[];
   res.json({ lines: rows.map(r => ({ id: r.id, channel: r.channel, name: r.character_name, message: r.message, room: r.room_id, at: r.timestamp })) });
 }));
 
