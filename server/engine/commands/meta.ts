@@ -16,7 +16,7 @@ import { allCommands, findCommand, register } from './registry';
 
 // ─────────────────────────────── Help ───────────────────────────────
 
-const CAT_ORDER = ['General', 'Moving', 'Looking', 'Hands & inventory', 'Talking', 'People', 'Trade', 'Quests', 'Fighting', 'Rest', 'Party', 'Vocations', 'Character', 'World'];
+const CAT_ORDER = ['Movement', 'Looking', 'Hands & inventory', 'Talking', 'People', 'Trade', 'Quests', 'Fighting', 'Rest', 'Party', 'Vocations', 'Character', 'World', 'General'];
 
 function commandsText(p: Player): string {
   const cats = new Map<string, string[]>();
@@ -91,7 +91,12 @@ function score(p: Player): void {
   const st = ch.activeStatuses(p);
   if (st.length) lines.push(`Conditions: ${st.map(s => `${s.name} (${fmtDuration(s.left)})`).join(', ')}.`);
   const kills = Object.values(p.data.kills ?? {}).reduce((s, n) => s + n, 0);
-  const bits = [`${[...p.quests.values()].filter(q => q.times > 0).length} quests done`, `${p.journal.size} discoveries`, `${kills} creatures slain`];
+  const count = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+  const bits = [
+    count([...p.quests.values()].filter(q => q.times > 0).length, 'quest done', 'quests done'),
+    count(p.journal.size, 'discovery', 'discoveries'),
+    count(kills, 'creature slain', 'creatures slain'),
+  ];
   if (p.data.duelsWon || p.data.duelsLost) bits.push(`duels ${p.data.duelsWon ?? 0}–${p.data.duelsLost ?? 0} (rating ${p.data.rating ?? 1000})`);
   lines.push(`${cap(bits.join(' · '))}.`);
   lines.push(`Time played: ${fmtDuration(p.playSeconds + (Date.now() - p.loginAt) / 1000)}.   (SKILLS · REPUTATION · TITLE · DISCOVERIES)`);

@@ -63,7 +63,7 @@ export const colomboFolk: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_spicer', name: 'Uduma Lebbe', short: 'a lean spice merchant behind a wall of sacks', keywords: ['spice', 'spicer', 'uduma', 'lebbe', 'merchant', 'moorman'],
+    id: 'colombo_spicer', name: 'Uduma Lebbe', short: 'a lean, grave spice merchant with a hennaed beard', keywords: ['spice', 'spicer', 'uduma', 'lebbe', 'merchant', 'moorman'],
     desc: 'A lean, grave Moorman with a hennaed beard, seated cross-legged on a platform among open sacks — black pepper, green cardamom, turmeric like powdered sunlight. A pair of brass scales hangs before him, polished by forty years of thumbs. The air around his stall can be tasted.',
     room: 'colombo_bazaar', doing: 'sits among open sacks of spice, weighing pepper on brass scales', faction: 'merchants',
     schedule: [{ from: 20, to: 5, room: 'colombo_bazaar', doing: 'sits by his shuttered stall with a lamp and a book, guarding his sacks' }],
@@ -113,7 +113,7 @@ export const colomboFolk: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_seedseller', name: 'Babahami', short: 'a tiny old woman among baskets of seed', keywords: ['seed', 'seller', 'babahami', 'old', 'woman', 'granny'],
+    id: 'colombo_seedseller', name: 'Babahami', short: 'a tiny, bright-eyed, toothless old woman', keywords: ['seed', 'seller', 'babahami', 'old', 'woman', 'granny'],
     desc: 'A tiny, bright-eyed, toothless old woman from Kelaniya, almost hidden among flat baskets of seed — paddy, millet, chilli, gourd — each with a twist of leaf to mark it. She sorts seed with one hand while she talks, never looking, never wrong.',
     room: 'colombo_bazaar', doing: 'sits among flat baskets, sorting seed with one hand', faction: 'merchants',
     schedule: [{ from: 18, to: 5, room: '', leave: 'Babahami ties up her baskets, loads them on a grandson, and goes home to Kelaniya.', arrive: 'Babahami arrives behind a grandson loaded with baskets, and sets out her seed.' }],
@@ -161,7 +161,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── Sea Street ───────────────────────────────
   {
-    id: 'colombo_shroff', name: 'Muttiah Chetty', short: 'a spare, still man in white behind a low desk', keywords: ['chetty', 'shroff', 'muttiah', 'banker', 'money', 'changer'],
+    id: 'colombo_shroff', name: 'Muttiah Chetty', short: 'a spare, still man in spotless white', keywords: ['chetty', 'shroff', 'muttiah', 'banker', 'money', 'changer'],
     desc: 'A spare, still man in a white cloth with three lines of ash across his forehead, seated on a mat behind a sloping desk no higher than his knee. A touchstone, a pair of jeweller’s scales and a ledger bound in red cloth lie exactly square before him. He seems never to hurry, and never to blink.',
     room: 'colombo_shroff', doing: 'sits behind a low desk, ringing coins one by one on a slab of black stone', faction: 'merchants',
     greeting: [
@@ -518,7 +518,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── The back lanes ───────────────────────────────
   {
-    id: 'colombo_beggar', name: 'Old Kiri Banda', short: 'a white-bearded old man propped in a doorway', keywords: ['beggar', 'kiri', 'banda', 'old', 'man', 'lascarin'],
+    id: 'colombo_beggar', name: 'Old Kiri Banda', short: 'a one-legged old man with a white beard and a soldier’s back', keywords: ['beggar', 'kiri', 'banda', 'old', 'man', 'lascarin'],
     desc: 'An old man with a white beard and a soldier’s straight back, propped in a doorway on a folded mat with a coconut-shell bowl before him. One leg ends at the knee. His eyes are half shut, like a cat’s in the sun, and like a cat’s they follow everything.',
     room: 'colombo_lanes', doing: 'sits propped in a doorway, a coconut-shell bowl before him, apparently asleep', faction: 'kandy',
     greeting: [

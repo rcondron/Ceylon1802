@@ -473,9 +473,16 @@ export function valueOf(inst: Inst): number {
 export function matchesRef(inst: Inst, ref: string): boolean {
   return itemMatchesRef(inst.def, ref);
 }
-export function refLabel(ref: string): string {
-  if (ref.startsWith('tag:')) return ref.slice(4).replace(/_/g, ' ');
-  return world.items.get(ref)?.name ?? ref;
+const MASS_NOUNS = new Set(['fish', 'meat', 'fruit', 'timber', 'cloth', 'liquor', 'food', 'drink', 'incense', 'betel', 'leather', 'coral', 'bamboo', 'cane', 'fibre', 'firewood', 'ironware']);
+/** A requirement in words: "bar of iron", "3 bars of iron", "2 cut gems", "fish". */
+export function refLabel(ref: string, qty = 1): string {
+  if (ref.startsWith('tag:')) {
+    const label = ref.slice(4).replace(/_/g, ' ');
+    return qty > 1 && !MASS_NOUNS.has(label) ? pluralize(label) : label;
+  }
+  const def = world.items.get(ref);
+  if (!def) return ref;
+  return qty > 1 ? def.plural ?? pluralize(def.name) : def.name;
 }
 /**
  * Can this instance be used up to satisfy `ref`? A generic requirement ("any fish",
@@ -620,15 +627,28 @@ export function giveItem(who: Receiver, defId: Id, qty = 1, state: InstState = {
 
 /** A short clause describing where a given item ended up. */
 export function givePhrase(res: GiveResult): string {
-  if (res.ground > 0 && res.hand === 0 && res.stowed === 0) return ' Your hands are full and you have nowhere to put it, so it falls at your feet.';
+  const many = res.hand + res.stowed + res.ground > 1;
+  if (res.ground > 0 && res.hand === 0 && res.stowed === 0) {
+    return ` Your hands are full and you have nowhere to put ${many ? 'them, so they fall' : 'it, so it falls'} at your feet.`;
+  }
   if (res.ground > 0) return ' You cannot carry it all — some falls at your feet.';
-  if (res.stowed > 0 && res.container) return ` You tuck ${res.hand > 0 ? 'the rest' : 'it'} into your ${bareName(res.container)}.`;
+  if (res.stowed > 0 && res.container) return ` You tuck ${res.hand > 0 ? 'the rest' : many ? 'them' : 'it'} into your ${bareName(res.container)}.`;
   return '';
 }
 
 // ── Loot ──
 
 export interface Drop { item: Id; qty: number }
+
+/** The same thing rolled twice is one find, not two. */
+function mergeDrops(drops: Drop[]): Drop[] {
+  const out: Drop[] = [];
+  for (const d of drops) {
+    const same = out.find(o => o.item === d.item);
+    if (same) same.qty += d.qty; else out.push({ ...d });
+  }
+  return out;
+}
 
 export function rollLoot(entries: LootEntry[], rank = 0, test?: (e: LootEntry) => boolean, luck = 0): Drop[] {
   const out: Drop[] = [];
@@ -639,7 +659,7 @@ export function rollLoot(entries: LootEntry[], rank = 0, test?: (e: LootEntry) =
     if (p < 1 && !chance(Math.min(0.98, p * (1 + luck / 100)))) continue;
     out.push({ item: e.item, qty: rollRange(e.qty, 1) });
   }
-  return out;
+  return mergeDrops(out);
 }
 
 export function rollTable(table: LootTableDef, rank = 0, test?: (e: LootEntry) => boolean, luck = 0): Drop[] {
@@ -652,7 +672,7 @@ export function rollTable(table: LootTableDef, rank = 0, test?: (e: LootEntry) =
     if (!e) break;
     out.push({ item: e.item, qty: rollRange(e.qty, 1) });
   }
-  return out;
+  return mergeDrops(out);
 }
 
 /** Items that roll a quality get one on creation. */

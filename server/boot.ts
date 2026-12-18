@@ -36,6 +36,7 @@ export function bootWorld(quiet = false): BootReport {
     if (legacy.unknownSkills.length) log(`[legacy] Skill keys with no modern equivalent were dropped: ${legacy.unknownSkills.join(', ')}`);
   }
   items.syncFixtures();
+  items.upkeepItems();
   reloadStructures();
   npcs.initNpcs();
   events.loadEvents();

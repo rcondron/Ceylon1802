@@ -116,8 +116,8 @@ function value(p: Player, arg: string): void {
   voc.appraise(p, inst, false);
   const trader = pickNpc(p, '', n => !!n.shop);
   if (trader && npcs.shopOpen(trader)) {
-    const each = npcs.offerPrice(p, trader, inst);
-    p.send('text', each > 0 ? `${trader.name} would give you ${money(each)}${inst.qty > 1 ? ' apiece' : ''} for ${inst.qty > 1 ? 'them' : 'it'}.` : `${trader.name} has no use for ${inst.qty > 1 ? 'them' : 'it'}.`);
+    const all = npcs.dealsIn(trader, inst) ? npcs.offerPrice(p, trader, inst, inst.qty) : 0;
+    p.send('text', all > 0 ? `${trader.name} would give you ${money(all)} for ${inst.qty > 1 ? 'the lot' : 'it'}.` : `${trader.name} has no use for ${inst.qty > 1 ? 'them' : 'it'}.`);
   }
 }
 
@@ -259,7 +259,8 @@ register(['ask'], (p, arg) => ask(p, arg), { cat: 'People', usage: 'ASK [person]
 register(['topics'], p => {
   const npc = pickNpc(p, '');
   if (!npc) { p.send('error', 'There is nobody here to talk to.'); return; }
-  npcs.greet(p, npc);
+  if (!ch.npcMemory(p, npc.id).met) npcs.greet(p, npc);
+  else npcs.showPrompts(p, npc);
 }, { cat: 'People', usage: 'TOPICS — what the person you are talking to can tell you about.' });
 register(['list', 'wares', 'shop', 'browse'], (p, arg) => list(p, arg), { cat: 'Trade', usage: 'LIST — see what a trader here is selling.' });
 register(['buy', 'purchase'], (p, arg) => buy(p, arg), { cat: 'Trade', usage: 'BUY [number] <item>.' });

@@ -12,7 +12,8 @@
     "seed": "tsx server/seed.ts",
     "validate": "tsx server/tools/validate.ts",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "test": "node --import tsx --test \"test/*.test.ts\""
+    "test": "node --import tsx --test \"test/*.test.ts\"",
+    "play": "tsx test/play.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

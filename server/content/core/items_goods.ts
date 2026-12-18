@@ -261,9 +261,9 @@ export const goods: ItemDef[] = [
     { article: 'the', unique: true, tags: ['legendary'], hands: 2 }),
 
   // ───────────── Bait ─────────────
-  item('earthworms', 'pot of earthworms', 'bait', 0.3, 1, 'A coconut shell of damp earth, seething.', { stack: 10, bait: { power: 1, attracts: ['fresh'] }, plural: 'pots of earthworms', keywords: ['worms'] }),
+  item('earthworms', 'earthworm', 'bait', 0.02, 1, 'A fat pink worm in a twist of damp leaf: the oldest bait there is.', { stack: 20, bait: { power: 1, attracts: ['fresh'] }, plural: 'earthworms', keywords: ['worm', 'worms', 'bait'] }),
   item('rice_dough', 'ball of rice dough', 'bait', 0.2, 1, 'Boiled rice kneaded with a little fish oil.', { stack: 10, bait: { power: 1, attracts: ['fresh', 'lagoon'] }, plural: 'balls of rice dough', keywords: ['dough'] }),
-  item('prawn_bait', 'measure of bait prawns', 'bait', 0.3, 3, 'Small prawns, a day old and all the better for it.', { stack: 10, bait: { power: 2, attracts: ['lagoon', 'reef'] }, plural: 'measures of bait prawns', keywords: ['prawns', 'bait'] }),
+  item('prawn_bait', 'bait prawn', 'bait', 0.05, 3, 'A small prawn, a day old and all the better for it.', { stack: 20, bait: { power: 2, attracts: ['lagoon', 'reef'] }, plural: 'bait prawns', keywords: ['prawn', 'prawns', 'bait'] }),
   item('cut_bait', 'strip of cut bait', 'bait', 0.2, 2, 'A strip of oily fish flank.', { stack: 10, bait: { power: 2, attracts: ['reef', 'sea', 'predator'] }, plural: 'strips of cut bait', keywords: ['bait'] }),
   item('live_minnow', 'live minnow', 'bait', 0.1, 4, 'A lively little fish in a wetted leaf.', { stack: 10, bait: { power: 3, attracts: ['predator', 'fresh', 'lagoon'] } }),
   item('squid_strip', 'strip of squid', 'bait', 0.2, 6, 'Tough white squid that stays on the hook in a tide-race.', { stack: 10, bait: { power: 3, attracts: ['sea', 'deep'] }, plural: 'strips of squid', keywords: ['squid'] }),

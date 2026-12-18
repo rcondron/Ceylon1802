@@ -25,7 +25,7 @@ const region: RegionDef = {
     'Somewhere a regimental fife is practising the same eight bars over and over.',
     'A palanquin goes by at a trot, its four bearers grunting in rhythm.',
     'A water-carrier passes with two brass pots swinging from a yoke.',
-    'From far off comes the dull thud of the noon gun.',
+    'From the fort comes the flat thud of a signal gun, and a cloud of crows goes up.',
   ],
 };
 
@@ -131,7 +131,7 @@ const rooms: RoomDef[] = [
         desc: 'In the angle of two arches the rats have built a nest the size of a haycock: shredded sacking, rags, straw, the lining of somebody’s hat. Things glint in it. (You could SEARCH the nest — if you do not mind what else is in there.)',
         actions: [{ verbs: ['search', 'rummage', 'dig', 'reach', 'feel'], cooldown: 90,
           do: [
-            { msg: 'You grit your teeth and plunge both arms into the reeking heap of rags and sacking.' },
+            { msg: 'You grit your teeth and plunge both arms into the reeking heap of rags and sacking, feeling about among things you would rather not name.' },
             { if: { all: [{ questActive: 'colombo_parcel' }, { lacksItem: 'lost_parcel' }] },
               msg: 'Deep in the middle your fingers close on waxed cloth and twine: a parcel, chewed at one corner, its seal unbroken, with a merchant’s mark inked on the wrapping.', giveItem: 'lost_parcel' },
             { if: { chance: 0.4 }, msg: 'Something small, cold and round turns up among the straw.', giveItem: 'voc_duit' },
@@ -212,10 +212,7 @@ const rooms: RoomDef[] = [
       houses: 'Single-storeyed, thick-walled and tile-roofed, with fanlights and half-doors: Holland with the lid taken off to let the heat out.',
       verandahs: 'Rattan chairs, brass spittoons, and the sound of a clock ticking somewhere inside.',
     },
-    features: [
-      { id: 'well', name: 'street well', keywords: ['well', 'pump'], desc: 'A public well under a little tiled roof, its coping grooved by a hundred and fifty years of bucket ropes. The water is sweet. (You could FILL a gourd here.)' },
-    ],
-    fixtures: [{ id: 'well', item: 'well' }],
+    fixtures: [{ id: 'well', item: 'well', name: 'street well', desc: 'A public well under a little tiled roof, its coping grooved by a hundred and fifty years of bucket ropes. The water is sweet. (You could FILL a gourd here.)' }],
   },
   {
     id: 'colombo_kings_house', region: 'colombo', title: 'The Portico of the King’s House', terrain: 'town', flags: ['safe'], xy: [-1, -2],

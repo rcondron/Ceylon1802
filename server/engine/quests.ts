@@ -1,6 +1,7 @@
 import * as ch from './character';
 import { check } from './cond';
 import * as items from './items';
+import { npcLocation } from './npcs';
 import type { Player, QuestState } from './state';
 import { listJoin, money } from './text';
 import type { Id, ObjectiveDef, QuestDef } from './types';
@@ -85,6 +86,8 @@ export function startQuest(p: Player, questId: Id): boolean {
     for (const [id, qty] of quest.grant) {
       const def = world.items.get(id);
       if (!def) continue;
+      // Nobody is lent a second line or a second knife when they are carrying one already.
+      if ((def.stack ?? 1) <= 1 && def.tool?.length && items.countCarried(p.id, id) > 0) continue;
       const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 50));
       got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : res.stowed ? ' (stowed)' : ''));
     }
@@ -142,8 +145,7 @@ export function questEvent(p: Player, type: ObjectiveDef['type'], id: string, qt
     if (changed) {
       ch.saveQuest(p, questId);
       if (isReady(p, questId) && !maybeAutoComplete(p, quest) && type !== 'have') {
-        const npc = world.npcs.get(quest.turnIn ?? quest.giver ?? '');
-        p.send('quest', `**${quest.name}** — all done. ${npc ? `Return to ${npc.name}.` : ''}`);
+        announceReady(p, quest);
       }
     }
   }
@@ -167,9 +169,18 @@ export function advanceObjective(p: Player, questId: Id, objectiveId: string, by
     for (const next of quest.objectives) if (next.after === o.id) p.send('quest', `*${quest.name}: next — ${next.text}*`);
   }
   if (isReady(p, questId) && !maybeAutoComplete(p, quest)) {
-    const npc = world.npcs.get(quest.turnIn ?? quest.giver ?? '');
-    p.send('quest', `**${quest.name}** — all done. ${npc ? `Return to ${npc.name}.` : ''}`);
+    announceReady(p, quest);
   }
+}
+
+/** Everything asked has been done: say who is waiting to hear of it. */
+function announceReady(p: Player, quest: QuestDef): void {
+  const npc = world.npcs.get(quest.turnIn ?? quest.giver ?? '');
+  if (!npc) { p.send('quest', `**${quest.name}** — all done.`); return; }
+  const known = p.npc.get(npc.id)?.met;
+  const who = known ? npc.name : (npc.short ?? npc.name).replace(/^an? /, 'the ');
+  const here = npcLocation(npc.id) === p.roomId;
+  p.send('quest', `**${quest.name}** — all done. ${here ? `Speak to ${who}.` : `Return to ${who}.`}`);
 }
 
 /** Quests with nobody to report to finish themselves. */

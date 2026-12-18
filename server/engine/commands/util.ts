@@ -5,6 +5,7 @@ import * as npcs from '../npcs';
 import { mobsInRoom, playersInRoom, type Mob, type Player } from '../state';
 import { clamp, findMatch, parseTarget, type TargetSpec } from '../text';
 import type { AttrKey, NpcDef } from '../types';
+import { canSee } from './movement';
 
 /** Shared helpers for the command modules: finding the things a player names. */
 
@@ -50,7 +51,9 @@ export function stowedItems(p: Player): items.Inst[] {
 
 /** Containers within reach: held, worn, on the ground, room fixtures, and the player's tent chest. */
 export function reachableContainers(p: Player): items.Inst[] {
-  return [...items.heldBy(p.id), ...items.wornBy(p.id), ...items.inRoom(p.roomId)].filter(i => i.def.container && canUseFixture(p, i));
+  // What you carry you can find by feel; what stands or lies about you, only with light to see it by.
+  const here = canSee(p) ? visibleGround(p) : [];
+  return [...items.heldBy(p.id), ...items.wornBy(p.id), ...here].filter(i => i.def.container && canUseFixture(p, i));
 }
 
 /** Personal containers (a tent chest) may only be used by their owner or the owner's party. */

@@ -86,6 +86,15 @@ function leaveSessions(p: Player): void {
   p.aiming = false;
 }
 
+/** Remember having been here, and credit the discovery if the place is a notable one. */
+export function noteRoom(p: Player): void {
+  const room = world.rooms.get(p.roomId);
+  if (!room) return;
+  const seen = (p.data.seen ??= []);
+  if (!seen.includes(room.id)) { seen.push(room.id); if (seen.length > 600) seen.shift(); p.dirty = true; }
+  if (room.discover) ch.discover(p, `room:${room.id}`, room.discover[0], room.discover[1]);
+}
+
 function arrive(p: Player, from: RoomDef | undefined, silentLook = false): void {
   const room = world.rooms.get(p.roomId);
   if (!room) return;
@@ -95,9 +104,7 @@ function arrive(p: Player, from: RoomDef | undefined, silentLook = false): void 
     if (region) p.send('system', `— ${region.name} — ${region.desc}${region.level[0] > p.level + 3 ? ` *(This country is dangerous for one of your experience: levels ${region.level[0]}–${region.level[1]}.)*` : ''}`);
   }
   if (!silentLook) showRoom(p);
-  const seen = (p.data.seen ??= []);
-  if (!seen.includes(room.id)) { seen.push(room.id); if (seen.length > 600) seen.shift(); p.dirty = true; }
-  if (room.discover) ch.discover(p, `room:${room.id}`, room.discover[0], room.discover[1]);
+  noteRoom(p);
   quests.questEvent(p, 'visit', room.id, 1);
   for (const [i, hook] of (room.onEnter ?? []).entries()) {
     const flag = `enter_${room.id}_${i}`;
@@ -301,7 +308,7 @@ for (const [alias, d] of Object.entries(DIR_ALIASES)) {
 
 register(['go', 'enter', 'walk', 'travelto'], (p, arg) => go(p, arg), { cat: 'Movement', usage: 'GO <direction or place> — walk somewhere. Plain directions work too: N, S, E, W, NE, NW, SE, SW, UP, DOWN, IN, OUT.' });
 register(['leave', 'exit'], p => { move(p, 'out'); }, { cat: 'Movement', exact: true });
-register(['flee', 'run', 'escape'], p => flee(p), { cat: 'Combat', usage: 'FLEE — try to break away from a fight.' });
+register(['flee', 'run', 'escape'], p => flee(p), { cat: 'Fighting', usage: 'FLEE — try to break away from a fight.' });
 
 register(['follow'], (p, arg) => {
   const name = arg.trim();

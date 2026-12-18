@@ -172,7 +172,7 @@ export const colomboQuests: QuestDef[] = [
     offer: 'You have hands? Two? Then you can fish. Here — a line, a hook, a few worms. Hold the line in your hand. Stand where there is water in front of you — here, the wharf, the rampart, the point. FISH. Then you wait, and you do not talk, which is the hard part for town people. When you feel him take it — REEL, and keep on. Bring me two fish, any fish, and I will tell you what you did wrong.',
     progress: 'Line in your hand, water in front of you: FISH. When he bites: REEL. Two fish.',
     complete: 'Hah! Two. And one of them is nearly big enough to eat. Listen: you struck too soon on the first and too late on the second, I could see it from here. But you have the patience. Keep the line. Take these hooks, and some cut bait — the worm is for children; the big ones want blood.',
-    grant: [['hand_line', 1], ['earthworms', 4]],
+    grant: [['hand_line', 1], ['earthworms', 8]],
     objectives: [{ id: 'catch', type: 'catch', target: 'tag:fish', qty: 2, text: 'Catch two fish of any kind' }],
     rewards: { xp: 90, items: [['fish_hooks', 2], ['cut_bait', 3]], skillXp: [['fishing', 40]], rep: [['fishers', 2]] },
   },

@@ -71,6 +71,20 @@ export function roomData(p: Player, room: RoomDef): unknown {
 }
 
 /** Describe the room a player stands in. `full` forces the long description even in brief mode. */
+/** What each kind of workplace is for, as shown in a room. */
+const STATION_USE: Record<string, string> = {
+  fire: 'cook or brew at the fire',
+  forge: 'smelt and forge at the forge',
+  workbench: 'build at the workbench',
+  gunbench: 'work on firearms at the bench',
+  lapidary_wheel: 'CUT and POLISH gems at the wheel',
+  loom: 'weave at the loom',
+  still: 'distil at the still',
+  kiln: 'fire clay in the kiln',
+  tanning_vat: 'tan hides in the vat',
+  well: 'FILL a vessel at the well',
+};
+
 export function showRoom(p: Player, full = false): void {
   const room = world.rooms.get(p.roomId);
   if (!room) { p.send('error', 'You are nowhere. (Tell an admin!)'); return; }
@@ -104,8 +118,8 @@ export function showRoom(p: Player, full = false): void {
   if (feats.length) lines.push(`Of note here: ${listJoin(feats.map(f => `**${f.name}**`))}.`);
   const fixtures = visibleFixtures(p);
   if (fixtures.length) lines.push(`Standing here: ${listJoin(fixtures.map(f => items.nameOf(f, { notes: true })))}.`);
-  const stations = [...voc.stationsHere(room.id)];
-  if (stations.length) lines.push(`You could work here at: ${listJoin(stations.map(s => s.replace(/_/g, ' ')))}.`);
+  const uses = [...voc.stationsHere(room.id)].map(s => STATION_USE[s]).filter(Boolean);
+  if (uses.length) lines.push(`Here you could ${listJoin(uses, 'or')}.`);
   lines.push(...voc.nodeLines(p, room));
   if (room.fish) lines.push('The water here looks worth fishing. (FISH)');
   lines.push(...voc.plotLines(p, room));
@@ -117,7 +131,7 @@ export function showRoom(p: Player, full = false): void {
   for (const npc of npcs.npcsInRoom(room.id)) {
     const doing = npcs.npcActivity(npc);
     const work = quests.readyFor(p, npc.id).length ? ' **[?]**' : quests.availableFrom(p, npc.id).length ? ' **[!]**' : '';
-    lines.push(`${cap(npcs.npcLabel(p, npc))} is here${doing ? `, ${doing}` : ''}.${work}`);
+    lines.push(`${cap(npcs.npcLabel(p, npc))} ${doing ?? 'is here'}.${work}`);
   }
   lines.push(...mobLines(p, here));
   for (const o of others) lines.push(playerLine(o));
@@ -203,7 +217,7 @@ function describeNpc(p: Player, npcId: string): string {
   const mem = ch.npcMemory(p, npc.id);
   const lines = [`**${cap(npcs.npcLabel(p, npc))}**`, npc.desc];
   const doing = npcs.npcActivity(npc);
-  if (doing) lines.push(`${mem.met ? npc.name : 'They are'} ${mem.met ? 'is ' : ''}${doing}.`);
+  if (doing) lines.push(`${mem.met ? npc.name : cap(npcs.npcLabel(p, npc).replace(/^an? /, 'the '))} ${doing}.`);
   const hints: string[] = [];
   if (npc.shop) hints.push(npcs.shopOpen(npc) ? 'keeps a shop (LIST to see the wares)' : 'keeps a shop, shut just now');
   if (npc.services?.train) hints.push('teaches (TRAIN)');
@@ -434,7 +448,7 @@ register(['time', 'date', 'weather', 'sky'], p => {
   const room = world.rooms.get(p.roomId);
   const region = room ? world.regions.get(room.region) : undefined;
   const t = gameTime();
-  const lines = [`It is ${clockText(t)}, ${dateText(t)}.`, seasonText(t.season), moonText(t)];
+  const lines = [`It is ${clockText(t)}, ${dateText(t)}: ${seasonText(t.season)}.`, moonText(t)];
   if (room && region) lines.push(isOutdoors(room) ? weatherText(weatherNow(region.climate), t) : 'You are under cover and cannot see the sky.');
   lines.push(`The tide is ${t.tide}.`);
   p.send('text', lines.join(' '));
@@ -448,6 +462,6 @@ register(['consider', 'con'], (p, arg) => {
   const other = findPlayerHere(p, arg);
   if (other) { p.send('text', `${other.name} looks ${relativeLevel(p, other.level)}.`); return; }
   p.send('text', 'Consider whom?');
-}, { cat: 'Combat', usage: 'CONSIDER <creature> — size up an opponent before you fight.' });
+}, { cat: 'Fighting', usage: 'CONSIDER <creature> — size up an opponent before you fight.' });
 
 export { splitOn };

@@ -8,7 +8,7 @@ import * as combat from './engine/combat';
 import { handleCommand } from './engine/commands';
 import { leaveParty } from './engine/commands/fight';
 import { showRoom } from './engine/commands/look';
-import { isOutdoors } from './engine/commands/movement';
+import { isOutdoors, noteRoom } from './engine/commands/movement';
 import * as events from './engine/events';
 import * as games from './engine/games';
 import * as items from './engine/items';
@@ -87,6 +87,7 @@ function enterGame(client: Client, account: AccountRow, characterId: string): vo
     if (!p.hidden) toRoom(p.roomId, 'text', `${p.name} has arrived.`, p);
     combat.ensureSpawns(p.roomId);
     showRoom(p, true);
+    noteRoom(p);
     events.deliverPending(p);
     const running = events.activeEvents();
     if (running.length) p.send('event', `*Happening now: ${running.map(a => a.def.name).join(', ')}. (EVENTS)*`);

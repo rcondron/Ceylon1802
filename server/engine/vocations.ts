@@ -7,7 +7,7 @@ import * as events from './events';
 import * as items from './items';
 import * as quests from './quests';
 import { mobsInRoom, partyOf, players, playersInRoom, toAll, toRoom, type Player } from './state';
-import { cap, chance, clamp, fmtDuration, listJoin, matchesWords, money, pick, rand, randf, weightedPick } from './text';
+import { cap, chance, clamp, fmtDuration, listJoin, matchesWords, money, pick, rand, randf, weightedPick, withArticle } from './text';
 import type { CropDef, FishEntry, Id, ItemDef, NodeDef, ProjectDef, RecipeDef, RoomDef } from './types';
 import { exitOf, world } from './world';
 
@@ -483,15 +483,16 @@ export function fish(p: Player): void {
       const small = table.entries.filter(e => e.lb[1] <= 3 && (!e.minRank || rank >= e.minRank) && check(e.if, { p }));
       const res = ch.skillCheck(p, 'fishing', 12, toolBonus(net));
       if (!small.length || !res.success) { p.send('text', 'The net comes back with nothing but weed.'); ch.gainSkill(p, 'fishing', 2, 12); return; }
-      const got: string[] = [];
+      const got: Landed[] = [];
       const n = rand(1, 2 + Math.floor(rank / 25));
       for (let i = 0; i < n; i++) {
         const e = weightedPick(small, x => x.weight);
         if (!e) break;
-        got.push(landFish(p, e, Math.round(randf(e.lb[0], e.lb[1]) * 10) / 10, true));
+        got.push(landFish(p, e, Math.round(randf(e.lb[0], e.lb[1]) * 10) / 10));
       }
-      p.send('loot', `You haul the net in, heavy and flapping: ${listJoin(got)}.`);
+      p.send('loot', `You haul the net in, heavy and flapping: ${listJoin(got.map(g => g.name))}.${got.find(g => g.note)?.note ?? ''}`);
       ch.gainSkill(p, 'fishing', 5, 12);
+      for (const g of got) g.credit();
     });
     return;
   }
@@ -500,7 +501,7 @@ export function fish(p: Player): void {
   const baitDef = bait?.def;
   if (bait) items.setQty(bait, bait.qty - 1);
   p.sp = Math.max(0, p.sp - 3);
-  p.send('text', `You ${baitDef ? `bait the hook with ${baitDef.name}` : 'have no bait, so you tie on a bare hook'} and cast out. The line settles. Now, wait for it... (REEL when you feel a bite.)`);
+  p.send('text', `You ${baitDef ? `bait the hook with ${withArticle(baitDef.name, baitDef.article)}` : 'have no bait, so you tie on a bare hook'} and cast out. The line settles. Now, wait for it... (REEL when you feel a bite.)`);
   toRoom(p.roomId, 'text', `${p.name} casts a line into the water.`, p);
   const state: FishingState = { stage: 'waiting', lb: 0, rounds: 0, roomId: room.id };
   p.session.fishing = state;
@@ -536,21 +537,25 @@ export function fish(p: Player): void {
   if (config.isTest) onBite(); else p.later(wait, onBite);
 }
 
-function landFish(p: Player, e: FishEntry, lb: number, quiet = false): string {
+interface Landed { name: string; note: string; credit: () => void }
+
+/** Put a caught fish in the angler's keeping. `credit` (experience, quests, records) is run once the catch has been described. */
+function landFish(p: Player, e: FishEntry, lb: number): Landed {
   const def = world.items.get(e.item) as ItemDef;
   const r = receive(p, e.item, 1, { lb });
-  ch.gainXp(p, Math.round(4 + e.difficulty / 3 + lb / 2), true);
-  quests.questEvent(p, 'catch', e.item, 1, { tags: def.tags });
-  quests.questEvent(p, 'have', e.item, 0, { tags: def.tags });
-  events.scoreEvent(p, 'catch', e.item, lb, def.tags, `${lb} lb ${def.name}`);
-  const best = events.topRecord('biggest_fish');
-  if (events.setRecord(p, 'biggest_fish', lb, def.name, 'max') && (!best || lb > best.score) && lb >= 10) {
-    toAll('event', `*${p.name} has landed a ${lb} lb ${def.name} — the heaviest fish anyone can remember!*`);
-    ch.logDeed('fish', `${p.name} landed a record ${lb} lb ${def.name}.`);
-  }
-  ch.bump(p, 'fish');
-  if (!quiet && r.note) p.send('text', r.note.trim());
-  return r.name;
+  const credit = (): void => {
+    ch.gainXp(p, Math.round(4 + e.difficulty / 3 + lb / 2), true);
+    quests.questEvent(p, 'catch', e.item, 1, { tags: def.tags });
+    quests.questEvent(p, 'have', e.item, 0, { tags: def.tags });
+    events.scoreEvent(p, 'catch', e.item, lb, def.tags, `${lb} lb ${def.name}`);
+    const best = events.topRecord('biggest_fish');
+    if (events.setRecord(p, 'biggest_fish', lb, def.name, 'max') && (!best || lb > best.score) && lb >= 10) {
+      toAll('event', `*${p.name} has landed a ${lb} lb ${def.name} — the heaviest fish anyone can remember!*`);
+      ch.logDeed('fish', `${p.name} landed a record ${lb} lb ${def.name}.`);
+    }
+    ch.bump(p, 'fish');
+  };
+  return { name: r.name, note: r.note, credit };
 }
 
 export function reel(p: Player): void {
@@ -604,9 +609,10 @@ export function reel(p: Player): void {
     ch.logDeed('fish', `${p.name} landed ${e.legendary}.`);
     ch.addTitle(p, 'Master Angler');
   }
-  const name = landFish(p, e, state.lb);
-  p.send('loot', `You bring it in hand over hand and swing it ashore: ${name}!${e.legendary ? ` It is ${e.legendary} — a fish out of legend.` : state.lb > e.lb[0] + (e.lb[1] - e.lb[0]) * 0.8 ? ` A fine big ${def.name}.` : ''}`);
-  toRoom(p.roomId, 'text', `${p.name} lands ${name}.`, p);
+  const landed = landFish(p, e, state.lb);
+  p.send('loot', `You bring it in hand over hand and swing it ashore: ${landed.name}!${e.legendary ? ` It is ${e.legendary} — a fish out of legend.` : state.lb > e.lb[0] + (e.lb[1] - e.lb[0]) * 0.8 ? ` A fine big ${def.name}.` : ''}${landed.note}`);
+  toRoom(p.roomId, 'text', `${p.name} lands ${landed.name}.`, p);
+  landed.credit();
 }
 
 // ─────────────────────────────── Hunting ───────────────────────────────
@@ -898,11 +904,40 @@ export function knownRecipes(p: Player): RecipeDef[] {
   return [...world.recipes.values()].filter(r => ch.knowsRecipe(p, r.id));
 }
 
+const TOOL_LABEL: Record<string, string> = {
+  jewelers_tools: 'jeweller’s tools', gun_kit: 'gunsmith’s tools', skinning_knife: 'skinning knife', peeling_knife: 'peeling knife',
+  tapping_knife: 'tapper’s knife', climbing_loop: 'climbing loop', fishing_rod: 'line or rod', cast_net: 'cast net', water_pot: 'water pot',
+  gem_basket: 'washing basket', diving_stone: 'diving stone', oyster_knife: 'oyster knife', mortar: 'pestle and mortar', pot: 'cooking pot',
+};
+function toolLabel(tool: string): string {
+  return TOOL_LABEL[tool] ?? tool.replace(/_/g, ' ');
+}
+function stationLabel(station: string): string {
+  const s = station.replace(/_/g, ' ');
+  return `${/^[aeiou]/.test(s) ? 'an' : 'a'} ${s}`;
+}
+
 function recipeLine(p: Player, r: RecipeDef): string {
   const rank = ch.skillRank(p, r.skill);
-  const ing = r.inputs.map(([ref, n]) => `${n} ${items.refLabel(ref)}`).join(', ');
-  const needs = [r.station ? `at ${r.station.replace(/_/g, ' ')}` : '', r.tools?.length ? `with ${r.tools.map(t => t.replace(/_/g, ' ')).join(' + ')}` : ''].filter(Boolean).join(', ');
+  const ing = r.inputs.map(([ref, n]) => `${n} ${items.refLabel(ref, n)}`).join(', ');
+  const needs = [r.station ? `at ${stationLabel(r.station)}` : '', r.tools?.length ? `with ${r.tools.map(toolLabel).join(' and ')}` : ''].filter(Boolean).join(', ');
   return `  ${rank >= r.rank ? '' : '*'}${r.name}${rank >= r.rank ? '' : '*'} (${r.rank}) — ${ing}${needs ? ` — ${needs}` : ''}`;
+}
+
+/** The recipe a player means by a few words: by its own name, or what it makes. Of several, the one within reach. */
+function findRecipe(p: Player, q: string): RecipeDef | undefined {
+  const all = knownRecipes(p);
+  const words = q.split(/\s+/).filter(w => w && !['a', 'an', 'the', 'some', 'of'].includes(w));
+  const names = (r: RecipeDef): string[] => {
+    const out = world.items.get(r.output);
+    return [r.name, out?.name ?? '', r.output.replace(/_/g, ' '), ...(out?.keywords ?? [])].map(s => s.toLowerCase());
+  };
+  const exact = all.filter(r => names(r).includes(q));
+  const starts = exact.length ? [] : all.filter(r => names(r).some(n => n.startsWith(q)));
+  const loose = exact.length || starts.length ? [] : all.filter(r => { const hay = names(r).join(' '); return words.length > 0 && words.every(w => hay.includes(w)); });
+  const pool = exact.length ? exact : starts.length ? starts : loose;
+  const within = (r: RecipeDef): number => (ch.skillRank(p, r.skill) >= r.rank ? 1 : 0);
+  return pool.sort((a, b) => within(b) - within(a) || a.rank - b.rank)[0];
 }
 
 export function recipesText(p: Player, arg: string): string {
@@ -932,8 +967,7 @@ export function recipesText(p: Player, arg: string): string {
 export function craft(p: Player, arg: string): void {
   const q = arg.trim().toLowerCase();
   if (!q) { p.send('text', recipesText(p, '')); return; }
-  const all = knownRecipes(p);
-  const recipe = all.find(r => r.name.toLowerCase() === q) ?? all.find(r => r.name.toLowerCase().startsWith(q)) ?? all.find(r => q.split(/\s+/).every(w => r.name.toLowerCase().includes(w)));
+  const recipe = findRecipe(p, q);
   if (!recipe) {
     const secret = [...world.recipes.values()].find(r => r.learned && r.name.toLowerCase().includes(q));
     p.send('error', secret ? `You do not know how to make ${secret.name}. Someone will have to teach you.` : 'You do not know how to make that. (RECIPES lists what you know.)');
@@ -944,7 +978,7 @@ export function craft(p: Player, arg: string): void {
   const rank = ch.skillRank(p, recipe.skill);
   if (rank < recipe.rank) { p.send('error', `That is beyond you yet: ${recipe.name} needs ${skillName} ${recipe.rank} (you have ${rank}).`); return; }
   if (recipe.station && !stationsHere(p.roomId).has(recipe.station)) {
-    p.send('error', `You need ${/^[aeiou]/.test(recipe.station) ? 'an' : 'a'} ${recipe.station.replace(/_/g, ' ')} for that. There is none here.`);
+    p.send('error', `You need ${stationLabel(recipe.station)} for that. There is none here.`);
     return;
   }
   const tools: items.Inst[] = [];
@@ -959,7 +993,7 @@ export function craft(p: Player, arg: string): void {
   }
   for (const [ref, n] of recipe.inputs) {
     const have = items.countCarried(p.id, ref);
-    if (have < n) { p.send('error', `You need ${n} ${items.refLabel(ref)} (you have ${have}).`); return; }
+    if (have < n) { p.send('error', `You need ${n} ${items.refLabel(ref, n)} (you have ${have}).`); return; }
   }
   const out = world.items.get(recipe.output) as ItemDef;
   if (!needStamina(p, 3)) return;
@@ -973,7 +1007,8 @@ export function craft(p: Player, arg: string): void {
     const focus = Math.min(p.fp, 3);
     p.fp -= focus;
     const difficulty = recipe.difficulty ?? recipe.rank + 10;
-    const bonus = tools.reduce((s, t) => s + toolBonus(t), 0) + focus + 12;
+    // Work at your own level succeeds about three times in four; well within it, nearly always.
+    const bonus = tools.reduce((s, t) => s + toolBonus(t), 0) + focus + 17;
     const res = ch.skillCheck(p, recipe.skill, difficulty, bonus);
     // Remember which gem goes into a piece of jewelry (the one in hand, for choice).
     let gem: items.Inst | undefined;

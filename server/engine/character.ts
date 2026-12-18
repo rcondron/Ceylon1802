@@ -439,6 +439,9 @@ export function createCharacter(accountId: string, rawName: string, backgroundId
     }
   });
   create();
+  // A newcomer steps ashore rested: full health, stamina and focus for these attributes and this kit.
+  const fresh = loadPlayer(id);
+  if (fresh) db.prepare('UPDATE characters SET health = ?, stamina = ?, focus = ? WHERE id = ?').run(maxHp(fresh), maxSp(fresh), maxFp(fresh), id);
   return { id };
 }
 

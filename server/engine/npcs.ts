@@ -142,7 +142,7 @@ export function onPlayerEnter(p: Player): void {
     const armed = items.heldBy(p.id).some(i => i.def.weapon && !i.def.tool?.length);
     if (armed && npc.react?.weapon && (room?.flags ?? []).some(f => f === 'safe' || f === 'sacred' || f === 'indoors')) {
       lastHail.set(key, now);
-      p.send('npc', `${npcLabel(p, npc)} eyes your drawn weapon. "${npc.react.weapon}"`);
+      p.send('npc', `${cap(npcLabel(p, npc))} eyes your drawn weapon. "${npc.react.weapon}"`);
       continue;
     }
     const mem = p.npc.get(npc.id);
@@ -256,7 +256,11 @@ export function greet(p: Player, npc: NpcDef): void {
   mem.lastDay = gameTime().dayIndex;
   ch.saveNpcMemory(p, npc.id);
   quests.questEvent(p, 'talk', npc.id, 1, {});
+  showPrompts(p, npc);
+}
 
+/** What a person has for this character just now: work, subjects of conversation, services. */
+export function showPrompts(p: Player, npc: NpcDef): void {
   const lines: string[] = [];
   const offers = quests.availableFrom(p, npc.id);
   if (offers.length) lines.push(`**Work on offer:** ${offers.map(q => `${q.name} (level ${q.level})`).join(', ')} — ASK ABOUT WORK, or ACCEPT <name>.`);
@@ -267,6 +271,7 @@ export function greet(p: Player, npc: NpcDef): void {
   const hints = serviceHints(npc);
   if (hints.length) lines.push(`(${hints.join('; ')}.)`);
   if (lines.length) p.send('text', lines.join('\n'), topicData(p, npc));
+  else p.send('text', `${npc.name} has nothing more to say just now.`);
 }
 
 function findTopic(p: Player, npc: NpcDef, text: string): TopicDef | undefined {
@@ -498,8 +503,13 @@ function buysItem(npc: NpcDef, def: ItemDef): boolean {
   return buys.includes('all') || buys.includes(def.type) || buys.some(b => tags.includes(b));
 }
 
-/** What the NPC pays for one unit of an instance. */
-export function offerPrice(p: Player, npc: NpcDef, inst: items.Inst): number {
+/** Whether this trader deals in such a thing at all. */
+export function dealsIn(npc: NpcDef, inst: items.Inst): boolean {
+  return buysItem(npc, inst.def);
+}
+
+/** What the NPC pays for a number of units of an instance (small things are priced by the handful). */
+export function offerPrice(p: Player, npc: NpcDef, inst: items.Inst, n = 1): number {
   const def = inst.def;
   let v = items.valueOf(inst) / inst.qty;
   let rate = npc.shop?.buyRate ?? 0.4;
@@ -512,7 +522,7 @@ export function offerPrice(p: Player, npc: NpcDef, inst: items.Inst): number {
     rate *= clamp(1 - g.n * 0.02, 0.5, 1);
   }
   v *= rate * events.marketFactor(regionOf(p), def.tags) * events.eventMod('sell') * (1 + Math.max(0, discount(p, npc)));
-  return Math.max(0, Math.floor(v));
+  return Math.max(0, Math.floor(v * n + 1e-9));
 }
 
 export function shopkeepersHere(p: Player): NpcDef[] {
@@ -576,15 +586,18 @@ export function sell(p: Player, npc: NpcDef, list: items.Inst[], qty: number): v
   let total = 0;
   const sold: string[] = [];
   let refused = 0;
+  let worthless = 0;
+  let full = 0;
   let left = qty;
   for (const inst of list) {
     if (left <= 0) break;
-    if (!buysItem(npc, inst.def) || (inst.def.container && items.contentsOf(inst).length)) { refused++; continue; }
-    const each = offerPrice(p, npc, inst);
-    if (each <= 0) { refused++; continue; }
+    if (!buysItem(npc, inst.def)) { refused++; continue; }
+    if (inst.def.container && items.contentsOf(inst).length) { full++; continue; }
     const n = Math.min(left, inst.qty);
+    const pay = offerPrice(p, npc, inst, n);
+    if (pay <= 0) { worthless++; continue; }
     left -= n;
-    total += each * n;
+    total += pay;
     sold.push(items.nameOf(inst, { qty: n }));
     const key = `${npc.id}:${inst.defId}`;
     const g = glut.get(key) ?? { n: 0, at: Date.now() };
@@ -594,7 +607,9 @@ export function sell(p: Player, npc: NpcDef, list: items.Inst[], qty: number): v
     items.setQty(inst, inst.qty - n);
   }
   if (!sold.length) {
-    say(p, npc, refused ? "That's not something I deal in." : 'You have nothing of the kind to sell.');
+    say(p, npc, full ? 'Empty it first. I buy the bag, not what is in it.'
+      : worthless ? 'That is not worth a challi to me. Bring me more of it, or bring me better.'
+        : refused ? "That's not something I deal in." : 'You have nothing of the kind to sell.');
     return;
   }
   ch.addCoins(p, total);

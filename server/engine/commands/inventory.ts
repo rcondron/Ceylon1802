@@ -138,28 +138,32 @@ function getFrom(p: Player, pool: items.Inst[], spec: TargetSpec, from: items.In
 
 function get(p: Player, arg: string): void {
   if (!arg.trim()) { p.send('text', 'Get what? (GET <thing>, or GET <thing> FROM <container>.)'); return; }
-  if (!canSee(p)) { p.send('error', 'You grope about in the dark but cannot find it. You need a light.'); return; }
+  // In the dark you can still find things in your own pack by feel, but nothing that lies about you.
+  const dark = !canSee(p);
+  const DARK = 'You grope about in the dark but cannot find it. You need a light.';
   const parts = splitOn(arg, ['from', 'out of', 'off']);
   if (parts) {
     const cont = findMatch(parseTarget(parts[1]), reachableContainers(p), i => items.matchNames(i));
-    if (!cont) { p.send('error', 'You see no such container here.'); return; }
+    if (!cont) { p.send('error', dark ? DARK : 'You see no such container here.'); return; }
     if (!items.isOpen(cont)) { p.send('error', `${cap(the(cont))} is ${cont.state.locked ? 'locked' : 'closed'}.`); return; }
     getFrom(p, items.contentsOf(cont), parseTarget(parts[0]), cont, `There is nothing like that in ${the(cont)}.`);
     return;
   }
   const spec = parseTarget(arg);
-  const ground = items.looseInRoom(p.roomId);
+  const ground = dark ? [] : items.looseInRoom(p.roomId);
+  if (dark && spec.all) { p.send('error', DARK); return; }
   if (spec.all || findMatch(spec, ground, i => items.matchNames(i))) {
     getFrom(p, ground, spec, null, 'There is nothing here to pick up.');
     return;
   }
   // Not lying loose: is it in something open that you carry, or in an open chest here?
-  for (const cont of [...items.wornBy(p.id), ...items.heldBy(p.id), ...visibleFixtures(p), ...ground].filter(c => c.def.container && items.isOpen(c) && canUseFixture(p, c))) {
+  for (const cont of [...items.wornBy(p.id), ...items.heldBy(p.id), ...(dark ? [] : visibleFixtures(p)), ...ground].filter(c => c.def.container && items.isOpen(c) && canUseFixture(p, c))) {
     if (findMatch(spec, items.contentsOf(cont), i => items.matchNames(i))) {
       getFrom(p, items.contentsOf(cont), spec, cont, '');
       return;
     }
   }
+  if (dark) { p.send('error', DARK); return; }
   const fixed = findMatch(spec, visibleFixtures(p), i => items.matchNames(i));
   if (fixed) { p.send('error', `${cap(the(fixed))} is not something you can pick up.`); return; }
   const worn = findMatch(spec, items.wornBy(p.id), i => items.matchNames(i));

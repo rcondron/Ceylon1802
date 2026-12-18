@@ -547,7 +547,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_hopper_woman', name: 'Podi Menike', short: 'a woman frying hoppers over a clay stove', keywords: ['woman', 'hopper', 'podi', 'menike', 'cook', 'vendor'],
+    id: 'colombo_hopper_woman', name: 'Podi Menike', short: 'a small, quick woman with her hair in a tight knot', keywords: ['woman', 'hopper', 'podi', 'menike', 'cook', 'vendor'],
     desc: 'A small, quick, cheerful woman of forty with her hair in a tight knot and her cloth tucked up, squatting behind a clay stove on which three little round pans are going at once. She can flip a hopper, take a coin, slap a child and carry on two conversations without looking at any of them.',
     room: 'colombo_pettah', doing: 'is frying hoppers three at a time and scolding everyone within reach', faction: 'merchants',
     schedule: [
@@ -656,7 +656,7 @@ export const colomboPeople: NpcDef[] = [
     secrets: ['Only mentions the stranger called Kalu to someone already investigating the missing cinnamon.'],
   },
   {
-    id: 'colombo_gambler', name: 'Corporal Dollah', short: 'a neat Malay corporal throwing cowries on a mat', keywords: ['corporal', 'dollah', 'malay', 'gambler', 'player'],
+    id: 'colombo_gambler', name: 'Corporal Dollah', short: 'a neat Malay corporal with a gambler’s easy smile', keywords: ['corporal', 'dollah', 'malay', 'gambler', 'player'],
     desc: 'A small, neat, smiling corporal of the Malay Regiment, his green jacket unbuttoned, a batik cloth knotted round his head and a kris with a worn ivory hilt lying beside him on the mat. He rattles six cowrie shells in a coconut cup with the wrist of an artist.',
     room: 'colombo_tavern', doing: 'sits cross-legged on a mat in the corner, rattling cowries in a coconut shell', faction: 'crown',
     schedule: [

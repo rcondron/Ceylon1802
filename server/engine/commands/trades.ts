@@ -59,6 +59,10 @@ function cut(p: Player, arg: string): void {
   if (rough && voc.stationsHere(p.roomId).has('lapidary_wheel')) { voc.cutGem(p, arg); return; }
   if (workVerb(p, 'cut', arg)) return;
   if (rough) { voc.cutGem(p, arg); return; }
+  if (items.heldBy(p.id).some(i => (i.def.tags ?? []).includes('cut_gem'))) {
+    p.send('text', 'That stone has been cut already. (POLISH it to bring up its fire, or have it set in a piece of jewelry.)');
+    return;
+  }
   p.send('text', 'There is nothing here to cut. (Rough gems are CUT at a lapidary wheel; cane, reeds and timber where they grow.)');
 }
 

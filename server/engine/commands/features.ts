@@ -6,12 +6,14 @@ import { toRoom, type Player } from '../state';
 import { fmtDuration, matchesWords } from '../text';
 import type { ActionDef, FeatureDef, RoomDef } from '../types';
 import { world } from '../world';
+import { canSee } from './movement';
 
 /**
  * Room features: the levers, shrines, carvings, wells and curiosities that rooms are built from,
  * and the puzzles attached to them (custom actions, ordered sequences, riddles to answer).
  */
 
+const TOO_DARK = 'You grope about in the dark, but you cannot make out enough to do that. You need a light.';
 const FILLER = new Set(['the', 'a', 'an', 'on', 'at', 'to', 'in', 'into', 'with', 'my', 'using', 'from', 'of', 'up', 'down']);
 
 export function foundFlag(room: RoomDef, f: FeatureDef): string {
@@ -78,6 +80,7 @@ export function tryFeatureAction(p: Player, verb: string, arg: string, namedOnly
   if (!room) return false;
   const words = contentWords(arg);
   const feats = visibleFeatures(p, room);
+  const dark = !canSee(p);
 
   // Ordered sequences: PRESS SUN, PRESS MOON…
   for (const f of feats) {
@@ -87,6 +90,7 @@ export function tryFeatureAction(p: Player, verb: string, arg: string, namedOnly
     const stepWords = words.filter(w => seq.steps.some(s => matchesWords([w], [s])));
     const step = stepWords.length ? seq.steps.find(s => matchesWords(stepWords, [s])) : undefined;
     if (!step) continue;
+    if (dark) { p.send('error', TOO_DARK); return true; }
     if (ch.getFlag(p, seq.flag)) { p.send('text', 'You have already solved this. Nothing more happens.'); return true; }
     const key = `seq:${room.id}:${f.id}`;
     const at = (p.session[key] as number | undefined) ?? 0;
@@ -131,7 +135,11 @@ export function tryFeatureAction(p: Player, verb: string, arg: string, namedOnly
       if (!best || score > best.score) best = { f, a, i, score };
     });
   }
-  if (best) { runAction(p, room, best.f, best.a, best.i); return true; }
+  if (best) {
+    if (dark) p.send('error', TOO_DARK);
+    else runAction(p, room, best.f, best.a, best.i);
+    return true;
+  }
   return false;
 }
 

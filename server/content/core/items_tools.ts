@@ -55,7 +55,7 @@ export const tools: ItemDef[] = [
   tool('hand_saw', 'hand saw', ['saw'], 2.0, 80, 'A broad-bladed saw with a carved handle.', { tier: 1, keywords: ['saw'] }),
   tool('chisel_set', 'set of chisels', ['chisel'], 1.5, 110, 'Six chisels in a canvas roll, from a broad firmer to a carver’s fine veiner.', { tier: 1, keywords: ['chisel', 'chisels'], plural: 'sets of chisels' }),
   tool('masons_trowel', 'mason’s trowel', ['trowel'], 1.0, 45, 'A pointed trowel, its blade worn thin and bright by lime mortar.', { tier: 1, keywords: ['trowel'] }),
-  tool('smiths_tongs', 'smith’s tongs', ['tongs'], 2.5, 50, 'Long-reined iron tongs.', { keywords: ['tongs'], plural: 'pairs of smith’s tongs', article: 'some' }),
+  tool('smiths_tongs', 'smith’s tongs', ['tongs'], 2.5, 50, 'Long-reined iron tongs.', { keywords: ['tongs'], plural: 'pairs of smith’s tongs', article: 'a pair of' }),
   tool('needle_and_thread', 'needle case', ['needle'], 0.1, 20, 'A bamboo case of needles, an awl and a hank of waxed thread.', { keywords: ['needle', 'needles'] }),
   tool('leather_awl', 'leatherworker’s awl', ['awl'], 0.3, 35, 'A stubby awl and a pair of harness needles stuck in a cork.', { keywords: ['awl'] }),
   tool('mortar_and_pestle', 'mortar and pestle', ['mortar'], 3.0, 40, 'A granite mortar with a pestle worn to fit it.', { keywords: ['mortar', 'pestle'], plural: 'mortars and pestles' }),
