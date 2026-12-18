@@ -1,0 +1,774 @@
+import * as ch from '../character';
+import { apply, check } from '../cond';
+import * as items from '../items';
+import * as npcs from '../npcs';
+import * as quests from '../quests';
+import { players, toRoom, type Player } from '../state';
+import { cap, findAll, findMatch, listJoin, matchesWords, money, parseMoney, parseTarget, type TargetSpec } from '../text';
+import { SLOT_LABEL, WEAR_SLOTS, type HandSlot, type WearSlot } from '../types';
+import * as voc from '../vocations';
+import { world } from '../world';
+import { tryFeatureAction } from './features';
+import { canSee } from './movement';
+import { register } from './registry';
+import { canUseFixture, findNpc, findPlayerHere, reachableContainers, splitOn, stowedItems, visibleFixtures } from './util';
+
+/**
+ * Hands, packs and pockets.
+ *
+ * A character has two hands. Whatever is picked up goes into a free hand, and most things can only
+ * be used, dropped, given or put away from a hand. Everything else must be worn, or stowed in a
+ * container that is worn or held — so what you carry, and where, is always a decision.
+ */
+
+const HAND_NAME: Record<HandSlot, string> = { right_hand: 'right hand', left_hand: 'left hand' };
+const FULL_HANDS = 'Your hands are full. (DROP something, STOW it in a container you carry, or WEAR it.)';
+
+function the(i: items.Inst, qty?: number): string {
+  return items.nameOf(i, { article: 'the', qty });
+}
+function a(i: items.Inst, qty?: number): string {
+  return items.nameOf(i, { qty });
+}
+
+/** The hand a new item can go into: one already holding a matching stack, else a free one. */
+export function handFor(p: Player, inst: items.Inst): HandSlot | null {
+  if (inst.def.hands === 2) return items.bothHandsFree(p.id) ? 'right_hand' : null;
+  if ((inst.def.stack ?? 1) > 1 && items.isPlain(inst)) {
+    const same = items.heldBy(p.id).find(h => items.canStackWith(h, inst) && h.qty < (h.def.stack as number));
+    if (same) return same.slot as HandSlot;
+  }
+  return items.freeHand(p.id);
+}
+
+function unitWeight(inst: items.Inst): number {
+  return items.weightOf(inst) / Math.max(1, inst.qty);
+}
+
+function tooHeavy(p: Player, inst: items.Inst, qty: number): boolean {
+  return items.carriedWeight(p.id) + unitWeight(inst) * qty > ch.carryCap(p) * 1.25 + 1e-9;
+}
+
+function afterGain(p: Player, inst: items.Inst): void {
+  quests.questEvent(p, 'have', inst.defId, 0, { tags: inst.def.tags });
+}
+
+function douse(inst: items.Inst): boolean {
+  if (!inst.state.lit) return false;
+  inst.state.lit = false;
+  items.saveState(inst);
+  return true;
+}
+
+// ─────────────────────────────── Fetching to hand ───────────────────────────────
+
+interface FetchOpts {
+  /** Take the whole stack rather than one. */
+  whole?: boolean;
+  /** Also look among worn things (drawing a slung musket). */
+  worn?: boolean;
+  filter?: (i: items.Inst) => boolean;
+  /** Message when nothing matches. */
+  missing?: string;
+}
+
+/**
+ * Find a named thing in the player's hands; failing that, take it out of an open container they carry.
+ * Sends its own error and returns null when it cannot be done.
+ */
+export function fetchToHand(p: Player, spec: TargetSpec, opts: FetchOpts = {}): items.Inst | null {
+  const ok = opts.filter ?? (() => true);
+  const held = findMatch(spec, items.heldBy(p.id).filter(ok), i => items.matchNames(i));
+  if (held) return held;
+  const pool = [...(opts.worn ? items.wornBy(p.id) : []), ...stowedItems(p)].filter(ok);
+  const found = findMatch(spec, pool, i => items.matchNames(i));
+  if (!found) {
+    const worn = !opts.worn ? findMatch(spec, items.wornBy(p.id).filter(ok), i => items.matchNames(i)) : undefined;
+    p.send('error', worn ? `You are wearing ${the(worn)}. (REMOVE it first.)` : opts.missing ?? 'You are not carrying anything like that.');
+    return null;
+  }
+  const qty = opts.whole ? found.qty : 1;
+  const hand = handFor(p, found);
+  if (!hand) { p.send('error', found.def.hands === 2 ? `You need both hands free for ${the(found)}.` : FULL_HANDS); return null; }
+  const source = found.containerId != null ? items.getItem(found.containerId) : undefined;
+  const part = items.splitOff(found, qty);
+  const inHand = items.place(part, { owner: p.id, slot: hand });
+  p.send('text', source ? `(You take ${a(part, qty)} from your ${items.bareName(source)}.)` : `(You take ${the(part)} in your ${HAND_NAME[hand]}.)`);
+  return inHand;
+}
+
+// ─────────────────────────────── Get ───────────────────────────────
+
+function pickUp(p: Player, inst: items.Inst, wanted: number, from: items.Inst | null): boolean {
+  if (inst.def.fixed) { p.send('error', `${cap(the(inst))} cannot be moved.`); return false; }
+  const qty = Math.min(wanted, inst.qty);
+  if (tooHeavy(p, inst, qty)) { p.send('error', `${cap(the(inst, qty))} ${qty > 1 ? 'are' : 'is'} more than you can carry with everything else.`); return false; }
+  const hand = handFor(p, inst);
+  if (!hand) { p.send('error', inst.def.hands === 2 ? `You need both hands free to lift ${the(inst)}.` : FULL_HANDS); return false; }
+  const name = a(inst, qty);
+  const part = items.splitOff(inst, qty);
+  const mine = items.place(part, { owner: p.id, slot: hand });
+  if (from) {
+    const own = from.ownerId === p.id;
+    p.send('text', `You take ${name} from ${own ? `your ${items.bareName(from)}` : the(from)}.`);
+    if (!own) toRoom(p.roomId, 'text', `${p.name} takes ${name} from ${the(from)}.`, p);
+  } else {
+    p.send('text', `You pick up ${name}.`);
+    toRoom(p.roomId, 'text', `${p.name} picks up ${name}.`, p);
+  }
+  if (items.carriedWeight(p.id) > ch.carryCap(p)) p.send('text', '*You are carrying more than is comfortable; you will tire quickly.*');
+  afterGain(p, mine);
+  return true;
+}
+
+function getFrom(p: Player, pool: items.Inst[], spec: TargetSpec, from: items.Inst | null, nothing: string): void {
+  const hits = spec.all ? findAll(spec, pool, i => items.matchNames(i)).filter(i => !i.def.fixed) : [findMatch(spec, pool, i => items.matchNames(i))].filter((i): i is items.Inst => !!i);
+  if (!hits.length) { p.send('error', nothing); return; }
+  let left = spec.hasQty && !spec.all ? spec.qty : Infinity;
+  let taken = 0;
+  for (const inst of hits) {
+    if (left <= 0) break;
+    const want = spec.all || !spec.hasQty ? inst.qty : Math.min(left, inst.qty);
+    if (!pickUp(p, inst, want, from)) break;
+    left -= want;
+    taken++;
+  }
+  if (spec.all && taken < hits.length && taken > 0) p.send('text', `(There ${hits.length - taken === 1 ? 'is' : 'are'} ${hits.length - taken} more you could not take.)`);
+}
+
+function get(p: Player, arg: string): void {
+  if (!arg.trim()) { p.send('text', 'Get what? (GET <thing>, or GET <thing> FROM <container>.)'); return; }
+  if (!canSee(p)) { p.send('error', 'You grope about in the dark but cannot find it. You need a light.'); return; }
+  const parts = splitOn(arg, ['from', 'out of', 'off']);
+  if (parts) {
+    const cont = findMatch(parseTarget(parts[1]), reachableContainers(p), i => items.matchNames(i));
+    if (!cont) { p.send('error', 'You see no such container here.'); return; }
+    if (!items.isOpen(cont)) { p.send('error', `${cap(the(cont))} is ${cont.state.locked ? 'locked' : 'closed'}.`); return; }
+    getFrom(p, items.contentsOf(cont), parseTarget(parts[0]), cont, `There is nothing like that in ${the(cont)}.`);
+    return;
+  }
+  const spec = parseTarget(arg);
+  const ground = items.looseInRoom(p.roomId);
+  if (spec.all || findMatch(spec, ground, i => items.matchNames(i))) {
+    getFrom(p, ground, spec, null, 'There is nothing here to pick up.');
+    return;
+  }
+  // Not lying loose: is it in something open that you carry, or in an open chest here?
+  for (const cont of [...items.wornBy(p.id), ...items.heldBy(p.id), ...visibleFixtures(p), ...ground].filter(c => c.def.container && items.isOpen(c) && canUseFixture(p, c))) {
+    if (findMatch(spec, items.contentsOf(cont), i => items.matchNames(i))) {
+      getFrom(p, items.contentsOf(cont), spec, cont, '');
+      return;
+    }
+  }
+  const fixed = findMatch(spec, visibleFixtures(p), i => items.matchNames(i));
+  if (fixed) { p.send('error', `${cap(the(fixed))} is not something you can pick up.`); return; }
+  const worn = findMatch(spec, items.wornBy(p.id), i => items.matchNames(i));
+  if (worn) { p.send('text', `You are wearing ${the(worn)}. (REMOVE it to take it in hand.)`); return; }
+  p.send('error', 'You see nothing like that here.');
+}
+
+// ─────────────────────────────── Drop ───────────────────────────────
+
+function drop(p: Player, arg: string): void {
+  const spec = parseTarget(arg);
+  if (!arg.trim()) { p.send('text', 'Drop what? (You can only drop what is in your hands.)'); return; }
+  const held = items.heldBy(p.id);
+  const hits = spec.all ? findAll(spec, held, i => items.matchNames(i)) : [findMatch(spec, held, i => items.matchNames(i))].filter((i): i is items.Inst => !!i);
+  if (!hits.length) {
+    const elsewhere = findMatch(spec, [...items.wornBy(p.id), ...stowedItems(p)], i => items.matchNames(i));
+    p.send('error', elsewhere ? `You are not holding ${the(elsewhere)}. (Take it in hand first: ${elsewhere.ownerId === p.id ? 'REMOVE' : 'GET'} it.)` : 'You are not holding anything like that.');
+    return;
+  }
+  for (const inst of hits) {
+    if (inst.def.bound) { p.send('error', `You cannot part with ${the(inst)}.`); continue; }
+    const qty = spec.hasQty && !spec.all ? Math.min(spec.qty, inst.qty) : inst.qty;
+    const name = a(inst, qty);
+    const part = items.splitOff(inst, qty);
+    items.place(part, { room: p.roomId });
+    p.send('text', `You drop ${name}.`);
+    toRoom(p.roomId, 'text', `${p.name} drops ${name}.`, p);
+  }
+}
+
+// ─────────────────────────────── Put / stow / sheathe ───────────────────────────────
+
+function putInto(p: Player, inst: items.Inst, cont: items.Inst, wanted: number): boolean {
+  if (inst === cont) { p.send('error', 'You cannot put something inside itself.'); return false; }
+  if (inst.def.bound && cont.ownerId !== p.id && !cont.state.owner) { p.send('error', `You cannot part with ${the(inst)}.`); return false; }
+  let qty = Math.min(wanted, inst.qty);
+  const err = items.fitError(cont, inst, qty);
+  if (err) {
+    const fits = items.fitCount(cont, inst);
+    if (fits <= 0 || items.fitError(cont, inst, 1)) { p.send('error', err); return false; }
+    qty = fits;
+  }
+  const lit = !cont.def.fixed && douse(inst);
+  const name = a(inst, qty);
+  const part = items.splitOff(inst, qty);
+  items.place(part, { container: cont.id });
+  const own = cont.ownerId === p.id;
+  const prep = cont.def.container?.surface ? 'on' : 'in';
+  p.send('text', `${lit ? 'You put it out first. ' : ''}You put ${name} ${prep} ${own ? `your ${items.bareName(cont)}` : the(cont)}.${qty < wanted && wanted !== Infinity ? ' That is all that will fit.' : ''}`);
+  if (!own) toRoom(p.roomId, 'text', `${p.name} puts ${name} ${prep} ${the(cont)}.`, p);
+  return true;
+}
+
+function put(p: Player, arg: string): void {
+  const parts = splitOn(arg, ['in', 'into', 'inside', 'on', 'onto']);
+  if (!parts) { p.send('text', 'Put what where? (PUT <thing> IN <container>)'); return; }
+  const cont = findMatch(parseTarget(parts[1]), reachableContainers(p), i => items.matchNames(i));
+  if (!cont) { p.send('error', 'You see no such container.'); return; }
+  const spec = parseTarget(parts[0]);
+  const held = items.heldBy(p.id).filter(i => i !== cont);
+  const hits = spec.all ? findAll(spec, held, i => items.matchNames(i)) : [findMatch(spec, held, i => items.matchNames(i))].filter((i): i is items.Inst => !!i);
+  if (!hits.length) {
+    const elsewhere = findMatch(spec, [...items.wornBy(p.id), ...stowedItems(p), ...items.looseInRoom(p.roomId)], i => items.matchNames(i));
+    p.send('error', elsewhere ? `You need ${the(elsewhere)} in your hand first.` : 'You are not holding anything like that.');
+    return;
+  }
+  for (const inst of hits) putInto(p, inst, cont, spec.hasQty && !spec.all ? spec.qty : inst.qty);
+}
+
+/** Open containers the player carries, best home for this item first. */
+function homesFor(p: Player, inst: items.Inst): items.Inst[] {
+  const all = [...items.wornBy(p.id), ...items.heldBy(p.id)].filter(c => c !== inst && c.def.container && items.isOpen(c));
+  const tags = inst.def.tags ?? [];
+  const wants = (c: items.Inst) => (c.def.container?.prefers ?? c.def.container?.only ?? []).some(t => tags.includes(t));
+  return all.sort((x, y) => Number(wants(y)) - Number(wants(x)) || Number(y.ownerId === p.id && y.slot !== 'right_hand' && y.slot !== 'left_hand') - Number(x.ownerId === p.id && x.slot !== 'right_hand' && x.slot !== 'left_hand')
+    || (y.def.container?.capacity ?? 0) - (x.def.container?.capacity ?? 0));
+}
+
+function stowOne(p: Player, inst: items.Inst, preferWear: boolean): boolean {
+  const homes = homesFor(p, inst);
+  const tags = inst.def.tags ?? [];
+  const fitted = homes.find(c => (c.def.container?.prefers ?? c.def.container?.only ?? []).some(t => tags.includes(t)) && items.fitCount(c, inst) >= inst.qty);
+  if (fitted) return putInto(p, inst, fitted, inst.qty);
+  // A thing with a place on the body (a slung musket, a belt knife) goes there.
+  if (preferWear && inst.def.slot && items.wornInSlot(p.id, inst.def.slot).length < items.slotCapacity(inst.def.slot)) {
+    douse(inst);
+    items.moveItem(inst, { owner: p.id, slot: inst.def.slot });
+    p.send('text', `You settle ${the(inst)} ${SLOT_LABEL[inst.def.slot]}.`);
+    return true;
+  }
+  const home = homes.find(c => items.fitCount(c, inst) > 0);
+  if (!home) {
+    p.send('error', homes.length ? `You have nowhere that ${the(inst)} will fit.` : `You have no open container to stow ${the(inst)} in. (WEAR a pack or pouch, and OPEN it.)`);
+    return false;
+  }
+  return putInto(p, inst, home, inst.qty);
+}
+
+function stow(p: Player, arg: string, sheathe: boolean): void {
+  const held = items.heldBy(p.id);
+  if (!held.length) { p.send('text', 'Your hands are empty.'); return; }
+  const word = arg.trim().toLowerCase();
+  let list: items.Inst[];
+  if (!word) list = sheathe ? held.filter(i => i.def.weapon).slice(0, 1) : [held[0]];
+  else if (word === 'all' || word === 'both') list = held;
+  else if (word === 'right' || word === 'left') list = held.filter(i => i.slot === `${word}_hand`);
+  else list = findAll(parseTarget(word), held, i => items.matchNames(i)).slice(0, 1);
+  if (!list.length) { p.send('error', sheathe && !word ? 'You are not holding a weapon.' : 'You are not holding anything like that.'); return; }
+  for (const inst of list) stowOne(p, inst, sheathe || !!inst.def.weapon);
+}
+
+// ─────────────────────────────── Hands ───────────────────────────────
+
+function swap(p: Player): void {
+  const r = items.inHand(p.id, 'right_hand');
+  const l = items.inHand(p.id, 'left_hand');
+  if (!r && !l) { p.send('text', 'Your hands are empty.'); return; }
+  if ((r && r.def.hands === 2) || (l && l.def.hands === 2)) { p.send('text', 'You shift your grip on the load; it takes both hands either way.'); return; }
+  if (r) items.moveItem(r, { owner: p.id, slot: 'left_hand' });
+  if (l) items.moveItem(l, { owner: p.id, slot: 'right_hand' });
+  p.send('text', `You swap hands. Right: ${l ? a(l) : 'empty'}. Left: ${r ? a(r) : 'empty'}.`);
+}
+
+function handsText(p: Player): string {
+  const r = items.inHand(p.id, 'right_hand');
+  const l = items.inHand(p.id, 'left_hand');
+  const both = (r && r.def.hands === 2) || (l && l.def.hands === 2);
+  if (both) return `You are carrying ${items.nameOf((r ?? l) as items.Inst, { notes: true })} in both arms.`;
+  return `Right hand: ${r ? items.nameOf(r, { notes: true }) : 'empty'}.\nLeft hand: ${l ? items.nameOf(l, { notes: true }) : 'empty'}.`;
+}
+
+function containerLines(c: items.Inst, indent: string): string[] {
+  if (!c.def.container) return [];
+  if (!items.isOpen(c)) return [];
+  const inside = items.contentsOf(c);
+  if (!inside.length) return [`${indent}(empty)`];
+  return inside.map(i => `${indent}${items.nameOf(i, { notes: true })}`);
+}
+
+function inventoryText(p: Player): string {
+  const lines: string[] = ['**You are holding**'];
+  const r = items.inHand(p.id, 'right_hand');
+  const l = items.inHand(p.id, 'left_hand');
+  const both = (r && r.def.hands === 2) || (l && l.def.hands === 2);
+  if (both) {
+    lines.push(`  Both arms: ${items.nameOf((r ?? l) as items.Inst, { notes: true })}`);
+  } else {
+    lines.push(`  Right hand: ${r ? items.nameOf(r, { notes: true }) : 'nothing'}`);
+    if (r) lines.push(...containerLines(r, '      '));
+    lines.push(`  Left hand: ${l ? items.nameOf(l, { notes: true }) : 'nothing'}`);
+    if (l) lines.push(...containerLines(l, '      '));
+  }
+  const worn = items.wornBy(p.id);
+  lines.push('**You are wearing**');
+  if (!worn.length) lines.push('  nothing at all');
+  for (const slot of WEAR_SLOTS) {
+    for (const i of worn.filter(w => w.slot === slot)) {
+      lines.push(`  ${items.nameOf(i, { notes: true })} — ${SLOT_LABEL[slot as WearSlot]}`);
+      lines.push(...containerLines(i, '      '));
+    }
+  }
+  const w = Math.round(items.carriedWeight(p.id) * 10) / 10;
+  const capy = ch.carryCap(p);
+  lines.push(`**Purse:** ${money(p.coins)}.  **Load:** ${w} of ${capy} lb${w > capy ? ' — *overloaded*' : ''}.`);
+  return lines.join('\n');
+}
+
+function inventoryData(p: Player): unknown {
+  const node = (i: items.Inst): unknown => ({
+    id: i.id, name: items.nameOf(i, { notes: true }), slot: i.slot,
+    contents: i.def.container && items.isOpen(i) ? items.contentsOf(i).map(node) : undefined,
+    container: !!i.def.container, open: i.def.container ? items.isOpen(i) : undefined,
+  });
+  return {
+    inventory: {
+      right: items.inHand(p.id, 'right_hand') ? node(items.inHand(p.id, 'right_hand') as items.Inst) : null,
+      left: items.inHand(p.id, 'left_hand') ? node(items.inHand(p.id, 'left_hand') as items.Inst) : null,
+      worn: items.wornBy(p.id).map(node),
+      coins: p.coins, weight: Math.round(items.carriedWeight(p.id)), cap: ch.carryCap(p),
+    },
+  };
+}
+
+// ─────────────────────────────── Wear / remove / wield ───────────────────────────────
+
+function meetsReq(p: Player, inst: items.Inst): string | null {
+  const req = inst.def.req;
+  if (!req) return null;
+  if (req.level && p.level < req.level) return `You need to be level ${req.level} to use ${the(inst)}.`;
+  if (req.skill && ch.skillRank(p, req.skill[0]) < req.skill[1]) return `You need ${world.skills.get(req.skill[0])?.name ?? req.skill[0]} ${req.skill[1]} to use ${the(inst)}.`;
+  if (req.attr && ch.attr(p, req.attr[0]) < req.attr[1]) return `You need ${req.attr[0]} ${req.attr[1]} to use ${the(inst)}.`;
+  return null;
+}
+
+function wear(p: Player, arg: string): void {
+  if (!arg.trim()) { p.send('text', 'Wear what?'); return; }
+  const spec = parseTarget(arg);
+  const inst = fetchToHand(p, spec, { whole: false, filter: i => !!i.def.slot || !!i.def.armor?.shield, missing: 'You have nothing like that to put on.' });
+  if (!inst) return;
+  if (inst.def.armor?.shield && !inst.def.slot) { p.send('text', `${cap(the(inst))} is carried on the arm, not worn — keep it in your off hand.`); return; }
+  const slot = inst.def.slot as WearSlot;
+  const req = meetsReq(p, inst);
+  if (req) { p.send('error', req); return; }
+  const there = items.wornInSlot(p.id, slot);
+  if (there.length >= items.slotCapacity(slot)) {
+    p.send('error', `You are already wearing ${listJoin(there.map(i => the(i)))} ${SLOT_LABEL[slot]}. (REMOVE ${there.length > 1 ? 'one' : 'it'} first.)`);
+    return;
+  }
+  const one = items.splitOff(inst, 1);
+  items.moveItem(one, { owner: p.id, slot });
+  const verb = one.def.container ? (slot === 'back' || slot === 'shoulder' ? 'shoulder' : 'fasten on') : 'put on';
+  p.send('text', `You ${verb} ${the(one)}.`);
+  toRoom(p.roomId, 'text', `${p.name} puts on ${a(one)}.`, p);
+}
+
+function remove(p: Player, arg: string): void {
+  if (!arg.trim()) { p.send('text', 'Remove what?'); return; }
+  const inst = findMatch(parseTarget(arg), items.wornBy(p.id), i => items.matchNames(i));
+  if (!inst) { p.send('error', 'You are not wearing anything like that.'); return; }
+  const hand = handFor(p, inst);
+  if (!hand) { p.send('error', `You need a free hand to take off ${the(inst)}. (DROP or STOW something.)`); return; }
+  items.moveItem(inst, { owner: p.id, slot: hand });
+  p.send('text', `You take off ${the(inst)} and hold it in your ${HAND_NAME[hand]}.`);
+  toRoom(p.roomId, 'text', `${p.name} takes off ${a(inst)}.`, p);
+}
+
+function wield(p: Player, arg: string): void {
+  const spec = parseTarget(arg || 'weapon');
+  const isWeapon = (i: items.Inst) => !!i.def.weapon;
+  const already = arg.trim() ? findMatch(spec, items.heldBy(p.id), i => items.matchNames(i)) : items.heldBy(p.id).find(isWeapon);
+  if (already) { p.send('text', `You already have ${the(already)} in your ${HAND_NAME[already.slot as HandSlot]}.`); return; }
+  const pool = [...items.wornBy(p.id), ...stowedItems(p)];
+  const inst = arg.trim() ? findMatch(spec, pool, i => items.matchNames(i)) : pool.find(isWeapon);
+  if (!inst) { p.send('error', arg.trim() ? 'You are not carrying anything like that.' : 'You have no weapon to draw.'); return; }
+  const req = meetsReq(p, inst);
+  if (req) { p.send('error', req); return; }
+  const r = items.inHand(p.id, 'right_hand');
+  const l = items.inHand(p.id, 'left_hand');
+  if (inst.def.weapon?.twoHanded && (r || l)) { p.send('error', `${cap(the(inst))} takes both hands. (Empty them first.)`); return; }
+  const hand = handFor(p, inst);
+  if (!hand) { p.send('error', FULL_HANDS); return; }
+  const source = inst.containerId != null ? items.getItem(inst.containerId) : undefined;
+  const drawn = items.place(inst, { owner: p.id, slot: hand });
+  p.send('text', `You ${source ? `draw ${the(drawn)} from your ${items.bareName(source)}` : `take ${the(drawn)} in hand`}${hand === 'left_hand' ? ', left-handed' : ''}.`);
+  toRoom(p.roomId, 'text', `${p.name} ${drawn.def.weapon ? 'draws' : 'takes out'} ${a(drawn)}.`, p);
+}
+
+// ─────────────────────────────── Open / close / lock ───────────────────────────────
+
+function findContainer(p: Player, arg: string): items.Inst | undefined {
+  return findMatch(parseTarget(arg), reachableContainers(p), i => items.matchNames(i));
+}
+
+function openClose(p: Player, arg: string, open: boolean, verb: string): void {
+  if (!arg.trim()) { p.send('text', `${cap(verb)} what?`); return; }
+  const c = findContainer(p, arg);
+  if (!c) {
+    if (tryFeatureAction(p, verb, arg)) return;
+    p.send('error', `You see nothing like that to ${verb}.`);
+    return;
+  }
+  if (c.def.container?.closable === false) { p.send('text', `${cap(the(c))} has no lid or fastening.`); return; }
+  if (open) {
+    if (c.state.locked) { p.send('text', `${cap(the(c))} is locked. (UNLOCK it — or a deft hand might PICK the lock.)`); return; }
+    if (c.state.open) { p.send('text', `${cap(the(c))} is already open.`); return; }
+    c.state.open = true;
+    items.saveState(c);
+    const inside = items.contentsOf(c);
+    p.send('text', `You open ${the(c)}. ${inside.length ? `Inside: ${listJoin(inside.map(i => items.nameOf(i)))}.` : 'It is empty.'}`);
+  } else {
+    if (!c.state.open) { p.send('text', `${cap(the(c))} is already closed.`); return; }
+    c.state.open = false;
+    items.saveState(c);
+    p.send('text', `You close ${the(c)}.`);
+  }
+  if (c.ownerId !== p.id) toRoom(p.roomId, 'text', `${p.name} ${open ? 'opens' : 'closes'} ${the(c)}.`, p);
+}
+
+function lockUnlock(p: Player, arg: string, lock: boolean): void {
+  const parts = splitOn(arg, ['with', 'using']);
+  const c = findContainer(p, parts ? parts[0] : arg);
+  if (!c) {
+    if (tryFeatureAction(p, lock ? 'lock' : 'unlock', arg)) return;
+    p.send('error', 'You see nothing like that here.');
+    return;
+  }
+  if (!c.def.container?.lockable && !c.state.key) { p.send('text', `${cap(the(c))} has no lock.`); return; }
+  if (lock === !!c.state.locked) { p.send('text', `${cap(the(c))} is already ${lock ? 'locked' : 'unlocked'}.`); return; }
+  const keyId = c.state.key;
+  const key = keyId ? items.findCarried(p.id, keyId) : items.carriedDeep(p.id).find(i => i.def.type === 'key' && (i.def.tags ?? []).includes('skeleton'));
+  if (!key) { p.send('text', `You have no key that fits ${the(c)}.${lock ? '' : ' (A deft hand might PICK the lock.)'}`); return; }
+  c.state.locked = lock;
+  if (lock) c.state.open = false;
+  items.saveState(c);
+  p.send('text', `You ${lock ? 'lock' : 'unlock'} ${the(c)} with ${the(key)}.`);
+  toRoom(p.roomId, 'text', `${p.name} ${lock ? 'locks' : 'unlocks'} ${the(c)}.`, p);
+}
+
+export function pickLock(p: Player, arg: string): void {
+  const text = arg.replace(/^\s*(the\s+)?lock\s*(on|of)?\s*/i, '').trim();
+  const pool = reachableContainers(p).filter(c => c.state.locked);
+  const c = text ? findMatch(parseTarget(text), pool, i => items.matchNames(i)) : pool[0];
+  if (!c) { p.send('error', 'There is nothing locked here to work on.'); return; }
+  const tool = items.heldTool(p.id, 'lockpick');
+  if (!tool) { p.send('error', items.carriedTool(p.id, 'lockpick') ? 'You need your lockpick in hand.' : 'You need a lockpick for that.'); return; }
+  const difficulty = c.state.pick;
+  if (difficulty === undefined || difficulty >= 999) { p.send('text', `The lock on ${the(c)} is beyond any pick.`); return; }
+  const room = world.rooms.get(p.roomId);
+  if ((room?.flags ?? []).includes('safe') && !c.ownerId && c.fixtureKey && !c.fixtureKey.startsWith('tent:')) {
+    // Picking locks under the eyes of the watch is a quick way to lose standing.
+    const faction = world.regions.get(room?.region ?? '')?.faction;
+    if (faction) ch.changeRep(p, faction, -1, true);
+  }
+  p.send('text', `You slide the pick into the lock of ${the(c)} and feel for the wards...`);
+  toRoom(p.roomId, 'text', `${p.name} crouches over ${the(c)}, working at the lock.`, p);
+  voc.work(p, 3, () => {
+    if (!items.getItem(c.id) || !c.state.locked) return;
+    const res = ch.skillCheck(p, 'lockpicking', difficulty, (tool.def.tier ?? 1) * 3);
+    ch.gainSkill(p, 'lockpicking', res.success ? 12 : 4, difficulty);
+    if (res.success) {
+      c.state.locked = false;
+      items.saveState(c);
+      p.send('text', `*Click.* The lock of ${the(c)} gives.`);
+      ch.gainXp(p, 8 + Math.round(difficulty / 2), true);
+    } else if (res.margin < -40) {
+      p.send('text', 'The pick snaps off in the lock with a tiny, final sound.');
+      items.setQty(tool, tool.qty - 1);
+    } else {
+      p.send('text', 'The wards slip away from the pick. You will have to try again.');
+    }
+  });
+}
+
+// ─────────────────────────────── Giving and trading ───────────────────────────────
+
+function giveCoins(p: Player, amount: number, toText: string): void {
+  if (amount <= 0) { p.send('error', 'Give how much?'); return; }
+  if (amount > p.coins) { p.send('error', `You do not have ${money(amount)}.`); return; }
+  const other = findPlayerHere(p, toText);
+  if (!other) { p.send('error', findNpc(p, toText) ? 'They wave your money away. (If you owe them for something, BUY it.)' : 'You do not see them here.'); return; }
+  if (other.ignores.has(p.id)) { p.send('text', `${other.name} will not take anything from you.`); return; }
+  ch.addCoins(p, -amount);
+  ch.addCoins(other, amount);
+  p.send('text', `You give ${money(amount)} to ${other.name}.`);
+  other.send('loot', `${p.name} gives you ${money(amount)}.`);
+  toRoom(p.roomId, 'text', `${p.name} hands some money to ${other.name}.`, [p, other]);
+}
+
+function give(p: Player, arg: string): void {
+  const parts = splitOn(arg, ['to']);
+  if (!parts) { p.send('text', 'Give what to whom? (GIVE <thing> TO <someone>)'); return; }
+  const [what, whom] = parts;
+  const spec = parseTarget(what);
+  let inst = findMatch(spec, items.heldBy(p.id), i => items.matchNames(i));
+  if (!inst) {
+    const amount = /\d/.test(what) ? parseMoney(what) : null;
+    if (amount !== null) { giveCoins(p, amount, whom); return; }
+    inst = fetchToHand(p, spec, { whole: spec.all, missing: 'You have nothing like that to give.' }) ?? undefined;
+    if (!inst) return;
+  }
+  const qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : 1;
+  const npc = findNpc(p, whom);
+  if (npc) {
+    if (inst.def.bound) { p.send('error', `You cannot part with ${the(inst)}.`); return; }
+    if (!npcs.giveToNpc(p, npc, inst, qty)) p.send('text', `${npc.name} has no use for that, and hands it back.`);
+    return;
+  }
+  const other = findPlayerHere(p, whom);
+  if (!other) { p.send('error', 'You do not see them here.'); return; }
+  if (inst.def.bound) { p.send('error', `You cannot part with ${the(inst)}.`); return; }
+  if (other.isDown) { p.send('error', `${other.name} is in no state to take anything.`); return; }
+  if (other.ignores.has(p.id)) { p.send('text', `${other.name} will not take anything from you.`); return; }
+  const hand = handFor(other, inst);
+  if (!hand) { p.send('text', `${other.name}'s hands are full.`); other.send('text', `${p.name} tries to hand you ${a(inst, qty)}, but your hands are full.`); return; }
+  if (tooHeavy(other, inst, qty)) { p.send('text', `${other.name} cannot carry any more.`); return; }
+  const name = a(inst, qty);
+  const part = items.splitOff(inst, qty);
+  const theirs = items.place(part, { owner: other.id, slot: hand });
+  p.send('text', `You give ${name} to ${other.name}.`);
+  other.send('loot', `${p.name} gives you ${name}.`);
+  toRoom(p.roomId, 'text', `${p.name} gives ${name} to ${other.name}.`, [p, other]);
+  afterGain(other, theirs);
+  ch.sendVitals(other);
+}
+
+function offer(p: Player, arg: string): void {
+  // OFFER <thing> TO <player> FOR <price>
+  const m = arg.match(/^(.+?)\s+to\s+(\S+)\s+for\s+(.+)$/i);
+  if (!m) { p.send('text', 'Offer what, to whom, for how much? (OFFER <thing> TO <player> FOR <price>, e.g. OFFER SAPPHIRE TO ARJUN FOR 3 RIX)'); return; }
+  const spec = parseTarget(m[1]);
+  const inst = findMatch(spec, items.heldBy(p.id), i => items.matchNames(i));
+  if (!inst) { p.send('error', 'Hold what you want to sell in your hand first.'); return; }
+  if (inst.def.bound) { p.send('error', `You cannot part with ${the(inst)}.`); return; }
+  const other = findPlayerHere(p, m[2]);
+  if (!other) { p.send('error', 'You do not see them here.'); return; }
+  const price = parseMoney(m[3]);
+  if (price === null || price < 0) { p.send('error', 'Name a price, such as 20 CHALLIS, 5 FANAMS or 2 RIX.'); return; }
+  if (other.ignores.has(p.id)) { p.send('text', `${other.name} is not interested.`); return; }
+  const qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : inst.qty;
+  other.offer = { fromId: p.id, fromName: p.name, instId: inst.id, qty, price, kind: 'item', expires: Date.now() + 60000 };
+  p.send('text', `You offer ${a(inst, qty)} to ${other.name} for ${money(price)}.`);
+  other.send('text', `**${p.name} offers you ${a(inst, qty)} for ${money(price)}.** (ACCEPT or DECLINE within a minute. EXAMINE it first if you like.)`);
+}
+
+/** Complete a sale offered by another player. Called by ACCEPT. */
+export function acceptItemOffer(p: Player): void {
+  const o = p.offer;
+  if (!o) return;
+  p.offer = null;
+  const seller = players.get(o.fromId);
+  const inst = items.getItem(o.instId);
+  if (!seller || seller.roomId !== p.roomId) { p.send('error', 'They are no longer here.'); return; }
+  if (!inst || inst.ownerId !== seller.id || (inst.slot !== 'right_hand' && inst.slot !== 'left_hand') || inst.qty < o.qty) {
+    p.send('error', `${seller.name} no longer has it in hand.`);
+    return;
+  }
+  if (p.coins < o.price) { p.send('error', `You cannot afford ${money(o.price)}.`); seller.send('text', `${p.name} cannot afford it.`); return; }
+  const hand = handFor(p, inst);
+  if (!hand) { p.send('error', FULL_HANDS); return; }
+  if (tooHeavy(p, inst, o.qty)) { p.send('error', 'That is more than you can carry.'); return; }
+  const name = a(inst, o.qty);
+  ch.addCoins(p, -o.price);
+  ch.addCoins(seller, o.price);
+  const part = items.splitOff(inst, o.qty);
+  const mine = items.place(part, { owner: p.id, slot: hand });
+  p.send('loot', `You pay ${seller.name} ${money(o.price)} and take ${name}.`);
+  seller.send('loot', `${p.name} pays you ${money(o.price)} for ${name}.`);
+  toRoom(p.roomId, 'text', `${p.name} buys ${name} from ${seller.name}.`, [p, seller]);
+  afterGain(p, mine);
+  ch.sendVitals(seller);
+}
+
+// ─────────────────────────────── Eating, drinking, using ───────────────────────────────
+
+const CONSUME_WORDS: Record<string, string[]> = {
+  eat: ['eat'], drink: ['drink'], apply: ['apply'], smoke: ['smoke'], chew: ['chew', 'eat'],
+};
+
+function consume(p: Player, arg: string, verb: string): void {
+  if (!arg.trim()) { p.send('text', `${cap(verb)} what?`); return; }
+  const spec = parseTarget(arg);
+  const inst = fetchToHand(p, spec, { filter: i => !!i.def.consume, missing: `You have nothing like that to ${verb}.` });
+  if (!inst) return;
+  const c = inst.def.consume;
+  if (!c) return;
+  const proper = c.verb ?? 'eat';
+  if (verb !== 'use' && verb !== 'consume' && !(CONSUME_WORDS[proper] ?? [proper]).includes(verb)) {
+    p.send('text', `You cannot ${verb} ${the(inst)}. (Try ${proper.toUpperCase()}.)`);
+    return;
+  }
+  if (inst.def.type === 'medicine') {
+    const wait = ch.cooldownLeft(p, 'medicine');
+    if (wait > 0) { p.send('text', 'Give the last dose a moment to work.'); return; }
+    ch.setCooldown(p, 'medicine', 6);
+  }
+  const name = a(inst, 1);
+  const hand = inst.slot as HandSlot;
+  items.setQty(inst, inst.qty - 1);
+  const past = proper === 'eat' ? 'eat' : proper === 'drink' ? 'drink' : proper === 'apply' ? 'apply' : proper;
+  p.send('text', c.msg ?? `You ${past} ${name}.`);
+  toRoom(p.roomId, 'text', `${p.name} ${past}s ${name}.`, p);
+  if (c.heal) { const before = p.hp; p.hp = Math.min(ch.maxHp(p), p.hp + c.heal * (inst.def.type === 'medicine' ? 1 + ch.skillRank(p, 'medicine') / 200 : 1)); if (p.hp > before) p.send('status', `You feel better. (+${Math.round(p.hp - before)} health)`); }
+  if (c.stamina) p.sp = Math.min(ch.maxSp(p), p.sp + c.stamina);
+  if (c.focus) p.fp = Math.min(ch.maxFp(p), p.fp + c.focus);
+  if (c.status) ch.addStatus(p, c.status[0], c.status[1], c.status[2] ?? 1);
+  for (const cure of c.cures ?? []) ch.removeStatus(p, cure);
+  if (c.leaves && world.items.has(c.leaves)) {
+    const stillHolding = items.inHand(p.id, hand);
+    if (!stillHolding) items.createItem(c.leaves, 1, { owner: p.id, slot: hand });
+    else items.giveItem(ch.receiver(p), c.leaves, 1);
+  }
+  quests.questEvent(p, 'use', inst.defId, 1, { tags: inst.def.tags });
+}
+
+function use(p: Player, arg: string): void {
+  if (!arg.trim()) { p.send('text', 'Use what?'); return; }
+  const parts = splitOn(arg, ['on', 'with', 'at', 'in']);
+  if (parts && tryFeatureAction(p, 'use', arg)) return;
+  const spec = parseTarget(parts ? parts[0] : arg);
+  const any = findMatch(spec, [...items.heldBy(p.id), ...stowedItems(p), ...items.wornBy(p.id)], i => items.matchNames(i));
+  if (!any) {
+    if (tryFeatureAction(p, 'use', arg)) return;
+    p.send('error', 'You have nothing like that.');
+    return;
+  }
+  if (any.def.use) {
+    const inst = fetchToHand(p, spec, { filter: i => !!i.def.use });
+    if (!inst) return;
+    const u = inst.def.use as NonNullable<typeof inst.def.use>;
+    if (u.if && !check(u.if, { p })) { p.send('text', u.else ?? 'Nothing comes of it.'); return; }
+    if (u.consume) items.setQty(inst, inst.qty - 1);
+    apply(u.do, { p });
+    quests.questEvent(p, 'use', inst.defId, 1, { tags: inst.def.tags });
+    return;
+  }
+  if (any.def.consume) { consume(p, parts ? parts[0] : arg, 'use'); return; }
+  if (any.def.light) { light(p, parts ? parts[0] : arg, !any.state.lit); return; }
+  if (any.def.read) { p.send('text', `You read ${the(any)}:\n${any.def.read}`); return; }
+  if (tryFeatureAction(p, 'use', arg)) return;
+  p.send('text', `You are not sure how to use ${the(any)} just like that. (Tools are used by the work they do: MINE, FISH, MAKE and so on.)`);
+}
+
+// ─────────────────────────────── Light ───────────────────────────────
+
+function light(p: Player, arg: string, on: boolean): void {
+  const isLight = (i: items.Inst) => !!i.def.light;
+  const spec = parseTarget(arg || 'light');
+  if (!on) {
+    const lit = (arg.trim() ? findAll(spec, items.ownedBy(p.id), i => items.matchNames(i)) : items.ownedBy(p.id)).find(i => i.state.lit);
+    if (!lit) { p.send('text', 'You have no light burning.'); return; }
+    douse(lit);
+    p.send('text', `You put out ${the(lit)}.`);
+    toRoom(p.roomId, 'text', `${p.name} puts out ${a(lit)}.`, p);
+    return;
+  }
+  const inst = arg.trim() ? fetchToHand(p, spec, { filter: isLight, whole: false, worn: true, missing: 'You have nothing like that to light.' })
+    : items.heldBy(p.id).find(isLight) ?? fetchToHand(p, parseTarget('torch'), { filter: isLight, missing: 'You have nothing to light. (A torch or a lamp.)' });
+  if (!inst?.def.light) return;
+  if (inst.state.lit) { p.send('text', `${cap(the(inst))} is already burning.`); return; }
+  const fuelLeft = inst.state.fuel ?? inst.def.light.minutes;
+  if (fuelLeft <= 0) { p.send('text', `${cap(the(inst))} is out of ${inst.def.light.fuel ? 'oil. (REFILL it.)' : 'life.'}`); return; }
+  const room = world.rooms.get(p.roomId);
+  if ((room?.flags ?? []).includes('underwater')) { p.send('text', 'Not under water!'); return; }
+  const flame = voc.hasFire(p.roomId) || items.ownedBy(p.id).some(i => i.state.lit) || !!items.carriedTool(p.id, 'tinderbox');
+  if (!flame) { p.send('error', 'You have nothing to light it with. (A tinderbox, or a fire.)'); return; }
+  inst.state.lit = true;
+  inst.state.fuel = fuelLeft;
+  items.saveState(inst);
+  p.send('text', `You strike a light. ${cap(the(inst))} catches and burns up, pushing the dark back.`);
+  toRoom(p.roomId, 'text', `${p.name} lights ${a(inst)}.`, p);
+}
+
+function refill(p: Player, arg: string): void {
+  const pool = items.carriedDeep(p.id).filter(i => i.def.light?.fuel);
+  const lamp = arg.trim() ? findMatch(parseTarget(arg), pool, i => items.matchNames(i)) : pool[0];
+  if (!lamp?.def.light?.fuel) { p.send('error', 'You have no lamp that takes oil.'); return; }
+  if (items.consumeCarried(p.id, lamp.def.light.fuel, 1) < 1) { p.send('error', `You have no ${items.refLabel(lamp.def.light.fuel)} to fill it with.`); return; }
+  lamp.state.fuel = lamp.def.light.minutes;
+  items.saveState(lamp);
+  p.send('text', `You fill ${the(lamp)}. It will burn for about ${lamp.def.light.minutes} minutes.`);
+}
+
+function empty(p: Player, arg: string): void {
+  const parts = splitOn(arg, ['into', 'in']);
+  const src = findMatch(parseTarget(parts ? parts[0] : arg), [...items.heldBy(p.id), ...items.wornBy(p.id)].filter(i => i.def.container), i => items.matchNames(i));
+  if (!src) { p.send('error', 'You are not carrying a container like that.'); return; }
+  if (!items.isOpen(src)) { p.send('error', `${cap(the(src))} is closed.`); return; }
+  const inside = items.contentsOf(src);
+  if (!inside.length) { p.send('text', `${cap(the(src))} is already empty.`); return; }
+  if (parts) {
+    const dest = findMatch(parseTarget(parts[1]), reachableContainers(p).filter(c => c !== src), i => items.matchNames(i));
+    if (!dest) { p.send('error', 'You see no such container to empty it into.'); return; }
+    let moved = 0;
+    for (const i of inside) {
+      const n = items.fitCount(dest, i);
+      if (n <= 0) continue;
+      items.place(items.splitOff(i, n), { container: dest.id });
+      moved++;
+    }
+    p.send('text', moved ? `You tip ${moved === inside.length ? 'everything' : 'what will fit'} from ${the(src)} into ${the(dest)}.` : `Nothing from ${the(src)} will fit in ${the(dest)}.`);
+    return;
+  }
+  for (const i of inside) items.place(i, { room: p.roomId });
+  p.send('text', `You upend ${the(src)}: ${listJoin(inside.map(i => items.nameOf(i)))} tumble${inside.length === 1 && inside[0].qty === 1 ? 's' : ''} out on the ground.`);
+  toRoom(p.roomId, 'text', `${p.name} empties out ${a(src)}.`, p);
+}
+
+// ─────────────────────────────── Commands ───────────────────────────────
+
+register(['get', 'take', 'grab', 'pickup'], (p, arg) => {
+  const m = arg.match(/^off\s+(.+)$/i);
+  if (m) { remove(p, m[1]); return; }
+  get(p, arg.replace(/^up\s+/i, ''));
+}, { cat: 'Hands & inventory', usage: 'GET <thing> — pick something up into a free hand. GET <thing> FROM <container>. GET 5 ARROWS, GET ALL.' });
+register(['drop'], (p, arg) => drop(p, arg), { cat: 'Hands & inventory', usage: 'DROP <thing> — put down something you are holding. DROP 3 COCONUTS, DROP ALL.' });
+register(['put', 'place'], (p, arg) => {
+  if (/^(on|out)\s/i.test(arg)) { const w = arg.replace(/^on\s+/i, ''); if (/^out\s/i.test(arg)) light(p, arg.replace(/^out\s+/i, ''), false); else wear(p, w); return; }
+  put(p, arg);
+}, { cat: 'Hands & inventory', usage: 'PUT <thing> IN <container> — put something you are holding into a pack, pouch, chest or sack.' });
+register(['stow', 'pack'], (p, arg) => stow(p, arg, false), { cat: 'Hands & inventory', usage: 'STOW [thing|LEFT|RIGHT|ALL] — tuck what you hold into the best container you carry.' });
+register(['sheathe', 'sheath', 'sling'], (p, arg) => stow(p, arg, true), { cat: 'Hands & inventory', usage: 'SHEATHE — put your weapon away in its scabbard, or sling it.' });
+register(['swap', 'switch'], p => swap(p), { cat: 'Hands & inventory', usage: 'SWAP — change what you hold from one hand to the other.' });
+register(['hands', 'held', 'holding'], p => p.send('inventory', handsText(p)), { cat: 'Hands & inventory', usage: 'HANDS — what is in each hand.', free: true });
+register(['inventory', 'i', 'inv', 'equipment', 'eq'], p => p.send('inventory', inventoryText(p), inventoryData(p)), { cat: 'Hands & inventory', usage: 'INVENTORY — everything you hold, wear and carry.', free: true });
+register(['wear', 'don'], (p, arg) => wear(p, arg), { cat: 'Hands & inventory', usage: 'WEAR <thing> — put on clothing, armour, a pack or a belt pouch.' });
+register(['remove', 'doff', 'unwear'], (p, arg) => remove(p, arg), { cat: 'Hands & inventory', usage: 'REMOVE <thing> — take off something you are wearing (needs a free hand).' });
+register(['wield', 'draw', 'unsheathe', 'ready'], (p, arg) => wield(p, arg), { cat: 'Hands & inventory', usage: 'DRAW [weapon] — take a weapon in hand from its sheath, your belt or your pack.' });
+register(['open'], (p, arg) => openClose(p, arg, true, 'open'), { cat: 'Hands & inventory', usage: 'OPEN <container> — open a pack, chest, box or bag.' });
+register(['close', 'shut'], (p, arg) => openClose(p, arg, false, 'close'), { cat: 'Hands & inventory', usage: 'CLOSE <container>.' });
+register(['unlock'], (p, arg) => lockUnlock(p, arg, false), { cat: 'Hands & inventory', usage: 'UNLOCK <container> — needs the right key.' });
+register(['lock'], (p, arg) => lockUnlock(p, arg, true), { cat: 'Hands & inventory', usage: 'LOCK <container> — needs the right key.' });
+register(['picklock', 'lockpick'], (p, arg) => pickLock(p, arg), { cat: 'Hands & inventory', usage: 'PICK LOCK <container> — try a lock with a lockpick in hand.' });
+register(['give', 'hand'], (p, arg) => give(p, arg), { cat: 'Hands & inventory', usage: 'GIVE <thing> TO <someone> — hand over what you hold. GIVE 20 CHALLIS TO <player>.' });
+register(['offer'], (p, arg) => offer(p, arg), { cat: 'Trade', usage: 'OFFER <thing> TO <player> FOR <price> — a safe sale: they ACCEPT, and money and goods change hands together.' });
+register(['eat'], (p, arg) => consume(p, arg, 'eat'), { cat: 'Hands & inventory', usage: 'EAT <food>.' });
+register(['drink', 'quaff', 'sip'], (p, arg) => consume(p, arg, 'drink'), { cat: 'Hands & inventory', usage: 'DRINK <something>.' });
+register(['apply', 'rub'], (p, arg) => consume(p, arg, 'apply'), { cat: 'Hands & inventory', usage: 'APPLY <salve or bandage> — to yourself.' });
+register(['smoke'], (p, arg) => consume(p, arg, 'smoke'), {});
+register(['chew'], (p, arg) => consume(p, arg, 'chew'), {});
+register(['use'], (p, arg) => use(p, arg), { cat: 'Hands & inventory', usage: 'USE <thing> [ON <something>].' });
+register(['light', 'ignite'], (p, arg) => {
+  if (/^(a\s+)?(fire|campfire)$/i.test(arg.trim())) { voc.buildFire(p); return; }
+  light(p, arg, true);
+}, { cat: 'Hands & inventory', usage: 'LIGHT <torch or lamp> — needs a tinderbox or a flame. LIGHT FIRE builds a campfire.' });
+register(['extinguish', 'douse', 'snuff'], (p, arg) => light(p, arg, false), { cat: 'Hands & inventory', usage: 'EXTINGUISH [light].' });
+register(['refill', 'fill'], (p, arg) => refill(p, arg), { cat: 'Hands & inventory', usage: 'REFILL <lamp> — with oil you carry.' });
+register(['empty'], (p, arg) => empty(p, arg), { cat: 'Hands & inventory', usage: 'EMPTY <container> [INTO <container>].' });
+register(['purse', 'coins', 'money', 'wealth'], p => {
+  p.send('inventory', `Your purse holds ${money(p.coins)}.${p.bank ? ` You have ${money(p.bank)} on deposit.` : ''}\n(12 challis make a fanam; 12 fanams make a rix-dollar.)`);
+}, { cat: 'Hands & inventory', usage: 'PURSE — count your money.', free: true });
+
+export { handsText, inventoryText, matchesWords };

@@ -1,0 +1,862 @@
+import db from '../db';
+import * as ch from './character';
+import { check } from './cond';
+import { gameTime } from './clock';
+import * as items from './items';
+import {
+  addMob, mobs, mobsInRoom, moveMob, occupiedRooms, partyHere, players, playersInRoom, removeMob, toAll, toRoom,
+  type Mob, type Player,
+} from './state';
+import { STATUSES } from './statuses';
+import { cap, chance, clamp, money, pick, rand, weightedPick, withArticle } from './text';
+import type { CreatureDef, DamageType, Id, ItemDef, RoomDef, SpawnDef, WeaponSpec } from './types';
+import { exitOf, world } from './world';
+
+/**
+ * Combat: creature spawning and behaviour, attack resolution for players and creatures,
+ * falling and recovering, duels and open player-versus-player fighting.
+ */
+
+/* eslint-disable @typescript-eslint/no-var-requires */
+const questsMod = () => require('./quests') as typeof import('./quests');
+const eventsMod = () => require('./events') as typeof import('./events');
+const moveMod = () => require('./commands/movement') as typeof import('./commands/movement');
+const vocMod = () => require('./vocations') as typeof import('./vocations');
+/* eslint-enable @typescript-eslint/no-var-requires */
+
+const UNARMED: WeaponSpec = { skill: 'unarmed', dmg: [1, 4], type: 'crush', speed: 2.4 };
+const GUN_BUTT: WeaponSpec = { skill: 'clubs', dmg: [2, 6], type: 'crush', speed: 3 };
+
+// ─────────────────────────────── Names ───────────────────────────────
+
+export function mobName(mob: Mob | CreatureDef, art: 'a' | 'the' = 'the'): string {
+  const def = 'def' in mob ? mob.def : mob;
+  if (def.article === '') return def.name;
+  return art === 'the' ? `the ${def.name}` : withArticle(def.name, def.article);
+}
+
+function mobDefense(def: CreatureDef): number {
+  return def.defense ?? def.level * 2 + 4;
+}
+function mobAccuracy(def: CreatureDef): number {
+  return def.accuracy ?? def.level * 2 + 6;
+}
+function mobArmor(def: CreatureDef): number {
+  return def.armor ?? Math.floor(def.level * 0.3);
+}
+
+// ─────────────────────────────── Spawning ───────────────────────────────
+
+const spawnTimers = new Map<string, number>();
+const visited = new Set<Id>();
+
+function spawnAllowed(room: RoomDef, s: SpawnDef): boolean {
+  const def = world.creatures.get(s.creature);
+  if (!def) return false;
+  const t = gameTime();
+  if (def.active === 'night' && t.timeOfDay !== 'night' && t.timeOfDay !== 'dusk') return false;
+  if (def.active === 'day' && t.timeOfDay === 'night') return false;
+  if (s.if) {
+    // Spawn conditions concern the world (time, weather, events, world flags), so any occupant will do as context.
+    const anyone = playersInRoom(room.id)[0];
+    if (anyone && !check(s.if, { p: anyone })) return false;
+  }
+  return true;
+}
+
+export function spawnMob(creatureId: Id, roomId: Id, announce = false, spawnKey: string | null = null, eventId: number | null = null): Mob | null {
+  const def = world.creatures.get(creatureId);
+  if (!def || !world.rooms.has(roomId)) return null;
+  const mob = addMob(def, roomId, spawnKey, eventId);
+  if (announce) toRoom(roomId, 'text', def.arrive ?? `${cap(mobName(mob, 'a'))} appears.`);
+  return mob;
+}
+
+/** Bring a room's creature population up to date. Called when players are present. */
+export function ensureSpawns(roomId: Id): void {
+  const room = world.rooms.get(roomId);
+  if (!room?.spawns?.length) return;
+  const now = Date.now();
+  const first = !visited.has(roomId);
+  visited.add(roomId);
+  const here = mobsInRoom(roomId);
+  room.spawns.forEach((s, idx) => {
+    const key = `${roomId}#${idx}`;
+    const alive = here.filter(m => m.spawnKey === key).length;
+    if (alive >= s.max || !spawnAllowed(room, s)) return;
+    if (first) {
+      for (let i = alive; i < s.max; i++) if (chance((s.chance ?? 1) * 0.75)) spawnMob(s.creature, roomId, false, key);
+      spawnTimers.set(key, now + s.respawn * 1000);
+      return;
+    }
+    const due = spawnTimers.get(key);
+    if (due === undefined) { spawnTimers.set(key, now + s.respawn * 1000); return; }
+    if (now >= due) {
+      spawnTimers.set(key, now + s.respawn * 1000);
+      if (chance(s.chance ?? 1)) spawnMob(s.creature, roomId, playersInRoom(roomId).length > 0, key);
+    }
+  });
+}
+
+// ─────────────────────────────── Player combat numbers ───────────────────────────────
+
+interface Wielded { spec: WeaponSpec; inst: items.Inst | null; note?: string }
+
+/** The weapon a player fights with right now. */
+export function wielded(p: Player): Wielded {
+  const r = items.inHand(p.id, 'right_hand');
+  const l = items.inHand(p.id, 'left_hand');
+  const inst = r?.def.weapon ? r : l?.def.weapon ? l : null;
+  if (!inst || !inst.def.weapon) return { spec: UNARMED, inst: null };
+  const spec = inst.def.weapon;
+  if (spec.ranged?.firearm && !inst.state.loaded) return { spec: GUN_BUTT, inst, note: 'unloaded' };
+  return { spec, inst };
+}
+
+function shieldOf(p: Player): items.Inst | undefined {
+  return items.heldBy(p.id).find(i => i.def.armor?.shield);
+}
+
+export function armorSoak(p: Player): number {
+  let soak = 0;
+  for (const i of items.wornBy(p.id)) {
+    if (i.def.armor && !i.def.armor.shield) soak += i.def.armor.defense * (i.def.quality ? items.qualityFactor(i.state.q) : 1);
+  }
+  return Math.round(soak);
+}
+
+function armorResist(p: Player, type: DamageType): number {
+  let r = 0;
+  for (const i of items.wornBy(p.id)) r += i.def.armor?.resist?.[type] ?? 0;
+  return clamp(r, 0, 0.6);
+}
+
+export function playerDefense(p: Player): number {
+  const w = wielded(p);
+  const shield = shieldOf(p);
+  let d = ch.skillRank(p, 'defense') * 0.6 + ch.skillRank(p, 'dodge') * 0.6 + ch.attr(p, 'agility') * 0.5;
+  d += (w.spec.parry ?? 0) + (shield ? (shield.def.armor?.defense ?? 0) : 0) + ch.gearBonus(p, 'defense');
+  d += p.stance === 'defensive' ? 5 : p.stance === 'aggressive' ? -4 : 0;
+  d = ch.statusMod(p, 'defense', d);
+  if (p.pose !== 'standing') d -= 6;
+  if (items.carriedWeight(p.id) > ch.carryCap(p) * 0.8) d -= 3;
+  return d;
+}
+
+export function playerAccuracy(p: Player, w: Wielded): number {
+  let a = ch.skillRank(p, w.spec.skill) + ch.attr(p, 'agility') * 0.5 + ch.attr(p, 'perception') * 0.3;
+  a += (w.spec.accuracy ?? 0) + (w.inst?.def.tier ?? 0);
+  a = ch.statusMod(p, 'accuracy', a);
+  if (p.aiming) a += 10;
+  if (!moveMod().canSee(p)) a -= 8;
+  return a;
+}
+
+function rollPlayerDamage(p: Player, w: Wielded): { dmg: number; crit: boolean } {
+  let dmg = rand(w.spec.dmg[0], w.spec.dmg[1]);
+  if (w.inst?.def.quality && w.spec !== GUN_BUTT) dmg *= items.qualityFactor(w.inst.state.q);
+  if (w.spec.ranged?.firearm) dmg += 0;
+  else if (w.spec.ranged) dmg += (ch.attr(p, 'agility') - 10) * 0.3;
+  else dmg += (ch.attr(p, 'strength') - 10) * 0.4;
+  dmg *= p.stance === 'aggressive' ? 1.2 : p.stance === 'defensive' ? 0.8 : 1;
+  dmg = ch.statusMod(p, 'damage', dmg);
+  if (p.sp <= 0) dmg *= 0.6;
+  if (p.ambush) dmg *= 1.6;
+  const crit = chance((4 + ch.attr(p, 'perception') * 0.4 + ch.luck(p) / 3 + (p.aiming ? 10 : 0)) / 100);
+  if (crit) dmg *= 1.6;
+  return { dmg: Math.max(1, Math.round(dmg)), crit };
+}
+
+const VERBS: Record<DamageType, [string, string]> = {
+  slash: ['slash', 'slashes'], pierce: ['stab', 'stabs'], crush: ['strike', 'strikes'], bite: ['bite', 'bites'],
+  claw: ['claw', 'claws'], shot: ['shoot', 'shoots'], fire: ['burn', 'burns'], venom: ['sting', 'stings'],
+};
+
+function severity(dmg: number, maxHp: number): string {
+  const f = dmg / Math.max(1, maxHp);
+  if (f >= 0.35) return 'a devastating blow';
+  if (f >= 0.2) return 'a heavy blow';
+  if (f >= 0.1) return 'a solid hit';
+  if (f >= 0.04) return 'a light hit';
+  return 'a scratch';
+}
+
+// ─────────────────────────────── Starting and stopping fights ───────────────────────────────
+
+export function canFightHere(room: RoomDef | undefined): string | null {
+  if (!room) return 'You cannot fight here.';
+  const flags = room.flags ?? [];
+  if (flags.includes('sacred')) return 'This is holy ground. No blood may be shed here.';
+  if (flags.includes('safe')) return 'There is no fighting here — the watch would be on you in a moment.';
+  return null;
+}
+
+export function pvpAllowed(a: Player, b: Player): string | null {
+  if (a.duel?.active && a.duel.opponentId === b.id) return null;
+  const room = world.rooms.get(a.roomId);
+  const flags = room?.flags ?? [];
+  if (flags.includes('pvp')) return null;
+  if (flags.includes('arena') && eventsMod().isEventActive('grand_melee')) return null;
+  return `You cannot attack ${b.name} here. Challenge them to a DUEL, or settle it somewhere lawless.`;
+}
+
+export function engageMob(p: Player, mob: Mob): void {
+  p.target = { kind: 'mob', uid: mob.uid };
+  p.lastCombatAt = Date.now();
+  if (p.pose !== 'standing') { p.pose = 'standing'; p.send('text', 'You scramble to your feet.'); }
+  if (p.nextAttackAt < Date.now()) p.nextAttackAt = Date.now() + 400;
+  if (!mob.targetId) mob.targetId = p.id;
+  if (!mob.threat.has(p.id)) mob.threat.set(p.id, 0);
+  if (mob.nextAttackAt < Date.now()) mob.nextAttackAt = Date.now() + rand(900, 1800);
+  if (p.hidden) { p.hidden = false; p.ambush = true; }
+}
+
+export function engagePlayer(p: Player, other: Player): void {
+  p.target = { kind: 'player', id: other.id };
+  p.lastCombatAt = Date.now();
+  if (p.pose !== 'standing') p.pose = 'standing';
+  if (p.nextAttackAt < Date.now()) p.nextAttackAt = Date.now() + 400;
+  if (p.hidden) { p.hidden = false; p.ambush = true; }
+  if (!other.target && !other.isDown) {
+    other.target = { kind: 'player', id: p.id };
+    other.lastCombatAt = Date.now();
+    if (other.pose !== 'standing') other.pose = 'standing';
+    if (other.nextAttackAt < Date.now()) other.nextAttackAt = Date.now() + 1200;
+  }
+}
+
+export function stopFighting(p: Player): void {
+  p.target = null;
+  p.aiming = false;
+  p.ambush = false;
+}
+
+// ─────────────────────────────── Player attacks ───────────────────────────────
+
+/** Take ammunition for a ranged weapon from the quiver/pouch or the off hand. */
+function takeAmmo(p: Player, tag: string): ItemDef | null {
+  const found = items.carriedDeep(p.id).find(i => (i.def.tags ?? []).includes(tag));
+  if (!found) return null;
+  const def = found.def;
+  items.setQty(found, found.qty - 1);
+  return def;
+}
+
+function playerAttack(p: Player): void {
+  const target = p.target;
+  if (!target) return;
+  const w = wielded(p);
+  const now = Date.now();
+
+  // Resolve the target.
+  let mob: Mob | undefined;
+  let foe: Player | undefined;
+  if (target.kind === 'mob') {
+    mob = mobs.get(target.uid);
+    if (!mob || mob.roomId !== p.roomId) { stopFighting(p); return; }
+  } else {
+    foe = players.get(target.id);
+    if (!foe || foe.roomId !== p.roomId || foe.isDown) { stopFighting(p); return; }
+    if (pvpAllowed(p, foe)) { stopFighting(p); return; }
+  }
+
+  let spec = w.spec;
+  let ammoBonus = 0;
+  if (w.note === 'unloaded' && w.inst) {
+    if (!p.session.gunHint || now - (p.session.gunHint as number) > 20000) {
+      p.session.gunHint = now;
+      p.send('combat', `Your ${items.bareName(w.inst)} is not loaded — you swing it like a club. (LOAD it when you get a moment.)`);
+    }
+  }
+  if (spec.ranged && !spec.ranged.firearm) {
+    const ammo = takeAmmo(p, spec.ranged.ammo);
+    if (!ammo) {
+      p.send('combat', `You reach for ${spec.ranged.ammo === 'arrow' ? 'an arrow' : 'a dart'} and find none!`);
+      p.nextAttackAt = now + 3000;
+      spec = UNARMED;
+    } else {
+      ammoBonus = ammo.ammo?.dmg ?? 0;
+      // Half of spent arrows can be recovered from the ground.
+      if (chance(0.5)) items.place(items.createItem(ammo.id, 1, { nowhere: true }), { room: p.roomId });
+    }
+  }
+  if (spec.twoHanded && w.inst) {
+    const other = items.heldBy(p.id).find(i => i !== w.inst);
+    if (other) {
+      if (!p.session.twoHandHint || now - (p.session.twoHandHint as number) > 20000) {
+        p.session.twoHandHint = now;
+        p.send('combat', `You need both hands for the ${items.bareName(w.inst)} — the ${items.bareName(other)} in your other hand spoils your grip. (STOW it.)`);
+      }
+    }
+  }
+
+  const speed = clamp(spec.speed * (1 - (ch.attr(p, 'agility') - 10) * 0.012) * (p.sp <= 0 ? 1.4 : 1), 1.2, 8);
+  p.nextAttackAt = now + speed * 1000;
+  p.lastCombatAt = now;
+  p.sp = Math.max(0, p.sp - (spec.twoHanded ? 3 : 2));
+
+  let accuracy = playerAccuracy(p, { ...w, spec });
+  const handicapped = spec.twoHanded && w.inst && items.heldBy(p.id).length > 1;
+  if (handicapped) accuracy -= 10;
+
+  // Firearms: flash in the pan?
+  let fired = false;
+  if (spec.ranged?.firearm && w.inst) {
+    fired = true;
+    const room = world.rooms.get(p.roomId);
+    const wet = room && moveMod().isRaining(room) ? 0.25 : 0;
+    const misfire = (spec.ranged.misfire ?? 0.06) + wet + (w.inst.state.foul ?? 0) * 0.03 - ch.skillRank(p, 'firearms') * 0.001;
+    w.inst.state.loaded = false;
+    w.inst.state.foul = (w.inst.state.foul ?? 0) + 1;
+    items.saveState(w.inst);
+    if (chance(clamp(misfire, 0.01, 0.7))) {
+      p.send('combat', `You pull the trigger — *click* — the priming ${wet ? 'is damp and ' : ''}flashes in the pan. A misfire!`);
+      toRoom(p.roomId, 'combat', `${p.name}'s ${items.bareName(w.inst)} misfires with a hiss.`, p);
+      ch.gainSkill(p, 'firearms', 1, 10);
+      p.aiming = false;
+      return;
+    }
+    toRoom(p.roomId, 'combat', `**CRACK!** ${p.name}'s ${items.bareName(w.inst)} goes off in a cloud of white smoke.`, p);
+  }
+
+  const targetName = mob ? mobName(mob) : (foe as Player).name;
+  const defense = mob ? mobDefense(mob.def) : playerDefense(foe as Player);
+  const hitChance = clamp(55 + (accuracy - defense) * 2.2, 8, 96);
+  const [verb] = VERBS[spec.type];
+  const weaponName = w.inst && spec !== UNARMED ? items.bareName(w.inst) : 'fists';
+  const level = mob ? mob.def.level : (foe as Player).level;
+
+  if (rand(1, 100) > hitChance) {
+    p.send('combat', fired ? `Your shot goes wide of ${targetName}.` : `You ${spec === UNARMED ? 'swing at' : `${verb} at`} ${targetName} and miss.`);
+    if (foe) foe.send('combat', `${p.name} ${fired ? 'fires at you and misses' : 'attacks you and misses'}.`);
+    ch.gainSkill(p, spec.skill, 1, level * 2.5);
+    if (foe) ch.gainSkill(foe, shieldOf(foe) || wielded(foe).spec.parry ? 'defense' : 'dodge', 2, p.level * 2.5);
+    p.aiming = false; p.ambush = false;
+    return;
+  }
+
+  const roll = rollPlayerDamage(p, { ...w, spec });
+  let dmg = roll.dmg + ammoBonus;
+  if (handicapped) dmg = Math.round(dmg * 0.6);
+  if (mob) {
+    const resist = mob.def.resist?.[spec.type] ?? 1;
+    dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * resist));
+  } else if (foe) {
+    dmg = Math.max(1, Math.round((dmg - rand(0, armorSoak(foe))) * (1 - armorResist(foe, spec.type))));
+    // Player fights are gentler: nobody is cut down in two blows.
+    dmg = Math.max(1, Math.round(dmg * 0.7));
+  }
+  const wasAmbush = p.ambush;
+  p.aiming = false; p.ambush = false;
+  ch.gainSkill(p, spec.skill, 3, level * 2.5);
+
+  const maxHp = mob ? mob.maxHp : ch.maxHp(foe as Player);
+  const how = severity(dmg, maxHp);
+  const lead = wasAmbush ? 'Striking from hiding, you' : roll.crit ? '**A telling blow!** You' : 'You';
+  p.send('combat', `${lead} ${fired ? 'shoot' : verb} ${targetName} with your ${weaponName} — ${how}. (${dmg})`);
+
+  if (mob) {
+    woundMob(p, mob, dmg, spec.type, roll.crit);
+  } else if (foe) {
+    foe.send('combat', `${p.name} ${fired ? 'shoots' : VERBS[spec.type][1]} you with ${w.inst && spec !== UNARMED ? `${p.name === foe.name ? 'a' : 'their'} ${weaponName}` : 'bare fists'} — ${how}. (${dmg})`);
+    toRoom(p.roomId, 'combat', `${p.name} lands ${how} on ${foe.name}.`, [p, foe]);
+    ch.gainSkill(foe, 'dodge', 1, p.level * 2.5);
+    hurtPlayer(foe, dmg, p);
+  }
+}
+
+/** A player's blow lands on a creature: threat, bleeding, stuns, death and flight. */
+function woundMob(p: Player, mob: Mob, dmg: number, type: DamageType, crit: boolean): void {
+  const now = Date.now();
+  mob.hp -= dmg;
+  mob.threat.set(p.id, (mob.threat.get(p.id) ?? 0) + dmg);
+  const current = mob.targetId ? players.get(mob.targetId) : undefined;
+  if (!current || current.roomId !== mob.roomId) mob.targetId = p.id;
+  if (mob.nextAttackAt < now) mob.nextAttackAt = now + rand(600, 1500);
+  if (type === 'slash' && crit) mob.bleed = [Math.max(1, Math.round(dmg * 0.15)), 4];
+  if (type === 'crush' && crit && mob.def.behavior !== 'boss') mob.stunnedUntil = now + 2500;
+  if (mob.hp <= 0) { killMob(mob, p); return; }
+  rallyPack(mob, p);
+  if (mob.def.flee && mob.hp / mob.maxHp <= mob.def.flee && chance(0.5)) mobFlee(mob);
+  else if (mob.def.behavior === 'skittish' && chance(0.6)) mobFlee(mob);
+}
+
+/** Hurl a throwing weapon at a creature or (where fighting is allowed) another player. It lands on the ground afterwards. */
+export function throwWeapon(p: Player, inst: items.Inst, mob: Mob | undefined, foe: Player | undefined): void {
+  const spec = inst.def.weapon;
+  if (!spec || (!mob && !foe)) return;
+  const now = Date.now();
+  const quality = inst.def.quality ? items.qualityFactor(inst.state.q) : 1;
+  const name = items.bareName(inst);
+  items.place(items.splitOff(inst, 1), { room: p.roomId });
+
+  if (mob) engageMob(p, mob); else if (foe) engagePlayer(p, foe);
+  const wasAmbush = p.ambush;
+  const wasAiming = p.aiming;
+  p.aiming = false; p.ambush = false;
+  p.nextAttackAt = now + 2200;
+  p.lastCombatAt = now;
+  p.sp = Math.max(0, p.sp - 3);
+
+  const targetName = mob ? mobName(mob) : (foe as Player).name;
+  const level = mob ? mob.def.level : (foe as Player).level;
+  let accuracy = ch.skillRank(p, 'throwing') + ch.attr(p, 'agility') * 0.5 + ch.attr(p, 'perception') * 0.3 + (spec.accuracy ?? 0);
+  accuracy = ch.statusMod(p, 'accuracy', accuracy) + (wasAiming ? 10 : 0) - (moveMod().canSee(p) ? 0 : 8);
+  const defense = mob ? mobDefense(mob.def) : playerDefense(foe as Player);
+  toRoom(p.roomId, 'combat', `${p.name} hurls ${withArticle(name)} at ${targetName}.`, p);
+
+  if (rand(1, 100) > clamp(55 + (accuracy - defense) * 2.2, 8, 96)) {
+    p.send('combat', `You hurl your ${name} at ${targetName} — it flies wide and clatters to the ground.`);
+    if (foe) foe.send('combat', `${p.name}'s ${name} whistles past you.`);
+    ch.gainSkill(p, 'throwing', 1, level * 2.5);
+    return;
+  }
+  let dmg = rand(spec.dmg[0], spec.dmg[1]) * 1.2 * quality + (ch.attr(p, 'strength') - 10) * 0.4;
+  dmg = ch.statusMod(p, 'damage', dmg) * (wasAmbush ? 1.6 : 1);
+  const crit = chance((4 + ch.attr(p, 'perception') * 0.4 + ch.luck(p) / 3 + (wasAiming ? 10 : 0)) / 100);
+  if (crit) dmg *= 1.6;
+  ch.gainSkill(p, 'throwing', 3, level * 2.5);
+  if (mob) {
+    dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * (mob.def.resist?.[spec.type] ?? 1)));
+    p.send('combat', `${crit ? '**A telling throw!** Your' : 'Your'} ${name} strikes ${targetName} — ${severity(dmg, mob.maxHp)}. (${dmg})`);
+    woundMob(p, mob, dmg, spec.type, crit);
+  } else if (foe) {
+    dmg = Math.max(1, Math.round((dmg - rand(0, armorSoak(foe))) * (1 - armorResist(foe, spec.type)) * 0.7));
+    const how = severity(dmg, ch.maxHp(foe));
+    p.send('combat', `Your ${name} strikes ${targetName} — ${how}. (${dmg})`);
+    foe.send('combat', `${p.name}'s thrown ${name} strikes you — ${how}. (${dmg})`);
+    hurtPlayer(foe, dmg, p);
+  }
+}
+
+function rallyPack(mob: Mob, p: Player): void {
+  if (mob.def.behavior !== 'pack') return;
+  for (const other of mobsInRoom(mob.roomId)) {
+    if (other !== mob && other.def.id === mob.def.id && !other.targetId) {
+      other.targetId = p.id;
+      other.nextAttackAt = Date.now() + rand(1000, 2500);
+    }
+  }
+}
+
+function mobFlee(mob: Mob): void {
+  const room = world.rooms.get(mob.roomId);
+  if (!room) return;
+  const ways = Object.keys(room.exits ?? {}).map(d => exitOf(room, d)).filter((e): e is NonNullable<typeof e> => !!e)
+    .map(e => world.rooms.get(e.to)).filter((r): r is RoomDef => !!r && r.region === room.region && !(r.flags ?? []).some(f => f === 'safe' || f === 'indoors' || f === 'sacred'));
+  for (const pl of playersInRoom(mob.roomId)) {
+    if (pl.target?.kind === 'mob' && pl.target.uid === mob.uid) stopFighting(pl);
+  }
+  if (!ways.length) {
+    toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} breaks away and vanishes.`);
+    removeMob(mob);
+    return;
+  }
+  const dest = pick(ways);
+  toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} breaks away and flees!`);
+  moveMob(mob, dest.id);
+  mob.targetId = null;
+  mob.noticed.clear();
+  toRoom(dest.id, 'text', `${cap(mobName(mob, 'a'))} bursts into view, wild-eyed.`);
+}
+
+// ─────────────────────────────── Creature death ───────────────────────────────
+
+function killMob(mob: Mob, killer: Player): void {
+  const def = mob.def;
+  const roomId = mob.roomId;
+  removeMob(mob);
+  toRoom(roomId, 'combat', `**${def.death ?? `${cap(mobName(mob))} collapses and lies still.`}**`);
+
+  // Everyone who fought, plus their party members in the room, shares the credit.
+  const credit = new Set<Player>();
+  for (const id of mob.threat.keys()) {
+    const pl = players.get(id);
+    if (pl && pl.roomId === roomId) for (const m of partyHere(pl)) credit.add(m);
+  }
+  credit.add(killer);
+  for (const pl of playersInRoom(roomId)) {
+    if (pl.target?.kind === 'mob' && pl.target.uid === mob.uid) stopFighting(pl);
+  }
+
+  const n = credit.size;
+  const coins = def.coins ? rand(def.coins[0], def.coins[1]) : 0;
+  for (const pl of credit) {
+    const gap = pl.level - def.level;
+    const scale = gap > 12 ? 0.05 : gap > 7 ? 0.3 : gap > 4 ? 0.7 : gap < -3 ? 1.2 : 1;
+    ch.gainXp(pl, Math.max(1, Math.round((def.xp * scale * (1 + 0.15 * (n - 1))) / n)));
+    const kills = (pl.data.kills ??= {});
+    kills[def.id] = (kills[def.id] ?? 0) + 1;
+    pl.dirty = true;
+    questsMod().questEvent(pl, 'kill', def.id, 1, { tags: def.tags });
+    eventsMod().scoreEvent(pl, 'kill', def.id, 1, def.tags);
+    for (const [faction, amount] of def.rep ?? []) ch.changeRep(pl, faction, amount, true);
+    if (coins > 0) {
+      const share = Math.max(1, Math.floor(coins / n));
+      ch.addCoins(pl, share);
+      pl.send('loot', `You find ${money(share)}.`);
+    }
+  }
+
+  const drops = items.rollLoot(def.loot ?? [], 0, undefined, ch.luck(killer));
+  const names: string[] = [];
+  for (const d of drops) {
+    const idef = world.items.get(d.item);
+    if (!idef) continue;
+    const inst = items.place(items.createItem(d.item, d.qty, { nowhere: true }, items.freshState(idef)), { room: roomId });
+    names.push(items.nameOf(inst, { qty: d.qty }));
+  }
+  if (names.length) toRoom(roomId, 'loot', `It leaves behind ${names.join(', ')}.`);
+  if (!def.nocorpse && world.items.has('carcass')) {
+    items.createItem('carcass', 1, { room: roomId }, {
+      creature: def.id, name: `carcass of ${withArticle(def.name, def.article)}`,
+      desc: `The remains of ${withArticle(def.name, def.article)}.${def.skin?.length ? ' With a skinning knife, a hunter could make use of it (SKIN CARCASS).' : ''}`,
+    });
+  }
+  if (def.behavior === 'boss') {
+    const who = [...credit].map(c => c.name).join(', ');
+    toAll('event', `**${cap(mobName(mob))} has been brought down by ${who}!**`);
+    ch.logDeed('boss', `${who} brought down ${mobName(mob)}.`);
+  }
+}
+
+// ─────────────────────────────── Creature attacks ───────────────────────────────
+
+function mobAttack(mob: Mob, p: Player): void {
+  const def = mob.def;
+  const now = Date.now();
+  mob.nextAttackAt = now + (def.speed ?? 3) * 1000 + rand(-300, 300);
+  const attack = def.attacks?.length ? weightedPick(def.attacks, a => a.weight ?? 1) : undefined;
+  const dmgRange = attack?.dmg ?? def.attack;
+  const type = attack?.type ?? def.damageType ?? 'bite';
+  const name = attack?.name ?? VERBS[type][1];
+  const hitChance = clamp(50 + (mobAccuracy(def) - playerDefense(p)) * 2.2, 8, 95);
+  p.lastCombatAt = now;
+  if (!p.target && !p.isDown && p.pose !== 'sleeping') {
+    // Fight back unless the player has chosen otherwise.
+    engageMob(p, mob);
+  } else if (p.pose === 'sleeping') {
+    p.pose = 'standing';
+    p.send('combat', 'You are jolted awake!');
+    engageMob(p, mob);
+  }
+  const defSkill = shieldOf(p) || wielded(p).spec.parry ? 'defense' : 'dodge';
+  if (rand(1, 100) > hitChance) {
+    p.send('combat', `${cap(mobName(mob))} ${attack ? `tries to ${attack.name.replace(/s$/, '')} you` : 'lunges at you'} and misses.`);
+    ch.gainSkill(p, defSkill, 2, def.level * 2.5);
+    return;
+  }
+  let dmg = rand(dmgRange[0], dmgRange[1]);
+  dmg = Math.max(1, Math.round((dmg - rand(0, armorSoak(p))) * (1 - armorResist(p, type))));
+  const how = severity(dmg, ch.maxHp(p));
+  const line = attack?.msg
+    ? attack.msg.replace('{creature}', cap(mobName(mob))).replace('{target}', 'you')
+    : `${cap(mobName(mob))} ${name} you`;
+  p.send('combat', `${line} — ${how}. (${dmg})`);
+  ch.gainSkill(p, defSkill, 1, def.level * 2.5);
+  if (attack?.status && chance(attack.status[2])) ch.addStatus(p, attack.status[0], attack.status[1]);
+  hurtPlayer(p, dmg, null, mob);
+}
+
+// ─────────────────────────────── Harm, falling and recovering ───────────────────────────────
+
+/** Apply damage to a player from another player, a creature, or the world. */
+export function hurtPlayer(p: Player, dmg: number, by: Player | null, mob?: Mob): void {
+  if (p.isDown) return;
+  p.hp -= dmg;
+  p.dirty = true;
+  if (p.pose === 'sleeping' || p.pose === 'resting') p.pose = 'standing';
+  if (p.hp > 0) return;
+
+  // Duels stop at the last blow: nobody is truly struck down.
+  if (by && p.duel?.active && p.duel.opponentId === by.id) {
+    p.hp = 1;
+    endDuel(by, p, 'won');
+    return;
+  }
+  downPlayer(p, by, mob);
+}
+
+export function downPlayer(p: Player, by: Player | null, mob?: Mob): void {
+  p.hp = 0;
+  p.downedUntil = Date.now() + 45000;
+  stopFighting(p);
+  p.hidden = false;
+  p.session = {};
+  if (p.duel) cancelDuel(p, `${p.name} can fight no more.`);
+  p.send('combat', '**The world tilts and goes dark. You fall senseless to the ground.**\nA companion could TEND you; otherwise you will be carried to safety shortly. (RELEASE to go now.)');
+  toRoom(p.roomId, 'combat', `**${p.name} crumples to the ground, senseless!**`, p);
+  for (const m of mobsInRoom(p.roomId)) {
+    if (m.targetId === p.id) { m.targetId = null; m.threat.delete(p.id); }
+  }
+  for (const o of playersInRoom(p.roomId)) {
+    if (o.target?.kind === 'player' && o.target.id === p.id) stopFighting(o);
+  }
+  if (by && by !== p) {
+    // Lawless ground: the victor helps themselves to a little of the loser's purse.
+    const taken = Math.min(Math.floor(p.coins * 0.1), p.level * 36);
+    if (taken > 0) {
+      ch.addCoins(p, -taken); ch.addCoins(by, taken);
+      by.send('loot', `You take ${money(taken)} from ${p.name}'s purse.`);
+    }
+    ch.bump(by, 'pvp_wins');
+    eventsMod().scoreEvent(by, 'win', 'pvp', 1);
+    ch.logDeed('pvp', `${by.name} struck down ${p.name}.`);
+  } else if (mob) {
+    ch.bump(p, 'falls');
+  }
+  p.session.downBy = by ? 'player' : 'world';
+}
+
+/** Wake at the nearest refuge. */
+export function recover(p: Player): void {
+  if (!p.isDown) return;
+  const here = world.rooms.get(p.roomId);
+  const region = here ? world.regions.get(here.region) : undefined;
+  const dest = (p.bindRoom && world.rooms.has(p.bindRoom) ? p.bindRoom : undefined)
+    ?? (region?.infirmary && world.rooms.has(region.infirmary) ? region.infirmary : undefined)
+    ?? world.startRoom;
+  const byPlayer = p.session.downBy === 'player';
+  p.downedUntil = 0;
+  p.session = {};
+  p.hp = Math.round(ch.maxHp(p) * 0.3);
+  p.sp = Math.round(ch.maxSp(p) * 0.5);
+  toRoom(p.roomId, 'text', `Bearers lift ${p.name} onto a litter and carry them away.`, p);
+  let note = '';
+  if (!byPlayer) {
+    const lost = Math.min(Math.floor(p.coins * 0.05), p.level * 24);
+    if (lost > 0) { ch.addCoins(p, -lost); note = ` Your purse is lighter by ${money(lost)} — the bearers' fee, no doubt.`; }
+  }
+  moveMod().relocate(p, dest, `You wake on a rope cot, bruised and aching, with no clear memory of how you got here.${note}`);
+  ch.addStatus(p, 'weakened', 180);
+  ch.savePlayer(p);
+}
+
+/** Bring a fallen player round where they lie. */
+export function revive(p: Player, by: Player, fraction: number): void {
+  p.downedUntil = 0;
+  p.session = {};
+  p.hp = Math.max(1, Math.round(ch.maxHp(p) * fraction));
+  p.send('combat', `**${by.name} brings you round. You sit up, dizzy but alive.**`);
+  toRoom(p.roomId, 'text', `${p.name} stirs and sits up.`, p);
+  ch.addStatus(p, 'weakened', 90, 1, true);
+}
+
+// ─────────────────────────────── Duels ───────────────────────────────
+
+const BASE_RATING = 1000;
+
+export function startDuel(a: Player, b: Player, wager: number): void {
+  const startsAt = Date.now() + 5000;
+  a.duel = { opponentId: b.id, wager, startsAt, active: false };
+  b.duel = { opponentId: a.id, wager, startsAt, active: false };
+  if (wager > 0) { ch.addCoins(a, -wager); ch.addCoins(b, -wager); }
+  toRoom(a.roomId, 'combat', `**${a.name} and ${b.name} square off for a duel${wager ? ` — ${money(wager)} a side` : ''}!** It begins in five seconds.`);
+  const begin = () => {
+    if (!a.duel || !b.duel || a.duel.opponentId !== b.id) return;
+    if (a.roomId !== b.roomId) { cancelDuel(a, 'The duel is off.'); return; }
+    a.duel.active = true; b.duel.active = true;
+    toRoom(a.roomId, 'combat', '**Fight!**');
+    engagePlayer(a, b);
+    engagePlayer(b, a);
+  };
+  a.later(5000, begin);
+}
+
+function refund(p: Player): void {
+  if (p.duel && p.duel.wager > 0) ch.addCoins(p, p.duel.wager);
+}
+
+export function cancelDuel(p: Player, reason: string): void {
+  const other = p.duel ? players.get(p.duel.opponentId) : undefined;
+  if (p.duel?.active && other) { endDuel(other, p, 'forfeit'); return; }
+  refund(p);
+  p.duel = null; stopFighting(p);
+  p.send('combat', reason);
+  if (other?.duel) { refund(other); other.duel = null; stopFighting(other); other.send('combat', reason); }
+}
+
+export function endDuel(winner: Player, loser: Player, how: 'won' | 'forfeit' | 'yield'): void {
+  const wager = winner.duel?.wager ?? 0;
+  winner.duel = null; loser.duel = null;
+  stopFighting(winner); stopFighting(loser);
+  const ra = winner.data.rating ?? BASE_RATING;
+  const rb = loser.data.rating ?? BASE_RATING;
+  const expected = 1 / (1 + Math.pow(10, (rb - ra) / 400));
+  const delta = Math.max(1, Math.round(24 * (1 - expected)));
+  winner.data.rating = ra + delta; loser.data.rating = Math.max(100, rb - delta);
+  winner.data.duelsWon = (winner.data.duelsWon ?? 0) + 1;
+  loser.data.duelsLost = (loser.data.duelsLost ?? 0) + 1;
+  winner.dirty = true; loser.dirty = true;
+  if (wager > 0) ch.addCoins(winner, wager * 2);
+  const verb = how === 'yield' ? `${loser.name} yields` : how === 'forfeit' ? `${loser.name} forfeits` : `${loser.name} is beaten`;
+  toRoom(winner.roomId, 'combat', `**${verb} — ${winner.name} wins the duel${wager ? ` and takes the ${money(wager * 2)} stake` : ''}!**`);
+  if (loser.roomId !== winner.roomId) loser.send('combat', `You forfeit the duel to ${winner.name}.`);
+  eventsMod().setRecord(winner, 'duel_rating', winner.data.rating, `${winner.data.duelsWon} won`, 'set');
+  eventsMod().setRecord(loser, 'duel_rating', loser.data.rating, `${loser.data.duelsWon ?? 0} won`, 'set');
+  questsMod().questEvent(winner, 'win', 'duel', 1);
+  eventsMod().scoreEvent(winner, 'win', 'duel', 1);
+  ch.gainXp(winner, 20 + loser.level * 4);
+  ch.savePlayer(winner); ch.savePlayer(loser);
+}
+
+// ─────────────────────────────── Ticks ───────────────────────────────
+
+function fireKeepsBeastsOff(roomId: Id, def: CreatureDef): boolean {
+  return (def.tags ?? []).includes('beast') && vocMod().hasFire(roomId);
+}
+
+/** Runs twice a second: player swings, creature behaviour. */
+export function combatTick(): void {
+  const now = Date.now();
+  for (const p of players.values()) {
+    if (!p.target || p.isDown) continue;
+    if (p.duel && !p.duel.active && p.target.kind === 'player') continue;
+    if (now >= p.nextAttackAt && now >= p.busyUntil) playerAttack(p);
+  }
+
+  for (const roomId of occupiedRooms()) {
+    const room = world.rooms.get(roomId);
+    if (!room) continue;
+    const here = mobsInRoom(roomId);
+    if (!here.length) continue;
+    const present = playersInRoom(roomId).filter(p => !p.isDown);
+    for (const mob of here) {
+      mob.lastPlayerAt = now;
+      if (mob.stunnedUntil > now) continue;
+      let target = mob.targetId ? players.get(mob.targetId) : undefined;
+      if (target && (target.roomId !== roomId || target.isDown)) {
+        mob.threat.delete(target.id);
+        mob.targetId = null;
+        target = undefined;
+        // Turn on whoever else has hurt it.
+        let best: Player | undefined; let most = -1;
+        for (const [id, t] of mob.threat) {
+          const pl = players.get(id);
+          if (pl && pl.roomId === roomId && !pl.isDown && t > most) { best = pl; most = t; }
+        }
+        if (best) { mob.targetId = best.id; target = best; }
+      }
+      if (target) {
+        if (now >= mob.nextAttackAt) mobAttack(mob, target);
+        continue;
+      }
+      // Not fighting: notice and react to players according to temperament.
+      const b = mob.def.behavior;
+      if (b === 'passive') continue;
+      for (const p of present) {
+        if (p.hidden) continue;
+        const first = mob.noticed.get(p.id);
+        if (b === 'skittish') {
+          if (first === undefined) mob.noticed.set(p.id, now);
+          else if (now - first > 3500) {
+            toRoom(roomId, 'text', `${cap(mobName(mob))} startles and bolts for cover.`);
+            mobFlee(mob);
+            break;
+          }
+          continue;
+        }
+        if (fireKeepsBeastsOff(roomId, mob.def)) continue;
+        if (b !== 'boss' && b !== 'pack' && p.level >= mob.def.level + 8) continue;
+        if (first === undefined) {
+          mob.noticed.set(p.id, now);
+          p.send('combat', b === 'territorial'
+            ? `${cap(mobName(mob))} turns to face you, warning you off. It will not suffer you here for long.`
+            : `${cap(mobName(mob))} fixes its eyes on you.`);
+          continue;
+        }
+        const patience = b === 'territorial' ? 12000 : 3500;
+        if (now - first >= patience) {
+          mob.targetId = p.id;
+          mob.threat.set(p.id, mob.threat.get(p.id) ?? 0);
+          mob.nextAttackAt = now + rand(300, 900);
+          p.send('combat', `**${cap(mobName(mob))} attacks you!**`);
+          toRoom(roomId, 'combat', `${cap(mobName(mob))} attacks ${p.name}!`, p);
+          rallyPack(mob, p);
+          break;
+        }
+      }
+    }
+  }
+}
+
+let regenCount = 0;
+
+/** Runs every five seconds: recovery, status effects, spawns, the fallen. */
+export function slowTick(): void {
+  const now = Date.now();
+  regenCount++;
+  for (const p of players.values()) {
+    if (p.isDown) {
+      if (now >= p.downedUntil) recover(p);
+      continue;
+    }
+    // Status effects.
+    for (const [id, s] of [...p.statuses]) {
+      const def = STATUSES[id];
+      if (s.until <= now) {
+        ch.removeStatus(p, id, true);
+        if (def?.off) p.send('text', def.off);
+        continue;
+      }
+      if (def?.tick?.hp) {
+        const d = def.tick.hp * s.potency;
+        if (d < 0) { p.hp += d; if (p.hp <= 0) { p.hp = 1; } } else p.hp = Math.min(ch.maxHp(p), p.hp + d);
+      }
+      if (def?.tick?.sp) p.sp = clamp(p.sp + def.tick.sp * s.potency, 0, ch.maxSp(p));
+    }
+    const mhp = ch.maxHp(p); const msp = ch.maxSp(p); const mfp = ch.maxFp(p);
+    const fighting = p.target !== null || now - p.lastCombatAt < 8000;
+    const poseMult = p.pose === 'sleeping' ? 6 : p.pose === 'resting' ? 3.5 : p.pose === 'sitting' ? 2 : 1;
+    const regen = ch.statusMod(p, 'regen', 1) * poseMult * (vocMod().shelterBonus(p));
+    if (!fighting && p.hp < mhp) p.hp = Math.min(mhp, p.hp + (1 + ch.attr(p, 'endurance') / 10) * regen);
+    if (p.sp < msp) p.sp = Math.min(msp, p.sp + (3 + ch.attr(p, 'agility') / 5) * (fighting ? 0.4 : regen));
+    if (p.fp < mfp) p.fp = Math.min(mfp, p.fp + (1 + ch.attr(p, 'willpower') / 10) * (fighting ? 0.3 : regen));
+    if (p.hp > mhp) p.hp = mhp;
+    if (p.sp > msp) p.sp = msp;
+    if (p.fp > mfp) p.fp = mfp;
+    if (p.pose === 'sleeping' && p.hp >= mhp && p.sp >= msp) {
+      p.pose = 'standing';
+      p.send('text', 'You wake, rested and whole.');
+      ch.addStatus(p, 'rested', 1200);
+    }
+    ch.sendVitals(p);
+    if (p.dirty && now - p.lastSaveAt > 20000) ch.savePlayer(p);
+  }
+
+  // Creatures: bleed, recover out of combat, drift away from empty rooms.
+  for (const mob of [...mobs.values()]) {
+    if (mob.bleed) {
+      mob.hp -= mob.bleed[0];
+      mob.bleed[1]--;
+      if (mob.bleed[1] <= 0) mob.bleed = null;
+      if (mob.hp <= 0) {
+        const killer = [...mob.threat.keys()].map(id => players.get(id)).find((x): x is Player => !!x && x.roomId === mob.roomId);
+        if (killer) killMob(mob, killer); else removeMob(mob);
+        continue;
+      }
+    }
+    if (!mob.targetId && mob.hp < mob.maxHp) mob.hp = Math.min(mob.maxHp, mob.hp + Math.ceil(mob.maxHp * 0.08));
+    if (!mob.targetId && mob.threat.size && now - mob.lastPlayerAt > 30000) mob.threat.clear();
+    if (now - mob.lastPlayerAt > 600000 && mob.eventId === null) removeMob(mob);
+  }
+
+  for (const roomId of occupiedRooms()) ensureSpawns(roomId);
+}
+
+// ─────────────────────────────── Records for admin / who ───────────────────────────────
+
+export function considerText(p: Player, mob: Mob): string {
+  const gap = mob.def.level - p.level;
+  const odds = gap >= 8 ? 'It would tear you apart.' : gap >= 4 ? 'It looks far more dangerous than you.' : gap >= 2 ? 'It would be a hard fight.'
+    : gap >= -1 ? 'It looks like an even match.' : gap >= -4 ? 'You should have the better of it.' : 'It is no threat to you.';
+  const mood = { passive: 'It is minding its own business.', skittish: 'It looks ready to bolt.', territorial: 'It is guarding its ground.',
+    aggressive: 'It is plainly hostile.', pack: 'It hunts with its fellows.', boss: 'Something about it makes your skin prickle.' }[mob.def.behavior];
+  const health = mob.hp >= mob.maxHp ? 'unhurt' : mob.hp > mob.maxHp * 0.6 ? 'lightly wounded' : mob.hp > mob.maxHp * 0.3 ? 'badly hurt' : 'near collapse';
+  return `${cap(mobName(mob))} (level ${mob.def.level}, ${health}). ${odds} ${mood}${mob.def.protected ? ` ${mob.def.protected}` : ''}`;
+}
+
+export function chatLog(channel: string, p: Player, message: string): void {
+  db.prepare('INSERT INTO chat_log (channel, character_id, character_name, message, room_id) VALUES (?, ?, ?, ?, ?)')
+    .run(channel, p.id, p.name, message.slice(0, 500), p.roomId);
+}

@@ -1,0 +1,170 @@
+import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
+import { Router, type Response } from 'express';
+import { v4 as uuid } from 'uuid';
+import {
+  clearThrottle, clientIp, createSession, destroySession, destroySessionsFor, emailError, hashPassword, passwordError,
+  requireAccount, throttle, verifyPassword, type AccountRow, type AuthedRequest,
+} from '../auth';
+import { config } from '../config';
+import db from '../db';
+import * as ch from '../engine/character';
+import { players } from '../engine/state';
+import { reloadStructures } from '../engine/vocations';
+import { world } from '../engine/world';
+import { dropCharacter } from '../net';
+
+/** The player-facing HTTP API: signing in, invitations, and managing characters. */
+
+export const apiRouter = Router();
+
+/** Compared against when the account does not exist, so that timing does not reveal which e-mails are registered. */
+const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 10);
+const INVITE_DAYS = 14;
+
+interface CharacterSummary { id: string; name: string; level: number; background: string; title: string | null; place: string; online: boolean }
+
+function characterList(accountId: string): CharacterSummary[] {
+  const rows = db.prepare('SELECT id, name, level, background, title, room_id FROM characters WHERE account_id = ? ORDER BY last_active DESC, created_at')
+    .all(accountId) as { id: string; name: string; level: number; background: string; title: string | null; room_id: string | null }[];
+  const names = Object.fromEntries(ch.listBackgrounds().map(b => [b.id, b.name]));
+  return rows.map(r => {
+    const live = players.get(r.id);
+    const room = world.rooms.get(live?.roomId ?? r.room_id ?? world.startRoom);
+    return {
+      id: r.id, name: r.name, level: live?.level ?? r.level, background: names[r.background] ?? r.background, title: r.title,
+      place: room ? `${room.title}, ${world.regions.get(room.region)?.name ?? ''}`.replace(/, $/, '') : '', online: !!live,
+    };
+  });
+}
+
+function signIn(res: Response, account: AccountRow): void {
+  db.prepare("UPDATE accounts SET last_login = datetime('now') WHERE id = ?").run(account.id);
+  res.json({ token: createSession(account.id, 'player'), email: account.email, isAdmin: !!account.is_admin, characters: characterList(account.id) });
+}
+
+function tooMany(res: Response, seconds: number): void {
+  res.status(429).json({ error: `Too many attempts. Try again in ${Math.max(1, Math.ceil(seconds / 60))} minute(s).` });
+}
+
+apiRouter.get('/meta', (_req, res) => {
+  res.json({
+    name: 'Ceylon 1802',
+    openRegistration: config.openRegistration,
+    online: players.size,
+    backgrounds: ch.listBackgrounds().map(b => ({ id: b.id, name: b.name, desc: b.desc })),
+    world: { regions: world.regions.size, rooms: world.rooms.size },
+  });
+});
+
+apiRouter.post('/login', async (req, res) => {
+  const email = String(req.body?.email ?? '').toLowerCase().trim();
+  const password = req.body?.password;
+  if (!email || typeof password !== 'string' || !password) { res.status(400).json({ error: 'E-mail and password are required.' }); return; }
+  const wait = throttle(`login-ip:${clientIp(req)}`, 20) || throttle(`login:${email}`, 8);
+  if (wait) { tooMany(res, wait); return; }
+  const account = db.prepare('SELECT * FROM accounts WHERE email = ?').get(email) as AccountRow | undefined;
+  const ok = await verifyPassword(password, account?.password_hash ?? DUMMY_HASH);
+  if (!account || !ok) { res.status(401).json({ error: 'Wrong e-mail or password.' }); return; }
+  if (account.blocked) {
+    res.status(403).json({ error: `This account has been blocked.${account.blocked_reason ? ` Reason: ${account.blocked_reason}` : ''}` });
+    return;
+  }
+  clearThrottle(`login:${email}`);
+  signIn(res, account);
+});
+
+apiRouter.post('/logout', requireAccount, (req: AuthedRequest, res) => {
+  destroySession(req.token);
+  res.json({ ok: true });
+});
+
+apiRouter.get('/me', requireAccount, (req: AuthedRequest, res) => {
+  const account = req.account as AccountRow;
+  res.json({ email: account.email, isAdmin: !!account.is_admin, characters: characterList(account.id) });
+});
+
+apiRouter.post('/register', async (req, res) => {
+  if (!config.openRegistration) { res.status(403).json({ error: 'Registration is by invitation only.' }); return; }
+  const email = String(req.body?.email ?? '').toLowerCase().trim();
+  const password = req.body?.password;
+  const err = emailError(email) ?? passwordError(password);
+  if (err) { res.status(400).json({ error: err }); return; }
+  const wait = throttle(`register:${clientIp(req)}`, 5, 60 * 60_000);
+  if (wait) { tooMany(res, wait); return; }
+  if (db.prepare('SELECT 1 FROM accounts WHERE email = ?').get(email)) { res.status(409).json({ error: 'An account with that e-mail already exists.' }); return; }
+  const id = uuid();
+  db.prepare('INSERT INTO accounts (id, email, password_hash) VALUES (?, ?, ?)').run(id, email, await hashPassword(password as string));
+  signIn(res, db.prepare('SELECT * FROM accounts WHERE id = ?').get(id) as AccountRow);
+});
+
+// ── Invitations ──
+
+interface InviteRow { id: string; email: string; token: string; accepted: number; created_at: string }
+
+function findInvite(token: unknown): InviteRow | null {
+  if (typeof token !== 'string' || token.length < 16 || token.length > 128) return null;
+  const row = db.prepare(`SELECT id, email, token, accepted, created_at FROM invites
+                          WHERE token = ? AND accepted = 0 AND created_at >= datetime('now', ?)`).get(token, `-${INVITE_DAYS} days`) as InviteRow | undefined;
+  return row ?? null;
+}
+
+apiRouter.get('/invite/:token', (req, res) => {
+  if (throttle(`invite:${clientIp(req)}`, 30)) { res.status(429).json({ error: 'Too many attempts. Try again later.' }); return; }
+  const invite = findInvite(req.params.token);
+  if (!invite) { res.status(404).json({ error: 'This invitation is not valid, has been used, or has expired.' }); return; }
+  res.json({ email: invite.email });
+});
+
+apiRouter.post('/invite/accept', async (req, res) => {
+  if (throttle(`invite:${clientIp(req)}`, 30)) { res.status(429).json({ error: 'Too many attempts. Try again later.' }); return; }
+  const invite = findInvite(req.body?.token);
+  if (!invite) { res.status(404).json({ error: 'This invitation is not valid, has been used, or has expired.' }); return; }
+  const err = passwordError(req.body?.password);
+  if (err) { res.status(400).json({ error: err }); return; }
+  const email = invite.email.toLowerCase().trim();
+  if (db.prepare('SELECT 1 FROM accounts WHERE email = ?').get(email)) { res.status(409).json({ error: 'An account with this e-mail already exists. Sign in instead.' }); return; }
+  const id = uuid();
+  const hash = await hashPassword(req.body.password as string);
+  db.transaction(() => {
+    db.prepare('INSERT INTO accounts (id, email, password_hash) VALUES (?, ?, ?)').run(id, email, hash);
+    db.prepare('UPDATE invites SET accepted = 1 WHERE id = ?').run(invite.id);
+  })();
+  signIn(res, db.prepare('SELECT * FROM accounts WHERE id = ?').get(id) as AccountRow);
+});
+
+// ── Characters ──
+
+apiRouter.post('/characters', requireAccount, (req: AuthedRequest, res) => {
+  const account = req.account as AccountRow;
+  const result = ch.createCharacter(account.id, String(req.body?.name ?? ''), String(req.body?.background ?? ''));
+  if (result.error || !result.id) { res.status(400).json({ error: result.error ?? 'Could not create that character.' }); return; }
+  res.json({ id: result.id, characters: characterList(account.id) });
+});
+
+apiRouter.delete('/characters/:id', requireAccount, (req: AuthedRequest, res) => {
+  const account = req.account as AccountRow;
+  const row = db.prepare('SELECT id, name FROM characters WHERE id = ? AND account_id = ?').get(req.params.id, account.id) as { id: string; name: string } | undefined;
+  if (!row) { res.status(404).json({ error: 'No such character.' }); return; }
+  if (String(req.body?.confirm ?? '').trim().toLowerCase() !== row.name.toLowerCase()) {
+    res.status(400).json({ error: "Type the character's name to confirm." });
+    return;
+  }
+  dropCharacter(row.id, 'This character has been deleted.');
+  ch.deleteCharacter(row.id);
+  reloadStructures();
+  res.json({ characters: characterList(account.id) });
+});
+
+apiRouter.post('/password', requireAccount, async (req: AuthedRequest, res) => {
+  const account = req.account as AccountRow;
+  const wait = throttle(`password:${account.id}`, 6);
+  if (wait) { tooMany(res, wait); return; }
+  if (!(await verifyPassword(String(req.body?.current ?? ''), account.password_hash))) { res.status(401).json({ error: 'Your current password is not right.' }); return; }
+  const err = passwordError(req.body?.next);
+  if (err) { res.status(400).json({ error: err }); return; }
+  db.prepare('UPDATE accounts SET password_hash = ? WHERE id = ?').run(await hashPassword(req.body.next as string), account.id);
+  // Every other device is signed out; this one gets a fresh session.
+  destroySessionsFor(account.id);
+  res.json({ ok: true, token: createSession(account.id, 'player') });
+});

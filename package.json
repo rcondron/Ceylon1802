@@ -1,21 +1,26 @@
 {
   "name": "ceylon-1802",
-  "version": "0.1.0",
-  "description": "Browser-based, mobile-first, all-text MMORPG set in 1802 Ceylon",
+  "version": "0.2.0",
+  "description": "Ceylon 1802 \u2014 a browser-based, mobile-first, multiplayer text adventure set on the island of Ceylon in 1802",
   "private": true,
   "scripts": {
+    "dev": "tsx watch server/index.ts",
     "build:server": "tsc -p tsconfig.server.json",
     "build:client": "node -e \"require('fs').cpSync('client/public','dist/client',{recursive:true})\"",
     "build": "npm run build:server && npm run build:client",
-    "seed": "node dist/server/seed.js",
     "start": "node dist/server/index.js",
-    "dev": "tsx watch server/index.ts"
+    "seed": "tsx server/seed.ts",
+    "validate": "tsx server/tools/validate.ts",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "node --import tsx --test \"test/*.test.ts\""
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^11.0.0",
     "express": "^4.21.0",
     "nodemailer": "^8.0.3",
+    "openai": "^7.77.0",
     "uuid": "^10.0.0",
     "ws": "^8.18.0"
   },
@@ -29,5 +34,8 @@
     "@types/ws": "^8.5.12",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

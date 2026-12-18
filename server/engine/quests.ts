@@ -1,0 +1,238 @@
+import * as ch from './character';
+import { check } from './cond';
+import * as items from './items';
+import type { Player, QuestState } from './state';
+import { listJoin, money } from './text';
+import type { Id, ObjectiveDef, QuestDef } from './types';
+import { world } from './world';
+
+/** Quest tracking: offering, progress from game events, turn-in and rewards. */
+
+export function isDone(p: Player, questId: Id): boolean {
+  const q = p.quests.get(questId);
+  return !!q && (q.status === 'done' || q.times > 0);
+}
+
+function unlocked(p: Player, quest: QuestDef, obj: ObjectiveDef): boolean {
+  if (!obj.after) return true;
+  const prev = quest.objectives.find(o => o.id === obj.after);
+  return !prev || objectiveStatus(p, quest, prev).done;
+}
+
+export function objectiveStatus(p: Player, quest: QuestDef, obj: ObjectiveDef): { have: number; need: number; done: boolean } {
+  const state = p.quests.get(quest.id);
+  const need = obj.qty ?? 1;
+  let have = state?.progress[obj.id] ?? 0;
+  if (obj.type === 'have') have = items.countCarried(p.id, obj.target);
+  else if (obj.type === 'skill') have = ch.baseSkill(p, obj.target);
+  have = Math.min(have, need);
+  return { have, need, done: have >= need };
+}
+
+export function isReady(p: Player, questId: Id): boolean {
+  const quest = world.quests.get(questId);
+  const state = p.quests.get(questId);
+  if (!quest || !state || state.status !== 'active') return false;
+  return quest.objectives.every(o => objectiveStatus(p, quest, o).done);
+}
+
+/** Can this quest be offered to the player right now? */
+export function canOffer(p: Player, quest: QuestDef): boolean {
+  const state = p.quests.get(quest.id);
+  if (state?.status === 'active') return false;
+  if (state && state.times > 0) {
+    if (!quest.repeat) return false;
+    if (Date.now() - (state.completedAt ?? 0) < quest.repeat * 1000) return false;
+  }
+  if (p.level < quest.level - 3) return false;
+  return check(quest.if, { p, npcId: quest.giver });
+}
+
+export function availableFrom(p: Player, npcId: Id): QuestDef[] {
+  return (world.questsByGiver.get(npcId) ?? []).filter(q => canOffer(p, q));
+}
+export function readyFor(p: Player, npcId: Id): QuestDef[] {
+  return (world.questsByTurnIn.get(npcId) ?? []).filter(q => isReady(p, q.id));
+}
+export function activeWith(p: Player, npcId: Id): QuestDef[] {
+  return (world.questsByTurnIn.get(npcId) ?? []).filter(q => p.quests.get(q.id)?.status === 'active');
+}
+
+function objectiveLine(p: Player, quest: QuestDef, o: ObjectiveDef): string {
+  const s = objectiveStatus(p, quest, o);
+  const count = s.need > 1 ? ` (${s.have}/${s.need})` : '';
+  return `${s.done ? '[x]' : '[ ]'} ${o.text}${count}`;
+}
+
+export function startQuest(p: Player, questId: Id): boolean {
+  const quest = world.quests.get(questId);
+  if (!quest) return false;
+  const prev = p.quests.get(questId);
+  if (prev?.status === 'active') return false;
+  if (prev && prev.times > 0 && !quest.repeat) return false;
+  const state: QuestState = { status: 'active', progress: {}, startedAt: Date.now(), completedAt: prev?.completedAt ?? null, times: prev?.times ?? 0 };
+  p.quests.set(questId, state);
+  ch.saveQuest(p, questId);
+  const lines = quest.objectives.filter(o => unlocked(p, quest, o)).map(o => `  ${objectiveLine(p, quest, o)}`);
+  p.send('quest', `**New quest: ${quest.name}**\n${quest.desc}\n${lines.join('\n')}`);
+  maybeAutoComplete(p, quest);
+  return true;
+}
+
+export function abandonQuest(p: Player, questId: Id): boolean {
+  const state = p.quests.get(questId);
+  if (!state || state.status !== 'active') return false;
+  if (state.times > 0) { state.status = 'done'; } else { p.quests.delete(questId); }
+  ch.saveQuest(p, questId);
+  return true;
+}
+
+function matchesTarget(target: string, id: string, tags?: string[]): boolean {
+  if (target.startsWith('tag:')) return (tags ?? []).includes(target.slice(4));
+  return target === id;
+}
+
+export interface QuestEventExtra { tags?: string[]; topic?: string; npc?: Id }
+
+/**
+ * Report something the player did. Every active quest with a matching objective advances.
+ * Types `have` and `skill` are computed on demand, so reporting them only triggers a completion check.
+ */
+export function questEvent(p: Player, type: ObjectiveDef['type'], id: string, qty = 1, extra: QuestEventExtra = {}): void {
+  for (const [questId, state] of p.quests) {
+    if (state.status !== 'active') continue;
+    const quest = world.quests.get(questId);
+    if (!quest) continue;
+    let changed = false;
+    for (const o of quest.objectives) {
+      if (o.type !== type || !unlocked(p, quest, o)) continue;
+      if (type === 'have' || type === 'skill') { changed = changed || matchesTarget(o.target, id, extra.tags); continue; }
+      if (!matchesTarget(o.target, id, extra.tags)) continue;
+      if (o.type === 'talk' && o.topic && o.topic !== extra.topic) continue;
+      if (o.type === 'deliver' && o.to && o.to !== extra.npc) continue;
+      const need = o.qty ?? 1;
+      const before = state.progress[o.id] ?? 0;
+      if (before >= need) continue;
+      state.progress[o.id] = Math.min(need, before + qty);
+      changed = true;
+      p.send('quest', `*${quest.name}: ${o.text}${need > 1 ? ` (${state.progress[o.id]}/${need})` : ''}${state.progress[o.id] >= need ? ' — done' : ''}*`);
+      // Reveal follow-on objectives.
+      if (state.progress[o.id] >= need) {
+        for (const next of quest.objectives) {
+          if (next.after === o.id) p.send('quest', `*${quest.name}: next — ${next.text}*`);
+        }
+      }
+    }
+    if (changed) {
+      ch.saveQuest(p, questId);
+      if (isReady(p, questId) && !maybeAutoComplete(p, quest) && type !== 'have') {
+        const npc = world.npcs.get(quest.turnIn ?? quest.giver ?? '');
+        p.send('quest', `**${quest.name}** — all done. ${npc ? `Return to ${npc.name}.` : ''}`);
+      }
+    }
+  }
+}
+
+/** Advance a custom ("flag") objective directly. */
+export function advanceObjective(p: Player, questId: Id, objectiveId: string, by = 1): void {
+  const quest = world.quests.get(questId);
+  const state = p.quests.get(questId);
+  if (!quest || !state || state.status !== 'active') return;
+  const o = quest.objectives.find(x => x.id === objectiveId);
+  if (!o || !unlocked(p, quest, o)) return;
+  const need = o.qty ?? 1;
+  const before = state.progress[o.id] ?? 0;
+  if (before >= need) return;
+  state.progress[o.id] = Math.min(need, before + by);
+  ch.saveQuest(p, questId);
+  p.send('quest', `*${quest.name}: ${o.text}${need > 1 ? ` (${state.progress[o.id]}/${need})` : ''}${state.progress[o.id] >= need ? ' — done' : ''}*`);
+  if (state.progress[o.id] >= need) {
+    for (const next of quest.objectives) if (next.after === o.id) p.send('quest', `*${quest.name}: next — ${next.text}*`);
+  }
+  if (isReady(p, questId) && !maybeAutoComplete(p, quest)) {
+    const npc = world.npcs.get(quest.turnIn ?? quest.giver ?? '');
+    p.send('quest', `**${quest.name}** — all done. ${npc ? `Return to ${npc.name}.` : ''}`);
+  }
+}
+
+/** Quests with nobody to report to finish themselves. */
+function maybeAutoComplete(p: Player, quest: QuestDef): boolean {
+  if (quest.turnIn || quest.giver) return false;
+  if (!isReady(p, quest.id)) return false;
+  completeQuest(p, quest);
+  return true;
+}
+
+/** Finish a quest: take hand-in items, pay rewards. `choice` is the chosen reward item, when the quest offers a choice. */
+export function completeQuest(p: Player, quest: QuestDef, choice?: Id): boolean {
+  const state = p.quests.get(quest.id);
+  if (!state || state.status !== 'active' || !isReady(p, quest.id)) return false;
+  for (const o of quest.objectives) {
+    if (o.type === 'have' && !o.keep) items.consumeCarried(p.id, o.target, o.qty ?? 1);
+  }
+  state.status = 'done';
+  state.completedAt = Date.now();
+  state.times += 1;
+  ch.saveQuest(p, quest.id);
+
+  const r = quest.rewards;
+  const got: string[] = [];
+  if (r.coins) { ch.addCoins(p, r.coins); got.push(money(r.coins)); }
+  const grant = (id: Id, qty: number) => {
+    const def = world.items.get(id);
+    if (!def) return;
+    const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 60));
+    got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : res.stowed ? ' (stowed)' : ''));
+  };
+  for (const [id, qty] of r.items ?? []) grant(id, qty);
+  if (choice && (r.choice ?? []).includes(choice)) grant(choice, 1);
+  p.send('quest', `**Quest complete: ${quest.name}**${got.length ? `\nYou receive ${listJoin(got)}.` : ''}`);
+  if (r.xp) ch.gainXp(p, r.xp);
+  for (const [skill, xp] of r.skillXp ?? []) ch.gainSkill(p, skill, xp);
+  for (const [faction, n] of r.rep ?? []) ch.changeRep(p, faction, n);
+  for (const recipe of r.recipes ?? []) ch.learnRecipe(p, recipe);
+  if (r.title) ch.addTitle(p, r.title);
+  if (r.flag) ch.setFlag(p, r.flag);
+  ch.bump(p, 'quests');
+  ch.savePlayer(p);
+  if (quest.category === 'main') ch.logDeed('quest', `${p.name} completed "${quest.name}".`);
+  return true;
+}
+
+/** The quest journal. */
+export function journalText(p: Player): string {
+  const active: string[] = [];
+  let done = 0;
+  for (const [id, state] of p.quests) {
+    const quest = world.quests.get(id);
+    if (!quest) continue;
+    if (state.status !== 'active') { if (state.times > 0) done++; continue; }
+    const lines = quest.objectives.filter(o => unlocked(p, quest, o)).map(o => `    ${objectiveLine(p, quest, o)}`);
+    const npc = world.npcs.get(quest.turnIn ?? quest.giver ?? '');
+    const ready = isReady(p, id) ? (npc ? ` — *return to ${npc.name}*` : '') : '';
+    active.push(`  **${quest.name}** (level ${quest.level})${ready}\n${lines.join('\n')}`);
+  }
+  if (!active.length) return `You have no quests in hand. Talk to people — most of Ceylon wants something done.\nQuests completed: ${done}.`;
+  return `**Your quests**\n${active.join('\n')}\nQuests completed: ${done}.   (QUEST <name> for details, ABANDON <name> to give one up.)`;
+}
+
+export function findQuestByName(p: Player, text: string, pool?: QuestDef[]): QuestDef | undefined {
+  const q = text.trim().toLowerCase();
+  const list = pool ?? [...p.quests.keys()].map(id => world.quests.get(id)).filter((x): x is QuestDef => !!x);
+  if (!q) return list[0];
+  return list.find(x => x.name.toLowerCase() === q) ?? list.find(x => x.name.toLowerCase().includes(q)) ?? list.find(x => x.id.includes(q.replace(/\s+/g, '_')));
+}
+
+export function questDetail(p: Player, quest: QuestDef): string {
+  const state = p.quests.get(quest.id);
+  const lines = quest.objectives.filter(o => unlocked(p, quest, o)).map(o => `  ${objectiveLine(p, quest, o)}`);
+  const r = quest.rewards;
+  const rewards: string[] = [];
+  if (r.xp) rewards.push(`${r.xp} experience`);
+  if (r.coins) rewards.push(money(r.coins));
+  for (const [id, qty] of r.items ?? []) rewards.push(`${qty > 1 ? `${qty} × ` : ''}${world.items.get(id)?.name ?? id}`);
+  if (r.choice?.length) rewards.push(`a choice of ${listJoin(r.choice.map(id => world.items.get(id)?.name ?? id), 'or')}`);
+  if (r.title) rewards.push(`the title "${r.title}"`);
+  const giver = world.npcs.get(quest.giver ?? '');
+  return `**${quest.name}** (level ${quest.level}${giver ? `, from ${giver.name}` : ''})\n${quest.desc}\n${state?.status === 'active' ? lines.join('\n') + '\n' : ''}Reward: ${rewards.length ? listJoin(rewards) : 'gratitude'}.`;
+}
