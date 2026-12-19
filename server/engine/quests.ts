@@ -108,7 +108,8 @@ export function startQuest(p: Player, questId: Id): boolean {
       // Nobody is lent a second line or a second knife when they are carrying one already.
       if ((def.stack ?? 1) <= 1 && def.tool?.length && items.countCarried(p.id, id) > 0) continue;
       const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 50));
-      got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : res.stowed ? ' (stowed)' : ''));
+      const where = res.ground ? (res.hand + res.stowed ? ' (some at your feet)' : ' (at your feet)') : res.stowed ? (res.hand ? ' (the rest stowed)' : ' (stowed)') : '';
+      got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + where);
     }
     if (got.length) p.send('loot', `You are given ${listJoin(got)}.`);
   }
@@ -232,7 +233,8 @@ export function completeQuest(p: Player, quest: QuestDef, choice?: Id): boolean 
     if (!def) return;
     // A reward is put away if there is anywhere to put it: hands are for what you are doing next.
     const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 60), true);
-    got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : res.stowed ? '' : ' (in hand)'));
+    const where = res.ground ? (res.hand + res.stowed ? ' (some at your feet)' : ' (at your feet)') : res.stowed ? (res.hand ? ' (some in hand)' : '') : ' (in hand)';
+    got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + where);
   };
   for (const [id, qty] of r.items ?? []) grant(id, qty);
   if (choice && (r.choice ?? []).includes(choice)) grant(choice, 1);

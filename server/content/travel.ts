@@ -1,4 +1,6 @@
+import type { ContentPack, NpcDef } from '../engine/types';
 import type { Link } from './index';
+import { topic } from './kit';
 
 /**
  * The roads, ferries and passages that join the regions together.
@@ -35,4 +37,52 @@ export const links: Link[] = [
     },
     backExit: { msg: 'You cross the Kalu Ganga by the ferry and take the road north, two days under the palms with the sea on your left, until the gardens of Colpetty close in and the flagstaff of Colombo shows over the trees.' },
   },
+  // ── The Kelani Valley ⇄ Ratnapura and the gem country: the pilgrims’ track over the hills from Sitawaka ──
+  {
+    from: 'kelani_sitawaka_road', dir: 'south', to: 'ratnapura_kuruwita_road',
+    exit: {
+      if: { any: [{ minLevel: 10 }, { hasItem: 'pilgrim_whites' }] },
+      blocked: 'Where the track leaves the road an old woman is selling limes to a band of pilgrims in white. She looks at you, and then at the hills. “To Sabaragamuwa? Like that? The King’s gate lets two kinds through, child: those the mountain has called, and those the road has already tried. You are not dressed as the one, and you have not the look of the other.” (Level 10, or carry a pilgrim’s white cloth.)',
+      msg: 'You leave the Sitawaka road and take the pilgrims’ track south. It climbs all day through abandoned gardens and then through forest, over the shoulders of hills that grow steeper as the air grows wetter; you sleep at a wayside shed among strangers in white who sing before they sleep. On the second morning the track climbs to a gap between two wooded hills, and across the gap is a hedge of thorn.',
+    },
+    backExit: { msg: 'You pass the hurdle and take the track north, down out of the King’s hills: a day and a half of forest and old gardens, with the country opening and drying as you go, until the track drops into a grassy road beside a squared stone.' },
+  },
 ];
+
+/**
+ * People who live on a road rather than in a place: the boatmen and skippers whose passages
+ * join one region to another. Each stands in one region and sells passage to another;
+ * when only some regions are loaded, a passage to a region that is absent is left out.
+ */
+const travellers: NpcDef[] = [
+  {
+    id: 'travel_kalu_boatman', name: 'Elaris Tandale', short: 'a rangy boatman with a cloth tied round his head', pronoun: 'he', keywords: ['boatman', 'tandale', 'elaris', 'poler', 'man'],
+    desc: 'A rangy, loose-jointed man with a cloth tied round his head and palms like the soles of feet. He is master of a padda-boat that goes up the Black River to the gem country, which is to say that he walks from Kalutara to Ratnapura once a month, backward, pushing a boat.',
+    room: 'galle_kalutara_ghat', doing: 'is rubbing coconut oil into a boat-pole as long as a palm trunk', faction: 'fishers',
+    schedule: [
+      { from: 5, to: 20, room: 'galle_kalutara_ghat' },
+      { from: 20, to: 5, room: '', leave: 'The boatman lays his pole along the gunwale, crawls under the mat roof of his boat, and is asleep before the river has finished rocking her.', arrive: 'A mat is thrown back on one of the padda-boats and the boatman climbs out, scratching, to look at the height of the river.' },
+    ],
+    greeting: [{ text: 'Up-river? I go when the salt is aboard, and the salt is aboard. Ten days to Ratnapura if the river is kind, and you walk round the rapids with the rest of us and haul on the rope. Passengers always think they will sit. Nobody sits.' }],
+    topics: [
+      topic('river|kalu|black river|rapids', 'The Kalu Ganga. Coming down, she carries you. Going up, you carry her, a pole’s length at a time. Seven rapids, and at each one we unload, drag the boat up on a rope of coir as thick as your arm, and load again. A boatman’s back is the price of every sapphire you ever saw.'),
+      topic('ratnapura|gem country|up-river|passage', 'Ratnapura: the City of Gems, under the Peak. It is the King of Kandy’s country up there, not the Company’s, nor the English king’s; they let the boats in because they want the salt. Sixty challis, and bring your own rice. It is no country for the green: the forest comes down to the water and things come out of it. (TRAVEL)'),
+      topic('cargo|salt|cloth|trade', 'Salt, salt fish and cloth going up. Areca, jaggery and black-lead coming down; and now and then a quiet Moorman with a sack of areca that he carries himself and never lets out of his sight. I do not ask what is in the middle of it.'),
+      topic('pilgrims|peak|mountain', 'In the season half my passengers are pilgrims, low-country people who would rather be poled for ten days than walk for five. They sing the whole way. By the fourth rapid, so do I.'),
+      topic('name|yourself|family', 'Elaris. Tandale of that boat, the one with the patched roof. My brother has the next one. Between us we know every stone in sixty miles of river, and most of them have had the skin off our shins.'),
+    ],
+    fallback: ['That is beyond the river, and so beyond me.', 'Ask it up at the town. I only know water going one way and work going the other.'],
+    barks: ['sights along his pole for a warp, and grunts.', 'shouts something cheerful and rude to a boat coming in.'],
+    services: {
+      transport: [
+        { to: 'ratnapura_ghat', label: 'Ratnapura, up the Black River', cost: 60, if: { minLevel: 10 },
+          blocked: 'He looks you over, not unkindly, and shakes his head. “The gem country is no place to be put ashore until you can look after yourself. Get a little more of the island on you first.” (Level 10.)',
+          msg: 'You pay your sixty challis and step aboard among the salt bags. For ten days the boat crawls up the Black River under the poles, the forest closing in until it meets overhead. At each of seven rapids you climb out with the crew and haul her up on a rope, waist-deep in brown water. You eat rice and salt fish, sleep on sacks, and learn four boat-songs. On the tenth evening the river bends, a ghat of stone steps comes down to it, and behind the palms a great blue cone stands with its head in cloud.' },
+      ],
+    },
+    persona: 'A rangy, good-humoured low-country Sinhalese boat-master who poles a padda-boat up the Kalu Ganga from Kalutara to Ratnapura. Stoical about the brutal up-river work, amused by passengers who expect to sit.',
+    knowledge: ['Padda-boats are poled up the Kalu Ganga from Kalutara to Ratnapura in about ten days, and dragged up seven rapids on ropes.', 'Salt, salt fish and cloth go up; areca, jaggery and plumbago come down.', 'Ratnapura lies in the King of Kandy’s territory.'],
+  },
+];
+
+export const pack: ContentPack = { npcs: travellers };

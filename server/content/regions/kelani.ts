@@ -384,8 +384,8 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'kelani_sitawaka_road', region: 'kelani', title: 'The Sitawaka Road', terrain: 'road', xy: [6, 0],
-    desc: 'The road is narrower here and grown with grass down the middle: it is used by pingo-bearers, not carts. Wood-apple trees drop their hard grey fruit in the ruts, and areca palms stand in abandoned gardens gone to jungle. This is border country, where a village pays tax to whichever side sends for it first. A squared stone at the roadside carries two sets of marks. The road runs west down to the rapids and east toward a tumble of walls under the trees; a path goes north along a stream.',
-    descNight: 'The road is a grey thread through black country, and nothing on it is going your way. West are the rapids; east, the ruins; a path goes north.',
+    desc: 'The road is narrower here and grown with grass down the middle: it is used by pingo-bearers, not carts. Wood-apple trees drop their hard grey fruit in the ruts, and areca palms stand in abandoned gardens gone to jungle. This is border country, where a village pays tax to whichever side sends for it first. A squared stone at the roadside carries two sets of marks. The road runs west down to the rapids and east toward a tumble of walls under the trees; a path goes north along a stream. And southward a well-trodden track leaves the road and climbs into the hills: the pilgrims’ way to Sabaragamuwa and the Peak.',
+    descNight: 'The road is a grey thread through black country, and nothing on it is going your way. West are the rapids; east, the ruins; a path goes north, and the pilgrims’ track climbs south.',
     exits: { west: 'kelani_river_gorge', east: 'kelani_sitawaka', north: 'kelani_berendi' },
     details: {
       gardens: 'Somebody’s grandfather planted these palms. The house is a mound now, with a temple-flower tree growing out of it.',

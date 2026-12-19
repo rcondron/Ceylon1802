@@ -209,7 +209,8 @@ export function matchesWords(words: string[], names: (string | undefined)[]): bo
       if (flat !== w) for (const part of w.split(/['’‘`]+/)) if (part) hay.push(part);
     }
   }
-  return words.every(word => {
+  // A typed "thumb-ring" or "dop-stick" is taken apart the same way the names are.
+  return words.flatMap(w => w.split(/-+/)).every(word => {
     const q = fold(word);
     if (!q) return true;
     const qs = singular(q);

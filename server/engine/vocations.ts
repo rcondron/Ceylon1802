@@ -7,7 +7,7 @@ import * as events from './events';
 import * as items from './items';
 import * as quests from './quests';
 import { mobsInRoom, partyOf, players, playersInRoom, toAll, toRoom, type Player } from './state';
-import { cap, chance, clamp, fmtDuration, listJoin, matchesWords, money, pick, rand, randf, weightedPick, withArticle } from './text';
+import { cap, chance, clamp, fmtDuration, fold, listJoin, matchesWords, money, pick, rand, randf, weightedPick, withArticle } from './text';
 import type { CropDef, FishEntry, Id, ItemDef, NodeDef, ProjectDef, RecipeDef, RoomDef } from './types';
 import { exitOf, world } from './world';
 
@@ -965,12 +965,14 @@ function recipeLine(p: Player, r: RecipeDef): string {
 }
 
 /** The recipe a player means by a few words: by its own name, or what it makes. Of several, the one within reach. */
-function findRecipe(p: Player, q: string): RecipeDef | undefined {
+function findRecipe(p: Player, typed: string): RecipeDef | undefined {
   const all = knownRecipes(p);
+  // A typed "pilgrim's crystal" finds the "pilgrim’s crystal": apostrophes of every kind are let go.
+  const q = fold(typed);
   const words = q.split(/\s+/).filter(w => w && !['a', 'an', 'the', 'some', 'of'].includes(w));
   const names = (r: RecipeDef): string[] => {
     const out = world.items.get(r.output);
-    return [r.name, out?.name ?? '', r.output.replace(/_/g, ' '), ...(out?.keywords ?? [])].map(s => s.toLowerCase());
+    return [r.name, out?.name ?? '', r.output.replace(/_/g, ' '), ...(out?.keywords ?? [])].map(fold);
   };
   const exact = all.filter(r => names(r).includes(q));
   const starts = exact.length ? [] : all.filter(r => names(r).some(n => n.startsWith(q)));
@@ -981,7 +983,7 @@ function findRecipe(p: Player, q: string): RecipeDef | undefined {
 }
 
 export function recipesText(p: Player, arg: string): string {
-  const q = arg.trim().toLowerCase();
+  const q = fold(arg.trim());
   const all = knownRecipes(p);
   if (!q) {
     const bySkill = new Map<string, number>();
@@ -990,7 +992,7 @@ export function recipesText(p: Player, arg: string): string {
     return `**Things you know how to make**\n${lines.join('\n')}\n(RECIPES <skill or word> to list them; MAKE <name> to make one. Some recipes must be learned from a teacher.)`;
   }
   const hits = all.filter(r => r.skill.startsWith(q) || (world.skills.get(r.skill)?.name ?? '').toLowerCase().startsWith(q)
-    || r.category.toLowerCase().includes(q) || r.name.toLowerCase().includes(q));
+    || fold(r.category).includes(q) || fold(r.name).includes(q) || fold(world.items.get(r.output)?.name ?? '').includes(q));
   if (!hits.length) return 'You know no recipes of that kind.';
   hits.sort((a, b) => a.skill.localeCompare(b.skill) || a.rank - b.rank);
   const out: string[] = [];
@@ -1009,7 +1011,7 @@ export function craft(p: Player, arg: string): void {
   if (!q) { p.send('text', recipesText(p, '')); return; }
   const recipe = findRecipe(p, q);
   if (!recipe) {
-    const secret = [...world.recipes.values()].find(r => r.learned && r.name.toLowerCase().includes(q));
+    const secret = [...world.recipes.values()].find(r => r.learned && fold(r.name).includes(fold(q)));
     p.send('error', secret ? `You do not know how to make ${secret.name}. Someone will have to teach you.` : 'You do not know how to make that. (RECIPES lists what you know.)');
     return;
   }
