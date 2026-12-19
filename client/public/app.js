@@ -642,7 +642,7 @@
     state.roomId = null;
     log.replaceChildren();
     $('chips').hidden = true;
-    $('ways').replaceChildren();
+    state.exits = [];
     show('game');
     connect();
     if (matchMedia('(min-width: 62rem)').matches) $('cmd').focus();
@@ -806,15 +806,6 @@
     }
     state.exits = room.exits;
     renderCompass();
-    const ways = $('ways');
-    ways.replaceChildren();
-    if (!room.exits.length) ways.append(el('span', 'ways-none', 'No obvious way out'));
-    for (const exit of room.exits) {
-      const button = el('button', exit.gate ? 'gate' : '', exit.label);
-      button.type = 'button';
-      button.dataset.cmd = exit.gate ? `go ${exit.dir}` : exit.dir;
-      ways.append(button);
-    }
   }
 
   /** A row of one-tap suggestions above the command line: things to ask the person you are talking to, help topics. */
