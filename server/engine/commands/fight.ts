@@ -356,7 +356,7 @@ function partyStatus(p: Player): void {
 
 function invite(p: Player, arg: string): void {
   const name = arg.trim();
-  if (!name) { p.send('text', 'Invite whom? (PARTY INVITE <player>)'); return; }
+  if (!name) { p.send('text', 'Invite whom? (PARTY INVITE <player> asks someone here to travel with you. To bring a friend into the game itself, open the character panel and press Invite a friend: HELP PLAYERS.)'); return; }
   const other = findPlayerHere(p, name) ?? findPlayerByName(name);
   if (!other || other === p) { p.send('error', other === p ? 'You are already with yourself.' : 'Nobody of that name is about.'); return; }
   const party = partyOf(p);

@@ -211,8 +211,8 @@
     const hours = Math.floor(o.server.uptimeSeconds / 3600);
     $('server-facts').replaceChildren(...[
       fact('Up for', hours >= 1 ? `${hours} h ${Math.floor((o.server.uptimeSeconds % 3600) / 60)} min` : `${Math.floor(o.server.uptimeSeconds / 60)} min`),
-      fact('Registration', o.server.openRegistration ? 'open to anyone' : 'by invitation only'),
-      fact('Address for links', o.server.baseUrl ?? 'not set (BASE_URL) — invitation links point at localhost'),
+      fact('Registration', o.server.openRegistration ? 'open to anyone (OPEN_REGISTRATION=1)' : o.server.inviteLimit > 0 ? `by invitation only: players may invite (${o.server.inviteLimit} unused link${o.server.inviteLimit === 1 ? '' : 's'} each), and so may keepers` : 'by invitation only: keepers alone invite'),
+      fact('Address for links', o.server.baseUrl ?? 'not set (BASE_URL) — invitation links use the address each person reaches the game by'),
       fact('Mail', o.server.mail ? 'configured: invitations are e-mailed' : 'not configured: copy invitation links by hand'),
       fact('Things in the world', `${o.counts.itemInstances} item instances`),
       fact('Database schema', String(o.server.schema)),
@@ -251,28 +251,40 @@
   async function loadInvites() {
     const data = await act('GET', '/invites');
     if (!data) return;
+    const life = `works once, for ${data.days} day${data.days === 1 ? '' : 's'}`;
     $('invite-note').textContent = data.mail
-      ? 'Invitations are e-mailed, and the link is shown here as well. A link works once and for fourteen days.'
-      : 'No mail server is configured, so nothing is sent: copy the link and pass it on yourself. A link works once and for fourteen days.';
+      ? `With an address, the invitation is for that address alone, and is e-mailed to it. Without one, you get a link to hand to whoever you like. Either ${life}.`
+      : `No mail server is configured, so nothing is sent: copy the link and pass it on yourself. With an address, the invitation is for that address alone; without one, for whoever holds the link. Either ${life}.`;
+    $('invite-players').textContent = data.playerLimit > 0
+      ? `Players invite their friends from their own account screen: each may have ${data.playerLimit} unused link${data.playerLimit === 1 ? '' : 's'} at a time (INVITE_LIMIT). Their links appear below, and you can withdraw any of them.`
+      : 'Players cannot invite anyone just now (INVITE_LIMIT=0): every invitation comes from this page.';
     table('table-invites', [
-      { head: 'E-mail', cell: i => i.email },
-      { head: 'Sent', cell: i => when(i.createdAt) },
-      { head: 'State', cell: i => (i.accepted ? tag('accepted', 'good') : tag('waiting', 'note')) },
+      { head: 'For', cell: i => i.email ?? tag('whoever holds the link', 'note') },
+      { head: 'From', cell: i => i.from ?? 'the keepers' },
+      { head: 'Made', cell: i => when(i.createdAt) },
+      { head: 'State', cell: i => (i.accepted ? [tag('taken up', 'good'), ` ${i.acceptedBy ?? ''}`] : i.expired ? tag('ran out', 'bad') : tag('waiting', 'note')) },
       { head: '', cell: i => (i.accepted ? '' : [
-        button('Copy link', async () => {
+        ...(i.link ? [button('Copy link', async () => {
           try { await navigator.clipboard.writeText(i.link); toast('Link copied.'); } catch { await ask({ title: 'The invitation link', text: i.link, okText: 'Done' }); }
-        }),
-        button('Withdraw', async () => { if (await act('DELETE', `/invites/${encodeURIComponent(i.id)}`, undefined, 'Invitation withdrawn.')) loadInvites(); }),
+        })] : []),
+        button(i.expired ? 'Clear away' : 'Withdraw', async () => { if (await act('DELETE', `/invites/${encodeURIComponent(i.id)}`, undefined, 'Invitation withdrawn.')) loadInvites(); }),
       ]) },
     ], data.invites, 'No invitations yet.');
   }
 
   $('form-invite').addEventListener('submit', async ev => {
     ev.preventDefault();
-    const data = await act('POST', '/invites', { email: $('invite-email').value.trim() });
+    const email = $('invite-email').value.trim();
+    const data = await act('POST', '/invites', { email });
     if (!data) return;
     $('invite-email').value = '';
-    toast(data.emailed ? 'Invitation e-mailed.' : 'Invitation made — copy the link from the list.');
+    if (data.emailed) {
+      toast('Invitation e-mailed.');
+    } else {
+      let copied = false;
+      try { await navigator.clipboard.writeText(data.link); copied = true; } catch { copied = false; }
+      toast(copied ? 'Invitation made, and its link copied.' : 'Invitation made — copy the link from the list.');
+    }
     loadInvites();
   });
 

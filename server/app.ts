@@ -32,13 +32,20 @@ export function createApp(): Express {
   app.use('/api', (_req, res) => { res.status(404).json({ error: 'Not found.' }); });
 
   app.get('/admin', (_req, res) => { res.sendFile(path.join(staticDir, 'admin.html')); });
-  app.get('/invite/:token', (_req, res) => { res.sendFile(path.join(staticDir, 'invite.html')); });
+  // An invitation opens the same page however its link is written: /join/<code>, /join?code=<code>,
+  // or the /invite/<code> of links sent out by earlier versions.
+  app.get(['/join', '/join/:code', '/invite/:code'], (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex');
+    res.sendFile(path.join(staticDir, 'join.html'));
+  });
   app.use(express.static(staticDir, { maxAge: 0, extensions: ['html'] }));
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
     const status = (err as { status?: number; statusCode?: number })?.status ?? (err as { statusCode?: number })?.statusCode ?? 500;
-    if (status >= 500) console.error(`[http] ${req.method} ${req.path} failed:`, err);
+    // An invitation's code is as good as the invitation itself, so it is kept out of the log.
+    if (status >= 500) console.error(`[http] ${req.method} ${req.path.replace(/\/(invite|join)\/[^/]+/g, '/$1/…')} failed:`, err);
     if (res.headersSent) return;
     const message = status === 413 ? 'That request is too large.' : status >= 400 && status < 500 ? 'That request could not be read.' : 'Something went wrong on the server.';
     res.status(status >= 400 && status < 600 ? status : 500).json({ error: message });

@@ -44,7 +44,17 @@
         <button type="submit" class="btn primary">Create account</button>
       </form>
 
-      <p class="form-hint" id="invite-only" hidden>New accounts are by invitation. Ask the keepers of this island for one.</p>
+      <div id="invite-only" hidden>
+        <p class="form-hint" id="invite-only-text">New accounts are by invitation only.</p>
+        <form id="form-code" class="code-form" novalidate>
+          <label for="code-input">Been invited? Paste your link or code</label>
+          <div class="row">
+            <input id="code-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="400" required>
+            <button type="submit" class="btn">Use it</button>
+          </div>
+          <p class="form-error" id="code-error" role="alert" hidden></p>
+        </form>
+      </div>
     </section>
 
     <p class="gate-foot" id="meta-line"></p>
@@ -80,9 +90,44 @@
 
     <p class="gate-foot">
       <span id="account-email"></span>
-      <button type="button" class="link" id="btn-password">Change password</button>
+      <button type="button" class="link" id="btn-account">Account and invitations</button>
       <a class="link" id="link-admin" href="/admin" hidden>Keeper's page</a>
       <button type="button" class="link" id="btn-signout">Sign out</button>
+    </p>
+  </main>
+
+  <!-- ─────────────── The account: who you are, and inviting friends ─────────────── -->
+  <main id="view-account" class="view gate" hidden>
+    <header class="masthead small">
+      <p class="masthead-year">Ceylon 1802</p>
+      <h1>Your account</h1>
+    </header>
+
+    <section class="card" aria-labelledby="acct-heading">
+      <h2 id="acct-heading">Signed in</h2>
+      <dl class="facts">
+        <dt>E-mail</dt><dd id="acct-email"></dd>
+        <dt>Since</dt><dd id="acct-since"></dd>
+        <dt>Characters</dt><dd id="acct-chars"></dd>
+      </dl>
+      <div class="row">
+        <button type="button" class="btn" id="btn-password">Change password</button>
+        <button type="button" class="btn" id="btn-signout-account">Sign out</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="inv-heading">
+      <h2 id="inv-heading">Invite friends</h2>
+      <p class="form-hint" id="inv-intro">Nobody finds this island by accident: a new player needs an invitation from someone who already plays. Each link you make lets one person create an account, once.</p>
+      <button type="button" class="btn primary wide" id="btn-invite">Invite a friend</button>
+      <p class="form-hint" id="inv-count"></p>
+      <p class="form-error" id="inv-error" role="alert" hidden></p>
+      <p class="visually-hidden" id="inv-live" role="status" aria-live="polite"></p>
+      <ul id="inv-list" class="invites"></ul>
+    </section>
+
+    <p class="gate-foot">
+      <button type="button" class="link" id="btn-account-back">Back to your characters</button>
     </p>
   </main>
 
@@ -184,6 +229,14 @@
         <div id="pack" class="pack"><p class="dim">Press Refresh to see what you carry.</p></div>
         <div class="row">
           <button type="button" class="btn small" data-cmd="inventory">Refresh</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-friends">
+        <h2 id="h-friends">Friends</h2>
+        <p class="dim side-note" id="friends-note">New players come by invitation only.</p>
+        <div class="row">
+          <button type="button" class="btn small" id="btn-account-game">Invite a friend</button>
         </div>
       </section>
 

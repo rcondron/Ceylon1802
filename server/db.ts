@@ -41,13 +41,18 @@ const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS idx_sessions_account ON sessions(account_id);
 
+  -- An invitation makes one account, once. email is the one address that may use it, or '' for a
+  -- link that whoever holds it may use. inviter_account is the player who made it (NULL: a keeper).
   CREATE TABLE IF NOT EXISTS invites (
     id TEXT PRIMARY KEY,
     email TEXT NOT NULL,
     token TEXT UNIQUE NOT NULL,
     invited_by TEXT,
     created_at TEXT DEFAULT (datetime('now')),
-    accepted INTEGER DEFAULT 0
+    accepted INTEGER DEFAULT 0,
+    inviter_account TEXT,
+    accepted_by TEXT,
+    accepted_at TEXT
   );
 
   CREATE TABLE IF NOT EXISTS characters (
@@ -401,6 +406,21 @@ function migrateLegacy(): void {
   console.log('[db] Upgrade to schema version 2 complete.');
 }
 
+/**
+ * Columns added to existing tables since schema version 2 first shipped. A new database already
+ * has them from SCHEMA; an older one gains them here. Safe to run any number of times.
+ */
+function addMissingColumns(): void {
+  const added: Record<string, [string, string][]> = {
+    invites: [['inviter_account', 'TEXT'], ['accepted_by', 'TEXT'], ['accepted_at', 'TEXT']],
+  };
+  for (const [table, cols] of Object.entries(added)) {
+    const have = columns(table);
+    for (const [name, type] of cols) if (!have.includes(name)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+  }
+  db.exec('CREATE INDEX IF NOT EXISTS idx_invites_inviter ON invites(inviter_account)');
+}
+
 let initialised = false;
 
 export function initDatabase(): void {
@@ -413,6 +433,7 @@ export function initDatabase(): void {
     db.exec(SCHEMA);
     db.prepare("INSERT OR IGNORE INTO schema_meta (key, value) VALUES ('version', ?)").run(String(SCHEMA_VERSION));
   }
+  addMissingColumns();
 }
 
 /** True while staged legacy inventory/skills are waiting to be converted. */

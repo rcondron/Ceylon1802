@@ -18,6 +18,7 @@ import { chance, pick } from './engine/text';
 import type { GameMessage, Weather } from './engine/types';
 import * as voc from './engine/vocations';
 import { world } from './engine/world';
+import { purgeStaleInvites } from './invites';
 
 /** Connections, the heartbeat of the world, and everything that happens on a timer. */
 
@@ -302,7 +303,7 @@ export function startTicks(): void {
     voc.tickExposure();
     voc.tickLights();
   });
-  every(600_000, 'sessions', () => purgeExpiredSessions());
+  every(600_000, 'sessions', () => { purgeExpiredSessions(); purgeStaleInvites(); });
   events.tickEvents();
 }
 

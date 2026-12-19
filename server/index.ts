@@ -22,7 +22,10 @@ startTicks();
 
 server.listen(config.port, () => {
   console.log(`Ceylon 1802 is listening on http://localhost:${config.port}  (admin page: /admin)`);
-  if (!config.baseUrl) console.log('[config] BASE_URL is not set: invitation links will point at localhost.');
+  if (!config.baseUrl) console.log('[config] BASE_URL is not set: invitation links will use whatever address each player reaches the game by.');
+  console.log(config.openRegistration
+    ? '[config] Registration is open to anyone (OPEN_REGISTRATION=1).'
+    : `[config] New accounts are by invitation only${config.inviteLimit > 0 ? `; each player may have ${config.inviteLimit} link(s) waiting` : '; only keepers may invite (INVITE_LIMIT=0)'}. The first invitation comes from the admin page.`);
 });
 
 let closing = false;

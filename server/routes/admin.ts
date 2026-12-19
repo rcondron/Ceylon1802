@@ -1,6 +1,5 @@
 import crypto from 'crypto';
 import { Router, type NextFunction, type Request, type RequestHandler, type Response } from 'express';
-import { v4 as uuid } from 'uuid';
 import {
   checkAdminPassword, clientIp, createSession, destroyAdminSessions, destroySession, destroySessionsFor, emailError,
   hashPassword, passwordError, requireAdmin, setAdminPassword, throttle, type AuthedRequest,
@@ -8,7 +7,7 @@ import {
 import { reloadDefinitions } from '../boot';
 import { config } from '../config';
 import db, { audit, backupDatabase, getWorldState, setWorldState, SCHEMA_VERSION } from '../db';
-import { inviteLink, mailConfigured, sendInviteEmail } from '../email';
+import { mailConfigured, sendInviteEmail } from '../email';
 import * as ai from '../engine/ai';
 import * as ch from '../engine/character';
 import { clockText, dateText, gameTime, seasonText } from '../engine/clock';
@@ -19,6 +18,7 @@ import { players, toAll } from '../engine/state';
 import { PACK_KINDS, type PackKind } from '../engine/types';
 import { reloadStructures } from '../engine/vocations';
 import { builtinDef, deleteDef, listOverrides, revertOverride, saveOverride, validateWorld, world } from '../engine/world';
+import { createInvite, joinLink } from '../invites';
 import { dropAccount, dropCharacter } from '../net';
 
 /**
@@ -101,7 +101,7 @@ adminRouter.get('/overview', h((_req, res) => {
       characters: count('SELECT COUNT(*) AS n FROM characters'),
       online: players.size,
       openReports: count("SELECT COUNT(*) AS n FROM reports WHERE status = 'open'"),
-      pendingInvites: count('SELECT COUNT(*) AS n FROM invites WHERE accepted = 0'),
+      pendingInvites: count("SELECT COUNT(*) AS n FROM invites WHERE accepted = 0 AND created_at >= datetime('now', ?)", `-${config.inviteDays} days`),
       itemInstances: count('SELECT COUNT(*) AS n FROM item_instances'),
     },
     world: { counts: report.counts, errors: report.errors.length, warnings: report.warnings.length, overrides: listOverrides().length },
@@ -110,6 +110,7 @@ adminRouter.get('/overview', h((_req, res) => {
     server: {
       uptimeSeconds: Math.round((Date.now() - startedAt) / 1000), schema: SCHEMA_VERSION, mail: mailConfigured(),
       openRegistration: config.openRegistration, baseUrl: config.baseUrl || null, node: process.version,
+      inviteDays: config.inviteDays, inviteLimit: config.inviteLimit,
     },
   });
 }));
@@ -193,6 +194,7 @@ adminRouter.delete('/accounts/:id', h((req, res) => {
   db.transaction(() => {
     db.prepare('DELETE FROM sessions WHERE account_id = ?').run(account.id);
     db.prepare('DELETE FROM reports WHERE target_account_id = ?').run(account.id);
+    db.prepare('DELETE FROM invites WHERE inviter_account = ? AND accepted = 0').run(account.id);
     db.prepare('DELETE FROM accounts WHERE id = ?').run(account.id);
   })();
   reloadStructures();
@@ -202,27 +204,48 @@ adminRouter.delete('/accounts/:id', h((req, res) => {
 
 // ─────────────────────────────── Invitations ───────────────────────────────
 
-adminRouter.get('/invites', h((_req, res) => {
-  const rows = db.prepare('SELECT id, email, token, created_at, accepted FROM invites ORDER BY created_at DESC LIMIT 300').all() as
-    { id: string; email: string; token: string; created_at: string; accepted: number }[];
+adminRouter.get('/invites', h((req, res) => {
+  const rows = db.prepare(`
+    SELECT i.id, i.email, i.token, i.created_at, i.accepted, i.accepted_at, i.inviter_account,
+      (i.created_at < datetime('now', ?)) AS expired,
+      a.email AS inviter_email, b.email AS accepted_email
+    FROM invites i LEFT JOIN accounts a ON a.id = i.inviter_account LEFT JOIN accounts b ON b.id = i.accepted_by
+    ORDER BY i.created_at DESC, i.rowid DESC LIMIT 500`).all(`-${config.inviteDays} days`) as {
+    id: string; email: string; token: string; created_at: string; accepted: number; accepted_at: string | null; inviter_account: string | null;
+    expired: number; inviter_email: string | null; accepted_email: string | null;
+  }[];
   res.json({
     mail: mailConfigured(),
-    invites: rows.map(r => ({ id: r.id, email: r.email, createdAt: r.created_at, accepted: !!r.accepted, link: r.accepted ? null : inviteLink(r.token) })),
+    days: config.inviteDays,
+    playerLimit: config.inviteLimit,
+    invites: rows.map(r => ({
+      id: r.id,
+      /** The one address it is for, or null for a link that whoever holds it may use. */
+      email: r.email || null,
+      /** Who made it: null for a keeper, else the player's address (or a note that the account is gone). */
+      from: r.inviter_account ? r.inviter_email ?? '(an account since removed)' : null,
+      createdAt: r.created_at, accepted: !!r.accepted, acceptedAt: r.accepted_at,
+      acceptedBy: r.accepted ? r.accepted_email ?? (r.email || '(an account since removed)') : null,
+      expired: !r.accepted && !!r.expired,
+      link: r.accepted || r.expired ? null : joinLink(r.token, req),
+    })),
   });
 }));
 
+/** With an e-mail: an invitation for that address alone (and mailed to it, if mail is set up). Without: a link for whoever is given it. */
 adminRouter.post('/invites', h(async (req, res) => {
   const email = String(req.body?.email ?? '').toLowerCase().trim();
-  const err = emailError(email);
-  if (err) { bad(res, err); return; }
-  if (db.prepare('SELECT 1 FROM accounts WHERE email = ?').get(email)) { bad(res, 'That e-mail address already has an account.', 409); return; }
-  db.prepare('DELETE FROM invites WHERE email = ? AND accepted = 0').run(email);
-  const token = crypto.randomBytes(24).toString('base64url');
-  db.prepare('INSERT INTO invites (id, email, token) VALUES (?, ?, ?)').run(uuid(), email, token);
+  if (email) {
+    const err = emailError(email);
+    if (err) { bad(res, err); return; }
+    if (db.prepare('SELECT 1 FROM accounts WHERE email = ?').get(email)) { bad(res, 'That e-mail address already has an account.', 409); return; }
+    db.prepare("DELETE FROM invites WHERE email = ? AND accepted = 0 AND inviter_account IS NULL").run(email);
+  }
+  const link = joinLink(createInvite(email, null).token, req);
   let emailed = false;
-  try { emailed = await sendInviteEmail(email, token, 'The keepers of Ceylon 1802'); } catch { emailed = false; }
-  audit('invite_created', { emailed });
-  res.json({ ok: true, link: inviteLink(token), emailed });
+  if (email) { try { emailed = await sendInviteEmail(email, link, 'The keepers of Ceylon 1802'); } catch { emailed = false; } }
+  audit('invite_created', { emailed, open: !email });
+  res.json({ ok: true, link, emailed });
 }));
 
 adminRouter.delete('/invites/:id', h((req, res) => {

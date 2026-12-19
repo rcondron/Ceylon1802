@@ -77,12 +77,13 @@
       <section id="tab-people" class="panel" hidden>
         <div class="card">
           <h2>Invitations</h2>
-          <form id="form-invite" class="inline-form">
-            <label for="invite-email" class="visually-hidden">E-mail to invite</label>
-            <input id="invite-email" type="email" placeholder="someone@example.com" required>
+          <form id="form-invite" class="inline-form" novalidate>
+            <label for="invite-email" class="visually-hidden">E-mail to invite (leave empty for a link anyone may use once)</label>
+            <input id="invite-email" type="email" placeholder="someone@example.com, or leave empty for a link">
             <button type="submit" class="btn primary">Invite</button>
           </form>
           <p class="form-hint" id="invite-note"></p>
+          <p class="form-hint" id="invite-players"></p>
           <div class="table-wrap"><table id="table-invites"></table></div>
         </div>
         <div class="card">

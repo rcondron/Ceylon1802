@@ -503,14 +503,15 @@ HELP alone lists every topic. Good fortune go with you — ayubowan.`),
   Regular contests include the Fishermen's Derby, the Great Hunt, the Gem Rush, the Spice Fair, the Craftsmen's Fair, the Tourney of Honour and the Grand Melee; there are nights of riddles and of cowries.
   Holy days — Poya at every full moon, the New Year in Bak, Vesak, Deepavali — bring their own blessings.
   And some things nobody plans: the shoals run, a fleet comes in, a rogue elephant takes to a road. Listen to what people are saying.`),
-  help('players', 'Other players', ['player', 'party', 'group', 'chat', 'tell', 'pvp', 'duel', 'multiplayer', 'friends', 'channels'],
+  help('players', 'Other players', ['player', 'party', 'group', 'chat', 'tell', 'pvp', 'duel', 'multiplayer', 'friends', 'channels', 'invite', 'invitation', 'invitations', 'account'],
     `You are not alone here. WHO lists who is in the world.
   **Talking** — SAY to the room; SHOUT to the neighbourhood; TELL <name> <message> privately anywhere (REPLY answers); OOC for out-of-character chat to everyone. CHANNELS turns channels on and off. EMOTE <action> and the SOCIALS (BOW, SMILE, LAUGH...) do the rest.
   **Parties** — PARTY INVITE <name>, PARTY ACCEPT. Members share experience from a fight when together, can share a tent, and have their own channel (PT <message>). ASSIST joins a friend's fight. FOLLOW <name> to travel together.
   **Trade** — GIVE things freely; OFFER <thing> TO <name> FOR <price> to sell; TRADE for a full exchange both sides must agree.
   **Duels** — DUEL <name> issues a formal challenge; if they ACCEPT, you fight until one yields or falls. Nothing is lost but pride, and both of you gain or lose standing on the duelling board.
   **Lawless ground** — in a few wild places anyone may attack anyone. You will be warned when you enter one.
-  **Manners** — IGNORE <name> silences someone. REPORT <name> <reason> brings a keeper's attention to real abuse.`),
+  **Manners** — IGNORE <name> silences someone. REPORT <name> <reason> brings a keeper's attention to real abuse.
+  **Bringing a friend** — new players come by invitation. Open the character panel (☰) and press Invite a friend, or choose Account and invitations where you pick your character: each link you make there creates one account, once, and can be copied or sent by e-mail, text or chat. (Where only the keepers invite, ask them.)`),
   help('world', 'Time, weather and the island', ['time', 'weather', 'day', 'night', 'season', 'monsoon', 'tide', 'moon', 'calendar', 'climate'],
     `TIME — the hour, the date, the weather, the moon and the tide.
   A day passes in about an hour of play. Night is dark outside the towns; many creatures and some people only come out then, and some shops are shut.

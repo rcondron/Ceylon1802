@@ -138,6 +138,13 @@ export function throttle(key: string, max = 8, windowMs = 10 * 60_000): number {
   return 0;
 }
 
+/** Seconds the caller must wait, without recording an attempt: for limits that count only the failures. */
+export function throttled(key: string, max = 8, windowMs = 10 * 60_000): number {
+  const now = Date.now();
+  const list = (attempts.get(key) ?? []).filter(t => now - t < windowMs);
+  return list.length >= max ? Math.ceil((windowMs - (now - list[0])) / 1000) : 0;
+}
+
 export function clearThrottle(key: string): void {
   attempts.delete(key);
 }

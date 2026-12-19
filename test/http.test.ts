@@ -7,6 +7,8 @@ import { after, before, test } from 'node:test';
 import WebSocket from 'ws';
 import { createApp } from '../server/app';
 import { clearThrottle, ensureAdminPassword } from '../server/auth';
+import { config } from '../server/config';
+import db from '../server/db';
 import { attachGame, shutdownGame } from '../server/net';
 import { boot, engineErrors } from './harness';
 
@@ -139,10 +141,13 @@ test('the client is served with a strict content security policy', async () => {
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>\s*\S/i, 'inline scripts would be blocked by the policy');
   assert.doesNotMatch(html, /\son[a-z]+\s*=\s*["']/i, 'inline event handlers would be blocked by the policy');
 
-  for (const path of ['/admin', '/invite/some-token-that-does-not-exist']) {
+  // An invitation opens the same page however its link is written, old links included.
+  for (const path of ['/admin', '/join/some-code-that-does-not-exist', '/join?code=some-code-that-does-not-exist', '/join', '/invite/some-token-that-does-not-exist']) {
     const res = await fetch(base + path);
     assert.equal(res.status, 200, path);
     assert.match(res.headers.get('content-type') ?? '', /text\/html/, path);
+    assert.equal(res.headers.get('referrer-policy'), 'no-referrer', 'an address with a code in it is never passed on to another site');
+    if (path !== '/admin') assert.match(await res.text(), /src="\/join\.js"/, path);
   }
   const missing = await call('GET', '/api/no-such-thing');
   assert.equal(missing.status, 404);
@@ -340,20 +345,22 @@ test('keeper: invitations', async () => {
   const made = await call('POST', '/api/admin/invites', { email: 'Guest@Example.test' }, kt);
   assert.equal(made.status, 200);
   assert.equal(made.json.emailed, false, 'no mail server is configured in tests');
-  const inviteToken = String(made.json.link).split('/invite/')[1];
+  const inviteToken = String(made.json.link).split('/join/')[1];
   assert.ok(inviteToken && inviteToken.length >= 16);
 
   const listed = (await call('GET', '/api/admin/invites', undefined, kt)).json.invites;
   const row = listed.find((i: { email: string }) => i.email === 'guest@example.test');
-  assert.ok(row && !row.accepted && row.link === made.json.link);
+  assert.ok(row && !row.accepted && row.link === made.json.link && row.from === null);
 
   assert.equal((await call('GET', '/api/invite/this-token-does-not-exist-at-all')).status, 404);
   const seen = await call('GET', `/api/invite/${inviteToken}`);
-  assert.equal(seen.json.email, 'guest@example.test');
+  assert.deepEqual(seen.json, { email: 'guest@example.test', invitedBy: null, fromKeeper: true });
   assert.equal((await call('POST', '/api/invite/accept', { token: inviteToken, password: 'weak' })).status, 400);
-  const accepted = await call('POST', '/api/invite/accept', { token: inviteToken, password: PASSWORD });
+  // An invitation made out to one address makes an account for that address, whatever else is typed.
+  const accepted = await call('POST', '/api/invite/accept', { token: inviteToken, email: 'someone-else@example.test', password: PASSWORD });
   assert.equal(accepted.status, 200);
   assert.equal((await call('GET', '/api/me', undefined, accepted.json.token)).json.email, 'guest@example.test');
+  assert.equal((await call('POST', '/api/login', { email: 'someone-else@example.test', password: PASSWORD })).status, 401);
   assert.equal((await call('GET', `/api/invite/${inviteToken}`)).status, 404, 'an invitation works once');
   assert.equal((await call('POST', '/api/invite/accept', { token: inviteToken, password: PASSWORD })).status, 404);
 
@@ -361,8 +368,164 @@ test('keeper: invitations', async () => {
   const second = await call('POST', '/api/admin/invites', { email: 'later@example.test' }, kt);
   const pending = (await call('GET', '/api/admin/invites', undefined, kt)).json.invites.find((i: { email: string }) => i.email === 'later@example.test');
   assert.equal((await call('DELETE', `/api/admin/invites/${pending.id}`, undefined, kt)).status, 200);
-  assert.equal((await call('GET', `/api/invite/${String(second.json.link).split('/invite/')[1]}`)).status, 404);
+  assert.equal((await call('GET', `/api/invite/${String(second.json.link).split('/join/')[1]}`)).status, 404);
   assert.equal((await call('DELETE', `/api/admin/invites/${pending.id}`, undefined, kt)).status, 404);
+});
+
+interface Invite { id: string; status: string; link: string | null; joinedAs: string | null; expiresAt: string }
+const codeOf = (link: string | null): string => String(link).split('/join/')[1];
+
+test('players invite their friends: each link makes one account, once', async () => {
+  forgive();
+  const host = await signUp('host@example.test');
+  const hostess = await newCharacter(host, 'Hostess');
+  assert.equal((await call('GET', '/api/invites')).status, 401);
+  assert.equal((await call('POST', '/api/invites')).status, 401);
+  const empty = await call('GET', '/api/invites', undefined, host);
+  assert.equal(empty.status, 200);
+  assert.deepEqual(empty.json, { limit: 5, days: 14, waiting: 0, joined: 0, canInvite: true, invites: [] });
+
+  const made = await call('POST', '/api/invites', undefined, host);
+  assert.equal(made.status, 200, JSON.stringify(made.json));
+  const first = made.json.invites.find((i: Invite) => i.id === made.json.made) as Invite;
+  assert.equal(first.status, 'waiting');
+  assert.ok(String(first.link).startsWith(`${base}/join/`), 'the link is on the address the player reached the game by');
+  const code = codeOf(first.link);
+  assert.match(code, /^[0-9a-hjkmnp-tv-z]{24}$/, 'a code with nothing in it that a messenger would drop or a reader mistake');
+  const days = (new Date(first.expiresAt).getTime() - Date.now()) / 86_400_000;
+  assert.ok(days > 13.9 && days <= 14, 'good for fourteen days');
+
+  const seen = await call('GET', `/api/invite/${code}`);
+  assert.deepEqual(seen.json, { email: null, invitedBy: 'Hostess', fromKeeper: false });
+  assert.equal((await call('GET', `/api/invite/${code.toUpperCase()}`)).status, 200, 'a code that picked up capitals on the way still works');
+
+  // The newcomer chooses the address they will sign in with. A failed attempt does not spend the link.
+  assert.equal((await call('POST', '/api/invite/accept', { token: code, password: PASSWORD })).status, 400);
+  assert.equal((await call('POST', '/api/invite/accept', { token: code, email: 'nonsense', password: PASSWORD })).status, 400);
+  assert.equal((await call('POST', '/api/invite/accept', { token: code, email: 'friend@example.test', password: 'short' })).status, 400);
+  assert.equal((await call('POST', '/api/invite/accept', { token: code, email: 'host@example.test', password: PASSWORD })).status, 409, 'that address already plays');
+  assert.equal((await call('GET', `/api/invite/${code}`)).status, 200);
+
+  // The host, in the game at the time, hears of it.
+  const sock = await Socket.open(host, hostess);
+  const joined = await call('POST', '/api/invite/accept', { token: code, email: 'Friend@Example.test', password: PASSWORD });
+  assert.equal(joined.status, 200, JSON.stringify(joined.json));
+  assert.equal((await call('GET', '/api/me', undefined, joined.json.token)).json.email, 'friend@example.test');
+  await sock.settle();
+  assert.match(sock.text(), /taken up one of your invitations/);
+  await sock.close();
+
+  // Once only.
+  assert.equal((await call('GET', `/api/invite/${code}`)).status, 404);
+  assert.equal((await call('POST', '/api/invite/accept', { token: code, email: 'third@example.test', password: PASSWORD })).status, 404);
+  assert.equal((await call('POST', '/api/login', { email: 'third@example.test', password: PASSWORD })).status, 401);
+
+  // The host sees that the friend came, and under what name once there is one; never the friend's address.
+  let mine = (await call('GET', '/api/invites', undefined, host)).json;
+  assert.deepEqual([mine.joined, mine.waiting, mine.invites[0].status, mine.invites[0].link, mine.invites[0].joinedAs, mine.invites[0].closed], [1, 0, 'joined', null, null, false]);
+  await newCharacter(joined.json.token, 'Newcomer');
+  mine = (await call('GET', '/api/invites', undefined, host)).json;
+  assert.equal(mine.invites[0].joinedAs, 'Newcomer');
+  assert.doesNotMatch(JSON.stringify(mine), /friend@example/);
+  assert.deepEqual((await call('GET', '/api/invites', undefined, joined.json.token)).json.invites, [], 'the friend starts with none of their own');
+
+  // No more than five links wait at once.
+  for (let i = 0; i < 5; i++) assert.equal((await call('POST', '/api/invites', undefined, host)).status, 200);
+  const over = await call('POST', '/api/invites', undefined, host);
+  assert.equal(over.status, 409);
+  assert.match(over.json.error, /5 invitations waiting/);
+  mine = (await call('GET', '/api/invites', undefined, host)).json;
+  assert.deepEqual([mine.waiting, mine.canInvite], [5, false]);
+  const waiting = (mine.invites as Invite[]).filter(i => i.status === 'waiting');
+  assert.equal(new Set(waiting.map(i => i.link)).size, 5, 'every link is its own');
+
+  // Only its maker can withdraw a link, and a withdrawn link is dead.
+  assert.equal((await call('DELETE', `/api/invites/${waiting[0].id}`, undefined, joined.json.token)).status, 404);
+  const dropped = await call('DELETE', `/api/invites/${waiting[0].id}`, undefined, host);
+  assert.deepEqual([dropped.status, dropped.json.waiting, dropped.json.canInvite], [200, 4, true]);
+  assert.equal((await call('GET', `/api/invite/${codeOf(waiting[0].link)}`)).status, 404);
+  assert.equal((await call('DELETE', `/api/invites/${waiting[0].id}`, undefined, host)).status, 404);
+
+  // Two people racing for one link: exactly one account is made.
+  const raced = await Promise.all(['a', 'b'].map(who =>
+    call('POST', '/api/invite/accept', { token: codeOf(waiting[1].link), email: `race-${who}@example.test`, password: PASSWORD })));
+  assert.deepEqual(raced.map(r => r.status).sort(), [200, 404]);
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM accounts WHERE email LIKE 'race-%'").get() as { n: number }).n, 1);
+
+  // A link runs out after fourteen days. It no longer counts against the five, and can be cleared away.
+  db.prepare("UPDATE invites SET created_at = datetime('now', '-15 days') WHERE token = ?").run(codeOf(waiting[2].link));
+  assert.equal((await call('GET', `/api/invite/${codeOf(waiting[2].link)}`)).status, 404);
+  mine = (await call('GET', '/api/invites', undefined, host)).json;
+  const stale = (mine.invites as Invite[]).find(i => i.id === waiting[2].id) as Invite;
+  assert.deepEqual([stale.status, stale.link, mine.waiting], ['expired', null, 2]);
+  assert.equal((await call('DELETE', `/api/invites/${stale.id}`, undefined, host)).status, 200);
+
+  // The keeper sees who brought whom, and may withdraw a player's link.
+  const kt = await keeperToken();
+  const all = (await call('GET', '/api/admin/invites', undefined, kt)).json.invites as { id: string; from: string | null; acceptedBy: string | null; link: string | null }[];
+  assert.equal(all.find(i => i.acceptedBy === 'friend@example.test')?.from, 'host@example.test');
+  const theirs = all.find(i => i.link === waiting[3].link);
+  assert.ok(theirs);
+  assert.equal((await call('DELETE', `/api/admin/invites/${theirs.id}`, undefined, kt)).status, 200);
+  assert.equal((await call('GET', `/api/invite/${codeOf(waiting[3].link)}`)).status, 404);
+
+  // A blocked player brings nobody in; their links work again if the block is lifted.
+  const last = codeOf(waiting[4].link);
+  const account = (await call('GET', '/api/admin/accounts?q=host@example.test', undefined, kt)).json.accounts[0] as { id: string };
+  assert.equal((await call('GET', `/api/invite/${last}`)).status, 200);
+  assert.equal((await call('POST', `/api/admin/accounts/${account.id}/block`, { reason: 'a test' }, kt)).status, 200);
+  assert.equal((await call('GET', `/api/invite/${last}`)).status, 404);
+  assert.equal((await call('POST', '/api/invite/accept', { token: last, email: 'sneak@example.test', password: PASSWORD })).status, 404);
+  assert.equal((await call('POST', `/api/admin/accounts/${account.id}/unblock`, undefined, kt)).status, 200);
+  assert.equal((await call('GET', `/api/invite/${last}`)).status, 200);
+
+  // If the friend's account is later removed, the host is told so, and their own links are untouched.
+  const friend = (await call('GET', '/api/admin/accounts?q=friend@example.test', undefined, kt)).json.accounts[0] as { id: string };
+  assert.equal((await call('DELETE', `/api/admin/accounts/${friend.id}`, { confirm: 'friend@example.test' }, kt)).status, 200);
+  assert.equal((await call('GET', '/api/invites', undefined, host)).status, 401, 'the block ended the host’s session');
+  const again = (await call('POST', '/api/login', { email: 'host@example.test', password: PASSWORD })).json.token as string;
+  mine = (await call('GET', '/api/invites', undefined, again)).json;
+  const record = (mine.invites as (Invite & { closed: boolean })[]).filter(i => i.status === 'joined' && i.closed);
+  assert.equal(record.length, 1);
+  assert.equal(record[0].joinedAs, null);
+  assert.equal((await call('GET', `/api/invite/${last}`)).status, 200);
+});
+
+test('with registration closed, an invitation is the only way in', async () => {
+  forgive();
+  config.openRegistration = false;
+  try {
+    const meta = (await call('GET', '/api/meta')).json;
+    assert.deepEqual([meta.openRegistration, meta.playerInvites], [false, true]);
+    assert.equal((await call('POST', '/api/register', { email: 'gatecrasher@example.test', password: PASSWORD })).status, 403);
+    assert.equal((await call('POST', '/api/login', { email: 'gatecrasher@example.test', password: PASSWORD })).status, 401);
+
+    // A keeper's link, made out to nobody in particular, brings in the first player…
+    const kt = await keeperToken();
+    const open = await call('POST', '/api/admin/invites', {}, kt);
+    assert.deepEqual([open.status, open.json.emailed], [200, false]);
+    const code = codeOf(open.json.link);
+    assert.deepEqual((await call('GET', `/api/invite/${code}`)).json, { email: null, invitedBy: null, fromKeeper: true });
+    const founder = await call('POST', '/api/invite/accept', { token: code, email: 'founder@example.test', password: PASSWORD });
+    assert.equal(founder.status, 200);
+
+    // …who can then invite the next.
+    const next = await call('POST', '/api/invites', undefined, founder.json.token);
+    assert.equal(next.status, 200);
+    const nextCode = codeOf((next.json.invites as Invite[])[0].link);
+    assert.deepEqual((await call('GET', `/api/invite/${nextCode}`)).json, { email: null, invitedBy: null, fromKeeper: false }, 'no character yet, so no name to give');
+    assert.equal((await call('POST', '/api/invite/accept', { token: nextCode, email: 'second-wave@example.test', password: PASSWORD })).status, 200);
+
+    // INVITE_LIMIT=0 leaves inviting to the keepers.
+    config.inviteLimit = 0;
+    assert.equal((await call('GET', '/api/meta')).json.playerInvites, false);
+    const refused = await call('POST', '/api/invites', undefined, founder.json.token);
+    assert.equal(refused.status, 403);
+    assert.deepEqual((({ limit, canInvite }) => [limit, canInvite])((await call('GET', '/api/invites', undefined, founder.json.token)).json), [0, false]);
+  } finally {
+    config.openRegistration = true;
+    config.inviteLimit = 5;
+  }
 });
 
 test('keeper: moderation reaches into the running game', async () => {
@@ -583,6 +746,17 @@ test('guessing at passwords is slowed to a crawl', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await call('POST', '/api/register', { email: `crowd${i}@example.test`, password: PASSWORD })).status, 200);
   assert.equal((await call('POST', '/api/register', { email: 'crowd5@example.test', password: PASSWORD })).status, 429);
   forgive();
+
+  // Guessing at invitation codes: good codes cost nothing, wrong ones run out, and then even a good one waits.
+  const inviter = await signUp('doorkeeper@example.test');
+  const good = codeOf(((await call('POST', '/api/invites', undefined, inviter)).json.invites as Invite[])[0].link);
+  forgive();
+  for (let i = 0; i < 40; i++) assert.equal((await call('GET', `/api/invite/${good}`)).status, 200);
+  for (let i = 0; i < 20; i++) assert.equal((await call('GET', `/api/invite/${'0123456789abcdefghjkmnpq'.slice(0, 23)}${i % 10}`)).status, 404);
+  assert.equal((await call('GET', `/api/invite/${good}`)).status, 429);
+  assert.equal((await call('POST', '/api/invite/accept', { token: good, email: 'late@example.test', password: PASSWORD })).status, 429);
+  forgive();
+  assert.equal((await call('GET', `/api/invite/${good}`)).status, 200);
 });
 
 test('nothing went wrong behind the scenes', () => {

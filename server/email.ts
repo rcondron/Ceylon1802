@@ -1,5 +1,4 @@
 import nodemailer from 'nodemailer';
-import { config } from './config';
 import { escapeHtml } from './engine/text';
 
 const SMTP_HOST = process.env.SMTP_HOST || '';
@@ -23,15 +22,9 @@ export function mailConfigured(): boolean {
   return transporter !== null;
 }
 
-export function inviteLink(token: string): string {
-  const base = (config.baseUrl || `http://localhost:${config.port}`).replace(/\/+$/, '');
-  return `${base}/invite/${encodeURIComponent(token)}`;
-}
-
 /** Send an invitation. Returns false if no mail server is configured or sending failed (the keeper can pass the link on by hand). */
-export async function sendInviteEmail(email: string, token: string, inviterName: string): Promise<boolean> {
+export async function sendInviteEmail(email: string, link: string, inviterName: string): Promise<boolean> {
   if (!transporter) return false;
-  const link = inviteLink(token);
   const who = inviterName.replace(/[\r\n]/g, ' ').slice(0, 60);
   try {
     await transporter.sendMail({

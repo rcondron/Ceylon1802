@@ -31,6 +31,8 @@
     history: [],
     historyAt: -1,
     stick: true,        // keep the log scrolled to the newest line
+    view: null,         // which screen is showing: sign, chars, account or game
+    back: 'chars',      // where the account screen was opened from
   };
 
   // ─────────────────────────────── Talking to the server ───────────────────────────────
@@ -60,8 +62,9 @@
   // ─────────────────────────────── Views ───────────────────────────────
 
   function show(view) {
-    for (const name of ['sign', 'chars', 'game']) $(`view-${name}`).hidden = name !== view;
-    if (view !== 'game') document.title = 'Ceylon 1802';
+    for (const name of ['sign', 'chars', 'account', 'game']) $(`view-${name}`).hidden = name !== view;
+    state.view = view;
+    if (view !== 'game') document.title = view === 'account' ? 'Your account — Ceylon 1802' : 'Ceylon 1802';
     window.scrollTo(0, 0);
   }
 
@@ -97,6 +100,18 @@
     state.meta = res.data;
     $('tab-register').hidden = !res.data.openRegistration;
     $('invite-only').hidden = !!res.data.openRegistration;
+    $('invite-only-text').textContent = res.data.playerInvites
+      ? 'New accounts are by invitation only. Anyone who already plays can send you a link, which works once.'
+      : 'New accounts are by invitation only. Ask the keepers of this island for one.';
+    // The same facts, as a player sees them on the account screen and in the game's side panel.
+    const open = !!res.data.openRegistration;
+    $('inv-intro').textContent = !res.data.playerInvites
+      ? 'New players come by invitation, and on this island the keepers send them. Ask a keeper to invite your friend.'
+      : open ? 'Bring a friend to the island. Each link you make lets one person create an account, once.'
+        : 'Nobody finds this island by accident: a new player needs an invitation from someone who already plays. Each link you make lets one person create an account, once.';
+    $('friends-note').textContent = !res.data.playerInvites ? 'On this island the keepers send the invitations.'
+      : open ? 'Send a friend a link that brings them straight in.' : 'New players come by invitation only.';
+    $('btn-account-game').textContent = res.data.playerInvites ? 'Invite a friend' : 'Your account';
     const n = res.data.online;
     $('meta-line').textContent = `${n === 0 ? 'Nobody is' : n === 1 ? 'One traveller is' : `${n} travellers are`} abroad in the island just now.`;
     renderBackgrounds();
@@ -119,6 +134,23 @@
 
   $('tab-login').addEventListener('click', () => pickTab('login'));
   $('tab-register').addEventListener('click', () => pickTab('register'));
+
+  /** An invitation pasted whole ("https://…/join/abc", "…/join?code=abc") or as the bare code. */
+  function inviteCode(pasted) {
+    const text = pasted.trim();
+    const found = /[?&]code=([^&#\s]+)/.exec(text) ?? /\/(?:join|invite)\/([^/?#\s]+)/.exec(text);
+    let code = found ? found[1] : text;
+    try { code = decodeURIComponent(code); } catch { /* use it as it is */ }
+    return /^[A-Za-z0-9_-]{16,128}$/.test(code) ? code : null;
+  }
+
+  $('form-code').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const code = inviteCode($('code-input').value);
+    if (!code) { fail('code-error', 'That does not look like an invitation. Paste the whole link you were sent, or just its code.'); return; }
+    fail('code-error');
+    location.assign(`/join/${encodeURIComponent(code)}`);
+  });
 
   $('form-login').addEventListener('submit', ev => {
     ev.preventDefault();
@@ -144,7 +176,7 @@
 
   function signedIn(data) {
     setToken(data.token);
-    state.account = { email: data.email, isAdmin: data.isAdmin, characters: data.characters };
+    state.account = { email: data.email, isAdmin: data.isAdmin, since: data.since, characters: data.characters };
     renderAccount();
     show('chars');
   }
@@ -190,6 +222,7 @@
       list.append(item);
     }
     $('char-none').hidden = account.characters.length > 0;
+    renderAccountFacts();
   }
 
   $('form-char').addEventListener('submit', ev => {
@@ -244,9 +277,199 @@
     button.addEventListener('click', () => button.closest('dialog').close());
   }
 
-  $('btn-signout').addEventListener('click', async () => {
-    await api('POST', '/api/logout');
-    signedOut();
+  for (const id of ['btn-signout', 'btn-signout-account']) {
+    $(id).addEventListener('click', async () => {
+      await api('POST', '/api/logout');
+      signedOut();
+    });
+  }
+
+  // ─────────────────────────────── The account, and inviting friends ───────────────────────────────
+
+  const SHARE_LINE = 'Come and join me in Ceylon 1802, a multiplayer text adventure on the island of cinnamon, gems and kings. This link is yours alone and works once:';
+
+  const day = iso => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function renderAccountFacts() {
+    const account = state.account;
+    if (!account) return;
+    $('acct-email').textContent = account.email;
+    $('acct-since').textContent = account.since ? day(account.since) : 'before records were kept';
+    $('acct-chars').textContent = account.characters.length ? account.characters.map(c => c.name).join(', ') : 'None yet';
+  }
+
+  /** The account screen can be opened from the character list or from inside the game; the game stays connected behind it. */
+  function openAccount(from) {
+    state.back = from;
+    $('btn-account-back').textContent = from === 'game' ? 'Back to the game' : 'Back to your characters';
+    renderAccountFacts();
+    fail('inv-error');
+    show('account');
+    loadInvites();
+  }
+
+  $('btn-account').addEventListener('click', () => openAccount('chars'));
+  $('btn-account-game').addEventListener('click', () => { closeSide(); openAccount('game'); });
+  $('btn-account-back').addEventListener('click', () => {
+    if (state.back === 'game' && state.wanted) {
+      show('game');
+      log.scrollTop = log.scrollHeight;
+    } else {
+      backToCharacters();
+    }
+  });
+
+  /** Tell a screen reader what has just happened; the short pause makes a repeated message be read again. */
+  function announce(text) {
+    const live = $('inv-live');
+    live.textContent = '';
+    setTimeout(() => { live.textContent = text; }, 40);
+  }
+
+  async function loadInvites() {
+    const res = await api('GET', '/api/invites');
+    if (res.status === 401) { signedOut('Please sign in again.'); return; }
+    if (!res.ok) { fail('inv-error', res.data.error); return; }
+    showInvites(res.data);
+  }
+
+  function selectText(node) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  /** Copy a link; where the browser will not do it for us, leave the link selected and say so. */
+  async function copyLink(link, shown, button, note) {
+    let copied = false;
+    try { await navigator.clipboard.writeText(link); copied = true; } catch { /* no permission, or an older browser */ }
+    if (!copied) {
+      selectText(shown);
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      if (copied) window.getSelection().removeAllRanges();
+    }
+    const said = copied ? 'The link has been copied.' : 'The link could not be copied for you. It is selected above: copy it by hand.';
+    button.textContent = copied ? 'Copied' : 'Copy link';
+    note.textContent = copied ? '' : said;
+    note.hidden = copied;
+    announce(said);
+    if (copied) setTimeout(() => { button.textContent = 'Copy link'; }, 2500);
+  }
+
+  /** The phone's own share sheet, where the browser has one: it reaches every messaging app the player uses. */
+  function shareSheet(link) {
+    if (typeof navigator.share !== 'function') return null;
+    const sheet = el('button', 'btn', 'Share…');
+    sheet.type = 'button';
+    sheet.addEventListener('click', async () => {
+      try { await navigator.share({ title: 'An invitation to Ceylon 1802', text: SHARE_LINE, url: link }); } catch { /* closed without choosing */ }
+    });
+    return sheet;
+  }
+
+  /** Other ways to pass a link on: e-mail, a text message and the common chat apps, each opened with the message already written. */
+  function shareRow(link) {
+    const row = el('div', 'share');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Send this link');
+    const enc = encodeURIComponent;
+    const message = `${SHARE_LINE} ${link}`;
+    const ways = [
+      ['E-mail', `mailto:?subject=${enc('An invitation to Ceylon 1802')}&body=${enc(`${SHARE_LINE}\n\n${link}\n`)}`, false],
+      ['Text message', `sms:?&body=${enc(message)}`, false],
+      ['WhatsApp', `https://wa.me/?text=${enc(message)}`, true],
+      ['Telegram', `https://t.me/share/url?url=${enc(link)}&text=${enc(SHARE_LINE)}`, true],
+    ];
+    for (const [label, href, outside] of ways) {
+      const a = el('a', 'btn small', label);
+      a.href = href;
+      if (outside) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      row.append(a);
+    }
+    return row;
+  }
+
+  function inviteNode(invite, fresh) {
+    const item = el('li', 'invite');
+    item.dataset.status = invite.status;
+    const remover = (label, done) => {
+      const button = el('button', 'link', label);
+      button.type = 'button';
+      button.addEventListener('click', async () => {
+        if (button.disabled) return;
+        button.disabled = true;
+        const res = await api('DELETE', `/api/invites/${encodeURIComponent(invite.id)}`);
+        if (!res.ok) { button.disabled = false; fail('inv-error', res.data.error); loadInvites(); return; }
+        fail('inv-error');
+        showInvites(res.data);
+        announce(done);
+        $('btn-invite').focus();
+      });
+      return button;
+    };
+    if (invite.status === 'waiting') {
+      if (fresh) item.dataset.fresh = '';
+      const left = Math.max(1, Math.ceil((new Date(invite.expiresAt).getTime() - Date.now()) / 86400000));
+      item.append(el('p', 'invite-state', `Waiting for a friend. It works once, and is good for ${left === 1 ? 'one more day' : `${left} more days`}.`));
+      // The whole link, in full, where it can be read and selected by hand.
+      const shown = el('span', 'invite-url-text', invite.link);
+      const url = el('p', 'invite-url');
+      url.append(el('span', 'visually-hidden', 'Invitation link: '), shown);
+      const note = el('p', 'invite-note');
+      note.hidden = true;
+      const copy = el('button', 'btn primary', 'Copy link');
+      copy.type = 'button';
+      copy.addEventListener('click', () => copyLink(invite.link, shown, copy, note));
+      const actions = el('div', 'invite-actions');
+      const sheet = shareSheet(invite.link);
+      actions.append(copy, ...(sheet ? [sheet] : []));
+      item.append(url, actions, note, el('p', 'share-label', 'Or send it by'), shareRow(invite.link), remover('Withdraw this link', 'The link has been withdrawn. It no longer works.'));
+    } else if (invite.status === 'joined') {
+      const friend = invite.closed ? 'That account has since been closed.'
+        : invite.joinedAs ? `Your friend plays as ${invite.joinedAs}.` : 'Your friend has not made a character yet.';
+      item.append(el('p', 'invite-state', `Taken up on ${day(invite.joinedAt)}. ${friend}`));
+    } else {
+      item.append(el('p', 'invite-state', `Ran out on ${day(invite.expiresAt)} without being used.`), remover('Clear away', 'Cleared away.'));
+    }
+    return item;
+  }
+
+  function showInvites(data, freshId) {
+    const list = $('inv-list');
+    list.replaceChildren(...data.invites.map(invite => inviteNode(invite, invite.id === freshId)));
+    const { limit, waiting, joined, days } = data;
+    const button = $('btn-invite');
+    button.hidden = limit === 0;
+    button.disabled = !data.canInvite;
+    const came = joined === 0 ? '' : joined === 1 ? ' One friend has joined by your invitation.' : ` ${joined} friends have joined by your invitation.`;
+    $('inv-count').textContent = limit === 0
+      ? came.trim()
+      : `${waiting} of ${limit} links waiting to be used${waiting >= limit ? ': withdraw one, or wait for a friend to take theirs up, before making another' : ''}. A link is good for ${days} days.${came}`;
+    if (freshId) {
+      // The new link comes into view with its Copy button ready under the finger or the Enter key.
+      const copy = list.querySelector('[data-fresh] .invite-actions .btn');
+      if (copy) {
+        copy.scrollIntoView({ block: 'center' });
+        copy.focus();
+      }
+    }
+  }
+
+  $('btn-invite').addEventListener('click', async () => {
+    const button = $('btn-invite');
+    if (button.disabled) return;
+    button.disabled = true;
+    fail('inv-error');
+    const res = await api('POST', '/api/invites');
+    if (!res.ok) {
+      fail('inv-error', res.data.error);
+      await loadInvites();
+      return;
+    }
+    showInvites(res.data, res.data.made);
+    announce('A new link is ready. Copy it, or send it with the buttons beside it.');
   });
 
   // ─────────────────────────────── The log ───────────────────────────────
@@ -414,7 +637,14 @@
   async function backToCharacters() {
     disconnect();
     closeSide();
-    if (await loadAccount()) show('chars');
+    if (!(await loadAccount())) return;
+    // Someone reading their account screen is left there; its way back now leads to the characters.
+    if (state.view === 'account' && state.back === 'game') {
+      state.back = 'chars';
+      $('btn-account-back').textContent = 'Back to your characters';
+    } else {
+      show('chars');
+    }
   }
 
   function handle(msg) {

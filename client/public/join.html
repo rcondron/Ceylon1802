@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <meta name="robots" content="noindex">
+  <title>Your invitation — Ceylon 1802</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="view gate">
+    <header class="masthead">
+      <p class="masthead-year">Anno 1802</p>
+      <h1>Ceylon</h1>
+      <p class="masthead-line" id="join-line">You have been invited to the island.</p>
+    </header>
+
+    <section class="card" id="join-card" hidden>
+      <h2>Make your account</h2>
+      <p class="form-hint" id="join-signed" hidden>You are already signed in on this device. This link makes a new, separate account, so it is meant for the friend you send it to.</p>
+      <form id="form-join" novalidate>
+        <label for="join-email">E-mail</label>
+        <input id="join-email" type="email" autocomplete="username" inputmode="email" required aria-describedby="join-email-hint">
+        <p class="form-hint" id="join-email-hint">You sign in with this. Other players never see it.</p>
+        <label for="join-password">Password</label>
+        <input id="join-password" type="password" autocomplete="new-password" required aria-describedby="join-hint">
+        <p class="form-hint" id="join-hint">At least eight characters. A sentence you can remember is better than a short jumble.</p>
+        <p class="form-error" id="join-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">Accept and come ashore</button>
+      </form>
+      <p class="form-hint">This invitation makes one account, and then stops working. Already have an account? <a class="link" href="/">Sign in</a></p>
+    </section>
+
+    <section class="card" id="join-bad" hidden>
+      <h2>This invitation cannot be used</h2>
+      <p class="form-hint" id="join-bad-text"></p>
+      <p class="form-hint">Each invitation works once, for a limited number of days. Ask whoever invited you for a new link.</p>
+      <p class="form-hint"><a class="link" href="/">Go to the sign-in page</a></p>
+    </section>
+
+    <p class="gate-foot" id="join-wait">Looking for your invitation…</p>
+  </main>
+  <script src="/join.js" defer></script>
+</body>
+</html>
