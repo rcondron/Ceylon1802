@@ -188,6 +188,7 @@ npm run balance -- 12
   checked line by line: arrival, hands and containers, a first quest, a fight in the godowns,
   darkness and defeat, the trades, farm, bank and games, two players together, combat and
   hunting, buying and selling, travel, leaving and coming back, events, and the director.
+- **Weather** (`test/weather.test.ts`): a storm is waited for, and no boat puts out in it.
 - **The AI paths** (`test/ai.test.ts`): the keeper's key and limits, a person answering in
   their own voice, and the storyteller's plan being applied to the world. The real SDKs make
   real requests, but to a stand-in for the provider's API on a spare port: no key is used and
