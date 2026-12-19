@@ -225,7 +225,11 @@ function turnInQuests(p: Player, npc: NpcDef): boolean {
     ch.saveNpcMemory(p, npc.id);
     if (quest.next && world.quests.has(quest.next)) {
       const next = world.quests.get(quest.next) as QuestDef;
-      if (quests.canOffer(p, next) && next.giver === npc.id) p.send('quest', `${npc.name} has more work for you: **${next.name}**. (ACCEPT ${next.name.toUpperCase()})`);
+      if (quests.canOffer(p, next) && next.giver === npc.id) {
+        p.send('quest', `${npc.name} has more work for you: **${next.name}**. (ACCEPT ${next.name.toUpperCase()})`);
+        // A plain ACCEPT now means this, whatever else is on offer in the room.
+        p.session.offered = next.id;
+      }
     }
   }
   return any;
@@ -678,6 +682,8 @@ const BUY_WORDS: Record<string, string> = {
   timber: 'timber', fine_wood: 'fine woods', fibre: 'fibre', precious: 'gold and silver', fish: 'fish', food: 'food', fruit: 'fruit', weapon: 'weapons', armor: 'armour',
   clothing: 'clothes', container: 'bags and boxes', tool: 'tools', light: 'lamps', drink: 'drink', medicine: 'medicines', bait: 'bait', seed: 'seed', book: 'books',
   ammo: 'shot and arrows', misc: 'odds and ends', contraband: 'goods no questions are asked about',
+  firearm: 'firearms', cartridge: 'cartridges', shield: 'shields', vegetable: 'vegetables', root: 'roots', oyster: 'oysters', tile: 'tiles', brick: 'bricks',
+  plank: 'planks', arrowhead: 'arrow-heads', chank: 'chank shells', liquor: 'liquor', cane: 'cane', dye: 'dye-stuffs',
 };
 function buyWord(b: string): string {
   return BUY_WORDS[b] ?? b.replace(/_/g, ' ');
@@ -928,19 +934,22 @@ export function learnFrom(p: Player, npc: NpcDef, arg: string): void {
     const lines = list.map(r => {
       const rec = world.recipes.get(r.recipe)!;
       const known = p.recipes.has(r.recipe);
-      return `  ${rec.name} (${world.skills.get(rec.skill)?.name ?? rec.skill} ${rec.rank}) — ${known ? 'known' : money(r.cost)}${check(r.if, ctx) ? '' : ' *(not yet)*'}`;
+      return `  ${rec.name} (${world.skills.get(rec.skill)?.name ?? rec.skill} ${rec.rank}) — ${known ? 'known' : r.cost ? money(r.cost) : 'for the asking'}${known || check(r.if, ctx) ? '' : ' *(not yet)*'}`;
     });
     p.send('text', `**${npc.name} can show you how to make:**\n${lines.join('\n')}\n(LEARN <name>)`);
     return;
   }
-  const r = list.find(x => world.recipes.get(x.recipe)!.name.toLowerCase().includes(q));
+  // "vedda bow" asks for the Vedda long bow: the words need not stand together.
+  const words = q.split(/\s+/).filter(Boolean);
+  const r = list.find(x => world.recipes.get(x.recipe)!.name.toLowerCase().includes(q))
+    ?? list.find(x => matchesWords(words, [world.recipes.get(x.recipe)!.name]));
   if (!r) { say(p, npc, "That's not one of mine."); return; }
   const rec = world.recipes.get(r.recipe)!;
   if (p.recipes.has(r.recipe)) { say(p, npc, 'I showed you that already.'); return; }
-  if (!check(r.if, ctx)) { say(p, npc, 'I do not share that with just anyone. Earn my trust first.'); return; }
+  if (!check(r.if, ctx)) { say(p, npc, r.refuse ?? 'I do not share that with just anyone. Earn my trust first.'); return; }
   if (p.coins < r.cost) { say(p, npc, `That knowledge is worth ${money(r.cost)}.`); return; }
   ch.addCoins(p, -r.cost);
-  p.send('text', `You pay ${money(r.cost)}. ${npc.name} walks you through it step by step until you have it.`);
+  p.send('text', `${r.cost ? `You pay ${money(r.cost)}. ` : ''}${npc.name} walks you through it step by step until you have it.`);
   ch.learnRecipe(p, r.recipe);
   if (ch.baseSkill(p, rec.skill) < rec.rank) p.send('text', `*(You will need ${world.skills.get(rec.skill)?.name ?? rec.skill} ${rec.rank} before you can make it yourself.)*`);
 }

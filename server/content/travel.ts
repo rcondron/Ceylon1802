@@ -67,6 +67,20 @@ export const links: Link[] = [
     },
     backExit: { msg: 'You cross the river by the canoe ferry, and the country changes back as you watch: the thorn gives way to coconuts, the sand to gardens, and for two days you walk south under shade, with the sea coming and going on your right hand.' },
   },
+  // ── Kandy ⇄ Bintenne and the Vedda country: by Hanguranketa and the stair of two thousand steps ──
+  {
+    from: 'kandy_hanguranketa_road', dir: 'east', to: 'bintenne_ford',
+    exit: {
+      if: { any: [{ questDone: 'kandy_arrival' }, { minLevel: 17 }] },
+      blocked: 'One of the men at the watch-hut gets up, without hurry, and stands in the road. “To Bintenne? Whose leaf do you carry? Nobody’s. Then go back to the city and have your name written by the Lekam, as strangers must; or come when the road has made you somebody that we need not ask about. The stair kills the others, and then we must carry them up.” (Level 17, or have your name on the Lekam’s leaf at Kandy.)',
+      msg: 'The men at the watch-hut ask where you are going, and remember it. You take the road east: a day over the shoulder of the hills, past the walls of the King’s second palace among its paddy-fields, and then to the lip of the world. The stair goes down from your feet into a brown haze. Two thousand steps, each a foot high; you count for the first three hundred. It takes the afternoon, and your knees will remember it for a week. At the bottom the air is like the breath of an oven, and smells of dust and of some flower you do not know.',
+      stamina: 12,
+    },
+    backExit: {
+      msg: 'You set your foot on the first of the two thousand steps, and climb. The forest drops away behind you, flat and grey-green to the rim of the sky; the stream beside the stair grows thin and cold; at the thousandth step there is a stone seat that a king had cut, and you are not too proud to use it. By evening the air is the air of the hills again. A day more, past Hanguranketa, and you add a stone to the cairn at the top of the rise.',
+      stamina: 16,
+    },
+  },
 ];
 
 /**

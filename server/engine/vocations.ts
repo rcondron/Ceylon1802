@@ -618,7 +618,6 @@ export function reel(p: Player): void {
     return;
   }
   const e = state.entry as FishEntry;
-  const def = world.items.get(e.item) as ItemDef;
   // A heavier fish pulls harder, but not in proportion: a shark is not a hundred mullet.
   p.sp = Math.max(0, p.sp - Math.min(25, 2 + Math.round(Math.sqrt(state.lb))));
   const res = ch.skillCheck(p, 'fishing', e.difficulty + Math.sqrt(state.lb) * 1.2, toolBonus(rod) + 12);
@@ -654,7 +653,7 @@ export function reel(p: Player): void {
     ch.addTitle(p, 'Master Angler');
   }
   const landed = landFish(p, e, state.lb);
-  p.send('loot', `You bring it in hand over hand and swing it ashore: ${landed.name}!${e.legendary ? ` It is ${e.legendary} — a fish out of legend.` : state.lb > e.lb[0] + (e.lb[1] - e.lb[0]) * 0.8 ? ` A fine big ${def.name}.` : ''}${landed.note}`);
+  p.send('loot', `You bring it in hand over hand and swing it ashore: ${landed.name}!${e.legendary ? ` It is ${e.legendary} — a fish out of legend.` : state.lb > e.lb[0] + (e.lb[1] - e.lb[0]) * 0.8 ? ' A fine one of its kind.' : ''}${landed.note}`);
   toRoom(p.roomId, 'text', `${p.name} lands ${landed.name}.`, p);
   landed.credit();
 }

@@ -584,7 +584,8 @@ export interface NpcServices {
   /** Minimum and maximum stake in challis for games. */
   stake?: [number, number];
   /** Recipes this NPC will teach: [recipeId, cost, condition?]. */
-  recipes?: { recipe: Id; cost: number; if?: Cond }[];
+  /** Crafts taught for a fee. `refuse` is what the craftsman says when `if` does not yet hold. */
+  recipes?: { recipe: Id; cost: number; if?: Cond; refuse?: string }[];
 }
 
 export interface ScheduleEntry {

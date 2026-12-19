@@ -247,17 +247,26 @@ export function gainSkill(p: Player, skillId: Id, amount: number, difficulty?: n
   let gain = amount * (1 + (attr(p, def.attr) - 10) * 0.03);
   if (difficulty !== undefined) gain *= clamp(1 + (difficulty - s.rank) / 40, 0.15, 1.6);
   s.xp += Math.max(1, Math.round(gain));
-  let ranked = false;
+  // A big lesson can be worth several ranks at once: say so in one line, not one line a rank.
+  const before = s.rank;
+  let bonusXp = 0;
+  let milestone = 0;
   while (s.rank < MAX_SKILL && s.xp >= skillXpToNext(s.rank)) {
     s.xp -= skillXpToNext(s.rank);
     s.rank++;
-    ranked = true;
-    p.send('skill', `**Your ${def.name} skill rises to ${s.rank}.**`);
-    gainXp(p, 10 + s.rank * 3, true);
-    if (s.rank === 25 || s.rank === 50 || s.rank === 75 || s.rank === 100) {
-      const word = s.rank === 100 ? 'grand master' : s.rank === 75 ? 'master' : s.rank === 50 ? 'expert' : 'journeyman';
+    bonusXp += 10 + s.rank * 3;
+    if (s.rank === 25 || s.rank === 50 || s.rank === 75 || s.rank === 100) milestone = s.rank;
+  }
+  const ranked = s.rank > before;
+  if (ranked) {
+    p.send('skill', s.rank - before === 1
+      ? `**Your ${def.name} skill rises to ${s.rank}.**`
+      : `**Your ${def.name} skill rises ${s.rank - before} ranks, to ${s.rank}.**`);
+    gainXp(p, bonusXp, true);
+    if (milestone) {
+      const word = milestone === 100 ? 'grand master' : milestone === 75 ? 'master' : milestone === 50 ? 'expert' : 'journeyman';
       p.send('system', `You are now a ${word} of ${def.name.toLowerCase()}.`);
-      if (s.rank >= 75) logDeed('skill', `${p.name} became a ${word} of ${def.name.toLowerCase()}.`);
+      if (milestone >= 75) logDeed('skill', `${p.name} became a ${word} of ${def.name.toLowerCase()}.`);
     }
   }
   db.prepare('INSERT INTO character_skills (character_id, skill_id, rank, xp) VALUES (?, ?, ?, ?) ON CONFLICT(character_id, skill_id) DO UPDATE SET rank = excluded.rank, xp = excluded.xp')

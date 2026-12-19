@@ -190,6 +190,13 @@ function singular(w: string): string {
   return w;
 }
 
+/** The forms a typed plural might stand for: "leaves" is a leaf, but "staves" is a stave and "gloves" a glove. */
+function singulars(w: string): string[] {
+  const out = new Set([w, singular(w)]);
+  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) out.add(w.slice(0, -1));
+  return [...out];
+}
+
 /** Lower-cased, with apostrophes of every kind dropped: "Explorer’s" and "explorer's" both become "explorers". */
 export function fold(s: string): string {
   return s.toLowerCase().replace(/['’‘`]/g, '');
@@ -213,8 +220,8 @@ export function matchesWords(words: string[], names: (string | undefined)[]): bo
   return words.flatMap(w => w.split(/-+/)).every(word => {
     const q = fold(word);
     if (!q) return true;
-    const qs = singular(q);
-    return hay.some(h => h.startsWith(q) || h.startsWith(qs) || singular(h) === qs);
+    const forms = singulars(q);
+    return hay.some(h => forms.some(f => h.startsWith(f)) || forms.includes(singular(h)));
   });
 }
 
@@ -222,13 +229,14 @@ export function matchesWords(words: string[], names: (string | undefined)[]): bo
 export function matchScore(words: string[], name: string): number {
   const q = fold(words.join(' '));
   const n = fold(name);
-  // "oysters" asks for the same thing as "oyster".
-  const qs = q.replace(/\S+$/, w => singular(w));
   const ns = n.replace(/\S+$/, w => singular(w));
-  if (n === q || ns === qs) return 4;
+  // "oysters" asks for the same thing as "oyster", and "staves" for a "stave".
+  const last = q.match(/\S+$/)?.[0] ?? '';
+  const qs = singulars(last).map(f => q.slice(0, q.length - last.length) + f);
+  if (qs.some(x => n === x || ns === x)) return 4;
   // The head noun counts for more than a describing word: an "oyster" is a pearl oyster before it is an oyster knife.
-  if (n.endsWith(' ' + q) || ns.endsWith(' ' + qs)) return 3;
-  if (n.startsWith(q + ' ') || n.startsWith(qs + ' ')) return 2;
+  if (qs.some(x => n.endsWith(' ' + x) || ns.endsWith(' ' + x))) return 3;
+  if (qs.some(x => n.startsWith(x + ' '))) return 2;
   return 1;
 }
 

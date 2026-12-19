@@ -124,13 +124,13 @@ export const creatures: CreatureDef[] = [
       loot: [{ item: 'boar_meat', qty: [1, 2] }, { item: 'boar_tusk', chance: 0.4 }], skin: [{ item: 'boar_hide' }],
     }),
   creature('spotted_deer', 'spotted deer', 4, 'skittish', 'A chital: white spots on red-gold, enormous dark eyes, and one hoof always lifted to run.',
-    { tags: [...beast, 'game', 'deer'], loot: [{ item: 'venison', qty: [1, 2] }, { item: 'deer_antler', chance: 0.3 }], skin: [{ item: 'deer_hide' }] }),
+    { tags: [...beast, 'game', 'deer'], loot: [{ item: 'venison', qty: [1, 2] }, { item: 'deer_antler', chance: 0.3 }], skin: [{ item: 'deer_hide' }, { item: 'sinew', qty: [1, 2], chance: 0.7 }] }),
   creature('fishing_cat', 'fishing cat', 7, 'territorial', 'A heavy, short-tailed cat, grey with black spots, crouched over the water like an angler.',
     { damageType: 'claw', tags: beast, flee: 0.3, loot: [{ item: 'small_fish', chance: 0.4 }] }),
   creature('sambar', 'sambar stag', 9, 'territorial', 'A deer as big as a pony, shaggy and dark, with antlers like the bare branches of a tree.',
     {
       tags: [...beast, 'game', 'deer'], damageType: 'pierce', flee: 0.3,
-      loot: [{ item: 'venison', qty: [2, 4] }, { item: 'sambar_antler', chance: 0.5 }], skin: [{ item: 'deer_hide', qty: 2 }],
+      loot: [{ item: 'venison', qty: [2, 4] }, { item: 'sambar_antler', chance: 0.5 }], skin: [{ item: 'deer_hide', qty: 2 }, { item: 'sinew', qty: [2, 3], chance: 0.8 }],
     }),
   creature('hornet_swarm', 'swarm of hornets', 6, 'aggressive', 'Debara: a boiling brown cloud from a nest the size of a rice-sack. People have died of this.',
     {
@@ -142,7 +142,7 @@ export const creatures: CreatureDef[] = [
     {
       damageType: 'crush', tags: beast, tough: 1.4, armor: 4,
       attacks: [{ name: 'hook', dmg: [8, 16], type: 'pierce', status: ['bleeding', 20, 0.25] }, { name: 'trample', dmg: [9, 17], type: 'crush', status: ['stunned', 3, 0.2] }],
-      loot: [{ item: 'buffalo_horn', qty: [1, 2], chance: 0.8 }], skin: [{ item: 'buffalo_hide' }],
+      loot: [{ item: 'buffalo_horn', qty: [1, 2], chance: 0.8 }], skin: [{ item: 'buffalo_hide' }, { item: 'sinew', qty: [2, 4], chance: 0.8 }],
     }),
   creature('sloth_bear', 'sloth bear', 13, 'aggressive', 'A shaggy black bear with a long pale muzzle and claws like bill-hooks. The villagers fear it more than the leopard: it goes for the face.',
     {
@@ -261,10 +261,10 @@ export const creatures: CreatureDef[] = [
     }),
   creature('man_eater', 'the Man-Eater', 24, 'boss', 'An old leopard, gaunt, with a broken canine and a porcupine quill festered deep in one paw. It cannot catch deer any longer. It has found something slower.',
     {
-      article: '', tags: [...beast, 'cat'], damageType: 'claw', tough: 2.6, worth: 4, keywords: ['man-eater', 'leopard', 'maneater'],
+      article: '', tags: [...beast, 'cat'], damageType: 'claw', tough: 2.3, worth: 4, keywords: ['man-eater', 'leopard', 'maneater'],
       attacks: [
-        { name: 'rake', dmg: [20, 36], type: 'claw', status: ['bleeding', 30, 0.5] },
-        { name: 'pounce', dmg: [22, 38], type: 'crush', status: ['stunned', 4, 0.3], msg: 'The Man-Eater drops on {target} from above without a sound' },
+        { name: 'rake', dmg: [17, 30], type: 'claw', status: ['bleeding', 30, 0.45] },
+        { name: 'pounce', dmg: [19, 33], type: 'crush', weight: 0.5, status: ['stunned', 3, 0.3], msg: 'The Man-Eater drops on {target} from above without a sound' },
       ],
       loot: [{ item: 'leopard_claw', qty: 4 }], skin: [{ item: 'leopard_pelt' }],
     }),

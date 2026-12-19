@@ -48,7 +48,7 @@ export const provisions: ItemDef[] = [
   food('jaggery', 'cake of jaggery', 0.3, 4, 6, 'A hard brown cake of boiled-down kitul sap. It tastes of smoke and caramel.', { plural: 'cakes of jaggery', keywords: ['jaggery', 'hakuru'], consume: { stamina: 18 } }),
   food('kavum', 'oil cake', 0.2, 3, 6, 'A small, dark, top-knotted cake of rice flour and treacle fried in coconut oil.', { keywords: ['kavum', 'cake'], consume: { stamina: 10 } }),
   food('kokis', 'kokis', 0.1, 2, 4, 'A crisp rosette of fried batter, a Dutch koekje gone native.', { plural: 'kokis', consume: { stamina: 8 } }),
-  food('honey_comb', 'piece of honeycomb', 0.4, 14, 14, 'Dripping wild comb, the bambara honey of the rock bees.', { plural: 'pieces of honeycomb', keywords: ['honey', 'honeycomb'], consume: { stamina: 25 } }),
+  food('honey_comb', 'piece of honeycomb', 0.4, 14, 14, 'Dripping wild comb, the bambara honey of the rock bees.', { plural: 'pieces of honeycomb', keywords: ['honey', 'honeycomb', 'comb'], consume: { stamina: 25 } }),
 
   // ───────────── Fruit and nuts ─────────────
   food('coconut', 'coconut', 2.0, 1, 8, 'A husked coconut. It sloshes when shaken.', { tags: ['fruit'], lot: 10 }),

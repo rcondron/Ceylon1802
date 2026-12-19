@@ -157,16 +157,24 @@ function value(p: Player, arg: string): void {
     return;
   }
   voc.appraise(p, inst, false);
-  const trader = pickNpc(p, '', n => !!n.shop);
-  if (trader && npcs.shopOpen(trader)) {
-    const lot = inst.def.lot;
-    if (lot && npcs.dealsIn(trader, inst) && !(inst.state.tied && inst.qty === lot)) {
-      const each = npcs.offerPrice(p, trader, inst, lot);
-      p.send('text', `${trader.name} buys these only by the tied bundle of ${lot}${each > 0 ? ` — about ${money(each)} the bundle` : ''}. (BUNDLE ${lot} of them, then SELL BUNDLE.)`);
-      return;
-    }
-    const all = npcs.dealsIn(trader, inst) ? npcs.offerPrice(p, trader, inst, inst.qty) : 0;
-    p.send('text', all > 0 ? `${trader.name} would give you ${money(all)} for ${inst.qty > 1 ? 'the lot' : 'it'}.` : `${trader.name} has no use for ${inst.qty > 1 ? 'them' : 'it'}.`);
+  // Every trader whose stall is open has an opinion: the best offer is named first.
+  const traders = npcs.npcsInRoom(p.roomId).filter(n => !!n.shop && npcs.shopOpen(n));
+  if (!traders.length) return;
+  const it = inst.qty > 1 ? 'them' : 'it';
+  const lot = inst.def.lot;
+  const loose = !!lot && !(inst.state.tied && inst.qty === lot);
+  const offers = traders.filter(t => npcs.dealsIn(t, inst))
+    .map(t => ({ t, price: npcs.offerPrice(p, t, inst, loose ? lot! : inst.qty) }))
+    .filter(o => o.price > 0)
+    .sort((a, b) => b.price - a.price);
+  if (!offers.length) {
+    p.send('text', traders.length === 1 ? `${traders[0].name} has no use for ${it}.` : `Nobody trading here has a use for ${it}.`);
+    return;
+  }
+  for (const o of offers.slice(0, 3)) {
+    p.send('text', loose
+      ? `${o.t.name} buys these only by the tied bundle of ${lot} — about ${money(o.price)} the bundle. (BUNDLE ${lot} of them, then SELL BUNDLE.)`
+      : `${o.t.name} would give you ${money(o.price)} for ${inst.qty > 1 ? 'the lot' : 'it'}.`);
   }
 }
 

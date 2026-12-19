@@ -422,7 +422,9 @@ function woundMob(p: Player, mob: Mob, dmg: number, type: DamageType, crit: bool
   rallyPack(mob, p);
   // A badly hurt creature makes up its mind once: it runs for it, or it stands and fights the thing out.
   if (mob.def.flee && !mob.cornered && mob.hp / mob.maxHp <= mob.def.flee) {
-    if (chance(0.3)) mobFlee(mob); else mob.cornered = true;
+    // Whichever it chooses, it has chosen: a creature that ran and is caught again fights it out.
+    if (chance(0.3)) mobFlee(mob);
+    mob.cornered = true;
   }
   else if (mob.def.behavior === 'skittish' && chance(0.6)) mobFlee(mob);
 }
