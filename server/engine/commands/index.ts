@@ -16,7 +16,7 @@ import './trades';
 import './social';
 import './meta';
 
-import { social } from './comms';
+import { hasSocial, social } from './comms';
 import { tryFeatureAction } from './features';
 import { workVerb } from './trades';
 
@@ -34,6 +34,10 @@ function run(p: Player, verb: string, arg: string): void {
   if (arg && !p.isDown && p.pose !== 'sleeping' && !p.target && p.busyUntil <= Date.now() && tryFeatureAction(p, verb, arg, true)) return;
 
   const cmd = findCommand(verb);
+  // An exact gesture name beats a mere abbreviation of a command (PAT must not mean PATTERNS).
+  if (cmd && !cmd.names.includes(verb) && hasSocial(verb) && !p.isDown && p.pose !== 'sleeping') {
+    if (social(p, verb, arg)) return;
+  }
   if (!cmd || (cmd.opts.admin && !p.isAdmin)) {
     if (p.isDown) { p.send('error', DOWN); return; }
     if (p.pose === 'sleeping') { p.send('error', 'You are asleep. (WAKE first.)'); return; }

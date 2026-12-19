@@ -8,6 +8,7 @@ import * as combat from './engine/combat';
 import { handleCommand } from './engine/commands';
 import { allCommands } from './engine/commands/registry';
 import { leaveParty } from './engine/commands/fight';
+import { socialNames } from './engine/commands/comms';
 import { showRoom } from './engine/commands/look';
 import { isOutdoors, noteRoom } from './engine/commands/movement';
 import * as events from './engine/events';
@@ -49,6 +50,8 @@ function commandLibrary(): typeof library {
       const bare = new RegExp(`(^|[.,;—] *)${c.name}( —|[.,;]|$)`, 'i').test(usage);
       return { name: c.name, cat: c.opts.cat as string, usage, arg: !bare && /</.test(usage) };
     });
+  const gestures = socialNames().map(n => ({ name: n, cat: 'Gestures', usage: `${n.toUpperCase()} [someone or something] — a gesture; name someone to direct it.`, arg: false }));
+  library = [...library, ...gestures].sort((a, b) => a.name.localeCompare(b.name));
   return library;
 }
 

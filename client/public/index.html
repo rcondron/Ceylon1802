@@ -238,21 +238,35 @@
     <div class="dock">
       <div class="chips" id="chips" hidden></div>
       <form id="form-cmd" class="entry" autocomplete="off">
-        <button type="button" class="bolt" id="btn-drawer" aria-controls="drawer" aria-expanded="false" aria-label="Quick actions" title="Quick actions">⚡</button>
+        <button type="button" class="bolt" id="btn-drawer" aria-controls="drawer" aria-expanded="false" aria-label="Actions" title="Actions">⚡</button>
         <label for="cmd" class="visually-hidden">Command</label>
         <input id="cmd" type="text" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="400" placeholder="What do you do?">
         <button type="submit" class="btn primary">Send</button>
+        <button type="button" class="bolt" id="btn-map" aria-controls="mapview" aria-expanded="false" aria-label="The map" title="The map">🗺️</button>
       </form>
     </div>
 
     <aside class="drawer" id="drawer" aria-labelledby="drawer-heading" hidden>
       <div class="drawer-head">
-        <h2 id="drawer-heading">Quick actions</h2>
-        <button type="button" class="icon-btn" id="btn-drawer-close" aria-label="Close quick actions">×</button>
+        <h2 id="drawer-heading">Actions</h2>
+        <button type="button" class="icon-btn" id="btn-drawer-close" aria-label="Close the actions">×</button>
       </div>
-      <section aria-labelledby="h-dirs">
-        <h3 id="h-dirs">Directions</h3>
-        <div class="compass" id="compass">
+      <section aria-labelledby="h-acts" class="drawer-acts">
+        <h3 id="h-acts" class="visually-hidden">Actions</h3>
+        <label for="act-search" class="visually-hidden">Search the commands</label>
+        <input id="act-search" type="search" placeholder="Search commands…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div id="act-list" class="act-list"></div>
+      </section>
+    </aside>
+    <aside class="mapview" id="mapview" aria-labelledby="map-heading">
+      <div class="drawer-head">
+        <h2 id="map-heading">The map</h2>
+        <button type="button" class="icon-btn" id="btn-map-close" aria-label="Close the map">×</button>
+      </div>
+
+      <section aria-labelledby="h-map-dirs">
+        <h3 id="h-map-dirs">Ways on</h3>
+        <div class="compass" id="map-compass">
           <button type="button" data-dir="northwest" aria-label="Northwest">NW</button>
           <button type="button" data-dir="north" aria-label="North">N</button>
           <button type="button" data-dir="northeast" aria-label="Northeast">NE</button>
@@ -263,13 +277,24 @@
           <button type="button" data-dir="south" aria-label="South">S</button>
           <button type="button" data-dir="southeast" aria-label="Southeast">SE</button>
         </div>
-        <div class="compass-more" id="compass-more"></div>
+        <div class="compass-more" id="map-compass-more"></div>
       </section>
-      <section aria-labelledby="h-acts" class="drawer-acts">
-        <h3 id="h-acts">Actions</h3>
-        <label for="act-search" class="visually-hidden">Search the commands</label>
-        <input id="act-search" type="search" placeholder="Search commands…" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <div id="act-list" class="act-list"></div>
+
+      <section aria-labelledby="h-island">
+        <h3 id="h-island">The island</h3>
+        <svg id="island" viewBox="300 15 760 920" role="img" aria-label="A map of Ceylon, with the districts you have walked">
+          <image href="island-map.webp" x="0" y="0" width="1672" height="941"/>
+          <g id="island-marks"></g>
+        </svg>
+        <p class="map-where" id="map-where"></p>
+      </section>
+
+      <section aria-labelledby="h-plan">
+        <h3 id="h-plan">This ground</h3>
+        <figure class="plan" id="room-plan">
+          <img id="plan-img" alt="" hidden>
+          <figcaption class="dim" id="plan-note" hidden>No plan of this ground has been drawn yet.</figcaption>
+        </figure>
       </section>
     </aside>
     <div class="scrim" id="scrim" hidden></div>

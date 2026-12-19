@@ -394,7 +394,7 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .chips .chips-who { flex: none; align-self: center; font-family: var(--ui); font-size: 0.72rem; color: var(--dim); padding: 0 0.3em 0 0.2em; }
 .chips button:hover { border-color: var(--brass); color: var(--text); }
 
-.entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.4rem; }
+.entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.4rem; }
 .bolt {
   width: 46px; min-height: 46px; padding: 0; font-size: 1.15rem; line-height: 1;
   background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
@@ -441,6 +441,28 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .act span { font-size: 0.74rem; color: var(--dim); line-height: 1.35; }
 .act-list .dim { font-family: var(--ui); font-size: 0.8rem; color: var(--faint); margin-top: 0.8rem; }
 
+/* The map: a drawer from the right on a phone, a column beside the story on a wide screen. */
+.mapview {
+  position: fixed; inset: 0 0 0 auto; width: min(22rem, 86vw); z-index: 20; display: none;
+  background: var(--panel); border-left: 1px solid var(--line); box-shadow: -4px 0 24px rgb(0 0 0 / 0.3);
+  padding: max(0.6rem, env(safe-area-inset-top)) 0.9rem max(0.8rem, env(safe-area-inset-bottom)); overflow-y: auto;
+}
+.mapview.open { display: block; animation: map-in 0.18s ease-out; }
+@keyframes map-in { from { transform: translateX(100%); } }
+.mapview h3 { font-family: var(--ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); margin: 0.9rem 0 0.5rem; }
+.mapview section { border-top: 1px solid var(--line); margin-top: 0.7rem; }
+.mapview section:first-of-type { border-top: 0; margin-top: 0; }
+
+#island { display: block; width: min(15rem, 86%); margin: 0 auto; border: 1px solid var(--line); border-radius: 0.4rem; background: #cbb98f; }
+.island-dot { fill: #7a1f1f; stroke: #f6ecd4; stroke-width: 2.5; }
+.island-dot.here { fill: #a3261f; }
+.island-ring { fill: none; stroke: #a3261f; stroke-width: 4; stroke-dasharray: 10 7; }
+.map-where { font-family: var(--ui); font-size: 0.78rem; color: var(--dim); text-align: center; margin-top: 0.4rem; line-height: 1.45; }
+
+.plan { margin: 0 0 0.8rem; }
+.plan img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #f2e5c2; }
+.plan figcaption { font-family: var(--ui); font-size: 0.8rem; color: var(--faint); padding: 0.6rem 0; }
+
 /* The settings page. */
 .choices { display: grid; gap: 0.3rem; }
 .choices legend { padding: 0; margin-bottom: 0.4rem; }
@@ -451,6 +473,11 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .sample { margin-top: 0.7rem; padding: 0.7rem 0.8rem; background: var(--ink); border-radius: var(--radius); font-style: italic; color: var(--dim); }
 
 @media (min-width: 62rem) {
+  .view.game.map-open {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-areas: "bar bar" "hud map" "target map" "log map" "dock map";
+  }
+  .mapview { position: static; grid-area: map; width: auto; box-shadow: none; animation: none; padding-top: 0.9rem; }
   .log { padding: 1.2rem 1.6rem 1.5rem; }
   .dock { padding: 0.6rem 1.2rem 0.8rem; }
   .bar { padding-left: 1.6rem; padding-right: 1.2rem; }

@@ -543,7 +543,7 @@ function partyCmd(p: Player, arg: string): void {
 
 register(['attack', 'kill', 'fight', 'k', 'a'], (p, arg) => attack(p, arg), { cat: 'Fighting', usage: 'ATTACK <target> — square up to a foe. Every blow is yours to call: SWING, JAB, PUNCH, KICK or SHOOT, each with its own recovery time. RETREAT or FLEE to get out.' });
 register(['swing', 'slash', 'hit'], (p, arg) => strikeCmd(p, arg, 'swing'), { cat: 'Fighting', usage: 'SWING <target> [WITH <weapon>] — a full blow with your weapon, or your fists.' });
-register(['jab', 'thrust', 'stab', 'poke'], (p, arg) => strikeCmd(p, arg, 'jab'), { cat: 'Fighting', usage: 'JAB <target> [WITH <weapon>] — a quick thrust: lighter, but quick to recover from.' });
+register(['jab', 'thrust', 'stab'], (p, arg) => strikeCmd(p, arg, 'jab'), { cat: 'Fighting', usage: 'JAB <target> [WITH <weapon>] — a quick thrust: lighter, but quick to recover from.' });
 register(['punch'], (p, arg) => strikeCmd(p, arg, 'punch'), { cat: 'Fighting', usage: 'PUNCH <target> — a bare-knuckle blow, quickest of all to recover from.' });
 register(['kick'], (p, arg) => strikeCmd(p, arg, 'kick'), { cat: 'Fighting', usage: 'KICK <target> — a heavy kick: slow, but it lands harder than a fist.' });
 register(['shoot', 'fire', 'loose'], (p, arg) => strikeCmd(p, arg, 'shoot'), { cat: 'Fighting', usage: 'SHOOT <target> — loose a bow, blowpipe or firelock at your mark. (AIM first for a truer shot.)' });

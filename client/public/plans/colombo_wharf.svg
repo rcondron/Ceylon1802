@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of the Landing Wharf at Colombo">
+  <!-- An 1802 surveyor's plan: ink on parchment. Water lies west; the fort wall south; godowns north. -->
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <!-- Parchment and the double-ruled frame of a survey sheet. -->
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+
+  <!-- The sea, west: ruled ripples, soundings, and shipping in the roadstead. -->
+  <rect x="11" y="11" width="128" height="398" fill="#dfe3cd"/>
+  <g stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8">
+    <path d="M18 40 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0"/>
+    <path d="M18 80 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0"/>
+    <path d="M18 120 q10 -3 20 0 t20 0 t20 0 t20 0"/>
+    <path d="M18 175 q10 -3 20 0 t20 0 t20 0"/>
+    <path d="M18 250 q10 -3 20 0 t20 0 t20 0 t20 0"/>
+    <path d="M18 300 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0"/>
+    <path d="M18 350 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0"/>
+  </g>
+  <g fill="#6c7a63" font-family="Georgia, serif" font-size="8" font-style="italic">
+    <text x="30" y="60">3 fm</text><text x="58" y="140">4</text><text x="34" y="230">4½</text><text x="60" y="330">5 fm</text>
+  </g>
+  <!-- A ship at anchor in the roads, and a lighter pulling for the jetty. -->
+  <g stroke="#4a3826" fill="none" stroke-width="1.2">
+    <path d="M38 96 h26 l-5 7 h-17 z" fill="#efe6c8"/>
+    <line x1="51" y1="96" x2="51" y2="76"/><path d="M51 78 l10 6 l-10 4 z" fill="#efe6c8"/>
+    <path d="M49 104 l2 6 l2 -6" />
+    <path d="M86 206 q8 -4 16 0 l-3 5 h-10 z" fill="#efe6c8"/>
+    <line x1="88" y1="208" x2="82" y2="212"/><line x1="98" y1="208" x2="104" y2="212"/>
+  </g>
+  <text x="46" y="128" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#4a3826">the Roads</text>
+
+  <!-- The shore: a firm ink line, sand stippled along it. -->
+  <path d="M139 11 l0 398" stroke="#4a3826" stroke-width="2"/>
+  <g fill="#b09a66">
+    <circle cx="146" cy="40" r="0.9"/><circle cx="143" cy="70" r="0.9"/><circle cx="148" cy="98" r="0.9"/>
+    <circle cx="144" cy="150" r="0.9"/><circle cx="147" cy="230" r="0.9"/><circle cx="143" cy="300" r="0.9"/>
+    <circle cx="146" cy="340" r="0.9"/><circle cx="144" cy="382" r="0.9"/>
+  </g>
+
+  <!-- The ground of the wharf itself. -->
+  <rect x="139" y="11" width="310" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="120" width="310" height="180" fill="#eedfba"/>
+
+  <!-- The stone jetty, running out into the water. -->
+  <g>
+    <rect x="30" y="190" width="150" height="26" fill="url(#stone)" stroke="#4a3826" stroke-width="1.6"/>
+    <text x="78" y="183" font-family="Georgia, serif" font-size="10" letter-spacing="1" fill="#4a3826">STONE JETTY</text>
+    <!-- The mooring post at its head, and bollards along it. -->
+    <circle cx="42" cy="203" r="3.4" fill="#4a3826"/>
+    <circle cx="80" cy="212" r="1.6" fill="#4a3826"/><circle cx="120" cy="212" r="1.6" fill="#4a3826"/><circle cx="160" cy="212" r="1.6" fill="#4a3826"/>
+    <text x="36" y="226" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">mooring post</text>
+  </g>
+
+  <!-- The customs house, east. -->
+  <g>
+    <rect x="330" y="150" width="100" height="62" fill="url(#roof)" stroke="#4a3826" stroke-width="1.8"/>
+    <rect x="322" y="170" width="8" height="22" fill="#eedfba" stroke="#4a3826" stroke-width="1.2"/>
+    <text x="344" y="178" font-family="Georgia, serif" font-size="9.5" letter-spacing="0.6" fill="#4a3826">CUSTOMS</text>
+    <text x="348" y="190" font-family="Georgia, serif" font-size="9.5" letter-spacing="0.6" fill="#4a3826">HOUSE</text>
+  </g>
+
+  <!-- The godowns beginning along the north shore road. -->
+  <g>
+    <rect x="150" y="24" width="56" height="34" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+    <rect x="214" y="24" width="44" height="34" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+    <text x="152" y="72" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#4a3826">godowns</text>
+  </g>
+
+  <!-- The fort wall, south, with the Water Gate. -->
+  <g>
+    <rect x="139" y="330" width="146" height="18" fill="url(#stone)" stroke="#4a3826" stroke-width="1.8"/>
+    <rect x="325" y="330" width="124" height="18" fill="url(#stone)" stroke="#4a3826" stroke-width="1.8"/>
+    <!-- Crenellation ticks. -->
+    <g stroke="#4a3826" stroke-width="1.4">
+      <line x1="150" y1="330" x2="150" y2="325"/><line x1="170" y1="330" x2="170" y2="325"/><line x1="190" y1="330" x2="190" y2="325"/>
+      <line x1="210" y1="330" x2="210" y2="325"/><line x1="230" y1="330" x2="230" y2="325"/><line x1="250" y1="330" x2="250" y2="325"/>
+      <line x1="270" y1="330" x2="270" y2="325"/><line x1="335" y1="330" x2="335" y2="325"/><line x1="355" y1="330" x2="355" y2="325"/>
+      <line x1="375" y1="330" x2="375" y2="325"/><line x1="395" y1="330" x2="395" y2="325"/><line x1="415" y1="330" x2="415" y2="325"/><line x1="435" y1="330" x2="435" y2="325"/>
+    </g>
+    <path d="M285 348 v-12 a20 14 0 0 1 40 0 v12" fill="none" stroke="#4a3826" stroke-width="1.8"/>
+    <text x="268" y="364" font-family="Georgia, serif" font-size="9.5" letter-spacing="1" fill="#4a3826">THE WATER GATE</text>
+    <text x="356" y="322" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#4a3826">fort wall</text>
+  </g>
+
+  <!-- The notice board, by the jetty root. -->
+  <g>
+    <rect x="196" y="236" width="12" height="9" fill="#eedfba" stroke="#4a3826" stroke-width="1.2"/>
+    <line x1="202" y1="245" x2="202" y2="252" stroke="#4a3826" stroke-width="1.2"/>
+    <text x="212" y="246" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">notice board</text>
+  </g>
+
+  <!-- Where the traveller stands. -->
+  <g>
+    <circle cx="232" cy="206" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="232" cy="206" r="1.8" fill="#a83a22"/>
+    <text x="242" y="202" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+
+  <!-- The ways on: dashed pointers, lettered as a surveyor would. -->
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M232 186 V 96"/>
+    <path d="M232 240 V 318"/>
+    <path d="M256 206 H 318"/>
+    <path d="M208 220 L 160 262"/>
+  </g>
+  <g fill="#7a5c2e" font-family="Georgia, serif" font-size="9" letter-spacing="0.8">
+    <path d="M232 96 l-4 9 h8 z" stroke="none"/>
+    <text x="206" y="90">N · GODOWN LANE</text>
+    <path d="M232 318 l-4 -9 h8 z" stroke="none"/>
+    <text x="300" y="306" text-anchor="end">S · INTO THE FORT</text>
+    <path d="M318 206 l-9 -4 v8 z" stroke="none"/>
+    <text x="316" y="226" text-anchor="end">E · CUSTOMS HOUSE</text>
+    <path d="M160 262 l4 -9 l5 8 z" stroke="none"/>
+    <text x="166" y="278">W · RAMPART WALK</text>
+  </g>
+
+  <!-- Cartouche, compass star and scale of yards. -->
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">THE LANDING WHARF</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">surveyed for the Collector of Colombo · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+</svg>

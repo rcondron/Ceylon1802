@@ -645,6 +645,7 @@
     state.exits = [];
     show('game');
     connect();
+    if (saved.get('map') && matchMedia('(min-width: 62rem)').matches) openMap();
     if (matchMedia('(min-width: 62rem)').matches) $('cmd').focus();
   }
 
@@ -706,6 +707,7 @@
     disconnect();
     closeMenu();
     closeDrawer();
+    closeMap(false, true); // leaving the game keeps the choice for next time
     if (!(await loadAccount())) return;
     // Someone reading one of the pages is left there; its way back now leads to the characters.
     if (PAGE_TITLES[state.view] && state.back === 'game') {
@@ -806,6 +808,7 @@
     }
     state.exits = room.exits;
     renderCompass();
+    updateMapPane(room);
   }
 
   /** A row of one-tap suggestions above the command line: things to ask the person you are talking to, help topics. */
@@ -872,15 +875,13 @@
 
   // ─────────────────────────────── The drawer of quick actions ───────────────────────────────
 
-  // Opened by the ⚡ beside the command box: a compass at the top, and below it every command, with a search box.
-  const COMMON = ['look', 'inventory', 'search', 'quests', 'skills', 'who', 'help'];
+  // Opened by the ⚡ beside the command box: the whole library of commands and gestures, A to Z, with a search box.
   const drawer = $('drawer');
   const drawerNarrow = () => !matchMedia('(min-width: 62rem)').matches;
   function openDrawer() {
     drawer.hidden = false;
     $('scrim').hidden = false;
     $('btn-drawer').setAttribute('aria-expanded', 'true');
-    renderCompass();
     $('act-search').focus({ preventScroll: true });
   }
   function closeDrawer(refocus = false) {
@@ -892,26 +893,28 @@
   }
   $('btn-drawer').addEventListener('click', () => (drawer.hidden ? openDrawer() : closeDrawer(true)));
   $('btn-drawer-close').addEventListener('click', () => closeDrawer(true));
-  $('scrim').addEventListener('click', () => closeDrawer());
+  $('scrim').addEventListener('click', () => { closeDrawer(); if (!matchMedia('(min-width: 62rem)').matches) closeMap(); });
   drawer.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closeDrawer(true); } });
 
-  /** The compass lights the ways that lead somewhere from here; ways that are not compass points get buttons of their own. */
+  /** The map's compass lights the ways that lead somewhere from here; ways that are not compass points get buttons of their own. */
   function renderCompass() {
     const exits = state.exits ?? [];
     const byDir = new Map(exits.map(e => [e.dir, e]));
-    for (const button of $('compass').querySelectorAll('[data-dir]')) {
-      const exit = byDir.get(button.dataset.dir);
-      button.disabled = !exit;
-      button.classList.toggle('gate', !!exit?.gate);
-      button.title = exit ? exit.label : `No way ${button.dataset.dir}`;
+    for (const [gridId, moreId] of [['map-compass', 'map-compass-more']]) {
+      for (const button of $(gridId).querySelectorAll('[data-dir]')) {
+        const exit = byDir.get(button.dataset.dir);
+        button.disabled = !exit;
+        button.classList.toggle('gate', !!exit?.gate);
+        button.title = exit ? exit.label : `No way ${button.dataset.dir}`;
+      }
+      const compassDirs = new Set([...$(gridId).querySelectorAll('[data-dir]')].map(b => b.dataset.dir));
+      $(moreId).replaceChildren(...exits.filter(e => !compassDirs.has(e.dir)).map(exit => {
+        const button = el('button', exit.gate ? 'gate' : '', exit.label);
+        button.type = 'button';
+        button.dataset.dir = exit.dir;
+        return button;
+      }));
     }
-    const compassDirs = new Set([...$('compass').querySelectorAll('[data-dir]')].map(b => b.dataset.dir));
-    $('compass-more').replaceChildren(...exits.filter(e => !compassDirs.has(e.dir)).map(exit => {
-      const button = el('button', exit.gate ? 'gate' : '', exit.label);
-      button.type = 'button';
-      button.dataset.dir = exit.dir;
-      return button;
-    }));
   }
   drawer.addEventListener('click', ev => {
     const button = ev.target instanceof Element ? ev.target.closest('button') : null;
@@ -950,26 +953,110 @@
     const query = $('act-search').value.trim().toLowerCase();
     list.replaceChildren();
     if (!library.length) { list.append(el('p', 'dim', 'The commands arrive when you are in the game.')); return; }
-    if (!query) {
-      const common = COMMON.map(n => library.find(c => c.name === n)).filter(Boolean);
-      list.append(el('h4', '', 'Common'), ...common.map(actionButton));
-    }
-    const groups = new Map();
-    for (const c of library) {
-      if (query && !c.name.includes(query) && !c.usage.toLowerCase().includes(query) && !c.cat.toLowerCase().includes(query)) continue;
-      if (!groups.has(c.cat)) groups.set(c.cat, []);
-      groups.get(c.cat).push(c);
-    }
-    // Commands whose name matches the search come first.
-    if (query) for (const cmds of groups.values()) cmds.sort((a, b) => Number(!a.name.startsWith(query)) - Number(!b.name.startsWith(query)));
-    for (const [cat, cmds] of groups) list.append(el('h4', '', cat), ...cmds.map(actionButton));
-    if (query && !groups.size) list.append(el('p', 'dim', `No command matches “${$('act-search').value.trim()}”.`));
+    const hits = library.filter(c => !query || c.name.includes(query) || c.usage.toLowerCase().includes(query) || c.cat.toLowerCase().includes(query));
+    // The whole library, A to Z; under a search, names that begin with it come first.
+    hits.sort((a, b) => (query ? Number(!a.name.startsWith(query)) - Number(!b.name.startsWith(query)) : 0) || a.name.localeCompare(b.name));
+    list.append(...hits.map(actionButton));
+    if (!hits.length) list.append(el('p', 'dim', `No command matches “${$('act-search').value.trim()}”.`));
   }
   $('act-search').addEventListener('input', renderActions);
   $('act-search').addEventListener('keydown', ev => {
     if (ev.key !== 'Enter') return;
     ev.preventDefault();
     $('act-list').querySelector('button')?.click();
+  });
+
+  // ─────────────────────────────── The map ───────────────────────────────
+
+  // A pane beside the story on a wide screen, a drawer from the right on a phone: the compass,
+  // the island with the districts walked, and a surveyor's plan of the ground underfoot.
+  const mapview = $('mapview');
+  // Each district's dot on the island, its label, and which side the label sits ('r' right, 'l' left).
+  // Where each district's town sits on the painted map (island-map.webp, 1672×941).
+  const REGION_SPOTS = {
+    north: [597, 130, 'Jaffna'], rajarata: [655, 312, 'Rajarata'], negombo: [461, 441, 'Negombo'],
+    kelani: [601, 637, 'Kelani'], kandy: [706, 553, 'Kandy'], bintenne: [786, 412, 'Bintenne'],
+    colombo: [441, 612, 'Colombo'], ratnapura: [661, 738, 'Ratnapura'], uva: [839, 677, 'Uva'],
+    ruhuna: [846, 806, 'Ruhuna'], galle: [497, 857, 'Galle'],
+  };
+  const SVG = (tag) => document.createElementNS('http://www.w3.org/2000/svg', tag);
+
+  function updateIsland(map) {
+    const marks = $('island-marks');
+    marks.replaceChildren();
+    for (const [id, [x, y, label]] of Object.entries(REGION_SPOTS)) {
+      const [seen, total] = map.seen?.[id] ?? [0, 0];
+      const here = id === map.region;
+      const g = SVG('g');
+      const dot = SVG('circle');
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', here ? 13 : 10);
+      dot.setAttribute('class', `island-dot${here ? ' here' : ''}`);
+      dot.setAttribute('fill-opacity', String(total ? 0.2 + 0.8 * (seen / total) : 0.2));
+      if (here) {
+        const ring = SVG('circle');
+        ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('r', 24);
+        ring.setAttribute('class', 'island-ring');
+        g.append(ring);
+      }
+      const tip = SVG('title');
+      tip.textContent = `${label} — ${seen} of ${total} places seen`;
+      g.append(dot, tip);
+      marks.append(g);
+    }
+  }
+
+  function updateMapPane(room) {
+    if (room) state.mapRoom = room;
+    if (!mapview.classList.contains('open') || !state.mapRoom) return;
+    const r = state.mapRoom;
+    if (r.map) {
+      updateIsland(r.map);
+      const [seen, total] = r.map.seen?.[r.map.region] ?? [0, 0];
+      $('map-where').textContent = `${r.title}, in ${r.map.regionName} — ${seen} of ${total} places seen.`;
+    }
+    // The surveyor's plan of this ground, where one has been drawn.
+    const img = $('plan-img');
+    if (img.dataset.room !== r.id) {
+      img.dataset.room = r.id;
+      img.hidden = true;
+      $('plan-note').hidden = true;
+      img.alt = `A surveyor's plan of ${r.title}`;
+      img.src = `plans/${encodeURIComponent(r.id)}.svg`;
+    }
+  }
+  $('plan-img').addEventListener('load', () => { $('plan-img').hidden = false; $('plan-note').hidden = true; });
+  $('plan-img').addEventListener('error', () => { $('plan-img').hidden = true; $('plan-note').hidden = false; });
+
+  function openMap() {
+    mapview.classList.add('open');
+    $('view-game').classList.add('map-open');
+    $('btn-map').setAttribute('aria-expanded', 'true');
+    if (!matchMedia('(min-width: 62rem)').matches) $('scrim').hidden = false;
+    saved.set('map', '1');
+    updateMapPane();
+  }
+  function closeMap(refocus = false, keep = false) {
+    if (!mapview.classList.contains('open')) return;
+    mapview.classList.remove('open');
+    $('view-game').classList.remove('map-open');
+    $('btn-map').setAttribute('aria-expanded', 'false');
+    if ($('drawer').hidden) $('scrim').hidden = true;
+    if (!keep) saved.set('map', null);
+    if (refocus) cmd.focus();
+  }
+  $('btn-map').addEventListener('click', () => (mapview.classList.contains('open') ? closeMap(true) : openMap()));
+  $('btn-map-close').addEventListener('click', () => closeMap(true));
+  mapview.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closeMap(true); } });
+  // The map's compass walks too; the pane stays open so the plans change underfoot.
+  mapview.addEventListener('click', ev => {
+    const button = ev.target instanceof Element ? ev.target.closest('button') : null;
+    if (!button || button.disabled) return;
+    if (button.dataset.dir) {
+      const exit = (state.exits ?? []).find(e => e.dir === button.dataset.dir);
+      send(exit?.gate ? `go ${exit.dir}` : button.dataset.dir);
+    } else if (button.dataset.act) {
+      send(button.dataset.act);
+    }
   });
 
   // ─────────────────────────────── The name menu ───────────────────────────────

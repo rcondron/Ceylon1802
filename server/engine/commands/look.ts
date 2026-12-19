@@ -61,11 +61,22 @@ function exitsLine(p: Player, room: RoomDef): string {
 
 export function roomData(p: Player, room: RoomDef): unknown {
   const region = world.regions.get(room.region);
+  // For the island map: how much of each district this traveller has seen.
+  const seen: Record<string, [number, number]> = {};
+  const counts = new Map<string, number>();
+  for (const id of p.data.seen ?? []) {
+    const r = world.rooms.get(id);
+    if (r) counts.set(r.region, (counts.get(r.region) ?? 0) + 1);
+  }
+  // The ground underfoot counts as seen, even before the walk is noted.
+  if (!(p.data.seen ?? []).includes(room.id)) counts.set(room.region, (counts.get(room.region) ?? 0) + 1);
+  for (const [id, rooms] of world.roomsByRegion) seen[id] = [counts.get(id) ?? 0, rooms.length];
   return {
     room: {
       id: room.id, title: room.title, region: region?.name ?? '',
       exits: visibleExits(p, room).map(w => ({ dir: w.dir, label: w.label, gate: w.gate })),
       safe: (room.flags ?? []).includes('safe'),
+      map: { region: room.region, regionName: region?.name ?? '', seen },
     },
   };
 }
