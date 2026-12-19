@@ -7,7 +7,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, setPlayerRoom, toRoom, type Player } from '../state';
-import { cap, chance, clamp, pick } from '../text';
+import { cap, chance, clamp } from '../text';
 import { DIRS, type Dir, type ExitDef, type GateDef, type RoomDef } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
@@ -152,7 +152,7 @@ function travel(p: Player, ex: ExitDef, leaveMsg: string, arriveMsg: string, dir
   const room = world.rooms.get(p.roomId);
   const dest = world.rooms.get(ex.to);
   if (!room || !dest) { p.send('error', 'That way leads nowhere yet.'); return false; }
-  if (p.target || mobsInRoom(p.roomId).some(m => m.targetId === p.id)) { p.send('error', 'You are in the middle of a fight! (RETREAT to back out of it, or FLEE to run for it.)'); return false; }
+  if (p.target || mobsInRoom(p.roomId).some(m => m.targetId === p.id)) { p.send('error', 'You are in the middle of a fight! (RETREAT to back out of it, or FLEE <direction> to run for it.)'); return false; }
   if (!standUp(p)) return false;
   const blocked = passable(p, ex);
   if (blocked) { p.send('text', blocked); return false; }
@@ -264,7 +264,7 @@ export function visibleExits(p: Player, room: RoomDef): { dir: string; label: st
 
 // ─────────────────────────────── Fleeing ───────────────────────────────
 
-export function flee(p: Player): void {
+export function flee(p: Player, arg = ''): void {
   const hunted = mobsInRoom(p.roomId).some(m => m.targetId === p.id);
   if (!p.target && !hunted) { p.send('text', 'You are not fighting anyone.'); return; }
   const room = world.rooms.get(p.roomId);
@@ -273,6 +273,7 @@ export function flee(p: Player): void {
     const foe = players.get(p.duel.opponentId);
     if (foe) { p.send('text', 'You turn and run from the duel!'); combat.endDuel(foe, p, 'forfeit'); return; }
   }
+  // The ways a panicked run could take.
   const ways: { ex: ExitDef; dir: Dir | null }[] = [];
   for (const d of DIRS) {
     const ex = exitOf(room, d);
@@ -280,6 +281,13 @@ export function flee(p: Player): void {
   }
   for (const g of room.gates ?? []) if (!passable(p, g) && !g.check && world.rooms.has(g.to)) ways.push({ ex: g, dir: null });
   if (!ways.length) { p.send('combat', 'There is nowhere to run!'); return; }
+  // You run where you say: FLEE SOUTH. Without a direction, you are asked for one.
+  const word = arg.trim().toLowerCase().replace(/^(to\s+the|to)\s+/, '');
+  const open = ways.filter(w => w.dir).map(w => w.dir).join(', ');
+  if (!word) { p.send('text', `Flee which way? (FLEE <direction> — the ways on: ${open || 'none but the gates'}.)`); return; }
+  const dir = (DIR_ALIASES as Record<string, Dir>)[word] ?? (DIRS.includes(word as Dir) ? (word as Dir) : undefined);
+  const way = dir ? ways.find(w => w.dir === dir) : undefined;
+  if (!way) { p.send('error', `You cannot run that way. (The ways on: ${open || 'none'}.)`); return; }
   let foeLevel = 1;
   if (p.target?.kind === 'mob') foeLevel = mobs.get(p.target.uid)?.def.level ?? 1;
   else if (p.target?.kind === 'player') foeLevel = players.get(p.target.id)?.level ?? 1;
@@ -291,7 +299,6 @@ export function flee(p: Player): void {
     p.nextAttackAt = Date.now() + 2500;
     return;
   }
-  const way = pick(ways);
   for (const m of mobsInRoom(p.roomId)) {
     if (m.targetId !== p.id) continue;
     m.threat.delete(p.id);
@@ -319,7 +326,7 @@ for (const [alias, d] of Object.entries(DIR_ALIASES)) {
 
 register(['go', 'enter', 'walk', 'travelto'], (p, arg) => go(p, arg), { cat: 'Movement', usage: 'GO <direction or place> — walk somewhere. Plain directions work too: N, S, E, W, NE, NW, SE, SW, UP, DOWN, IN, OUT.' });
 register(['leave', 'exit'], p => { move(p, 'out'); }, { cat: 'Movement', exact: true });
-register(['flee', 'run', 'escape'], p => flee(p), { cat: 'Fighting', usage: 'FLEE — try to break away from a fight.' });
+register(['flee', 'run', 'escape'], (p, arg) => flee(p, arg), { cat: 'Fighting', usage: 'FLEE <direction> — try to break away from a fight and run that way.' });
 
 register(['follow'], (p, arg) => {
   const name = arg.trim();

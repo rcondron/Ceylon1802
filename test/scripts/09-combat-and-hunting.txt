@@ -36,6 +36,8 @@ attack boar
 !rounds 2
 !random 0.01
 flee
+!expect Flee which way?
+flee west
 !expect You break away and run for it!
 !random off
 !goto colombo_wilds

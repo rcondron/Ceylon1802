@@ -162,9 +162,14 @@ test('FLEE still runs for it, even when only the creature is pressing the fight'
   rat.targetId = t.p.id; rat.threat.set(t.p.id, 1);
   assert.equal(t.p.target, null, 'never engaged back');
   assert.match(t.cmd(out(ARENA)), /in the middle of a fight/);
-  const fled = withRandom(0.01, () => t.cmd('flee'));
+  // FLEE wants a direction; bare FLEE only asks for one.
+  assert.match(t.cmd('flee'), /Flee which way\?/);
+  assert.equal(t.room, ARENA);
+  assert.match(t.cmd('flee nowhere'), /You cannot run that way/);
+  const dir = out(ARENA);
+  const fled = withRandom(0.01, () => t.cmd(`flee ${dir}`));
   assert.match(fled, /You break away and run for it!/);
-  assert.notEqual(t.room, ARENA);
+  assert.notEqual(t.room, ARENA, 'gone the way they named');
 });
 
 test('the game never swings for a player: ready and engaged, time passes, no blow falls', () => {
