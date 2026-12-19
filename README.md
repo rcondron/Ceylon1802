@@ -128,6 +128,26 @@ The database is created and upgraded on start. `npm run seed` does the same with
 the game. Before copying `ceylon.db` by hand, stop the server, or use **Server → Back up the
 database now** on the keeper's page.
 
+`npm run build` makes `dist/` afresh each time and puts it in place only when the whole build
+has succeeded, so it is safe to run over an older build on a live server: nothing stale is left
+behind, and a build that fails leaves the last good one alone. It needs little memory. Node 20
+or newer is expected; the game has also been run and tested on Node 18.
+
+### Coming from version 1
+
+A server that ran the first version of the game needs nothing done by hand. On its first start
+the new server finds the old database, copies it to `ceylon.db.bak-v1-<date>` beside it, and
+upgrades it in place: accounts keep their passwords; characters keep their level, attributes
+and skills, land where newcomers land, wear what they wore and hold what they held, with the
+rest in their pack or, if it would not fit, in a strongbox at any bank; old money becomes
+challis at four coppers to one. Invitations already sent still open if they are less than
+`INVITE_DAYS` old. The old world itself is not carried over: it now lives in the code.
+
+Version 1 published its default passwords in its source. If the keeper password is still that
+default it is replaced on first start, by `ADMIN_PASSWORD` if set, otherwise by a random one
+printed once in the server's log; the seeded `admin@ceylon1802.local` game account, if it
+still has its published password, is locked until a keeper gives it a new one.
+
 ## The keeper's page
 
 `/admin`, behind the keeper password:
@@ -174,6 +194,7 @@ npm run balance -- 12
 ```
 
 - `npm test` runs everything below against an in-memory database, in about ten seconds.
+- `npm run typecheck` checks the types of the server and the tests; the build does not.
 - `npm run validate` checks the world as data: dangling references, unreachable rooms, one-way
   exits, two things under one name. Add `-- --all` to list warnings too.
 - `npm run catalog -- items rope` looks up content ids.
@@ -189,6 +210,11 @@ npm run balance -- 12
   darkness and defeat, the trades, farm, bank and games, two players together, combat and
   hunting, buying and selling, travel, leaving and coming back, events, and the director.
 - **Weather** (`test/weather.test.ts`): a storm is waited for, and no boat puts out in it.
+- **Coming from version 1** (`test/legacy.test.ts`): a database in the old layout, filled as the
+  old server filled one, is upgraded; every account, character, skill and carried thing is
+  accounted for, and an upgraded character walks in and uses what it carries.
+- **The build** (`test/build.test.ts`): nothing of an older build survives a new one, and a
+  build that fails changes nothing.
 - **The AI paths** (`test/ai.test.ts`): the keeper's key and limits, a person answering in
   their own voice, and the storyteller's plan being applied to the world. The real SDKs make
   real requests, but to a stand-in for the provider's API on a spare port: no key is used and

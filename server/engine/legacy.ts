@@ -1,6 +1,7 @@
 import db, { hasLegacyStaging } from '../db';
 import * as items from './items';
 import { MAX_SKILL } from './character';
+import type { WearSlot } from './types';
 import { world } from './world';
 
 /**
@@ -16,6 +17,11 @@ interface InvRow { character_id: string; item_key: string; quantity: number; equ
 interface SkillRow { character_id: string; skill_key: string; level: number; experience: number }
 
 export interface LegacyReport { characters: number; items: number; skills: number; unknownItems: string[]; unknownSkills: string[] }
+
+/** Is there still room to wear one more thing there? (Some places take more than one: two rings, a pack over a satchel.) */
+function roomIn(charId: string, slot: WearSlot): boolean {
+  return items.wornInSlot(charId, slot).length < items.slotCapacity(slot);
+}
 
 function tableExists(name: string): boolean {
   return !!db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(name);
@@ -60,10 +66,11 @@ export function convertLegacy(): LegacyReport | null {
           if (!def) { if (!report.unknownItems.includes(r.item_key)) report.unknownItems.push(r.item_key); continue; }
           let left = Math.max(1, Math.min(r.quantity, 9999));
           report.items += left;
-          // Whatever was equipped goes back on (or into a hand), if the place is free.
+          // Whatever was worn goes back on, and whatever was in a hand goes back into one, if the place is free.
           if (r.equipped && left > 0) {
-            const slot = def.slot && !items.wornInSlot(charId, def.slot) ? def.slot
-              : def.weapon && !def.slot ? items.freeHand(charId) : null;
+            const wasHeld = r.equipped_slot === 'right_hand' || r.equipped_slot === 'left_hand';
+            const slot = def.slot && roomIn(charId, def.slot) ? def.slot
+              : !def.slot && (def.weapon || wasHeld) ? items.freeHand(charId) : null;
             if (slot && (def.hands !== 2 || items.bothHandsFree(charId))) {
               const state = def.container && def.container.closable !== false ? { ...items.freshState(def, 45), open: true } : items.freshState(def, 45);
               items.createItem(defId, 1, { owner: charId, slot }, state);
@@ -80,7 +87,7 @@ export function convertLegacy(): LegacyReport | null {
         // Everyone needs something to carry things in.
         let bags = items.wornBy(charId).filter(i => i.def.container);
         const sack = world.items.get('canvas_sack');
-        if (!bags.length && sack?.slot && sack.container && !items.wornInSlot(charId, sack.slot)) {
+        if (!bags.length && sack?.slot && sack.container && roomIn(charId, sack.slot)) {
           items.createItem(sack.id, 1, { owner: charId, slot: sack.slot }, { open: true });
           bags = items.wornBy(charId).filter(i => i.def.container);
         }

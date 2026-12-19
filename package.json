@@ -5,15 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "tsx watch server/index.ts",
-    "build:server": "tsc -p tsconfig.server.json",
-    "build:client": "node -e \"require('fs').cpSync('client/public','dist/client',{recursive:true})\"",
-    "build": "npm run build:server && npm run build:client",
+    "build": "node scripts/build.js",
     "start": "node dist/server/index.js",
     "seed": "tsx server/seed.ts",
     "validate": "tsx server/tools/validate.ts",
     "catalog": "tsx server/tools/catalog.ts",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "test": "node --import tsx --test \"test/*.test.ts\"",
+    "test": "node --import tsx --test test/*.test.ts",
     "play": "tsx test/play.ts",
     "balance": "tsx test/balance.ts"
   },
