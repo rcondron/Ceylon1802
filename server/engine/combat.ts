@@ -139,7 +139,10 @@ function armorResist(p: Player, type: DamageType): number {
 export function playerDefense(p: Player): number {
   const w = wielded(p);
   const shield = shieldOf(p);
-  let d = ch.skillRank(p, 'defense') * 0.6 + ch.skillRank(p, 'dodge') * 0.6 + ch.attr(p, 'agility') * 0.5;
+  // A fighter leans on whichever they have practised more, parrying or keeping out of the way; the other only helps.
+  const parrying = ch.skillRank(p, 'defense');
+  const dodging = ch.skillRank(p, 'dodge');
+  let d = Math.max(parrying, dodging) * 0.75 + Math.min(parrying, dodging) * 0.25 + ch.attr(p, 'agility') * 0.5;
   d += (w.spec.parry ?? 0) + (shield ? (shield.def.armor?.defense ?? 0) : 0) + ch.gearBonus(p, 'defense');
   d += p.stance === 'defensive' ? 5 : p.stance === 'aggressive' ? -4 : 0;
   d = ch.statusMod(p, 'defense', d);
@@ -155,6 +158,27 @@ export function playerAccuracy(p: Player, w: Wielded): number {
   if (p.aiming) a += 10;
   if (!moveMod().canSee(p)) a -= 8;
   return a;
+}
+
+/**
+ * The chance out of 100 that a blow lands. Evenly matched, it is `even`; every point of advantage
+ * counts, but less and less, so that no fighter is ever quite safe from a creature of their own
+ * measure, nor quite helpless against one.
+ */
+export function hitChance(advantage: number, even = 50, lo = 6, hi = 95): number {
+  const lean = Math.tanh(advantage / 35);
+  return clamp(even + (lean >= 0 ? hi - even : even - lo) * lean, lo, hi);
+}
+const PLAYER_EVEN = 60;
+const PLAYER_BEST = 96;
+const PLAYER_WORST = 10;
+
+/**
+ * The share of a blow that worn armour turns. More armour always helps, each point a little less
+ * than the last, and the stronger the attacker the less they are troubled by it.
+ */
+export function armourTurns(soak: number, attackerLevel: number): number {
+  return soak <= 0 ? 0 : soak / (soak + 18 + 3 * attackerLevel);
 }
 
 function rollPlayerDamage(p: Player, w: Wielded): { dmg: number; crit: boolean } {
@@ -339,12 +363,12 @@ function playerAttack(p: Player): void {
   const shot = !!spec.ranged;
   const targetName = mob ? mobName(mob) : (foe as Player).name;
   const defense = mob ? mobDefense(mob.def) : playerDefense(foe as Player);
-  const hitChance = clamp(55 + (accuracy - defense) * 2.2, 8, 96);
+  const toHit = hitChance(accuracy - defense, PLAYER_EVEN, PLAYER_WORST, PLAYER_BEST);
   const [verb] = VERBS[spec.type];
   const weaponName = w.inst && spec !== UNARMED ? items.bareName(w.inst) : 'fists';
   const level = mob ? mob.def.level : (foe as Player).level;
 
-  if (rand(1, 100) > hitChance) {
+  if (rand(1, 100) > toHit) {
     p.send('combat', shot ? `Your shot goes wide of ${targetName}.` : `You ${spec === UNARMED ? 'swing at' : `${verb} at`} ${targetName} and miss.`);
     if (foe) foe.send('combat', `${p.name} ${fired ? 'fires at you and misses' : shot ? 'shoots at you and misses' : 'attacks you and misses'}.`);
     ch.gainSkill(p, spec.skill, 1, level * 2.5);
@@ -359,7 +383,7 @@ function playerAttack(p: Player): void {
   if (mob) {
     dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * mobResist(mob.def, spec.type)));
   } else if (foe) {
-    dmg = Math.max(1, Math.round((dmg - rand(0, armorSoak(foe))) * (1 - armorResist(foe, spec.type))));
+    dmg = Math.max(1, Math.round(dmg * (1 - armourTurns(armorSoak(foe), p.level)) * (1 - armorResist(foe, spec.type))));
     // Player fights are gentler: nobody is cut down in two blows.
     dmg = Math.max(1, Math.round(dmg * 0.7));
   }
@@ -424,7 +448,7 @@ export function throwWeapon(p: Player, inst: items.Inst, mob: Mob | undefined, f
   const defense = mob ? mobDefense(mob.def) : playerDefense(foe as Player);
   toRoom(p.roomId, 'combat', `${p.name} hurls ${withArticle(name)} at ${targetName}.`, p);
 
-  if (rand(1, 100) > clamp(55 + (accuracy - defense) * 2.2, 8, 96)) {
+  if (rand(1, 100) > hitChance(accuracy - defense, PLAYER_EVEN, PLAYER_WORST, PLAYER_BEST)) {
     p.send('combat', `You hurl your ${name} at ${targetName} — it flies wide and clatters to the ground.`);
     if (foe) foe.send('combat', `${p.name}'s ${name} whistles past you.`);
     ch.gainSkill(p, 'throwing', 1, level * 2.5);
@@ -440,7 +464,7 @@ export function throwWeapon(p: Player, inst: items.Inst, mob: Mob | undefined, f
     p.send('combat', `${crit ? '**A telling throw!** Your' : 'Your'} ${name} strikes ${targetName} — ${severity(dmg, mob.maxHp)}. (${dmg})`);
     woundMob(p, mob, dmg, spec.type, crit);
   } else if (foe) {
-    dmg = Math.max(1, Math.round((dmg - rand(0, armorSoak(foe))) * (1 - armorResist(foe, spec.type)) * 0.7));
+    dmg = Math.max(1, Math.round(dmg * (1 - armourTurns(armorSoak(foe), p.level)) * (1 - armorResist(foe, spec.type)) * 0.7));
     const how = severity(dmg, ch.maxHp(foe));
     p.send('combat', `Your ${name} strikes ${targetName} — ${how}. (${dmg})`);
     foe.send('combat', `${p.name}'s thrown ${name} strikes you — ${how}. (${dmg})`);
@@ -552,7 +576,7 @@ function mobAttack(mob: Mob, p: Player): void {
   const dmgRange = attack?.dmg ?? def.attack;
   const type = attack?.type ?? def.damageType ?? 'bite';
   const verb = !attack ? `${VERBS[type][1]} you` : attack.name.includes(' ') ? `catches you with ${withArticle(attack.name)}` : `${thirdPerson(attack.name)} you`;
-  const hitChance = clamp(50 + (mobAccuracy(def) - playerDefense(p)) * 2.2, 8, 95);
+  const toHit = hitChance(mobAccuracy(def) - playerDefense(p));
   p.lastCombatAt = now;
   if (!p.target && !p.isDown && p.pose !== 'sleeping') {
     // Fight back unless the player has chosen otherwise.
@@ -563,19 +587,20 @@ function mobAttack(mob: Mob, p: Player): void {
     engageMob(p, mob);
   }
   const defSkill = shieldOf(p) || wielded(p).spec.parry ? 'defense' : 'dodge';
-  if (rand(1, 100) > hitChance) {
+  if (rand(1, 100) > toHit) {
     p.send('combat', attack ? `${cap(mobName(mob))} misses you with ${withArticle(attack.name)}.` : `${cap(mobName(mob))} lunges at you and misses.`);
-    ch.gainSkill(p, defSkill, 2, def.level * 2.5);
+    // Keeping a creature off teaches as much as landing a blow on it does.
+    ch.gainSkill(p, defSkill, 3, def.level * 2.5);
     return;
   }
   let dmg = rand(dmgRange[0], dmgRange[1]);
-  dmg = Math.max(1, Math.round((dmg - rand(0, armorSoak(p))) * (1 - armorResist(p, type))));
+  dmg = Math.max(1, Math.round(dmg * (1 - armourTurns(armorSoak(p), def.level)) * (1 - armorResist(p, type))));
   const how = severity(dmg, ch.maxHp(p));
   const line = attack?.msg
     ? attack.msg.replace('{creature}', cap(mobName(mob))).replace('{target}', 'you')
     : `${cap(mobName(mob))} ${verb}`;
   p.send('combat', `${line} — ${how}. (${dmg})`);
-  ch.gainSkill(p, defSkill, 1, def.level * 2.5);
+  ch.gainSkill(p, defSkill, 2, def.level * 2.5);
   if (attack?.status && chance(attack.status[2])) ch.addStatus(p, attack.status[0], attack.status[1]);
   hurtPlayer(p, dmg, null, mob);
 }
@@ -879,10 +904,37 @@ export function slowTick(): void {
 
 // ─────────────────────────────── Records for admin / who ───────────────────────────────
 
+/**
+ * A sober estimate of a fight: the share of the player's present health that killing this creature
+ * alone would cost, as they stand now (weapon in hand, armour on, skills as they are). Above 1, they lose.
+ */
+export function fightCost(p: Player, mob: Mob): number {
+  const def = mob.def;
+  const w = wielded(p);
+  const spec = w.spec;
+  const toHit = hitChance(playerAccuracy(p, w) - mobDefense(def), PLAYER_EVEN, PLAYER_WORST, PLAYER_BEST) / 100;
+  let blow = (spec.dmg[0] + spec.dmg[1]) / 2;
+  if (w.inst?.def.quality && spec !== GUN_BUTT) blow *= items.qualityFactor(w.inst.state.q);
+  if (!spec.ranged) blow += (ch.attr(p, 'strength') - 10) * 0.4;
+  else if (!spec.ranged.firearm) blow += (ch.attr(p, 'agility') - 10) * 0.3;
+  blow = Math.max(1, (blow - mobArmor(def) / 2) * mobResist(def, spec.type));
+  // A firearm has to be loaded again between shots.
+  const swing = clamp(spec.speed * (1 - (ch.attr(p, 'agility') - 10) * 0.012), 1.2, 8) + (spec.ranged?.firearm ? 6 : 0);
+  const seconds = mob.hp / Math.max(0.05, (blow * toHit) / swing);
+  const bite = def.attacks?.length
+    ? def.attacks.reduce((sum, a) => sum + ((a.dmg[0] + a.dmg[1]) / 2) * (a.weight ?? 1), 0) / def.attacks.reduce((sum, a) => sum + (a.weight ?? 1), 0)
+    : (def.attack[0] + def.attack[1]) / 2;
+  const landed = hitChance(mobAccuracy(def) - playerDefense(p)) / 100;
+  const hurt = (bite * landed * (1 - armourTurns(armorSoak(p), def.level))) / (def.speed ?? 3);
+  return (hurt * seconds) / Math.max(1, p.hp);
+}
+
 export function considerText(p: Player, mob: Mob): string {
-  const gap = mob.def.level - p.level;
-  const odds = gap >= 8 ? 'It would tear you apart.' : gap >= 4 ? 'It looks far more dangerous than you.' : gap >= 2 ? 'It would be a hard fight.'
-    : gap >= -1 ? 'It looks like an even match.' : gap >= -4 ? 'You should have the better of it.' : 'It is no threat to you.';
+  const cost = fightCost(p, mob);
+  const it = (mob.def.tags ?? []).includes('human') ? 'This one' : 'It';
+  const odds = cost >= 2 ? `${it} would tear you apart.` : cost >= 1.1 ? `${it} would very likely be the end of you.` : cost >= 0.75 ? `${it} would be a desperate fight, and might go either way.`
+    : cost >= 0.45 ? `${it} would be a hard fight: you should win, and be badly hurt doing it.` : cost >= 0.2 ? `${it} looks a fair match: you would win, and bleed for it.`
+      : cost >= 0.07 ? 'You should have the better of it.' : `${it} is no threat to you.`;
   const mood = { passive: 'It is minding its own business.', skittish: 'It looks ready to bolt.', territorial: 'It is guarding its ground.',
     aggressive: 'It is plainly hostile.', pack: 'It hunts with its fellows.', boss: 'Something about it makes your skin prickle.' }[mob.def.behavior];
   const health = mob.hp >= mob.maxHp ? 'unhurt' : mob.hp > mob.maxHp * 0.6 ? 'lightly wounded' : mob.hp > mob.maxHp * 0.3 ? 'badly hurt' : 'near collapse';

@@ -13,7 +13,7 @@ import * as events from '../server/engine/events';
 import * as items from '../server/engine/items';
 import * as npcs from '../server/engine/npcs';
 import { mobsInRoom, players, type Mob, type Player } from '../server/engine/state';
-import type { GameMessage } from '../server/engine/types';
+import type { GameMessage, ItemDef } from '../server/engine/types';
 import * as voc from '../server/engine/vocations';
 import { world } from '../server/engine/world';
 import { depart } from '../server/net';
@@ -41,6 +41,12 @@ Date.now = (): number => realNow() + skew;
 export function wait(seconds: number): void {
   skew += seconds * 1000;
   tickAll();
+}
+
+/** Let a fraction of a second go by and run only the fighting beat: for playing out long fights quickly. */
+export function beat(ms = 500): void {
+  skew += ms;
+  combat.combatTick();
 }
 
 let booted = false;
@@ -206,23 +212,113 @@ export function tickAll(): void {
   voc.tickLights();
 }
 
-/** Fight until the room is clear or the character falls. Returns the text of the fight. */
-export function fightOut(t: Tester, maxRounds = 400): string {
+/**
+ * Fight until the room is clear or the character falls, at the engine's own pace: half-second
+ * beats, each side striking as fast as its weapon or its nature allows, with recovery and
+ * ailments ticking over every five seconds. Returns the text of the fight.
+ */
+export function fightOut(t: Tester, maxSeconds = 900): string {
   const from = t.mark;
-  for (let i = 0; i < maxRounds; i++) {
-    if (t.p.isDown) break;
-    if (!t.p.target && !mobsInRoom(t.p.roomId).some(m => m.targetId === t.p.id)) break;
-    // One exchange: the character's blow, then each creature's answer. The engine spaces
-    // these out in real time; if both clocks were simply zeroed together, a blow that landed
-    // would push the creature's turn back every time and it would hardly ever get one.
-    t.p.nextAttackAt = 0;
-    for (const m of mobsInRoom(t.p.roomId)) m.nextAttackAt = Number.MAX_SAFE_INTEGER;
-    combat.combatTick();
-    for (const m of mobsInRoom(t.p.roomId)) m.nextAttackAt = 0;
-    combat.combatTick();
+  const p = t.p;
+  p.nextAttackAt = 0; p.busyUntil = 0;
+  for (let ms = 500; ms <= maxSeconds * 1000; ms += 500) {
+    if (p.isDown) break;
+    const hostile = mobsInRoom(p.roomId).filter(m => m.targetId === p.id);
+    if (!p.target && !hostile.length) break;
+    if (!p.target && hostile.length) combat.engageMob(p, hostile[0]);
+    beat(500);
+    if (ms % 5000 === 0) combat.slowTick();
   }
-  for (const m of mobsInRoom(t.p.roomId)) if (m.nextAttackAt === Number.MAX_SAFE_INTEGER) m.nextAttackAt = 0;
   return t.since(from);
+}
+
+// ─────────────────────────────── Ready-made fighters ───────────────────────────────
+
+/** A way of having got to a level: how much practice, and how good a kit. */
+export interface Build {
+  name: string;
+  weapon: (level: number) => number;
+  defense: (level: number) => number;
+  dodge: (level: number) => number;
+  tactics: (level: number) => number;
+  /** Challis to spend on each piece of armour, and on the weapon. */
+  slot: (level: number) => number;
+  blade: (level: number) => number;
+  shield: boolean;
+}
+
+const rank = (n: number): number => Math.max(0, Math.min(ch.MAX_SKILL, Math.round(n)));
+
+/**
+ *   green     newly come to the level: little practice, cheap kit, no shield
+ *   seasoned  what steady play gives: weapon skill kept up with level, some defence, kit bought from earnings
+ *   master    everything taken as far as lessons go (rank 10 + 3 × level) and the best kit there is
+ */
+export const BUILDS: Record<'green' | 'seasoned' | 'master', Build> = {
+  green: { name: 'green', weapon: l => rank(1.8 * l + 2), defense: l => rank(1.2 * l), dodge: l => rank(0.3 * l), tactics: l => rank(0.5 * l), slot: l => 12 * l + 0.6 * l * l, blade: l => 40 * l + 2 * l * l, shield: false },
+  seasoned: { name: 'seasoned', weapon: l => rank(2.5 * l + 3), defense: l => rank(2 * l), dodge: l => rank(0.6 * l), tactics: l => rank(l), slot: l => 30 * l + 1.5 * l * l, blade: l => 70 * l + 3.5 * l * l, shield: true },
+  master: { name: 'master', weapon: l => rank(10 + 3 * l), defense: l => rank(10 + 3 * l), dodge: l => rank(10 + 3 * l), tactics: l => rank(2 * l + 10), slot: () => 1e9, blade: () => 1e9, shield: true },
+};
+
+const ARMOUR_SLOTS = ['torso', 'outer', 'head', 'legs', 'feet', 'hands', 'wrist', 'neck'];
+/** Attribute points already spent for a character by outfit(), so a second call tops up rather than doubles. */
+const pointsSpent = new Map<string, number>();
+
+function usable(def: ItemDef, level: number, budget: number): boolean {
+  return !def.unique && !def.bound && (def.req?.level ?? 0) <= level && !def.req?.attr && def.value <= budget;
+}
+
+/** The best sword, shield and armour such a character could have come by at that level. */
+export function kitFor(build: Build, level: number): { weapon: ItemDef | undefined; shield: ItemDef | undefined; armour: ItemDef[] } {
+  const all = [...world.items.values()];
+  const reach = (d: ItemDef): number => ((d.weapon?.dmg[0] ?? 0) + (d.weapon?.dmg[1] ?? 0)) / 2 / (d.weapon?.speed ?? 3);
+  const weapon = all.filter(d => d.weapon && d.weapon.skill === 'blades' && !d.weapon.twoHanded && !d.weapon.ranged && usable(d, level, build.blade(level)))
+    .sort((a, b) => reach(b) - reach(a))[0];
+  const shield = build.shield
+    ? all.filter(d => d.armor?.shield && usable(d, level, build.slot(level))).sort((a, b) => (b.armor?.defense ?? 0) - (a.armor?.defense ?? 0))[0]
+    : undefined;
+  const armour: ItemDef[] = [];
+  for (const slot of ARMOUR_SLOTS) {
+    const best = all.filter(d => d.armor && !d.armor.shield && d.slot === slot && usable(d, level, build.slot(level)))
+      .sort((a, b) => (b.armor?.defense ?? 0) - (a.armor?.defense ?? 0))[0];
+    if (best) armour.push(best);
+  }
+  return { weapon, shield, armour };
+}
+
+/**
+ * Make a character into a fighter of the given level and build: attribute points spent as a
+ * fighter spends them, skills set, and the kit in their hands and on their back. Whatever they
+ * were holding goes into their pack (or onto the ground if it will not fit); armour and weapons
+ * they wore before are replaced; everything else they own is left alone. Returns a one-line summary.
+ */
+export function outfit(t: Tester, build: Build, level: number): string {
+  const p = t.p;
+  const order = ['strength', 'endurance', 'agility'] as const;
+  const spent = pointsSpent.get(p.id) ?? 0;
+  const due = Math.max(0, (level - 1) * 2 - spent);
+  for (let i = 0; i < due; i++) p.attrs[order[(spent + i) % 3]]++;
+  pointsSpent.set(p.id, spent + due);
+  p.level = level; p.attrPoints = 0;
+  const { weapon, shield, armour } = kitFor(build, level);
+  // Old war gear goes; whatever else is in hand is put away.
+  for (const inst of [...items.wornBy(p.id), ...items.heldBy(p.id)]) {
+    if (inst.def.armor || inst.def.weapon) items.destroyItem(inst);
+  }
+  for (const inst of items.heldBy(p.id)) {
+    const pack = items.wornBy(p.id).find(c => items.isContainer(c) && items.isOpen(c) && !items.fitError(c, inst));
+    items.place(inst, pack ? { container: pack.id } : { room: p.roomId });
+  }
+  if (weapon) items.createItem(weapon.id, 1, { owner: p.id, slot: 'right_hand' }, items.freshState(weapon, 55));
+  if (shield) items.createItem(shield.id, 1, { owner: p.id, slot: 'left_hand' }, items.freshState(shield, 55));
+  for (const a of armour) items.createItem(a.id, 1, { owner: p.id, slot: a.slot as string }, items.freshState(a, 55));
+  t.setSkill(weapon?.weapon?.skill ?? 'brawling', Math.max(t.skill(weapon?.weapon?.skill ?? 'brawling'), build.weapon(level)));
+  t.setSkill('defense', Math.max(t.skill('defense'), build.defense(level)));
+  t.setSkill('dodge', Math.max(t.skill('dodge'), build.dodge(level)));
+  t.setSkill('tactics', Math.max(t.skill('tactics'), build.tactics(level)));
+  p.hp = ch.maxHp(p); p.sp = ch.maxSp(p); p.fp = ch.maxFp(p);
+  p.dirty = true;
+  return `${build.name}, level ${level}: ${weapon?.name ?? 'bare hands'}${shield ? ` and ${shield.name}` : ''}, armour ${combat.armorSoak(p)}, weapon skill ${build.weapon(level)}, defence ${build.defense(level)}/${build.dodge(level)}, ${ch.maxHp(p)} health`;
 }
 
 /** Take everyone out of the world (end of a test file). */

@@ -1,4 +1,4 @@
-import { boot, ch, enter, engineErrors, fightOut, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
+import { boot, BUILDS, ch, enter, engineErrors, fightOut, outfit, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
 import fs from 'fs';
 
 /**
@@ -16,11 +16,13 @@ import fs from 'fs';
  *   !give <item id> [qty]        conjure an item
  *   !skill <skill id> <rank>     set a skill
  *   !level <n>   !coins <n>      set level (restored to full health) or purse
+ *   !seasoned <level>            make a fighter of that level: points spent, skills kept up, a sensible kit worn and in hand
+ *   !green <level>  !master <level>   the same for a raw character, or for one as good as lessons and money can make them
  *   !hour <0-23>                 turn the clock forward to that hour
  *   !tick [n]                    run every server timer n times
  *   !wait <seconds>              let that much real time pass (crops, cooldowns, the game clock)
  *   !rounds [n]                  n three-second beats of combat and recovery
- *   !fight                       fight until the room is clear
+ *   !fight                       fight until the room is clear or the character falls, at the engine's own pace
  *   !random <0..1|off>           fix every dice roll (0 = low, 0.99 = high)
  *   !relog                       leave the game and come back in
  *
@@ -81,6 +83,9 @@ for (const raw of lines) {
       }
       case 'skill': current().setSkill(rest[0], parseInt(rest[1] ?? '0', 10) || 0); break;
       case 'level': { const t = current(); t.p.level = parseInt(rest[0] ?? '1', 10) || 1; t.p.hp = ch.maxHp(t.p); t.p.sp = ch.maxSp(t.p); t.p.fp = ch.maxFp(t.p); break; }
+      case 'green': case 'seasoned': case 'master':
+        console.log(`  (${outfit(current(), BUILDS[word], parseInt(rest[0] ?? '1', 10) || 1)})`);
+        break;
       case 'coins': current().p.coins = parseInt(rest[0] ?? '0', 10) || 0; break;
       case 'hour': setHour(parseInt(rest[0] ?? '0', 10) || 0); show('  ', current().since(marks.get(current()) ?? 0)); break;
       case 'tick': {

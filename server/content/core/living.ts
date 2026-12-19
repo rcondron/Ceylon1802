@@ -370,14 +370,16 @@ HELP alone lists every topic. Good fortune go with you — ayubowan.`),
   **Keeping things safe:** a bank keeps a strongbox for you (DEPOSIT <thing>, WITHDRAW <thing>, VAULT to look). Your tent has a chest of its own while it stands. What you leave on the ground, someone else may pick up.`),
   help('combat', 'Fighting', ['fight', 'attack', 'kill', 'combat', 'battle', 'weapons', 'stance', 'flee', 'aim'],
     `ATTACK <creature> (or KILL, or just K) — begin a fight. Once begun, blows are exchanged until one side is down or runs.
-  CONSIDER <creature> — size it up first.
+  CONSIDER <creature> — size it up first. It is an honest judgment of the fight as you stand: your weapon, your armour, your skill, your wounds. Believe it.
+  A creature of your own level is a real fight: expect to win and to bleed. Two at once, or one a few levels above you, can put you on the ground. The great beasts and the named villains are more than one person's work unless that person is very good indeed.
   STANCE AGGRESSIVE / BALANCED / DEFENSIVE — trade safety for hitting power, or the reverse.
   AIM — steady yourself for one careful blow or shot.
   FLEE — run for it. HIDE, then attack from hiding, for an ambush.
   THROW <thing> AT <target> — knives, javelins, sticks, and anything else you are prepared to lose.
   **Weapons** use skills: blades, clubs, polearms, bows, firearms, bare hands. Use a weapon and you improve with it.
   **Bows** need arrows in a quiver (or just carried). **Firearms** must be LOADed before every shot and CLEANed now and then (with a cleaning kit), or they misfire. Powder does not like rain.
-  **Armour** soaks up blows; a **shield** in the off hand turns some aside altogether.
+  **Armour** takes a share off every blow that lands — more of it always helps, and it helps most against lesser creatures. A **shield** in the off hand, a weapon that parries, and your Defence or Dodge skill stop blows landing at all; whichever of the two skills you have practised more does most of the work.
+  **Getting better:** you learn a weapon by using it, and learn to defend by being attacked. A teacher (TRAIN) is quicker, but lessons only go as far as rank ten and three more for every level you have reached; past that, practice.
   **If you fall**, you are not dead but down: a friend can TEND you; otherwise you come to at the nearest infirmary, poorer and sore.
   TEND <name> also binds wounds, if you carry bandages. Poison, bleeding, fever and leeches each have their own cure — see HELP AILMENTS.`),
   help('ailments', 'Ailments and cures', ['poison', 'fever', 'bleeding', 'leeches', 'cure', 'sick', 'status', 'effects', 'medicine', 'heal'],

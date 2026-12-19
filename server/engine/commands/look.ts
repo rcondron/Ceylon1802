@@ -92,7 +92,7 @@ export function showRoom(p: Player, full = false): void {
   const here = mobsInRoom(room.id);
 
   if (!canSee(p)) {
-    const lines = ['**Darkness**', 'It is pitch dark. You can make out nothing but vague shapes — you need a light. (A torch or lamp: LIGHT it and hold it.)'];
+    const lines = ['**Darkness**', 'It is pitch dark. You can make out nothing but vague shapes — you need a light. (A torch or lamp: LIGHT it, and hold it or set it down beside you.)'];
     if (here.length) lines.push('Something moves in the blackness nearby.');
     if (others.length) lines.push(`You can hear ${listJoin(others.map(o => o.name))} close by.`);
     const dirs = visibleExits(p, room).filter(w => !w.gate).map(w => w.label);

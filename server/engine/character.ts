@@ -196,6 +196,10 @@ export function xpToNext(level: number): number {
 export function skillXpToNext(rank: number): number {
   return 30 + rank * 12;
 }
+/** How far a teacher's lessons can take a skill: experience has to make room for instruction. Practice has no such limit. */
+export function lessonCap(p: Player): number {
+  return Math.min(MAX_SKILL, 10 + p.level * 3);
+}
 
 const LEVEL_TITLES: Record<number, string> = {
   10: 'the Seasoned', 20: 'the Veteran', 30: 'the Renowned', 40: 'the Illustrious', 50: 'Legend of Lanka',

@@ -3,10 +3,23 @@ import type { Behavior, CreatureDef, Id } from '../../engine/types';
 /**
  * The island's animals, and the people who will fight you.
  *
- * Numbers follow one curve so that a creature's level means the same thing everywhere:
+ * Numbers are written against one reference curve, so that a creature's level means the same thing everywhere:
  *   health ≈ 12 + 7L + 0.15L²,  average hit ≈ 2 + 0.9L,  experience ≈ 8 + 4L + 0.35L².
- * `tough`, `fierce` and `worth` scale those for prey (below 1) and for bosses (above 1).
+ * `tough`, `fierce` and `worth` scale those for prey (below 1) and for bosses (above 1), and the
+ * damage of a named attack is written on the same curve.
+ *
+ * BALANCE then turns reference numbers into the ones the engine fights with. It is the one place to
+ * make the whole bestiary harder or gentler: `npm run balance` plays out the fights and shows the effect.
  */
+export const BALANCE = {
+  /** Every creature's health: a little more at low levels, where fights are short, and a little less at high ones, where they are long. */
+  health: (level: number): number => 1.3 - 0.007 * level,
+  /** Every creature's damage, named attacks included. */
+  hit: 1.5,
+  /** A boss is quicker and surer than its level alone would make it. */
+  bossAccuracy: 6,
+  bossDefense: 4,
+};
 
 interface Opts extends Partial<CreatureDef> {
   /** Multiplier on health. */
@@ -18,14 +31,18 @@ interface Opts extends Partial<CreatureDef> {
 }
 
 export function creature(id: Id, name: string, level: number, behavior: Behavior, desc: string, o: Opts = {}): CreatureDef {
-  const { tough = 1, fierce = 1, worth = 1, ...rest } = o;
+  const { tough = 1, fierce = 1, worth = 1, attacks, ...rest } = o;
   const prey = behavior === 'passive' || behavior === 'skittish';
-  const avg = (2 + 0.9 * level) * fierce * (prey ? 0.6 : 1);
+  const boss = behavior === 'boss';
+  const avg = (2 + 0.9 * level) * fierce * (prey ? 0.6 : 1) * BALANCE.hit;
+  const scaled = (n: number): number => Math.max(1, Math.round(n * BALANCE.hit));
   return {
     id, name, level, behavior, desc,
-    hp: Math.max(4, Math.round((12 + 7 * level + 0.15 * level * level) * tough * (prey ? 0.7 : 1))),
+    hp: Math.max(4, Math.round((12 + 7 * level + 0.15 * level * level) * tough * (prey ? 0.7 : 1) * BALANCE.health(level))),
     attack: [Math.max(1, Math.round(avg * 0.6)), Math.max(2, Math.round(avg * 1.4))],
     xp: Math.round((8 + 4 * level + 0.35 * level * level) * worth * (prey ? 0.7 : 1)),
+    ...(attacks ? { attacks: attacks.map(a => ({ ...a, dmg: [scaled(a.dmg[0]), scaled(a.dmg[1])] as [number, number] })) } : {}),
+    ...(boss ? { accuracy: level * 2 + 6 + BALANCE.bossAccuracy, defense: level * 2 + 4 + BALANCE.bossDefense } : {}),
     ...rest,
   };
 }
@@ -253,7 +270,7 @@ export const creatures: CreatureDef[] = [
     }),
   creature('maha_kimbula', 'Maha Kimbula', 26, 'boss', 'The Great Crocodile: twenty feet long, black with age, with a brass anklet grown into the scales of one foreleg. No one knows whose it was.',
     {
-      article: '', tags: [...beast, 'crocodile'], damageType: 'bite', tough: 2.8, worth: 4, armor: 12, keywords: ['crocodile', 'kimbula'],
+      article: '', tags: [...beast, 'crocodile'], damageType: 'bite', tough: 2.5, worth: 4, armor: 12, keywords: ['crocodile', 'kimbula'],
       attacks: [
         { name: 'bite', dmg: [22, 40], type: 'bite', status: ['bleeding', 30, 0.5], msg: 'Maha Kimbula’s jaws crash shut on {target}' },
         { name: 'death roll', dmg: [26, 44], type: 'crush', status: ['stunned', 4, 0.35], msg: 'Maha Kimbula clamps its jaws on {target} and rolls, and rolls' },
@@ -263,7 +280,7 @@ export const creatures: CreatureDef[] = [
     }),
   creature('masked_captain', 'the Demon King', 42, 'boss', 'A giant of a man in a towering mask of eighteen faces, cloaked in bearskin, with a cavalry sabre in one fist and a burning brand in the other. His voice booms from behind the wood. It has a Rotterdam accent.',
     {
-      article: '', tags: human, damageType: 'slash', tough: 3, worth: 5, armor: 16, coins: [900, 1600], keywords: ['demon', 'king', 'captain'],
+      article: '', tags: human, damageType: 'slash', tough: 2.8, worth: 5, armor: 16, coins: [900, 1600], keywords: ['demon', 'king', 'captain'],
       attacks: [
         { name: 'sabre cut', dmg: [36, 60], type: 'slash', status: ['bleeding', 30, 0.45] },
         { name: 'firebrand', dmg: [30, 50], type: 'fire', status: ['burning', 20, 0.5], msg: 'The Demon King thrusts his blazing brand into {target}' },

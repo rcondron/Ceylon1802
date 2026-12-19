@@ -822,7 +822,8 @@ export function train(p: Player, npc: NpcDef, arg: string): void {
     const lines = skills.map(s => {
       const rank = ch.baseSkill(p, s.id);
       return rank >= t.max ? `  ${s.name} — you have learned all ${npc.name} can teach (rank ${rank})`
-        : `  ${s.name} — rank ${rank} → ${rank + 1} for ${money(t.cost * (rank + 1))}`;
+        : rank >= ch.lessonCap(p) ? `  ${s.name} — rank ${rank}: as far as lessons can take you at level ${p.level}; practise, or come back with more experience`
+          : `  ${s.name} — rank ${rank} → ${rank + 1} for ${money(t.cost * (rank + 1))}`;
     });
     p.send('text', `**${npc.name} can teach** (up to rank ${t.max}):\n${lines.join('\n')}\n(TRAIN <skill>)`);
     return;
@@ -831,6 +832,11 @@ export function train(p: Player, npc: NpcDef, arg: string): void {
   if (!skill) { say(p, npc, `I can't teach that. I teach ${listJoin(skills.map(s => s.name.toLowerCase()))}.`); return; }
   const rank = ch.baseSkill(p, skill.id);
   if (rank >= t.max) { say(p, npc, 'You already know all I can show you. Find a better master, or practise.'); return; }
+  if (rank >= ch.lessonCap(p)) {
+    say(p, npc, 'I could show you, but it would not stay with you. You have not seen enough yet to have anywhere to put it. Go and use what you know; then come back.');
+    p.send('text', `*(Lessons can take a skill as far as rank ${ch.lessonCap(p)} at level ${p.level}: ten, and three more for every level. Beyond that, only practice teaches.)*`);
+    return;
+  }
   const cost = t.cost * (rank + 1);
   if (p.coins < cost) { say(p, npc, `A lesson is ${money(cost)}. Come back when you have it.`); return; }
   ch.addCoins(p, -cost);
