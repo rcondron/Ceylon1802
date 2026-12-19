@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of Sigiriya: the Gallery of the Golden Ones">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <g transform="translate(248,363.7) rotate(21.834785789251328)"><path d="M0 0 l0 6 M5 0 l0 5.642617472679378 M10 0 l0 5.292575956644523 M15 0 l0 4.957065671123453 M20 0 l0 4.642978348655436 M25 0 l0 4.356765671689081 M30 0 l0 4.104306748270019 M35 0 l0 3.890787349006308 M40 0 l0 3.7205933859107043 M45 0 l0 3.5972208211759353 M50 0 l0 3.5232038564510346 M55 0 l0 3.500062877686198 M60 0 l0 3.5282732248135433 M65 0 l0 3.6072554277672273 M70 0 l0 3.735387109405299 M75 0 l0 3.910036310834801 M80 0 l0 4.127615554603055 M85 0 l0 4.383655535240577 M90 0 l0 4.672896923474729 M95 0 l0 4.989398398359416 M100 0 l0 5.326658688227808 M105 0 l0 5.677750113619112" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(149,138.9) rotate(25.225678542628884)"><path d="M0 0 l0 6 M5 0 l0 5.661907075786789 M10 0 l0 5.330026097972033 M15 0 l0 5.010454877829514 M20 0 l0 4.709065053444038 M25 0 l0 4.431394207237597 M30 0 l0 4.182544121263342 M35 0 l0 3.967087039672553 M40 0 l0 3.7889816606400726 M45 0 l0 3.651500401269575 M50 0 l0 3.55716927187609 M55 0 l0 3.507721464364957 M60 0 l0 3.504065507450566 M65 0 l0 3.54626857381463 M70 0 l0 3.633555245909697 M75 0 l0 3.7643217630844137 M80 0 l0 3.9361654882611417 M85 0 l0 4.14592905276027 M90 0 l0 4.389758368176812 M95 0 l0 4.6631734394287525 M100 0 l0 4.961150677894414 M105 0 l0 5.278215202259389 M110 0 l0 5.608541431184491 M115 0 l0 5.946060119556526" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(220.3,220.1) rotate(24.856161321513355)"><path d="M0 0 l0 6 M5 0 l0 5.5957786243382035 M10 0 l0 5.202194869576557 M15 0 l0 4.829606413531475 M20 0 l0 4.487818414924936 M25 0 l0 4.185825477645574 M30 0 l0 3.9315749458338183 M35 0 l0 3.7317577589944055 M40 0 l0 3.5916323710610314 M45 0 l0 3.514886367216149 M50 0 l0 3.503539420202615 M55 0 l0 3.5578901399603557 M60 0 l0 3.67650821531029 M65 0 l0 3.8562720544874787 M70 0 l0 4.0924509339630335 M75 0 l0 4.3788294936997225 M80 0 l0 4.707871302583722 M85 0 l0 5.070917189591539 M90 0 l0 5.458413121344739 M95 0 l0 5.860161629152827" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(150.5,173.8) rotate(-24.49302877765149)"><path d="M0 0 l0 6 M5 0 l0 5.374754200274614 M10 0 l0 4.789248466935283 M15 0 l0 4.280697023128392 M20 0 l0 3.881422945868591 M25 0 l0 3.616803740040366 M30 0 l0 3.5036583667806926 M35 0 l0 3.549178245282773 M40 0 l0 3.7504701725945018 M45 0 l0 4.094740213022334 M50 0 l0 4.560106869293771 M55 0 l0 5.116991851043321 M60 0 l0 5.730000044615129" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(78.3,149.9) rotate(15.5083067715168)"><path d="M0 0 l0 6 M5 0 l0 5.3606350123013495 M10 0 l0 4.763795452484481 M15 0 l0 4.24917829824807 M20 0 l0 3.8510117527315786 M25 0 l0 3.5957786591342344 M30 0 l0 3.500455074518351 M35 0 l0 3.571381158731604 M40 0 l0 3.803839477855685 M45 0 l0 4.182368770051698 M50 0 l0 4.681792304616318 M55 0 l0 5.268892436057198 M60 0 l0 5.904619975289336" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(113.9,102.7) scale(0.9692894961684942)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(328.6,106.2) scale(0.7871365819126368)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(314.1,107) scale(0.8634983128495515)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.8" transform="translate(309.1,202.2) scale(0.703000336661935)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(41.3,305.9) scale(0.8297675044834615)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="#eedfba" stroke-width="1.2"><rect x="157.7" y="261.5" width="8" height="4"/><line x1="161.7" y1="261.5" x2="161.7" y2="251.5" stroke-width="2"/></g>
+  <text x="172.7" y="271.5" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">golden ones</text>
+  <rect x="283.8" y="255.89999999999998" width="7" height="7" fill="#e6d4ac" stroke="#4a3826" stroke-width="1.2" transform="rotate(45 287.3 259.4)"/>
+  <text x="298.3" y="270.4" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">mirror wall</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M208 208 L 104 208"/>
+    <path d="M252 208 L 356 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M104 208 l9 -4 v8 z" stroke="none"/>
+    <text x="20" y="228" font-family="Georgia, serif" font-size="9" text-anchor="start" letter-spacing="0.8" fill="#7a5c2e">W · SIGIRIYA:…</text>
+    <path d="M356 208 l-9 -4 v8 z" stroke="none"/>
+    <text x="440" y="228" font-family="Georgia, serif" font-size="9" text-anchor="end" letter-spacing="0.8" fill="#7a5c2e">E · SIGIRIYA: THE LION’S…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="8" letter-spacing="0.5" fill="#3f311c">SIGIRIYA: THE GALLERY OF THE GOLDEN ONES</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">from the Surveyor-General's books · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

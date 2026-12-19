@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Boulders Below the Hermitage">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <g transform="translate(31.5,286.8) rotate(27.867772956378758)"><path d="M0 0 l0 6 M5 0 l0 5.368409831723761 M10 0 l0 4.777795494667447 M15 0 l0 4.266474420936339 M20 0 l0 3.867619714021866 M25 0 l0 3.607107969179469 M30 0 l0 3.5018404711720263 M35 0 l0 3.5586466854471537 M40 0 l0 3.7738411812218895 M45 0 l0 4.133462732085146 M50 0 l0 4.614180081929124 M55 0 l0 5.1848056126098365 M60 0 l0 5.808318710746348" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(53.4,193.1) rotate(-22.03302003443241)"><path d="M0 0 l0 6 M5 0 l0 5.396460391023625 M10 0 l0 4.82862406198557 M15 0 l0 4.330082212391657 M20 0 l0 3.930326824130546 M25 0 l0 3.6530060195817162 M30 0 l0 3.514525121892592 M35 0 l0 3.523076173777138 M40 0 l0 3.6781533250895473 M45 0 l0 3.9705827571392214 M50 0 l0 4.383065373529852 M55 0 l0 4.891200153841813 M60 0 l0 5.464927632154312" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(175.4,237.6) rotate(0.42533526197075844)"><path d="M0 0 l0 6 M5 0 l0 5.480976256785279 M10 0 l0 4.984569715213281 M15 0 l0 4.532412000030037 M20 0 l0 4.144206530110513 M25 0 l0 3.836869913811768 M30 0 l0 3.623794783578644 M35 0 l0 3.514266192837952 M40 0 l0 3.513057006520845 M45 0 l0 3.620219916649828 M50 0 l0 3.8310851462085433 M55 0 l0 4.136463941351492 M60 0 l0 4.523048984489733 M65 0 l0 4.973994279679875 M70 0 l0 5.4696492409815125 M75 0 l0 5.988414994833404" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(87.2,194.1) rotate(-2.543208715505898)"><path d="M0 0 l0 6 M5 0 l0 5.395900433100063 M10 0 l0 4.827604626775967 M15 0 l0 4.328794325065868 M20 0 l0 3.9290330065645924 M25 0 l0 3.6520137167887152 M30 0 l0 3.5141548292472975 M35 0 l0 3.5236269616219813 M40 0 l0 3.6798687197680455 M45 0 l0 3.973619970410909 M50 0 l0 4.387470670532592 M55 0 l0 4.896892725439466 M60 0 l0 5.4716937193687825" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(160.7,97.6) rotate(-4.0924120880663395)"><path d="M0 0 l0 6 M5 0 l0 5.655337730407177 M10 0 l0 5.317257791682731 M15 0 l0 4.99221680589694 M20 0 l0 4.6864223782998735 M25 0 l0 4.405714545001456 M30 0 l0 4.155454240455864 M35 0 l0 3.940420914788828 M40 0 l0 3.7647212562634422 M45 0 l0 3.631710762095114 M50 0 l0 3.5439296554496016 M55 0 l0 3.503054372475879 M60 0 l0 3.509865545870382 M65 0 l0 3.564233096419805 M70 0 l0 3.6651187172429154 M75 0 l0 3.8105957032875355 M80 0 l0 3.9978857473806437 M85 0 l0 4.223412000103734 M90 0 l0 4.482867380160434 M95 0 l0 4.771296830650749 M100 0 l0 5.083191950328571 M105 0 l0 5.4125961925827 M110 0 l0 5.753218623060138" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(115.4,85.4) scale(1.0178342035971581)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(353,126.9) scale(0.8423732528463006)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(97.2,169.1) scale(1.0056483527272941)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(63.3,103.8) scale(1.0323337082378568)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1" transform="translate(407.9,79.9) scale(0.95099989451468)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M208 208 L 104 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M104 208 l9 -4 v8 z" stroke="none"/>
+    <text x="20" y="228" font-family="Georgia, serif" font-size="9" text-anchor="start" letter-spacing="0.8" fill="#7a5c2e">W · SITHULPAWWA,…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="8" letter-spacing="0.5" fill="#3f311c">THE BOULDERS BELOW THE HERMITAGE</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">surveyed for the Collector of Ruhuna · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

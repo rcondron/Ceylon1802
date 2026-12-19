@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Rock Temple of Dowa">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <g transform="translate(159.5,57.4) rotate(14.924669545143843)"><path d="M0 0 l0 6 M5 0 l0 5.441977432270245 M10 0 l0 4.9121120093301265 M15 0 l0 4.437140100451314 M20 0 l0 4.0410282144861664 M25 0 l0 3.7437636787777198 M30 0 l0 3.5603461027625967 M35 0 l0 3.500030515795314 M40 0 l0 3.565860369545254 M45 0 l0 3.754513969101297 M50 0 l0 4.056472081685104 M55 0 l0 4.456498265639812 M60 0 l0 4.934407682873507 M65 0 l0 5.466085601410158" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(287.4,194.2) rotate(17.04909984022379)"><path d="M0 0 l0 6 M5 0 l0 5.355160104298098 M10 0 l0 4.753960372566239 M15 0 l0 4.237087578446069 M20 0 l0 3.8395215884709795 M25 0 l0 3.588168065747531 M30 0 l0 3.5000376031674065 M35 0 l0 3.581094515071867 M40 0 l0 3.8258531965068863 M45 0 l0 4.217749366846978 M50 0 l0 4.730261073516212 M55 0 l0 5.328703590794775 M60 0 l0 5.972576742197378" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(240.5,134.4) rotate(14.952735006809235)"><path d="M0 0 l0 6 M5 0 l0 5.382521068290791 M10 0 l0 4.803304060734325 M15 0 l0 4.298240011134389 M20 0 l0 3.898625084211259 M25 0 l0 3.6292213167552605 M30 0 l0 3.506722244347166 M35 0 l0 3.5387184906934164 M40 0 l0 3.7232274165685983 M45 0 l0 4.048815973548212 M50 0 l0 4.495309149931581 M55 0 l0 5.0350401101844 M60 0 l0 5.634564563329945" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(150.2,197.1) rotate(3.886451907455921)"><path d="M0 0 l0 6 M5 0 l0 5.401727518449157 M10 0 l0 4.838222491302743 M15 0 l0 4.342231929232544 M20 0 l0 3.9425793696459666 M25 0 l0 3.662489852255722 M30 0 l0 3.5182402405735345 M35 0 l0 3.518213323297987 M40 0 l0 3.6624106646747676 M45 0 l0 3.9424525135935458 M50 0 l0 4.342064776704117 M55 0 l0 4.838024756045957 M60 0 l0 5.401510691468089 M65 0 l0 5.9997766817775595" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(252,369.8) rotate(5.063419765792787)"><path d="M0 0 l0 6 M5 0 l0 5.63473710770175 M10 0 l0 5.277313440056373 M15 0 l0 4.935399977297574 M20 0 l0 4.6163348216605495 M25 0 l0 4.326965707986922 M30 0 l0 4.073503038530853 M35 0 l0 3.86138659611419 M40 0 l0 3.6951687962155773 M45 0 l0 3.578416983621978 M50 0 l0 3.513636870539176 M55 0 l0 3.502218759322549 M60 0 l0 3.544407703988878 M65 0 l0 3.6392982508989333 M70 0 l0 3.784853871485629 M75 0 l0 3.97795066996506 M80 0 l0 4.214444427981218 M85 0 l0 4.489259547280952 M90 0 l0 4.79649798154304 M95 0 l0 5.129565819480679 M100 0 l0 5.481314802507261 M105 0 l0 5.8441957397317665" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(103.7,80.7) scale(0.9260734143666923)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(308.2,144) scale(1.0065469574183226)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(92.5,146.3) scale(0.8504107271879913)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.8" transform="translate(314.3,215.6) scale(0.6926094976812602)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(328.1,44.1) scale(1.0146815052814782)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="#eedfba" stroke-width="1.2"><rect x="146.6" y="242.8" width="8" height="4"/><line x1="150.6" y1="242.8" x2="150.6" y2="232.8" stroke-width="2"/></g>
+  <text x="161.6" y="252.8" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">unfinished Buddha</text>
+  <rect x="298.2" y="245.9" width="7" height="7" fill="#e6d4ac" stroke="#4a3826" stroke-width="1.2" transform="rotate(45 301.7 249.4)"/>
+  <text x="312.7" y="260.4" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">lines on the lintel</text>
+  <path d="M306.4 184.9 v-7 a6 5 0 0 1 12 0 v7" fill="none" stroke="#4a3826" stroke-width="1.6"/>
+  <text x="323.4" y="190.9" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">five-hooded cobra</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M208 208 L 104 208"/>
+    <path d="M252 208 L 356 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M104 208 l9 -4 v8 z" stroke="none"/>
+    <text x="20" y="228" font-family="Georgia, serif" font-size="9" text-anchor="start" letter-spacing="0.8" fill="#7a5c2e">W · GRASS HILLS</text>
+    <path d="M356 208 l-9 -4 v8 z" stroke="none"/>
+    <text x="440" y="228" font-family="Georgia, serif" font-size="9" text-anchor="end" letter-spacing="0.8" fill="#7a5c2e">E · GAP OF ELLA</text>
+    <text x="32" y="300" font-family="Georgia, serif" font-size="9" letter-spacing="0.8" fill="#7a5c2e">IN · KING’S WAY OUT</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">THE ROCK TEMPLE OF DOWA</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">surveyed for the Collector of Uva · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

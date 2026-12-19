@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Guard-House on the Bintenne Road">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <path d="M221 326 Q220.4 193 221 92" fill="none" stroke="#4a3826" stroke-width="1.4" stroke-dasharray=""/>
+  <path d="M239 326 Q238.4 193 239 92" fill="none" stroke="#4a3826" stroke-width="1.4" stroke-dasharray=""/>
+  <path d="M230 326 Q229.4 193 230 92" fill="none" stroke="#e0d2a6" stroke-width="16"/>
+  <path d="M221 326 Q220.4 193 221 92 M239 326 Q238.4 193 239 92" fill="none" stroke="#4a3826" stroke-width="1.3"/>
+  <g stroke="#4a3826" fill="none" stroke-width="1" transform="translate(212.5,61.4) scale(0.9002029562368989)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(241.7,280.2) scale(1.0185914076399059)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(326.1,170.9) scale(0.8243775408016518)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(126.7,227.4) scale(0.8620471057482064)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(49.3,341.3) scale(0.8004592759069056)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" stroke-width="1.2"><rect x="270" y="238" width="5" height="12" fill="#e6d4ac"/></g>
+  <text x="280" y="248" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#4a3826">milestone</text>
+  <path d="M108 304 q-2 -6 3 -9 q0 4 3 5 q2 -3 1 -6 q5 4 2 10 z" fill="none" stroke="#4a3826" stroke-width="1.2"/>
+  <text x="122" y="312" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">the fire</text>
+  <g stroke="#4a3826" fill="#dccfa4" stroke-width="1.2"><rect x="339" y="298" width="16" height="4" rx="2"/><circle cx="351" cy="305" r="3" fill="none"/></g>
+  <text x="358" y="312" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">the gunbench</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M230 230 L 230 326"/>
+    <path d="M208 208 L 104 208"/>
+    <path d="M230 186 L 230 92"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M230 326 l-4 -9 h8 z" stroke="none"/>
+    <text x="230" y="340" font-family="Georgia, serif" font-size="9" text-anchor="middle" letter-spacing="0.8" fill="#7a5c2e">S · BADULLA</text>
+    <path d="M104 208 l9 -4 v8 z" stroke="none"/>
+    <text x="20" y="228" font-family="Georgia, serif" font-size="9" text-anchor="start" letter-spacing="0.8" fill="#7a5c2e">W · DUNHINDA,…</text>
+    <path d="M230 92 l-4 9 h8 z" stroke="none"/>
+    <text x="230" y="84" font-family="Georgia, serif" font-size="9" text-anchor="middle" letter-spacing="0.8" fill="#7a5c2e">N · PATH TO THE HILLS…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="8" letter-spacing="0.5" fill="#3f311c">THE GUARD-HOUSE ON THE BINTENNE ROAD</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">from the Surveyor-General's books · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

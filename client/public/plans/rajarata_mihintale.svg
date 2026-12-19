@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of Mihintale: the Hill of the Meeting">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <g transform="translate(238.4,238.4) rotate(26.147932573221624)"><path d="M0 0 l0 6 M5 0 l0 5.655202949353106 M10 0 l0 5.316995979556755 M15 0 l0 4.9918432157274255 M20 0 l0 4.685959278896221 M25 0 l0 4.405190506410917 M30 0 l0 4.154903211317156 M35 0 l0 3.939881116409077 M40 0 l0 3.764233923284877 M45 0 l0 3.6313187639202713 M50 0 l0 3.5436760360501958 M55 0 l0 3.5029808487324043 M60 0 l0 3.5100110061103758 M65 0 l0 3.564632141299515 M70 0 l0 3.665800284531607 M75 0 l0 3.8115818164727644 M80 0 l0 3.9991904253485506 M85 0 l0 4.225040361517461 M90 0 l0 4.484814971641973 M95 0 l0 4.7735492025685655 M100 0 l0 5.08572449802608 M105 0 l0 5.415374274388734 M110 0 l0 5.756197959553266" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(282.9,177.2) rotate(6.2876582611352205)"><path d="M0 0 l0 6 M5 0 l0 5.659422588120528 M10 0 l0 5.325195511873405 M15 0 l0 5.003550699852708 M20 0 l0 4.700485474368989 M25 0 l0 4.42165072662403 M30 0 l0 4.1722455513680385 M35 0 l0 3.9569203056595774 M40 0 l0 3.779689899274432 M45 0 l0 3.643858933532439 M50 0 l0 3.551960084388142 M55 0 l0 3.505706878681363 M60 0 l0 3.505961744071909 M65 0 l0 3.5527199283926825 M70 0 l0 3.645109588257601 M75 0 l0 3.7814080452721597 M80 0 l0 3.959073906736717 M85 0 l0 4.174794451926535 M90 0 l0 4.424547400393862 M95 0 l0 4.703675910573123 M100 0 l0 5.006975410280819 M105 0 l0 5.328790640086682 M110 0 l0 5.663121100105559" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(100.7,315.8) rotate(14.264119667932391)"><path d="M0 0 l0 6 M5 0 l0 5.57733539172296 M10 0 l0 5.166839501387437 M15 0 l0 4.780330703675922 M20 0 l0 4.4289367733042555 M25 0 l0 4.122774511020164 M30 0 l0 3.8706584760299627 M35 0 l0 3.6798472105873685 M40 0 l0 3.5558342630609103 M45 0 l0 3.5021900260266254 M50 0 l0 3.52045894294364 M55 0 l0 3.610115042882034 M60 0 l0 3.7685770834796073 M65 0 l0 3.991282866154537 M70 0 l0 4.271820584003082 M75 0 l0 4.602113420813043 M80 0 l0 4.972652086498296 M85 0 l0 5.372768594147111 M90 0 l0 5.790943396510971" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(153.1,248.4) rotate(-18.966649468056858)"><path d="M0 0 l0 6 M5 0 l0 5.595496757469594 M10 0 l0 5.201653503608328 M15 0 l0 4.828849301380728 M20 0 l0 4.48690876565686 M25 0 l0 4.184843152350358 M30 0 l0 3.9306128822357023 M35 0 l0 3.730917757721945 M40 0 l0 3.5910204010597333 M45 0 l0 3.5146075669646346 M50 0 l0 3.5036929845245437 M55 0 l0 3.5585642888259224 M60 0 l0 3.6777754408247953 M65 0 l0 3.8581848352237778 M70 0 l0 4.095038092087448 M75 0 l0 4.382093350365146 M80 0 l0 4.711785761425463 M85 0 l0 5.075426847657642 M90 0 l0 5.463433472386138 M95 0 l0 5.865580386989256" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(188.3,117.1) rotate(-22.273907018825412)"><path d="M0 0 l0 6 M5 0 l0 5.565660872827734 M10 0 l0 5.144532322122027 M15 0 l0 4.749423120045701 M20 0 l0 4.39235065117254 M25 0 l0 4.084175399532297 M30 0 l0 3.8342706231903936 M35 0 l0 3.6502372633254785 M40 0 l0 3.5376727589449963 M45 0 l0 3.500000798820023 M50 0 l0 3.538367188793832 M55 0 l0 3.651605001696415 M60 0 l0 3.836270069842502 M65 0 l0 4.086745740596331 M70 0 l0 4.395413708826037 M75 0 l0 4.752885730318804 M80 0 l0 5.148289168512201 M85 0 l0 5.5695976895380355" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(146.5,117.9) scale(0.9975288534536958)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(338.3,110.9) scale(1.0437005247920752)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.7" transform="translate(371.5,68.6) scale(0.6585433023609222)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(388.6,180.8) scale(0.830005478821695)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.8" transform="translate(330.7,252.4) scale(0.7256782475486399)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.5" transform="translate(178.4,253.3) scale(1.4)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <text x="189.4" y="258.3" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">mango tree</text>
+  <path d="M108 304 q-2 -6 3 -9 q0 4 3 5 q2 -3 1 -6 q5 4 2 10 z" fill="none" stroke="#4a3826" stroke-width="1.2"/>
+  <text x="122" y="312" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">the fire</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M208 208 L 104 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M104 208 l9 -4 v8 z" stroke="none"/>
+    <text x="20" y="228" font-family="Georgia, serif" font-size="9" text-anchor="start" letter-spacing="0.8" fill="#7a5c2e">W · SACRED CITY:…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="8" letter-spacing="0.5" fill="#3f311c">MIHINTALE: THE HILL OF THE MEETING</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">from the Surveyor-General's books · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

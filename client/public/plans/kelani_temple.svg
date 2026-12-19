@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Temple of Kelaniya">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <rect x="114.8" y="68.2" width="40.6" height="37.3" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+  <rect x="325" y="35.9" width="56.7" height="27.4" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(81,272.5) scale(0.9741133737377823)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(325.7,324.5) scale(1.1609862874727697)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.4" transform="translate(287.8,147) scale(1.2371000325772912)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1" transform="translate(346.5,353.7) scale(0.8878653782419861)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(306.7,91.5) scale(1.2182511066319421)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <circle cx="58.6" cy="351.4" r="1" fill="#b09a66"/>
+  <circle cx="71.2" cy="352.8" r="1" fill="#b09a66"/>
+  <circle cx="83.7" cy="352.4" r="1" fill="#b09a66"/>
+  <circle cx="94.7" cy="353.6" r="1" fill="#b09a66"/>
+  <circle cx="109.5" cy="352.3" r="1" fill="#b09a66"/>
+  <circle cx="119.4" cy="352.2" r="1" fill="#b09a66"/>
+  <circle cx="131.5" cy="350.1" r="1" fill="#b09a66"/>
+  <circle cx="145.7" cy="352.1" r="1" fill="#b09a66"/>
+  <circle cx="157.9" cy="353.8" r="1" fill="#b09a66"/>
+  <circle cx="169.3" cy="352.6" r="1" fill="#b09a66"/>
+  <circle cx="179.1" cy="351.6" r="1" fill="#b09a66"/>
+  <circle cx="190.1" cy="352.2" r="1" fill="#b09a66"/>
+  <circle cx="204" cy="353.1" r="1" fill="#b09a66"/>
+  <circle cx="217.1" cy="352.8" r="1" fill="#b09a66"/>
+  <circle cx="226.1" cy="351.7" r="1" fill="#b09a66"/>
+  <circle cx="241.8" cy="352.9" r="1" fill="#b09a66"/>
+  <circle cx="250.6" cy="353.2" r="1" fill="#b09a66"/>
+  <circle cx="264.2" cy="350.2" r="1" fill="#b09a66"/>
+  <circle cx="274.2" cy="351.7" r="1" fill="#b09a66"/>
+  <circle cx="288.9" cy="351.7" r="1" fill="#b09a66"/>
+  <circle cx="300.4" cy="352.5" r="1" fill="#b09a66"/>
+  <circle cx="311.8" cy="351.4" r="1" fill="#b09a66"/>
+  <circle cx="325.3" cy="353.8" r="1" fill="#b09a66"/>
+  <circle cx="336.7" cy="351.5" r="1" fill="#b09a66"/>
+  <circle cx="346.7" cy="351.8" r="1" fill="#b09a66"/>
+  <circle cx="359.6" cy="350.4" r="1" fill="#b09a66"/>
+  <circle cx="373.1" cy="352.9" r="1" fill="#b09a66"/>
+  <circle cx="385.3" cy="351" r="1" fill="#b09a66"/>
+  <circle cx="397.2" cy="353.8" r="1" fill="#b09a66"/>
+  <path d="M157.6 250 q-2 -8 6 -9 q8 -3 10 4 q2 6 -6 6 z" fill="#dccfa4" stroke="#4a3826" stroke-width="1.2"/>
+  <text x="176.6" y="257" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">offering-stone</text>
+  <rect x="284" y="241.9" width="7" height="7" fill="#e6d4ac" stroke="#4a3826" stroke-width="1.2" transform="rotate(45 287.5 245.4)"/>
+  <text x="298.5" y="256.4" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">new murals</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M230 230 L 230 326"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M230 326 l-4 -9 h8 z" stroke="none"/>
+    <text x="230" y="340" font-family="Georgia, serif" font-size="9" text-anchor="middle" letter-spacing="0.8" fill="#7a5c2e">S · KELANI FERRY</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">THE TEMPLE OF KELANIYA</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">sketched for the Survey of Ceylon · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

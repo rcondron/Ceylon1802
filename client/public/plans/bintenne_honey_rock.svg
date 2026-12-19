@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Honey Cliffs">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <g transform="translate(134.4,345.5) rotate(-18.450111402198672)"><path d="M0 0 l0 6 M5 0 l0 5.489912949119132 M10 0 l0 5.001286656429042 M15 0 l0 4.5546789672915535 M20 0 l0 4.168879889424311 M25 0 l0 3.8601210458532975 M30 0 l0 3.641392766110891 M35 0 l0 3.521897547521677 M40 0 l0 3.506662880955436 M45 0 l0 3.5963297305274717 M50 0 l0 3.7871255664841437 M55 0 l0 4.071023085853926 M60 0 l0 4.436077943051814 M65 0 l0 4.866931281186296 M70 0 l0 5.345455921201511 M75 0 l0 5.851519021908959" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(199.5,48.9) rotate(13.198343999683857)"><path d="M0 0 l0 6 M5 0 l0 5.561532655624833 M10 0 l0 5.136658167662537 M15 0 l0 4.738548002546017 M20 0 l0 4.37954391019201 M25 0 l0 4.070775319374633 M30 0 l0 3.8218143160738967 M35 0 l0 3.640378900760492 M40 0 l0 3.532093723890611 M45 0 l0 3.500315717011647 M50 0 l0 3.5460300250611505 M55 0 l0 3.667819466045293 M60 0 l0 3.861908464872478 M65 0 l0 4.122280099356322 M70 0 l0 4.440862629863474 M75 0 l0 4.807779730030328 M80 0 l0 5.211656661185975 M85 0 l0 5.639972898816801" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(172.6,291.6) rotate(-15.212009134702384)"><path d="M0 0 l0 6 M5 0 l0 5.538152108580097 M10 0 l0 5.092203249112413 M15 0 l0 4.677505132187061 M20 0 l0 4.308333667111003 M25 0 l0 3.9973975162558397 M30 0 l0 3.755400601604083 M35 0 l0 3.59067362412864 M40 0 l0 3.5088872808856837 M45 0 l0 3.5128570522717513 M50 0 l0 3.6024462796092083 M55 0 l0 3.7745708695970466 M60 0 l0 4.023305463677135 M65 0 l0 4.340087417454273 M70 0 l0 4.714011568214599 M75 0 l0 5.1322056432226715 M80 0 l0 5.580273385433035" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(74.8,231) rotate(3.8797910045832396)"><path d="M0 0 l0 6 M5 0 l0 5.574319591496917 M10 0 l0 5.161071543333146 M15 0 l0 4.772325118133096 M20 0 l0 4.419433987670626 M25 0 l0 4.11270463917611 M30 0 l0 3.861095365563556 M35 0 l0 3.671954630825621 M40 0 l0 3.550806451858861 M45 0 l0 3.5011890648265593 M50 0 l0 3.524551587945947 M55 0 l0 3.6202116987514983 M60 0 l0 3.7853755619060068 M65 0 l0 4.015219425550674 M70 0 l0 4.303030503103055 M75 0 l0 4.640403025929446 M80 0 l0 5.017483741005801 M85 0 l0 5.423259683598036 M90 0 l0 5.845879820314525" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(275.9,220.3) rotate(7.375740353018045)"><path d="M0 0 l0 6 M5 0 l0 5.440913232611874 M10 0 l0 4.910146411396691 M15 0 l0 4.434584965743915 M20 0 l0 4.038317955399553 M25 0 l0 3.7414178647393155 M30 0 l0 3.558923852399562 M35 0 l0 3.5000799586756677 M40 0 l0 3.5678668584826396 M45 0 l0 3.7588508784342674 M50 0 l0 4.063357925920219 M55 0 l0 4.465963519988514 M60 0 l0 4.946274102039644 M65 0 l0 5.479960049869295" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(104.1,100) scale(0.9002626636996865)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(313.3,146.7) scale(0.7570277291350066)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.8" transform="translate(91.6,249.4) scale(0.7051826225221158)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1" transform="translate(224.2,133.1) scale(0.9420747433416546)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(135.4,200.6) scale(1.0251052443496884)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M208 208 L 104 208"/>
+    <path d="M230 230 L 230 326"/>
+    <path d="M252 208 L 356 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M104 208 l9 -4 v8 z" stroke="none"/>
+    <text x="20" y="228" font-family="Georgia, serif" font-size="9" text-anchor="start" letter-spacing="0.8" fill="#7a5c2e">W · ROCK OF THE UNAPANE…</text>
+    <path d="M230 326 l-4 -9 h8 z" stroke="none"/>
+    <text x="230" y="340" font-family="Georgia, serif" font-size="9" text-anchor="middle" letter-spacing="0.8" fill="#7a5c2e">S · TALL FOREST</text>
+    <path d="M356 208 l-9 -4 v8 z" stroke="none"/>
+    <text x="440" y="228" font-family="Georgia, serif" font-size="9" text-anchor="end" letter-spacing="0.8" fill="#7a5c2e">E · FALLEN ROCKS</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">THE HONEY CLIFFS</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">taken by chain and compass · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

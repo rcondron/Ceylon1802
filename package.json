@@ -13,7 +13,8 @@
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "play": "tsx test/play.ts",
-    "balance": "tsx test/balance.ts"
+    "balance": "tsx test/balance.ts",
+    "plans": "node --import tsx scripts/make-plans.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

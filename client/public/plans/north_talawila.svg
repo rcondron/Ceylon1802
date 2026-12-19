@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of Talawila: the Shrine on the Sands">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <rect x="11" y="11" width="110" height="398" fill="#dfe3cd"/>
+  <path d="M18 40 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 92.6 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 137.5 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 182.1 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 236.6 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 289.1 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 332.4 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 370.6 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <text x="24.4" y="82" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">4½</text><text x="21.8" y="121.6" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">3 fm</text><text x="66" y="44.2" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">5 fm</text><text x="48.5" y="122.1" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">4½</text>
+  <path d="M121 11 l0 398" stroke="#4a3826" stroke-width="2"/>
+  <circle cx="128.1" cy="30" r="0.9" fill="#b09a66"/>
+  <circle cx="126.2" cy="62.6" r="0.9" fill="#b09a66"/>
+  <circle cx="129.8" cy="106.6" r="0.9" fill="#b09a66"/>
+  <circle cx="125.5" cy="135.5" r="0.9" fill="#b09a66"/>
+  <circle cx="126.9" cy="173.4" r="0.9" fill="#b09a66"/>
+  <circle cx="125.4" cy="204.7" r="0.9" fill="#b09a66"/>
+  <circle cx="126.3" cy="248.3" r="0.9" fill="#b09a66"/>
+  <circle cx="128.2" cy="287.4" r="0.9" fill="#b09a66"/>
+  <circle cx="129.3" cy="320.2" r="0.9" fill="#b09a66"/>
+  <circle cx="126.7" cy="351" r="0.9" fill="#b09a66"/>
+  <circle cx="124.8" cy="379.6" r="0.9" fill="#b09a66"/>
+  <g stroke="#4a3826" fill="none" stroke-width="1.2" transform="translate(244.8,135.7) scale(1.0621872032759712)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.2" transform="translate(43.4,103.3) scale(1.1308165709022433)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(104.4,247.2) scale(1.145153353875503)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(98.3,46.9) scale(1.1384011471644044)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(117.8,342) scale(1.0226003947434947)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(362.7,169.9) scale(1.1900241641094909)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(402.3,114) scale(0.9885770892258734)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <circle cx="132.9" cy="72.4" r="0.8" fill="#b09a66"/>
+  <circle cx="183.1" cy="325.7" r="0.8" fill="#b09a66"/>
+  <circle cx="354.4" cy="38.3" r="0.8" fill="#b09a66"/>
+  <circle cx="335.1" cy="278.3" r="0.8" fill="#b09a66"/>
+  <circle cx="210.8" cy="40.4" r="0.8" fill="#b09a66"/>
+  <circle cx="215.2" cy="187.5" r="0.8" fill="#b09a66"/>
+  <circle cx="359.3" cy="331.6" r="0.8" fill="#b09a66"/>
+  <circle cx="281.8" cy="54" r="0.8" fill="#b09a66"/>
+  <circle cx="262.4" cy="117.3" r="0.8" fill="#b09a66"/>
+  <circle cx="319.5" cy="59.4" r="0.8" fill="#b09a66"/>
+  <circle cx="141.3" cy="92.9" r="0.8" fill="#b09a66"/>
+  <circle cx="214.1" cy="234.4" r="0.8" fill="#b09a66"/>
+  <circle cx="279" cy="215" r="0.8" fill="#b09a66"/>
+  <circle cx="158.3" cy="128.6" r="0.8" fill="#b09a66"/>
+  <circle cx="199.9" cy="328.2" r="0.8" fill="#b09a66"/>
+  <circle cx="151.7" cy="204" r="0.8" fill="#b09a66"/>
+  <circle cx="401.8" cy="83.3" r="0.8" fill="#b09a66"/>
+  <circle cx="306.8" cy="309.1" r="0.8" fill="#b09a66"/>
+  <circle cx="202.9" cy="131.4" r="0.8" fill="#b09a66"/>
+  <circle cx="205.3" cy="363.7" r="0.8" fill="#b09a66"/>
+  <circle cx="306.7" cy="130.7" r="0.8" fill="#b09a66"/>
+  <circle cx="159.4" cy="96.5" r="0.8" fill="#b09a66"/>
+  <circle cx="199.2" cy="265.4" r="0.8" fill="#b09a66"/>
+  <circle cx="275.9" cy="155.7" r="0.8" fill="#b09a66"/>
+  <circle cx="324.5" cy="278" r="0.8" fill="#b09a66"/>
+  <circle cx="189.9" cy="30.9" r="0.8" fill="#b09a66"/>
+  <rect x="156.1" y="253.5" width="7" height="7" fill="#e6d4ac" stroke="#4a3826" stroke-width="1.2" transform="rotate(45 159.6 257)"/>
+  <text x="170.6" y="268" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">iron candle-rack</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M230 186 L 230 92"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M230 92 l-4 9 h8 z" stroke="none"/>
+    <text x="230" y="84" font-family="Georgia, serif" font-size="9" text-anchor="middle" letter-spacing="0.8" fill="#7a5c2e">N · CALPENTYN: THE FORT…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="8" letter-spacing="0.5" fill="#3f311c">TALAWILA: THE SHRINE ON THE SANDS</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">from the Surveyor-General's books · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

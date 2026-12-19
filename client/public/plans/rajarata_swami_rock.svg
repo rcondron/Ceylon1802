@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Swami Rock">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <g transform="translate(44.3,366.5) rotate(22.257855087518692)"><path d="M0 0 l0 6 M5 0 l0 5.497939834617084 M10 0 l0 5.016336287128138 M15 0 l0 4.574812463341308 M20 0 l0 4.191358406635963 M25 0 l0 3.8815980873223794 M30 0 l0 3.658152798480201 M35 0 l0 3.5301268969359976 M40 0 l0 3.5027368430445227 M45 0 l0 3.577098654178169 M50 0 l0 3.7501824322068886 M55 0 l0 4.014935817762401 M60 0 l0 4.360571341099297 M65 0 l0 4.773005961341202 M70 0 l0 5.235434884930954 M75 0 l0 5.729016282850349" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(295.9,171.1) rotate(-12.018768028356135)"><path d="M0 0 l0 6 M5 0 l0 5.663746717597456 M10 0 l0 5.33360422299276 M15 0 l0 5.015572251603115 M20 0 l0 4.715430452258141 M25 0 l0 4.438633352663727 M30 0 l0 4.190211233347089 M35 0 l0 3.9746787115175777 M40 0 l0 3.7959526961642283 M45 0 l0 3.65728120540593 M50 0 l0 3.561184339708559 M55 0 l0 3.509408483672793 M60 0 l0 3.502894568691258 M65 0 l0 3.5417609732431217 M70 0 l0 3.625301371581955 M75 0 l0 3.751997569913043 M80 0 l0 3.9195470967861037 M85 0 l0 4.124905046298553 M90 0 l0 4.36433941368569 M95 0 l0 4.63349891767478 M100 0 l0 4.927492077055886 M105 0 l0 5.240976104397578 M110 0 l0 5.568254001426972 M115 0 l0 5.9033780915433125" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(291.6,128.4) rotate(-15.852292058989406)"><path d="M0 0 l0 6 M5 0 l0 5.522605483346929 M10 0 l0 5.0627807598377395 M15 0 l0 4.637448992585277 M20 0 l0 4.262263882894155 M25 0 l0 3.9510335591319787 M30 0 l0 3.715212389159825 M35 0 l0 3.5634794194074817 M40 0 l0 3.50141895551454 M45 0 l0 3.5313150402904077 M50 0 l0 3.6520673929253964 M55 0 l0 3.8592319031848343 M60 0 l0 4.145184190257795 M65 0 l0 4.4994002067209555 M70 0 l0 4.908843560407226 M75 0 l0 5.358445299375475 M80 0 l0 5.831658502211143" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(72.2,203.6) rotate(6.350375837646425)"><path d="M0 0 l0 6 M5 0 l0 5.45042938353455 M10 0 l0 4.92774531061371 M15 0 l0 4.45751895929107 M20 0 l0 4.062755128025417 M25 0 l0 3.7627667761001717 M30 0 l0 3.5722301792208784 M35 0 l0 3.5004669247420157 M40 0 l0 3.5509878733403384 M45 0 l0 3.7213213978150694 M50 0 l0 4.003134302056944 M55 0 l0 4.382639504489323 M60 0 l0 4.841270540958379 M65 0 l0 5.356589888489826 M70 0 l0 5.9033866721539034" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g transform="translate(124.1,177.1) rotate(21.1227852338925)"><path d="M0 0 l0 6 M5 0 l0 5.603529230841308 M10 0 l0 5.217093297612578 M15 0 l0 4.8504730504774205 M20 0 l0 4.512947796549474 M25 0 l0 4.213060436866744 M30 0 l0 3.9584012421023327 M35 0 l0 3.755415739735955 M40 0 l0 3.6092415751398796 M45 0 l0 3.5235784756913198 M50 0 l0 3.500594609172335 M55 0 l0 3.5408717065641104 M60 0 l0 3.643390338199942 M65 0 l0 3.805555715943461 M70 0 l0 4.023263368328513 M75 0 l0 4.291003026396258 M80 0 l0 4.601998090836856 M85 0 l0 4.948377150465789 M90 0 l0 5.321373210832679 M95 0 l0 5.711545590405704" stroke="#8a744e" stroke-width="0.8" fill="none"/></g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(93.4,126.7) scale(1.0747461723163725)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(348.2,127.5) scale(0.9182187400758267)">
+    <path d="M-16 8 L0 -12 L16 8" />
+    <path d="M-5 -5 l5 5 l4 -5" stroke-width="0.9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1" transform="translate(309.5,160.2) scale(0.9512139101140202)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.8" transform="translate(328.8,180.7) scale(0.7042844045534731)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.7" transform="translate(44.8,286.1) scale(0.6734486465901137)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="#eedfba" stroke-width="1.2"><rect x="152.2" y="239.6" width="8" height="4"/><line x1="156.2" y1="239.6" x2="156.2" y2="229.6" stroke-width="2"/></g>
+  <text x="167.2" y="249.6" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">Dutch pillar</text>
+  <rect x="296.6" y="249.8" width="7" height="7" fill="#e6d4ac" stroke="#4a3826" stroke-width="1.2" transform="rotate(45 300.1 253.3)"/>
+  <text x="311.1" y="264.3" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">offering ledge</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M208 208 L 104 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M104 208 l9 -4 v8 z" stroke="none"/>
+    <text x="20" y="228" font-family="Georgia, serif" font-size="9" text-anchor="start" letter-spacing="0.8" fill="#7a5c2e">W · TRINCOMALEE:…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">THE SWAMI ROCK</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">from the Surveyor-General's books · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

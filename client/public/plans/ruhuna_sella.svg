@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of Sella Kataragama">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <rect x="78.9" y="73.2" width="44.8" height="36.8" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+  <rect x="343.6" y="37" width="46.2" height="26" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+  <rect x="54" y="258.2" width="60.6" height="28.5" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(194.6,146.7) scale(0.9887492123059929)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(366.5,212.9) scale(1.0015550816431642)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.2" transform="translate(196.3,75) scale(1.0561885791365058)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(140.5,191.9) scale(1.2048757264390588)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <circle cx="59.5" cy="353" r="1" fill="#b09a66"/>
+  <circle cx="73.7" cy="352.4" r="1" fill="#b09a66"/>
+  <circle cx="82.1" cy="350" r="1" fill="#b09a66"/>
+  <circle cx="94.5" cy="352.7" r="1" fill="#b09a66"/>
+  <circle cx="106.5" cy="351.9" r="1" fill="#b09a66"/>
+  <circle cx="120.5" cy="352.3" r="1" fill="#b09a66"/>
+  <circle cx="132.2" cy="354" r="1" fill="#b09a66"/>
+  <circle cx="143.9" cy="353.6" r="1" fill="#b09a66"/>
+  <circle cx="154.5" cy="351.1" r="1" fill="#b09a66"/>
+  <circle cx="166.3" cy="351.8" r="1" fill="#b09a66"/>
+  <circle cx="179" cy="352.8" r="1" fill="#b09a66"/>
+  <circle cx="191.6" cy="354" r="1" fill="#b09a66"/>
+  <circle cx="204.7" cy="352.6" r="1" fill="#b09a66"/>
+  <circle cx="215.8" cy="353.9" r="1" fill="#b09a66"/>
+  <circle cx="229.1" cy="350.6" r="1" fill="#b09a66"/>
+  <circle cx="238.9" cy="353.5" r="1" fill="#b09a66"/>
+  <circle cx="250.8" cy="353.9" r="1" fill="#b09a66"/>
+  <circle cx="264.1" cy="351.3" r="1" fill="#b09a66"/>
+  <circle cx="276" cy="353.4" r="1" fill="#b09a66"/>
+  <circle cx="288" cy="351.1" r="1" fill="#b09a66"/>
+  <circle cx="301.3" cy="352.3" r="1" fill="#b09a66"/>
+  <circle cx="312.9" cy="353.8" r="1" fill="#b09a66"/>
+  <circle cx="324" cy="352.9" r="1" fill="#b09a66"/>
+  <circle cx="337.7" cy="351.5" r="1" fill="#b09a66"/>
+  <circle cx="350" cy="350.7" r="1" fill="#b09a66"/>
+  <circle cx="361.9" cy="350.6" r="1" fill="#b09a66"/>
+  <circle cx="371.8" cy="352.7" r="1" fill="#b09a66"/>
+  <circle cx="384.5" cy="351" r="1" fill="#b09a66"/>
+  <circle cx="394.2" cy="353" r="1" fill="#b09a66"/>
+  <rect x="11" y="11" width="438" height="86" fill="#dfe3cd"/>
+  <path d="M30 29 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M30 60.1 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M30 88.5 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <text x="341" y="30.7" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">3½</text><text x="38" y="58.7" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">5 fm</text><text x="269.3" y="84.3" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">5 fm</text><text x="240" y="67.2" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">2 fm</text>
+  <path d="M11 97 l438 0" stroke="#4a3826" stroke-width="2"/>
+  <circle cx="30" cy="100.9" r="0.9" fill="#b09a66"/>
+  <circle cx="71.9" cy="103.8" r="0.9" fill="#b09a66"/>
+  <circle cx="112" cy="105.9" r="0.9" fill="#b09a66"/>
+  <circle cx="147.5" cy="103.9" r="0.9" fill="#b09a66"/>
+  <circle cx="191.3" cy="104.3" r="0.9" fill="#b09a66"/>
+  <circle cx="232.9" cy="104.6" r="0.9" fill="#b09a66"/>
+  <circle cx="267.7" cy="101.8" r="0.9" fill="#b09a66"/>
+  <circle cx="296.2" cy="103.7" r="0.9" fill="#b09a66"/>
+  <circle cx="328.9" cy="103.1" r="0.9" fill="#b09a66"/>
+  <circle cx="365.3" cy="105.1" r="0.9" fill="#b09a66"/>
+  <circle cx="394.6" cy="103.7" r="0.9" fill="#b09a66"/>
+  <circle cx="426" cy="103.6" r="0.9" fill="#b09a66"/>
+  <path d="M108 304 q-2 -6 3 -9 q0 4 3 5 q2 -3 1 -6 q5 4 2 10 z" fill="none" stroke="#4a3826" stroke-width="1.2"/>
+  <text x="122" y="312" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">the fire</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M252 208 L 356 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M356 208 l-9 -4 v8 z" stroke="none"/>
+    <text x="440" y="228" font-family="Georgia, serif" font-size="9" text-anchor="end" letter-spacing="0.8" fill="#7a5c2e">E · KATARAGAMA</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">SELLA KATARAGAMA</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">sketched for the Survey of Ceylon · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

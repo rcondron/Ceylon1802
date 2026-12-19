@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Breach">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <ellipse cx="258.8" cy="240.5" rx="39.5" ry="9.8" fill="#dfe3cd" stroke="#7e8a74" stroke-width="0.8" opacity="0.9"/>
+  <ellipse cx="135.3" cy="203.7" rx="29" ry="11" fill="#dfe3cd" stroke="#7e8a74" stroke-width="0.8" opacity="0.9"/>
+  <ellipse cx="82.3" cy="60.4" rx="24.3" ry="9.1" fill="#dfe3cd" stroke="#7e8a74" stroke-width="0.8" opacity="0.9"/>
+  <ellipse cx="358.3" cy="73.6" rx="36.8" ry="11.8" fill="#dfe3cd" stroke="#7e8a74" stroke-width="0.8" opacity="0.9"/>
+  <ellipse cx="384.3" cy="64.1" rx="27" ry="11.5" fill="#dfe3cd" stroke="#7e8a74" stroke-width="0.8" opacity="0.9"/>
+  <ellipse cx="368.5" cy="321.3" rx="39.5" ry="14.5" fill="#dfe3cd" stroke="#7e8a74" stroke-width="0.8" opacity="0.9"/>
+  <path d="M202.2 58 l1.5 -8 M206.2 58 l0 -9 M210.2 58 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M363.9 111.4 l1.5 -8 M367.9 111.4 l0 -9 M371.9 111.4 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M293.4 192.5 l1.5 -8 M297.4 192.5 l0 -9 M301.4 192.5 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M213.1 300.8 l1.5 -8 M217.1 300.8 l0 -9 M221.1 300.8 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M196.5 140 l1.5 -8 M200.5 140 l0 -9 M204.5 140 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M389.1 346.1 l1.5 -8 M393.1 346.1 l0 -9 M397.1 346.1 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M287.9 181.1 l1.5 -8 M291.9 181.1 l0 -9 M295.9 181.1 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M236.3 94.7 l1.5 -8 M240.3 94.7 l0 -9 M244.3 94.7 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M102.3 76.9 l1.5 -8 M106.3 76.9 l0 -9 M110.3 76.9 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <path d="M289.9 285.7 l1.5 -8 M293.9 285.7 l0 -9 M297.9 285.7 l-1.5 -7" stroke="#4a3826" stroke-width="0.9" fill="none"/>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(145.2,172) scale(1.2100321703590453)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1" transform="translate(348.5,359.7) scale(0.9107220305129886)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(332.8,351.7) scale(0.8114901477936656)">
+    <path d="M0 0 v-7"/>
+    <path d="M0 -7 q-9 1 -8 -6 q1 -6 8 -5 q2 -6 8 -3 q6 2 2 8 q4 6 -10 6" fill="#e9dcb2"/>
+  </g>
+  <rect x="11" y="11" width="86" height="398" fill="#dfe3cd"/>
+  <path d="M18 40 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 88.9 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 132 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 183 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 236.7 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 287.7 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 335.3 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 386.9 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <text x="23.4" y="219.3" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">4½</text><text x="57.4" y="133.4" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">2 fm</text><text x="35.1" y="297.9" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">3½</text><text x="35.6" y="327.5" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">6</text>
+  <path d="M97 11 l0 398" stroke="#4a3826" stroke-width="2"/>
+  <circle cx="105.7" cy="30" r="0.9" fill="#b09a66"/>
+  <circle cx="103.4" cy="60.1" r="0.9" fill="#b09a66"/>
+  <circle cx="101.9" cy="95.4" r="0.9" fill="#b09a66"/>
+  <circle cx="100.2" cy="127.6" r="0.9" fill="#b09a66"/>
+  <circle cx="102.9" cy="166.4" r="0.9" fill="#b09a66"/>
+  <circle cx="100.1" cy="200.9" r="0.9" fill="#b09a66"/>
+  <circle cx="103" cy="231.1" r="0.9" fill="#b09a66"/>
+  <circle cx="104.1" cy="270" r="0.9" fill="#b09a66"/>
+  <circle cx="104.1" cy="308.9" r="0.9" fill="#b09a66"/>
+  <circle cx="104.5" cy="338.5" r="0.9" fill="#b09a66"/>
+  <circle cx="104.9" cy="379.4" r="0.9" fill="#b09a66"/>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M252 208 L 356 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M356 208 l-9 -4 v8 z" stroke="none"/>
+    <text x="440" y="228" font-family="Georgia, serif" font-size="9" text-anchor="end" letter-spacing="0.8" fill="#7a5c2e">E · GREAT BUND OF…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">THE BREACH</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">sketched for the Survey of Ceylon · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

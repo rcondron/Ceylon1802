@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of Kayts: the Boat-Builders’ Shore">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <rect x="11" y="11" width="438" height="398" fill="url(#grass)" opacity="0.5"/>
+  <rect x="139" y="130" width="200" height="160" fill="#eedfba" opacity="0.8" rx="60"/>
+  <rect x="44.3" y="50.9" width="49.7" height="28" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+  <rect x="294.7" y="52" width="52.4" height="38.9" fill="url(#roof)" stroke="#4a3826" stroke-width="1.6"/>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(87.6,96.4) scale(1.190730488114059)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(336.5,68.8) scale(1.0165390274021775)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="0.9" transform="translate(171,168.4) scale(0.80668843195308)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.1" transform="translate(103,209.7) scale(0.9922474186867476)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <g stroke="#4a3826" fill="none" stroke-width="1.3" transform="translate(46.8,215.6) scale(1.2003491887124256)">
+    <path d="M0 0 q2 -8 1 -14"/>
+    <path d="M1 -14 q-7 -4 -13 -1 M1 -14 q7 -4 13 -1 M1 -14 q-4 -6 -10 -7 M1 -14 q4 -6 10 -7 M1 -14 q0 -6 -2 -9"/>
+  </g>
+  <circle cx="58.3" cy="351.3" r="1" fill="#b09a66"/>
+  <circle cx="73.6" cy="352.6" r="1" fill="#b09a66"/>
+  <circle cx="82.8" cy="350.5" r="1" fill="#b09a66"/>
+  <circle cx="94.6" cy="351.4" r="1" fill="#b09a66"/>
+  <circle cx="109.1" cy="353.7" r="1" fill="#b09a66"/>
+  <circle cx="118" cy="350" r="1" fill="#b09a66"/>
+  <circle cx="133.8" cy="353" r="1" fill="#b09a66"/>
+  <circle cx="142.7" cy="351.4" r="1" fill="#b09a66"/>
+  <circle cx="154" cy="353.2" r="1" fill="#b09a66"/>
+  <circle cx="169.9" cy="352.3" r="1" fill="#b09a66"/>
+  <circle cx="180.6" cy="350.1" r="1" fill="#b09a66"/>
+  <circle cx="191.5" cy="351.7" r="1" fill="#b09a66"/>
+  <circle cx="205.6" cy="352" r="1" fill="#b09a66"/>
+  <circle cx="216.3" cy="351.6" r="1" fill="#b09a66"/>
+  <circle cx="227.5" cy="353.7" r="1" fill="#b09a66"/>
+  <circle cx="240.9" cy="351.1" r="1" fill="#b09a66"/>
+  <circle cx="253.8" cy="352" r="1" fill="#b09a66"/>
+  <circle cx="265.7" cy="350.7" r="1" fill="#b09a66"/>
+  <circle cx="275.9" cy="351.1" r="1" fill="#b09a66"/>
+  <circle cx="287.9" cy="352.8" r="1" fill="#b09a66"/>
+  <circle cx="301.8" cy="352.6" r="1" fill="#b09a66"/>
+  <circle cx="311.3" cy="353.5" r="1" fill="#b09a66"/>
+  <circle cx="325.4" cy="352.9" r="1" fill="#b09a66"/>
+  <circle cx="334.5" cy="353.1" r="1" fill="#b09a66"/>
+  <circle cx="349.4" cy="352" r="1" fill="#b09a66"/>
+  <circle cx="359.8" cy="351.1" r="1" fill="#b09a66"/>
+  <circle cx="374" cy="352.9" r="1" fill="#b09a66"/>
+  <circle cx="384.2" cy="353.1" r="1" fill="#b09a66"/>
+  <circle cx="396.1" cy="350.3" r="1" fill="#b09a66"/>
+  <rect x="11" y="11" width="86" height="398" fill="#dfe3cd"/>
+  <path d="M18 40 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 84.7 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 125.8 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 173.1 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 220.7 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 259.7 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 314 q10 -3 20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <path d="M18 354.5 q10 -3 20 0 t20 0 t20 0 t20 0" stroke="#7e8a74" stroke-width="0.8" fill="none" opacity="0.8"/>
+  <text x="47.4" y="241.7" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">4½</text><text x="68.5" y="63.7" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">3½</text><text x="75.2" y="355.6" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">6</text><text x="63.3" y="228.2" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6c7a63">6</text>
+  <path d="M97 11 l0 398" stroke="#4a3826" stroke-width="2"/>
+  <circle cx="101.8" cy="30" r="0.9" fill="#b09a66"/>
+  <circle cx="100.1" cy="60" r="0.9" fill="#b09a66"/>
+  <circle cx="103.7" cy="103.6" r="0.9" fill="#b09a66"/>
+  <circle cx="101.5" cy="133.5" r="0.9" fill="#b09a66"/>
+  <circle cx="100.1" cy="162.8" r="0.9" fill="#b09a66"/>
+  <circle cx="105.8" cy="202.6" r="0.9" fill="#b09a66"/>
+  <circle cx="105" cy="244" r="0.9" fill="#b09a66"/>
+  <circle cx="104.9" cy="283.5" r="0.9" fill="#b09a66"/>
+  <circle cx="103.2" cy="320.7" r="0.9" fill="#b09a66"/>
+  <circle cx="102.1" cy="350.8" r="0.9" fill="#b09a66"/>
+  <circle cx="104.3" cy="381.9" r="0.9" fill="#b09a66"/>
+  <g stroke="#4a3826" fill="none"><circle cx="150.3" cy="246.9" r="6" stroke-width="1.6"/><circle cx="150.3" cy="246.9" r="2.6" stroke-width="1"/></g>
+  <text x="161.3" y="257.9" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">sea-fort on the rock</text>
+  <rect x="104" y="297" width="16" height="6" fill="#e6d4ac" stroke="#4a3826" stroke-width="1.2"/>
+  <text x="122" y="312" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">the workbench</text>
+  <path d="M344 304 q-2 -6 3 -9 q0 4 3 5 q2 -3 1 -6 q5 4 2 10 z" fill="none" stroke="#4a3826" stroke-width="1.2"/>
+  <text x="358" y="312" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#4a3826">the fire</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    <path d="M252 208 L 356 208"/>
+  </g>
+  <g fill="#7a5c2e">
+    <path d="M356 208 l-9 -4 v8 z" stroke="none"/>
+    <text x="440" y="228" font-family="Georgia, serif" font-size="9" text-anchor="end" letter-spacing="0.8" fill="#7a5c2e">E · JAFFNA: THE LAGOON…</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="8" letter-spacing="0.5" fill="#3f311c">KAYTS: THE BOAT-BUILDERS’ SHORE</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">taken by chain and compass · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 25 — 50 yards</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>
