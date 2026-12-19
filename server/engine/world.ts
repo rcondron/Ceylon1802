@@ -380,7 +380,14 @@ export function validateWorld(w: World): WorldReport {
           if (o.target.startsWith('tag:')) {
             const tag = o.target.slice(4);
             if (![...w.creatures.values()].some(c => (c.tags ?? []).includes(tag))) err(ow, `no creature has tag "${tag}"`);
-          } else need(ow, w.creatures, o.target, 'creature');
+          } else {
+            need(ow, w.creatures, o.target, 'creature');
+            // Nobody may draw a weapon in a safe or a holy room: a quarry that lives nowhere else cannot be fought at all.
+            const homes = [...w.rooms.values()].filter(r => (r.spawns ?? []).some(sp => sp.creature === o.target));
+            const eventHomes = [...w.events.values()].flatMap(e => e.spawns ?? []).filter(sp => sp.creature === o.target);
+            const open = homes.filter(r => !(r.flags ?? []).some(f => f === 'safe' || f === 'sacred'));
+            if (homes.length && !open.length && !eventHomes.length) err(ow, `"${o.target}" is found only where fighting is forbidden (${homes.map(r => r.id).join(', ')})`);
+          }
           break;
         case 'have': case 'deliver': case 'craft': case 'catch': case 'gather': case 'sell': case 'use':
           needItem(ow, o.target);

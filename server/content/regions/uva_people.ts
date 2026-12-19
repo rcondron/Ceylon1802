@@ -764,7 +764,7 @@ export const uvaPeople: NpcDef[] = [
         { text: 'A corporal? There were a great many corporals. If you have a name, I may know it. I was a drummer in that army, and drummers know everybody’s name; they are sent for everybody’s beer.' },
       ]),
       topic('guns|gun|kodituwakku|locks|powder|gunsmith', 'The hill gun is long, and heavy, with a fork to rest it on; the lock is our own pattern, not a copy. It throws a ball as thick as my thumb through a plank at two hundred paces. It is slow. But in these hills a man fires once, from behind a rock, and then goes away to another rock; it is not a country for volleys. I make them, and mend them, and I sell powder to those the Disava has leave for me to sell to. Today that is you. (LIST. And he teaches the trade: TRAIN.)'),
-      topic('rifle|baker|grooves|english gun', 'Last year a sepoy came up the south pass, a deserter, with a new English gun on his shoulder: short, and inside the barrel, seven grooves, turning like a creeper round a tree. The ball is wrapped in a greased patch, and it spins as it flies. I shot it at a mark until the powder was gone. Then I took it to pieces, eleven times. I can make one now; it takes me four months. I will teach it to a gunsmith who is already nearly as good as I am. I have not met one in Uva. (TRAIN shows what he teaches.)'),
+      topic('rifle|baker|grooves|english gun', 'Last year a sepoy came up the south pass, a deserter, with a new English gun on his shoulder: short, and inside the barrel, seven grooves, turning like a creeper round a tree. The ball is wrapped in a greased patch, and it spins as it flies. I shot it at a mark until the powder was gone. Then I took it to pieces, eleven times. I can make one now; it takes me four months. I will teach it to a gunsmith who is already nearly as good as I am. I have not met one in Uva. (LEARN shows what he will teach, and to whom.)'),
       topic('pancha|game|dice|cowries', 'When the guard is set and the guns are oiled, we throw the cowries: pancha, the game of the country, which we have improved by playing it in silence. A stranger may sit in. My men are honest, and they will take your last challi with every courtesy. (PLAY.)'),
       topic('masks|yakkas|robbers|falls|demons', [
         { if: { questDone: 'uva_demon' }, text: 'Their king is dead, and the Disava has shown the people his boots. But twenty men who have lived by the mask for years will not all go home to plough. Some will stay on the pass with the masks off, and those are only robbers, and robbers I understand. The reward stands.' },
@@ -1018,11 +1018,11 @@ export const uvaQuests: QuestDef[] = [
     id: 'uva_stag_coat', name: 'Three Hides for a Coat', giver: 'uva_huntsman', level: 33, category: 'side',
     if: { minLevel: 30 },
     desc: 'The stags of the Great Plain grow a winter coat like a bear’s. Ratranhamy Vidane will make you a coat of three such hides, if you bring them to him green.',
-    offer: 'You are dressed for the coast, and you are standing at the top of the island. I can mend that. Three stags of this plain, in their winter hair: they graze north of this fire, at the edges of the woods, and on the turf by the Lip of the World. Take stags; let the hinds alone. Skin them with a proper knife, along the belly. Bring me the three hides green, and I shall have the women dress them with the hair on, and cut you a coat such as my own men wear. It will turn frost, thorn and a fair part of a bear.',
-    progress: 'Three hides from the stags of the Great Plain (north of the huntsmen’s fire, and west at the Lip of the World): SKIN them with a skinning knife, and bring the hides to Ratranhamy.',
+    offer: 'You are dressed for the coast, and you are standing at the top of the island. I can mend that. Three stags of this plain, in their winter hair: they graze north of this fire, at the edges of the woods, and on the turf by the Lip of the World. Take stags; let the hinds alone. Skin them with a proper knife, along the belly. Bring me the three hides green, and I shall have the women dress them with the hair on, and cut you a coat such as my own men wear. It will turn frost, thorn and a fair part of a bear. — It is hunter’s work, mind. A stag’s winter hide is as thick as a plank, and a hand that has not opened a hundred beasts will spoil three in four. If yours has not, sit with my men for a few evenings first. (He TRAINs Hunting; a rank of 55 or so takes these hides more often than it spoils them.)',
+    progress: 'Three hides from the stags of the Great Plain (north of the huntsmen’s fire, and west at the Lip of the World): SKIN them with a skinning knife, and bring the hides to Ratranhamy. (If you spoil the hides, your Hunting is too low for beasts of this size: he TRAINs it.)',
     complete: '(He spreads each hide, hair down, and goes over it with the flat of his hand like a man reading.) No holes in the saddle. This one you opened crooked, here; it will come inside the arm, and nobody will see. Good hides. — The women had one cut already, for a man of mine who has gone down with a fever and will not want it before the rains. It is your size, or near it. Put it on. No: the other way; the hair sheds the wet downward. There. Now you look like something that belongs up here.',
     objectives: [
-      { id: 'hides', type: 'have', target: 'uva_stag_hide', qty: 3, text: 'Bring three hides of the stags of the Great Plain to Ratranhamy Vidane (a skinning knife is needed to take them)' },
+      { id: 'hides', type: 'have', target: 'uva_stag_hide', qty: 3, text: 'Bring three hides of the stags of the Great Plain to Ratranhamy Vidane (SKIN them with a skinning knife in your hand; it wants a practised hand, Hunting 55 or so)' },
     ],
     rewards: { xp: 1700, items: [['sambar_coat', 1]], skillXp: [['hunting', 200]] },
   },
@@ -1082,12 +1082,12 @@ export const uvaQuests: QuestDef[] = [
   },
   {
     id: 'uva_leopards', name: 'Spots in the Cloud', giver: 'uva_huntsman', level: 33, category: 'bounty', repeat: 7200,
-    desc: 'Two hill leopards have learned to wait beside the huntsmen’s drying-racks. Ratranhamy Vidane keeps the count level.',
+    desc: 'Two mist leopards have learned to wait beside the huntsmen’s drying-racks. Ratranhamy Vidane keeps the count level.',
     offer: 'Two. One has the ridge in the cloud, south of this fire, between here and the pass; you will have felt him watching as you came along it. The other hunts the open plain north of us, but only when the light is going or gone: dusk, and night. I do not want the hill emptied of them. A hill with no leopard has too many deer, then no grass, then no deer. But these two have taken a dog and a hind-quarter in one week, and next it will be a boy.',
-    progress: 'Two hill leopards: one on the ridge in the cloud, between the Haputale pass and the huntsmen’s fire; one on the Great Plain, north of the fire, at dusk or by night. Then report to Ratranhamy.',
+    progress: 'Two mist leopards: one on the ridge in the cloud, between the Haputale pass and the huntsmen’s fire; one on the Great Plain, north of the fire, at dusk or by night. Then report to Ratranhamy.',
     complete: '(He looks at your arms and shoulders before he looks at your face.) Not marked. Then you met them properly, face on. — Two; the count is level. The Disava pays for each, out of the venison account, and I have never understood the book-keeping. Take it. And leave the others be: I shall want leopards on this hill when my grandson is Vidane.',
     objectives: [
-      { id: 'kill', type: 'kill', target: 'mountain_leopard', qty: 2, text: 'Kill two hill leopards (the ridge in the cloud, south of the huntsmen’s fire; the Great Plain to the north, at dusk or by night)' },
+      { id: 'kill', type: 'kill', target: 'mountain_leopard', qty: 2, text: 'Kill two mist leopards (the ridge in the cloud, south of the huntsmen’s fire; the Great Plain to the north, at dusk or by night)' },
     ],
     rewards: { xp: 1700, coins: 400, rep: [['kandy', 2]] },
   },
@@ -1153,7 +1153,7 @@ export const uvaQuests: QuestDef[] = [
   {
     id: 'uva_daily_venison', name: 'Sixty Mouths', giver: 'uva_rest_keeper', level: 31, category: 'daily', repeat: 3600,
     desc: 'Kiri Etana feeds sixty caravan drivers a night at the rest-hall of Badulla, and the huntsmen never send her enough venison for the black curry.',
-    offer: 'Three haunches of venison, child, and I do not ask whose arrow was in them. The stags are on the Great Plain, up by the Haputale ridge; there are spotted deer in the low forest by the seven figures, and those will do, though the hill meat is sweeter. Sixty Moormen tonight, and they have all been told about the black curry by somebody’s cousin.',
+    offer: 'Three haunches of venison, child, and I do not ask whose arrow was in them. The stags are on the Great Plain, up by the Haputale ridge. Do not bring me the spotted deer out of the wood by the seven figures: that wood is the Buddha’s, nothing is killed in it, and I should know by the taste. Sixty Moormen tonight, and they have all been told about the black curry by somebody’s cousin.',
     progress: 'Three haunches of venison (the stags of the Great Plain; the deer of the low forest west of Wellawaya), given to Kiri Etana at the rest-hall in Badulla.',
     complete: '(She thumps each haunch, smells the cut end, and nods.) Fresh, and bled properly. Into the pot before the flies know of it! — There: your money, and a leaf of last night’s, from the bottom, where it is blackest. Eat it by the fire and tell nobody how much I gave you, or I shall have sixty men asking for the same.',
     objectives: [

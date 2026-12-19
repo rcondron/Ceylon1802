@@ -740,9 +740,11 @@ function give(p: Player, arg: string): void {
     inst = fetchToHand(p, spec, { whole: spec.all, bundle: !spec.hasQty, missing: 'You have nothing like that to give.' }) ?? undefined;
     if (!inst) return;
   }
-  const qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : inst.state.tied ? inst.qty : 1;
+  let qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : inst.state.tied ? inst.qty : 1;
   const npc = findNpc(p, whom);
   if (npc) {
+    // GIVE ORE TO THE SMITH, when the smith is waiting for eight lumps, hands over what the errand still wants and no more.
+    if (!spec.all && !spec.hasQty && !inst.state.tied) qty = Math.max(qty, Math.min(inst.qty, npcs.deliveryNeed(p, npc, inst)));
     if (inst.def.bound && !npcs.wantsItem(p, npc, inst)) { p.send('error', `You cannot part with ${the(inst)} — not to ${npc.name}, at any rate.`); return; }
     if (!npcs.giveToNpc(p, npc, inst, qty)) { p.send('text', `${npc.name} has no use for that, and hands it back.`); return; }
     // GIVE 3 TENTS: things that will not stack are handed over one after another, as far as the number asked for goes.

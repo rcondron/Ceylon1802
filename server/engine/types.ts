@@ -842,6 +842,8 @@ export interface NodeDef {
   if?: Cond;
   /** Message when condition fails. */
   blocked?: string;
+  /** Said as the work begins, in place of the general line for the verb ("You stoop and gather what you can find."). */
+  begin?: string;
   success?: string;
   fail?: string;
   /** Random mishap: chance and effects (snake in the undergrowth, rock fall). */

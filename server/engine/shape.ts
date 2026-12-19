@@ -153,7 +153,7 @@ const SPECS: Record<PackKind, Spec> = {
   },
   nodes: {
     req: { name: str, desc: str, verb: oneOf(NODE_VERBS), skill: str, yields: listOf(loot), stamina: num, charges: range, respawn: num, xp: num, difficulty: num },
-    opt: { keywords: listOf(str), tool: str, rank: num, time: num, hazard: v => obj(v) && num((v as { chance?: unknown }).chance) && effects((v as { do?: unknown }).do) },
+    opt: { keywords: listOf(str), tool: str, rank: num, time: num, begin: str, success: str, fail: str, blocked: str, hazard: v => obj(v) && num((v as { chance?: unknown }).chance) && effects((v as { do?: unknown }).do) },
   },
   lootTables: { req: { entries: listOf(loot) }, opt: { pick: numOrRange, coins: range } },
   fishTables: {

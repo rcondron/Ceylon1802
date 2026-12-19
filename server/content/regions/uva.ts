@@ -74,16 +74,16 @@ const creatures: CreatureDef[] = [
       ],
       loot: [{ item: 'uva_false_chart', chance: 0.5 }, { item: 'torch', qty: [1, 2], chance: 0.5 }, { item: 'mammoty', chance: 0.3 }, { item: 'crowbar', chance: 0.15 }, { item: 'arrack', chance: 0.3 }, { item: 'lamp_oil', chance: 0.3 }, { item: 'ancient_kahavanu', chance: 0.06 }],
     }),
-  creature('uva_ghost_leopard', 'the Ghost of the Nine Peaks', 38, 'boss', 'A leopard the colour of mist. He is an old male, a third larger than any cat of the low country, and so pale that the rosettes on him are no darker than the shadows of leaves on ash; one ear is split to the root, and his eyes are the green of water under a fall. For eleven years he has taken cattle, dogs and now and then a herd-boy from the terraces below, and has been seen, in all that time, by four people. He does not crouch. He stands on his rock and looks at you, and you understand that he has been watching you climb for an hour.',
+  creature('uva_ghost_leopard', 'the Ghost of the Nine Peaks', 38, 'boss', 'A leopard the colour of mist. She is old, and a third larger than any cat of the low country, and so pale that the rosettes on her are no darker than the shadows of leaves on ash; one ear is split to the root, and her eyes are the green of water under a fall. For eleven years she has taken cattle, dogs and now and then a herd-boy from the terraces below, and has been seen, in all that time, by four people. She does not crouch. She stands on her rock and looks at you, and you understand that she has been watching you climb for an hour.',
     {
       article: '', damageType: 'claw', tags: ['beast', 'cat'], tough: 2.3, worth: 4, armor: 6, keywords: ['ghost', 'leopard', 'cat', 'white leopard', 'kotiya'],
       attacks: [
-        { name: 'rake', dmg: [29, 49], type: 'claw', status: ['bleeding', 30, 0.45], msg: 'The Ghost comes off his rock without a sound and lays {target} open with both forepaws' },
-        { name: 'pounce', dmg: [31, 52], type: 'crush', status: ['stunned', 3, 0.3], weight: 0.7, msg: 'The mist closes, and out of it the Ghost lands on {target} with his whole weight' },
+        { name: 'rake', dmg: [29, 49], type: 'claw', status: ['bleeding', 30, 0.45], msg: 'The Ghost comes off her rock without a sound and lays {target} open with both forepaws' },
+        { name: 'pounce', dmg: [31, 52], type: 'crush', status: ['stunned', 3, 0.3], weight: 0.7, msg: 'The mist closes, and out of it the Ghost lands on {target} with her whole weight' },
         { name: 'bite at the throat', dmg: [30, 50], type: 'bite', weight: 0.5, msg: 'The Ghost gets inside the guard of {target} and bites for the throat' },
       ],
       loot: [{ item: 'uva_ghost_pelt' }, { item: 'leopard_claw', qty: [3, 5] }], nocorpse: true,
-      death: 'The Ghost of the Nine Peaks gathers himself for one more spring, and does not make it. He lies down on the dry earth of his cave, quite slowly, with his head on his paws, and the green goes out of his eyes like a lamp carried into another room.',
+      death: 'The Ghost of the Nine Peaks gathers herself for one more spring, and does not make it. She lies down on the dry earth of her cave, quite slowly, with her head on her paws, and the green goes out of her eyes like a lamp carried into another room.',
     }),
 ];
 
@@ -576,7 +576,7 @@ const rooms: RoomDef[] = [
     discover: ['Buttala, the rice country', 110],
   },
   {
-    id: 'uva_maligawila', region: 'uva', title: 'The Fallen Image of Maligawila', terrain: 'ruin', flags: ['sacred', 'nocamp'], xy: [5, -2],
+    id: 'uva_maligawila', region: 'uva', title: 'The Fallen Image of Maligawila', terrain: 'ruin', flags: ['nocamp'], xy: [5, -2],
     ambient: ['A butterfly opens and shuts its wings on the stone eyelid of the great head.', 'Somewhere below the mound, iron rings on stone, twice, and a man swears in a whisper.', 'A hornbill goes over with a noise of wings like a saw, and the forest closes behind it.'],
     desc: 'An hour into the forest the path climbs a low mound that is not a hill: there is cut stone under the leaves, a flight of steps, the stumps of pillars in rows. At the top, in a clearing made by its own fall, lies a Buddha. He was carved from a single block of pale stone, and he stood, once, inside a house that was built for him; then the house went, and some later age or some earthquake laid him down. He lies as he fell, broken at the neck and at the knees, the great head a little apart with one cheek in the leaf-mould, the pedestal he stood on still upright beside him with rain standing in the sockets of his feet. Roots have gone over him like ropes. On the shoulder that is uppermost somebody has laid a few flowers, not long ago. Round the foot of the mound the ground is pitted with fresh holes. The path goes back west.',
     descNight: 'The fallen image is a long pale shape among the black trunks, like a man asleep under a sheet. Below the mound a light is moving among the trees, low down, shaded with a hand; it stops, and there is the sound of a spade going into earth. The path goes back west.',
@@ -636,7 +636,10 @@ const rooms: RoomDef[] = [
     id: 'uva_badulla', region: 'uva', title: 'Badulla', terrain: 'town', flags: ['safe', 'market', 'inn', 'bank'], stations: ['fire', 'well', 'workbench', 'still'], xy: [3, 2],
     ambient: ['A caravan comes in from the south with its bells knocking, and every dog in the street gets up to see whose it is.', 'The smell of roasting coffee drifts out of the rest-hall and down the whole length of the bazaar.', 'A drum sounds from the walauwa, four slow beats: some paper has been sealed, and somebody may go home.'],
     desc: 'A town in a bowl. The hills stand all round it, green to their tops, and a river loops about it on three sides so that it sits like a jewel in a ring; the highest of the hills, eastward, carries nine peaks along its crest like the knuckles of two fists. Badulla is the chief place of Uva, and has been since the island had kings: one wide street of mud-walled houses under deep thatch, shaded by great trees, with the white dome of an ancient dagoba at one end and at the other, on rising ground behind a wall and a gate, the long tiled roofs of the Disava’s walauwa and the King’s granaries. Between the two is the tavalam-ground, where the caravans from every pass unload; and beside it the bazaar: Moorish traders cross-legged among sacks, a physician’s verandah hung with drying roots, a lender of money behind a wooden grating, and a long rest-hall with smoke coming through its roof. The air is cool, and smells of wood-smoke and coffee-flowers. The street runs north towards the Bintenne road and south towards the bridge. The walauwa gate is west; the dagoba, east.',
-    descNight: 'The street is dark under its trees, with a lamp at every third door and the river talking on three sides. From the rest-hall come firelight, the click of gaming-seeds on a board, and somebody singing a carter’s song with forty verses. A watchman goes by with a staff and a horn lantern, calling the hour. North is the Bintenne road; south, the bridge; west, the walauwa; east, the dagoba.',
+    descNight: [
+      { if: { event: 'uva_perahera' }, text: 'Tonight the street is a river of lamps. The drums come first, forty of them, and you feel them in your teeth before you hear them; then the whip-crackers clearing the way, and dancers in silver that flashes like fish in a net; then the Disava’s elephant, pacing under a canopy with the casket of the relics on his back, setting down each foot as if the road were made of eggs. Behind him walks the whole valley, a lamp to every household. The bazaar has not shut, and the rest-hall is feeding anybody who comes to the door. North is the Bintenne road; south, the bridge; west, the walauwa; east, the dagoba.' },
+      { text: 'The street is dark under its trees, with a lamp at every third door and the river talking on three sides. From the rest-hall come firelight, the click of gaming-seeds on a board, and somebody singing a carter’s song with forty verses. A watchman goes by with a staff and a horn lantern, calling the hour. North is the Bintenne road; south, the bridge; west, the walauwa; east, the dagoba.' },
+    ],
     exits: {
       north: { to: 'uva_badulla_road', stamina: 8 },
       south: { to: 'uva_bogoda', stamina: 8 },
@@ -670,7 +673,10 @@ const rooms: RoomDef[] = [
     id: 'uva_muthiyangana', region: 'uva', title: 'The Dagoba of Muthiyangana', terrain: 'town', flags: ['safe', 'sacred', 'nocamp'], xy: [4, 2],
     ambient: ['An old woman in white goes slowly round the dagoba with a tray of flowers, her lips moving.', 'A novice sweeps the sand into long curved lines, walking backwards so as to leave no footprint.', 'The strips of cloth on the bo-tree lift all together in a breath of wind, and fall.'],
     desc: 'At the end of the street a gateway of three storeys, crowded with painted figures, opens on a courtyard of white sand under old trees; and in the middle of the sand stands a dagoba, low, round and very white, like a bubble on still water. It is one of the sixteen places in the island where the Buddha is believed to have set his foot, and so it has been built over, enlarged, plundered and repaired by every power that ever held the hills. Pilgrims in white walk round it, always with the right shoulder inward. There are an image-house with a painted porch, a bo-tree on a walled terrace hung with strips of cloth, a preaching-hall open at the sides, and a row of small rooms where the monks live. On a bench by the porch somebody keeps a tray of smoothed sand and a pointed stick, such as builders use for reckoning. The gateway leads west to the street.',
-    descNight: 'Rows of small clay lamps burn along the wall of the terrace and round the foot of the dagoba, which seems to float above them. Somewhere a single voice is chanting, without hurry and without end. The gateway leads west.',
+    descNight: [
+      { if: { event: 'uva_perahera' }, text: 'Every ledge of the three terraces carries a row of lamps tonight, and the dome stands in the middle of them like the moon in a ring of stars. The courtyard is almost empty: the casket has gone out on the elephant’s back, and the town with it, and the drums come back over the roofs now from one quarter and now from another. An old monk who can no longer walk so far sits on the step of the image-house, keeping the lamps filled. The gateway leads west.' },
+      { text: 'Rows of small clay lamps burn along the wall of the terrace and round the foot of the dagoba, which seems to float above them. Somewhere a single voice is chanting, without hurry and without end. The gateway leads west.' },
+    ],
     exits: { west: { to: 'uva_badulla', stamina: 2 } },
     details: {
       gateway: 'Three tiers of plaster figures painted in every colour there is: guardian gods, lions, a row of geese, and at the very top a peacock with its tail spread. Nobody passes under it with a covered head.',
@@ -888,6 +894,7 @@ const nodes: NodeDef[] = [
     desc: 'The cattle of the hill terraces are small, black and neat as goats, with a hump no bigger than a fist. They graze the bunds between the rice, and come down to the bridge of their own accord at milking-time. Their owners will let a stranger milk who asks, and who leaves the calf its share.',
     verb: 'gather', skill: 'farming', difficulty: 8, stamina: 5, time: 5, charges: [4, 6], respawn: 900, xp: 10,
     yields: [{ item: 'uva_milk', qty: [1, 2] }],
+    begin: 'You take a clay pot from the row that stands on the terrace wall, and walk in quietly among the cattle.',
     success: 'You squat at her flank with the pot between your knees. She turns her head, looks you over, and decides to allow it; the milk rings on the clay, thin and blue-white, and then hisses into its own froth.',
     fail: 'She walks three steps forward as you sit down, and three more as you sit down again. A child on the terrace wall, who milks her every day, watches you with great seriousness and does not offer to help.',
     hazard: { chance: 0.08, do: [{ msg: 'She kicks, neatly and without rancour, and sends the pot one way and you the other.', damage: 6 }] },
@@ -897,6 +904,7 @@ const nodes: NodeDef[] = [
     desc: 'Here and there on the plain stands a tree no taller than two men, gnarled as an old olive, with bark like a crocodile’s back and leaves as stiff as leather. In its season every twig ends in a great round truss of flowers the colour of blood. The frost does not touch them.',
     verb: 'gather', skill: 'foraging', difficulty: 6, stamina: 4, time: 4, charges: [3, 5], respawn: 900, xp: 9,
     yields: [{ item: 'uva_rath_mal', qty: [1, 2] }, { item: 'firewood', qty: 1, chance: 0.25 }],
+    begin: 'You walk out across the tussocks to the nearest of the red trees, and look it over for a bough within reach.',
     success: 'You bend down a bough that has never been bent before, and break off a spray where it will not be missed. The flowers are cold and a little sticky, and have no scent at all.',
     fail: 'The best trusses are at the top, where the deer cannot reach them and neither, it turns out, can you. What you can reach is brown at the edges.',
   },
@@ -985,7 +993,7 @@ export const pack: ContentPack = {
     },
     {
       id: 'uva_wind_week', name: 'The Week of the Great Wind', kind: 'competition', region: 'uva',
-      desc: 'When the south-west wind sets in steady over the ridge of the furnaces, so that a cloth held up stands out like a board from dawn to dawn, every furnace on the crest is charged and lit together, and Loku Naide gives out that the wind is working for anybody who will feed it. For as long as it blows, strangers may charge a furnace beside the smiths of the ridge; each bloom drawn is chalked up on the smithy door, and whoever draws most has the master’s hand on it and a share of the season’s steel.',
+      desc: 'When the south-west wind sets in steady over the ridge of the furnaces, so that a cloth held up stands out like a board from dawn to dawn, every furnace on the crest is charged and lit together, and Loku Naide gives out that the wind is working for anybody who will feed it. For as long as it blows, strangers may charge a furnace beside the smiths of the ridge; each bloom drawn is chalked up on the smithy door, and whoever draws most has the master’s hand on it and a share of the season’s steel. (The smelting is his to teach: Loku Naide shows it to anybody who takes up his work, What the Wind Makes.)',
       schedule: { everyDays: 7, offset: 1, hour: 6, hours: 12 },
       start: 'The great wind has set in on the ridge of the furnaces, and every one of them is roaring! Loku Naide is chalking up blooms on the smithy door for anybody who will charge a furnace.',
       end: 'The wind has dropped on the ridge. The furnaces are being broken open one by one, and Loku Naide has rubbed out the tally on the smithy door. The Week of the Great Wind is over.',

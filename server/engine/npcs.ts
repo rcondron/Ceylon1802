@@ -434,6 +434,21 @@ export function wantsItem(p: Player, npc: NpcDef, inst: items.Inst): boolean {
 }
 
 /** GIVE <item> TO <npc>. Returns true if the NPC took it. */
+/** How many of this thing the person is still waiting for, on an errand the player has in hand (0 if none). */
+export function deliveryNeed(p: Player, npc: NpcDef, inst: items.Inst): number {
+  for (const [questId, state] of p.quests) {
+    if (state.status !== 'active') continue;
+    const quest = world.quests.get(questId);
+    if (!quest) continue;
+    for (const o of quest.objectives) {
+      if (o.type !== 'deliver' || o.to !== npc.id || !items.matchesRef(inst, o.target) || !quests.unlocked(p, quest, o)) continue;
+      const need = (o.qty ?? 1) - (state.progress[o.id] ?? 0);
+      if (need > 0) return need;
+    }
+  }
+  return 0;
+}
+
 export function giveToNpc(p: Player, npc: NpcDef, inst: items.Inst, qty: number): boolean {
   const ctx = { p, npcId: npc.id };
   // Quest deliveries come first.

@@ -397,7 +397,7 @@ export function gather(p: Player, verb: string, arg: string): boolean {
   if (!needStamina(p, def.stamina)) return true;
   if (p.target) { p.send('error', 'Not while you are fighting!'); return true; }
 
-  p.send('text', `${WORK_LINES[def.verb] ?? 'You set to work.'}${drag >= 6 ? ' Your armour drags at you all the way.' : ''}`);
+  p.send('text', `${def.begin ?? WORK_LINES[def.verb] ?? 'You set to work.'}${drag >= 6 ? ' Your armour drags at you all the way.' : ''}`);
   toRoom(p.roomId, 'text', `${p.name} is working at ${def.name}.`, p);
   work(p, def.time ?? 3, () => {
     if (p.roomId !== room.id) return;
