@@ -8,18 +8,26 @@ old kings.
 It is played by typing, on a phone or a desktop. Everything a player does is tracked in the
 world: what is in each hand, what is worn, what is in the pack and in the chest at home.
 
-- **A world to walk**: ten regions, 269 places, 250 people with their own dialogue, memory and
-  daily round, 99 kinds of creature, and the roads and passages that join them.
-- **Things to do**: 165 quests with choices that stick, puzzles and riddles, games of chance
-  and skill, bounties, building projects, competitions and events on a turning calendar.
+- **A world to walk**: eleven regions, 298 places, 275 people with their own dialogue, memory
+  and daily round, 105 kinds of creature, and the roads, carriers and sea passages that join
+  them. Six ports are linked by sea, and the players of a server can build the ship that
+  sails between all of them.
+- **Things to do**: 188 quests with choices that stick, puzzles and riddles, games of chance
+  and skill, bounties, building projects, and 49 competitions and events on a turning
+  calendar.
 - **Trades**: fishing, hunting, mining and gemming, gem cutting, jewellery, gunsmithing,
-  farming, foraging, cooking, tent and camp building, pearl diving and more: 40 skills, 313
-  recipes, 741 items.
+  farming, foraging, cooking, tent and camp building, pearl diving and more: 40 skills, 317
+  recipes, 763 items.
+- **Hands and packs**: each hand holds one thing. Things are picked up, dropped, swapped
+  between hands, put in and taken out of bags, pouches and chests that open, close and lock,
+  tied into bundles and untied again.
 - **Other players**: chat channels, parties, trade, duels and marked PvP ground, shared
-  projects, and an economy of shops, back rooms, pawnbrokers, trading outposts and banks.
+  projects, and an economy of shops, back rooms for a merchant's friends, pawnbrokers,
+  trading outposts and banks. Cheap goods sell only by the tied bundle.
 - **A living world**: a director moves markets, rumours, bounties and events with what players
   do. Optionally an AI model (Claude or OpenAI) lets people answer what nobody wrote a reply
   for, and helps the director. The game is complete without it.
+- **By invitation**: a player joins on a one-time link from another player.
 
 ## Quick start
 
@@ -162,13 +170,56 @@ npm run play -- my_script.txt
 npm run balance -- 12
 ```
 
-- `npm test` runs the HTTP and WebSocket tests against an in-memory database: sign-up,
-  invitations, play over the socket, and the whole keeper API.
-- `npm run validate` checks the world: dangling references, unreachable rooms, one-way exits.
+- `npm test` runs everything below against an in-memory database, in about ten seconds.
+- `npm run validate` checks the world as data: dangling references, unreachable rooms, one-way
+  exits, two things under one name. Add `-- --all` to list warnings too.
 - `npm run catalog -- items rope` looks up content ids.
-- `npm run play` types a script of commands as a player, with no browser or server; lines
-  beginning `!` steer the harness (`!spawn`, `!goto`, `!give`, `!hour`…). See `test/play.ts`.
+- `npm run play` types a script of commands as a player, with no browser or server.
 - `npm run balance` plays out fights with the real combat engine and reports who wins.
+
+### What the tests cover
+
+- **The server** (`test/http.test.ts`): sign-up, invitations, play over the WebSocket, and
+  the whole keeper API.
+- **Play-throughs** (`test/scripts/*.txt`): fourteen sessions typed by a scripted player and
+  checked line by line: arrival, hands and containers, a first quest, a fight in the godowns,
+  darkness and defeat, the trades, farm, bank and games, two players together, combat and
+  hunting, buying and selling, travel, leaving and coming back, events, and the director.
+- **The whole world** (`test/world-*.test.ts`): every room is looked at by day and by night,
+  with each detail and feature in it; every person is found, greeted and asked about
+  everything they know; every item is held and used; every creature is fought and, where it
+  has one, skinned; every gathering place is worked; every recipe is made; and every item,
+  ingredient and creature is shown to have somewhere it comes from.
+
+### Writing a play-through
+
+A script is a text file of commands, one to a line, as a player would type them. Lines
+beginning `!` set the stage, and `#` begins a comment:
+
+```
+!seed 1802
+!spawn Anula deckhand
+!goto colombo_pettah
+!hour 10
+!give coconut 7
+bundle
+!expect a bundle of 7 coconuts
+sell bundle
+!absent You sell
+```
+
+- `!seed <n>` on the first line makes the run repeat itself exactly: seeded dice and a clock
+  that moves only when the script moves it. Every script under `test/scripts/` starts so.
+- `!expect <text>` and `!absent <text>` check what the step before showed, to the character
+  typing or (with `[Name] ` in front) to anyone else in the script.
+- `!spawn <Name> [background] [admin]`, `!as <Name>`, `!goto <room>`, `!give <item> [n]`,
+  `!skill`, `!level`, `!coins`, `!seasoned <level>` (a fighter of that level, equipped),
+  `!hour`, `!wait <seconds>`, `!fight`, `!rounds`, `!random <0..1>` (fix every roll),
+  `!relog`, `!worldflag`, `!director`. The full list heads `test/script.ts`.
+
+`npm run play -- my_script.txt` prints the session; it exits with an error if an expectation
+is not met or the engine logs one. Drop the file in `test/scripts/` and `npm test` plays it
+from then on.
 
 ```
 client/public/    the browser client and the keeper's page: plain HTML, CSS and JavaScript, no build step
@@ -195,9 +246,12 @@ To add to the world, read [docs/CONTENT.md](docs/CONTENT.md).
 | Bintenne, the Vedda Country | 18–28 |
 | Rajarata, the Country of the Dead Cities | 20–30 |
 | Ruhuna, the Dry South | 25–35 |
+| Uva, the Hills of the Wind | 30–45 |
 
-The high country of Uva (levels 30–45) is not written yet; the roads that will lead there end
-at its passes.
+Colombo, Galle, Hambantota, Trincomalee, Jaffna and Mannar are joined by sea, each passage
+sold by a skipper on the quay (`TRAVEL`). At Dodanduwa a yathra dhoni stands half built on the
+slip: when the players of a server have finished her between them, she carries passengers
+round the whole island.
 
 ## Security notes
 
