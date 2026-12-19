@@ -109,6 +109,20 @@ export const links: Link[] = [
       stamina: 14,
     },
   },
+  // ── Galle and the south coast ⇄ Ruhuna, the dry south: the red road east of Dondra, by the runners’ sheds, to Tangalle ──
+  {
+    from: 'galle_dondra_road', dir: 'east', to: 'ruhuna_tangalle_road',
+    exit: {
+      if: { any: [{ minLevel: 23 }, { all: [{ questDone: 'galle_false_lights' }, { minLevel: 20 }] }] },
+      blocked: 'A tavalam-man coming west with a string of pack-bullocks stops them to look at you, which a tavalam-man does not do for nothing. “East? Alone, and like that? Friend, beyond this there is no village with water to spare, and the hairy ones are on the road for want of fruit. The Government’s runners go armed, and they run. Go back to Dondra, and come again when you look as though the dry country would have to chew before it swallowed you.” (Level 23; or level 20, once you have finished the Master Attendant’s business at Galle.)',
+      msg: 'You take the red road east. The last coconut palm falls behind within the hour, and after it there is no more shade than a thorn-bush gives. All day the road runs between the surf and the scrub, round rock headlands and over dry river-mouths barred with sand; you sleep at a runners’ shed, where a torch is kept burning and nobody asks your name. Late on the second morning there is a great tamarind ahead, with a hut under it, and a bell on a post.',
+      stamina: 12,
+    },
+    backExit: {
+      msg: 'You turn your back on the tamarind and take the road west: a day and a half between the thorn and the sea, with a night at a runners’ shed. Then, between one mile and the next, there are coconut palms again, and the smell of wet earth, and the red track has become the road to Dondra.',
+      stamina: 12,
+    },
+  },
 ];
 
 /**
