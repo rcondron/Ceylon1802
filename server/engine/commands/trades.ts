@@ -134,8 +134,8 @@ register(['wash', 'sift', 'sieve'], (p, arg) => {
 register(['cut', 'facet'], (p, arg) => { if (!notWhileFighting(p)) cut(p, arg); }, { cat: WORK, usage: 'CUT <rough gem> [CABOCHON|FACET|BRILLIANT] at a lapidary wheel — or CUT cane, reeds and the like where they grow.' });
 register(['polish', 'buff'], (p, arg) => { if (!notWhileFighting(p)) voc.polishGem(p, arg); }, { cat: WORK, usage: 'POLISH <cut gem> — at a lapidary wheel, with polishing powder.' });
 register(['heat', 'roast'], (p, arg) => { if (!notWhileFighting(p)) voc.heatGem(p, arg); }, { cat: WORK, usage: 'HEAT <stone> — the gem burner\'s risky art: fire a milky stone to clear and deepen it.' });
-register(['make', 'craft', 'forge', 'cook', 'brew', 'sew', 'weave', 'carve', 'smelt', 'mix', 'bake', 'tan', 'assemble'], (p, arg) => {
-  if (!notWhileFighting(p)) voc.craft(p, arg);
+register(['make', 'craft', 'forge', 'cook', 'brew', 'sew', 'weave', 'carve', 'smelt', 'mix', 'bake', 'tan', 'assemble'], (p, arg, verb) => {
+  if (!notWhileFighting(p)) voc.craft(p, arg, verb);
 }, { cat: WORK, usage: 'MAKE <thing> — craft something you know the making of (materials carried, tools in hand, the right workplace). RECIPES lists what you know.' });
 register(['recipes', 'recipe', 'patterns'], (p, arg) => p.send('text', voc.recipesText(p, arg)), { cat: WORK, usage: 'RECIPES [skill or word] — what you know how to make.', free: true });
 register(['plant', 'sow'], (p, arg) => { if (!notWhileFighting(p)) voc.plant(p, arg); }, { cat: WORK, usage: 'PLANT <seed> — in a free plot of farmland (hoe in hand).' });

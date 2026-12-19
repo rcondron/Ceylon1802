@@ -1,0 +1,59 @@
+!seed 1802
+# The first errand: from the wharf to the Searcher, through the fort to the Pettah, and a bed at the Blue Anchor.
+talk clerk
+accept come ashore
+!expect New quest: Come Ashore
+east
+!expect The Customs House
+talk searcher
+!expect Josiah Tench says
+!expect You now know a red-faced Englishman in a snuff-coloured coat as Josiah Tench.
+west
+south
+!expect The Water Gate
+south
+!expect King Street
+south
+!expect The Parade Ground
+east
+!expect Kayman’s Gate
+east
+!expect Main Street, the Pettah
+
+# A shop: what it sells, buying one and several, a merchant who does not keep the thing, selling.
+talk outfitter
+!expect Ismail Lebbe Marikar says
+ask outfitter about work
+!expect The Missing Parcel (level 2, from Ismail Lebbe Marikar)
+list
+!expect Ismail Lebbe Marikar's goods
+!expect Canvas sack
+buy tinderbox
+!expect You buy a tinderbox from Ismail Lebbe Marikar for 2 fanams and 6 challis.
+buy 2 torch
+!expect You buy 2 torches from Ismail Lebbe Marikar for 8 challis.
+buy hand line
+!expect I don't sell that. LIST will show you what I have.
+sell biscuit
+!expect You sell 3 ship’s biscuits to Ismail Lebbe Marikar
+sell 2 biscuit
+!expect You have nothing like that in your hands or your open packs.
+purse
+!expect Your purse holds 2 fanams and 9 challis.
+!expect 12 challis make a fanam; 12 fanams make a rix-dollar.
+
+# The errand ends with the landlady, and the reward is a level.
+north
+!expect The Blue Anchor Punch-House
+talk landlady
+!expect Anna de Waas says
+!expect Quest complete: Come Ashore
+quests
+!expect Quests completed: 1.
+rent
+!expect You pay 1 fanam.
+!expect You wake rested. If you are struck down, this is where you will be brought.
+effects
+!expect Well rested
+score
+!expect Tester — level 2 · Deckhand

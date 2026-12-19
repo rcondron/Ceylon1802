@@ -927,8 +927,11 @@ function light(p: Player, arg: string, on: boolean): void {
   if (fuelLeft <= 0) { p.send('text', `${cap(the(inst))} is out of ${inst.def.light.fuel ? 'oil. (REFILL it.)' : 'life.'}`); return; }
   const room = world.rooms.get(p.roomId);
   if ((room?.flags ?? []).includes('underwater')) { p.send('text', 'Not under water!'); return; }
-  const flame = voc.stationsHere(p.roomId).has('fire') || items.ownedBy(p.id).some(i => i.state.lit) || !!items.carriedTool(p.id, 'tinderbox');
-  if (!flame) { p.send('error', 'You have nothing to light it with. (A tinderbox — or any fire, hearth or brazier where you stand.)'); return; }
+  // A flame already burning is used before the tinderbox is troubled.
+  const how = items.ownedBy(p.id).some(i => i.state.lit) ? 'You touch it to the flame you carry.'
+    : voc.stationsHere(p.roomId).has('fire') ? 'You hold it to the fire.'
+      : items.carriedTool(p.id, 'tinderbox') ? 'You strike a light.' : '';
+  if (!how) { p.send('error', 'You have nothing to light it with. (A tinderbox — or any fire, hearth or brazier where you stand.)'); return; }
   if (inst.qty > 1) {
     // One is lit, not the handful: it is drawn out into the other hand.
     const free = items.freeHand(p.id);
@@ -940,7 +943,7 @@ function light(p: Player, arg: string, on: boolean): void {
   inst.state.lit = true;
   inst.state.fuel = fuelLeft;
   items.saveState(inst);
-  p.send('text', `You strike a light. ${cap(the(inst))} catches and burns up, pushing the dark back.`);
+  p.send('text', `${how} ${cap(the(inst))} catches and burns up, pushing the dark back.`);
   toRoom(p.roomId, 'text', `${p.name} lights ${a(inst)}.`, p);
 }
 

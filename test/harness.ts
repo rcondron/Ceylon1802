@@ -35,7 +35,27 @@ console.error = (...args: unknown[]): void => {
 // (crops ripen, cooldowns run out, the game clock moves on) without waiting for it.
 const realNow = Date.now.bind(Date);
 let skew = 0;
-Date.now = (): number => realNow() + skew;
+let frozenAt: number | null = null;
+Date.now = (): number => (frozenAt ?? realNow()) + skew;
+
+/**
+ * Stop the wall clock: from here on time passes only when a test lets it pass (wait, beat).
+ * With seedRandom() this makes a scripted session repeat itself exactly, run after run.
+ */
+export function freezeClock(): void {
+  if (frozenAt === null) frozenAt = realNow();
+}
+
+/** Replace the dice with a repeatable sequence (mulberry32). */
+export function seedRandom(seed: number): void {
+  let a = seed >>> 0;
+  Math.random = (): number => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 /** Let this many real seconds go by, then run every timer once. */
 export function wait(seconds: number): void {

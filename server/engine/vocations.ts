@@ -993,7 +993,7 @@ function mayBeBulky(ref: string): boolean {
 }
 
 /** The recipe a player means by a few words: by its own name, or what it makes. Of several, the one within reach. */
-function findRecipe(p: Player, typed: string): RecipeDef | undefined {
+function findRecipe(p: Player, typed: string, skill?: string): RecipeDef | undefined {
   const all = knownRecipes(p);
   // A typed "pilgrim's crystal" finds the "pilgrim’s crystal": apostrophes of every kind are let go.
   const q = fold(typed);
@@ -1003,9 +1003,14 @@ function findRecipe(p: Player, typed: string): RecipeDef | undefined {
     return [r.name, out?.name ?? '', r.output.replace(/_/g, ' '), ...(out?.keywords ?? [])].map(fold);
   };
   const exact = all.filter(r => names(r).includes(q));
-  const starts = exact.length ? [] : all.filter(r => names(r).some(n => n.startsWith(q)));
-  const loose = exact.length || starts.length ? [] : all.filter(r => { const hay = names(r).join(' '); return words.length > 0 && words.every(w => hay.includes(w)); });
-  const pool = exact.length ? exact : starts.length ? starts : loose;
+  // Whole words next: a typed "fish" is the grilled fish before it is the fishing line.
+  const whole = exact.length ? [] : all.filter(r => words.length > 0 && names(r).some(n => { const have = n.split(/\s+/); return words.every(w => have.includes(w)); }));
+  const starts = exact.length || whole.length ? [] : all.filter(r => names(r).some(n => n.startsWith(q)));
+  const loose = exact.length || whole.length || starts.length ? [] : all.filter(r => { const hay = names(r).join(' '); return words.length > 0 && words.every(w => hay.includes(w)); });
+  const found = exact.length ? exact : whole.length ? whole : starts.length ? starts : loose;
+  // COOK and BREW mean the kitchen, SEW and WEAVE the needle: of what answers, the trade named is the one meant.
+  const trade = found.filter(r => r.skill === skill);
+  const pool = trade.length ? trade : found;
   const within = (r: RecipeDef): number => (ch.skillRank(p, r.skill) >= r.rank ? 1 : 0);
   // Of two ways to the same name, the one whose place and makings are to hand is the one meant.
   const here = stationsHere(p.roomId);
@@ -1037,10 +1042,13 @@ export function recipesText(p: Player, arg: string): string {
   return out.join('\n');
 }
 
-export function craft(p: Player, arg: string): void {
+/** The trade a verb names, where it names one: COOK FISH is not the making of a fishing line. */
+const VERB_TRADE: Record<string, string> = { cook: 'cooking', bake: 'cooking', sew: 'tailoring', weave: 'tailoring', forge: 'smithing', smelt: 'smithing', carve: 'carpentry', tan: 'leatherworking' };
+
+export function craft(p: Player, arg: string, verb = 'make'): void {
   const q = arg.trim().toLowerCase();
   if (!q) { p.send('text', recipesText(p, '')); return; }
-  const recipe = findRecipe(p, q);
+  const recipe = findRecipe(p, q, VERB_TRADE[verb]);
   if (!recipe) {
     const secret = [...world.recipes.values()].find(r => r.learned && fold(r.name).includes(fold(q)));
     p.send('error', secret ? `You do not know how to make ${secret.name}. Someone will have to teach you.` : 'You do not know how to make that. (RECIPES lists what you know.)');

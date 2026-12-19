@@ -171,7 +171,8 @@ export function onPlayerEnter(p: Player): void {
 // ─────────────────────────────── Conversation ───────────────────────────────
 
 export function say(p: Player, npc: NpcDef, text: string, data?: unknown): void {
-  p.send('npc', `**${npc.name}** says, "${text}"`, data);
+  // Whatever is spoken may address the listener by name, wherever in the content it was written.
+  p.send('npc', `**${npc.name}** says, "${fillText(text, { p, npcId: npc.id })}"`, data);
 }
 
 function visibleTopics(p: Player, npc: NpcDef): TopicDef[] {

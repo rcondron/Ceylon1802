@@ -1,0 +1,81 @@
+!seed 1802
+# A crop from seed to harvest, money in the shroff's ledger, a board game and a riddle.
+!coins 5000
+!goto colombo_paddy
+talk farmer
+!expect Punchi Appuhamy says
+buy chilli seed
+!expect You buy a pinch of chilli seed from Punchi Appuhamy for 2 challis.
+buy mammoty
+buy water pot
+plant chilli
+!expect You have planted chillies. It should be ready in about 20 minutes.
+# The seed is in the ground: there is no more to plant.
+plant chilli
+!expect You need to be holding the seed or cutting you want to plant.
+water
+!expect You carry water along the rows
+weed
+!expect You work along the rows, pulling weeds
+!wait 600
+harvest
+!expect Nothing of yours here is ripe yet.
+!wait 900
+harvest
+!expect You bring in your crop:
+!expect handfuls of chillies
+drop both
+
+# The bank: a ledger for coin, and a strongbox for things.
+!goto colombo_shroff
+talk chetty
+!expect Muttiah Chetty says
+bank
+!expect You have nothing on deposit
+deposit 1000
+!expect Muttiah Chetty counts 6 rix-dollars, 11 fanams and 4 challis twice and enters it in the ledger.
+withdraw 200
+!expect Left on deposit: 5 rix-dollars, 6 fanams and 8 challis.
+!give coir_rope
+get rope
+put rope in strongbox
+vault
+!expect a coil of coir rope
+get rope from strongbox
+!expect coil of coir rope
+vault
+!expect Your strongbox holds nothing.
+# More than is there cannot be drawn.
+withdraw 99999
+!absent counts out
+
+# Pancha keliya with the corporal, after dark.
+!goto colombo_tavern
+!hour 19
+play
+!expect Pancha Keliya.
+play pancha
+!expect You are already in a game. (RESIGN to give it up.)
+board
+!expect home
+throw
+!expect You rattle the shells and throw:
+move 1
+resign
+!expect You concede the game.
+
+# A riddle under the bo-tree.
+!hour 9
+!goto colombo_shrine
+talk grandmother
+!expect Loku Achchi says
+!random 0
+play
+!random off
+!expect A theravili, then. Listen:
+!expect Three eyes it has and cannot see
+answer nothing
+!expect Not that. Think again.
+hint
+answer a coconut
+!absent Not that.

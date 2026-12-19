@@ -1,0 +1,39 @@
+!seed 1802
+# A newcomer steps ashore at Colombo and looks about.
+look
+!expect The Landing Wharf
+!expect Ways on: north, south, east, west.
+inventory
+!expect Right hand: nothing
+hands
+!expect Right hand: empty.
+score
+!expect Tester — level 1 · Deckhand
+skills
+!expect ranks rise with use
+exits
+!expect North — The Old Dutch Godowns
+time
+!expect It is 7:00 in the morning, the 1st of Duruthu, 1802
+help
+!expect Hands and inventory
+help start
+!expect Welcome to Ceylon, in the year 1802.
+
+# People are known by their looks until they have been spoken to.
+look clerk
+!expect A thin young clerk with ink on his cuffs
+talk clerk
+!expect Pieter Jansz says
+!expect You now know a thin young clerk with ink on his cuffs as Pieter Jansz.
+!expect Work on offer: Come Ashore
+topics
+!expect You could ask about:
+ask clerk about work
+!expect Come Ashore (level 1, from Pieter Jansz)
+# A question nobody wrote an answer to: the clerk's own way of not knowing, by name.
+ask clerk about ceylon
+!expect I only count things, Tester.
+!absent {name}
+quests
+!expect You have no quests in hand.
