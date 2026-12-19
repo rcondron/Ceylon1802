@@ -279,8 +279,8 @@ export interface ActionDef {
   /** Consume the held item on success. */
   consume?: boolean;
   if?: Cond;
-  /** Message when the condition fails. */
-  else?: string;
+  /** Message when the condition fails; variants let different obstacles speak for themselves. */
+  else?: Text;
   do: Effect[];
   /** Only the first time per player (flag name auto-derived). */
   once?: boolean;
@@ -471,7 +471,10 @@ export interface ItemDef {
   shelter?: { capacity: number; storage: number; hours: number; rest: number };
   /** An empty vessel: what it becomes when FILLed at fresh water or a well. */
   fill?: Id;
-  /** Suggested level (shown in shops, used for loot scaling). */
+  /**
+   * The item’s level: shown in shops and used for loot scaling. For a weapon, a shield or armour
+   * it is also the level needed to use it, unless `req.level` is given.
+   */
   level?: number;
 }
 

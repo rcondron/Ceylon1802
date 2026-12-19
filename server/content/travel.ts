@@ -123,6 +123,51 @@ export const links: Link[] = [
       stamina: 12,
     },
   },
+
+  // ── The gem country ⇄ Uva, the hills of the wind: up the wall of the scarp from the Balangoda road to the head of the Haputale pass ──
+  {
+    from: 'ratnapura_balangoda_pass', dir: 'east', to: 'uva_haputale_pass',
+    exit: {
+      if: { any: [{ minLevel: 28 }, { all: [{ questDone: 'ratnapura_blue' }, { minLevel: 26 }] }] },
+      blocked: 'The Moorman under the lean-to looks up from his saddle, and then looks you over as he would a bullock that he had been asked to buy. “Up the wall? Six hours on a path where a beast that slips is not seen again; and at the top the King’s gate, and beyond the gate a country where the leopards take an ox out of the string by daylight. My brothers do not carry passengers whom the hills will keep, friend. It is bad for the name of the tavalam. Come back with more road behind you.” (Level 28; or level 26, once you have settled the matter of the Weralupe Blue.)',
+      msg: 'You fall in behind a string of pack-bullocks and climb. The path leaves the stream and takes to the face of the scarp in zigzags, cut out of the rock in one place and built out over nothing in the next; within two hours the valley is a green crease far below you, and within four you are in cloud, in a wood where every branch drips and the leeches have given it up for the cold. The bells of the bullocks go on ahead, out of sight. Then the trees stop, the wind takes you by the collar, and the path goes through a notch of rock no wider than a cart, with nothing above it but sky.',
+      stamina: 16,
+    },
+    backExit: {
+      msg: 'You go down through the notch, and the grass country is gone behind you as if a door had been shut on it. For six hours the path drops by zigzags down the face of the scarp: out of the wind into cloud, out of the cloud into dripping forest, with the air thickening and warming at every turn until your ears sing with it. At the bottom there is a stream, a lean-to, and a pile of pack-saddles: the wet country, where nothing has ever been cold.',
+      stamina: 11,
+    },
+  },
+
+  // ── Bintenne ⇄ Uva: three days up the stream-bed from the rag-tree to the guard-house of the King’s Malays north of Badulla ──
+  {
+    from: 'bintenne_south_track', dir: 'south', to: 'uva_badulla_road',
+    exit: {
+      if: { any: [{ minLevel: 28 }, { all: [{ questDone: 'bintenne_paper_forest' }, { minLevel: 26 }] }] },
+      blocked: 'A carrier resting his load under the rag-tree looks from you to the wall of the hills, and back again. “Three days, that is, with the gap in the middle of them. The god of the gap takes a stone from every traveller, and from some he takes more. And at the top there is a guard-house of the King’s foreign soldiers, who turn back whoever looks as if he would be a trouble to bury. Lay your stone on the heap and go home. Come again when you are harder to stop.” (Level 28; or level 26, once you have finished the Korala’s business of the Paper Forest.)',
+      msg: 'You lay a stone on the heap and take the path south. For three days it climbs by the bed of a stream: through scrub, and then forest, and then a gorge where the water is loud and the sun comes late. You pass a string of salt-carriers going up, and a file of soldiers coming down, and neither has a word for you. The nights grow cold enough to wake you. On the third evening the valley closes to a gate with a tiled roof over it, a drum on a platform, and men cleaning long guns on a bench.',
+      stamina: 14,
+    },
+    backExit: {
+      msg: 'The Malays at the gate count you out as carefully as they would have counted you in. The road goes north and down for three days beside the stream: out of the cool into the heat, out of the forest into scrub, with the hills closing behind you like a wall with a cloud laid along the top of it. On the third afternoon there is a tree hung with rags at a turn of the path, and a heap of stones under it, and the river-flat of Bintenne beyond.',
+      stamina: 12,
+    },
+  },
+
+  // ── Ruhuna ⇄ Uva: through the thorn-gate above Kataragama and four days by the bullock-track to the rice country of Buttala ──
+  {
+    from: 'ruhuna_buttala_track', dir: 'north', to: 'uva_buttala',
+    exit: {
+      if: { any: [{ minLevel: 28 }, { all: [{ questDone: 'ruhuna_arrival' }, { minLevel: 26 }] }] },
+      blocked: 'The watcher does not get up. He lays the butt of his spear across the gap in the thorn, without hurry, and looks at you for as long as it takes to tie a knot; and the knot he ties has a turn in it. “No. Four days of forest, two rivers, and elephants on the road at this season. If you die in it I must send to find out who you were, and that is a day’s work for a man who has none to spare. Go back to the god’s town.” (Level 28; or level 26, once you have carried the Hambantota packet where it was going.)',
+      msg: 'The watcher ties you into his cord, and shifts the hurdle a hand’s breadth with the butt of his spear. Beyond the thorn the forest closes over the track, and it stays closed for four days. You ford two rivers, brown and quick; you sleep by the fires of a salt-caravan, to the sound of three hundred bullock-bells; one whole morning you wait, with everybody else, for a herd of elephants to finish crossing the road. On the fourth day the trees stand back, and there are rice-fields before you, and behind them a wall of hills with its head in the cloud.',
+      stamina: 14,
+    },
+    backExit: {
+      msg: 'You leave the last rice-field behind and go into the trees by the bullock-track. Four days of forest: two rivers to ford, the salt-carriers’ fires at night, and the heat rising to meet you as the ground falls. On the fourth evening there is a hedge of thorn across the way, and a lean man on the step of a watch-hut, who unties nothing and misses nothing. Beyond him a white dagoba stands up over the trees.',
+      stamina: 12,
+    },
+  },
 ];
 
 /**

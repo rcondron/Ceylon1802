@@ -75,7 +75,12 @@ function buildIndexes(w: World): void {
     if (turnIn) push(w.questsByTurnIn, turnIn, q);
   }
   for (const p of w.projects.values()) push(w.projectsByRoom, p.room, p);
-  for (const i of w.items.values()) for (const t of i.tags ?? []) push(w.itemsByTag, t, i);
+  for (const i of w.items.values()) {
+    // The level of a weapon, a shield or a piece of armour is also the level needed to use it,
+    // unless the definition says otherwise (req.level: 1 leaves it open to anybody).
+    if ((i.weapon || i.armor) && (i.level ?? 0) > 1 && i.req?.level === undefined) i.req = { ...i.req, level: i.level };
+    for (const t of i.tags ?? []) push(w.itemsByTag, t, i);
+  }
 }
 
 /** Build a world from packs (no database access). Duplicate ids are reported as errors. */

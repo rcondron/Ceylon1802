@@ -56,7 +56,7 @@ function runAction(p: Player, room: RoomDef, f: FeatureDef, a: ActionDef, index:
       return;
     }
   }
-  if (a.if && !check(a.if, ctx)) { p.send('text', a.else ?? 'Nothing happens.'); return; }
+  if (a.if && !check(a.if, ctx)) { p.send('text', resolveText(a.else, ctx) || 'Nothing happens.'); return; }
   if (a.check) {
     const res = ch.skillCheck(p, a.check.skill, a.check.difficulty);
     ch.gainSkill(p, a.check.skill, res.success ? 8 : 3, a.check.difficulty);
