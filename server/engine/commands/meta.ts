@@ -86,7 +86,7 @@ function score(p: Player): void {
   ];
   if (p.attrPoints > 0) lines.push(`*You have ${p.attrPoints} attribute point${p.attrPoints === 1 ? '' : 's'} to spend. (IMPROVE <attribute>)*`);
   lines.push('');
-  lines.push(`Fighting: ${w.inst ? items.nameOf(w.inst, { article: '' }) : 'bare hands'} (${w.spec.dmg[0]}–${w.spec.dmg[1]} ${w.spec.type}), ${p.stance} stance, armor ${combat.armorSoak(p)}.`);
+  lines.push(`Fighting: ${w.inst ? items.nameOf(w.inst, { article: '' }) : 'bare hands'} (${w.spec.dmg[0]}–${w.spec.dmg[1]} ${w.spec.type}), ${p.stance} stance, armor ${combat.armorSoak(p)}. You favour your ${p.handed} hand.`);
   lines.push(`Purse ${money(p.coins)}${p.bank ? ` · on deposit ${money(p.bank)}` : ''} · load ${Math.round(items.carriedWeight(p.id))} of ${ch.carryCap(p)} lb.`);
   const st = ch.activeStatuses(p);
   if (st.length) lines.push(`Conditions: ${st.map(s => `${s.name} (${fmtDuration(s.left)})`).join(', ')}.`);

@@ -62,6 +62,7 @@ const SCHEMA = `
     account_id TEXT NOT NULL REFERENCES accounts(id),
     name TEXT UNIQUE NOT NULL COLLATE NOCASE,
     background TEXT DEFAULT 'deckhand',
+    handed TEXT DEFAULT 'right',
     room_id TEXT,
     bind_room TEXT,
     level INTEGER DEFAULT 1,
@@ -462,6 +463,7 @@ function migrateLegacy(): void {
 function addMissingColumns(): void {
   const added: Record<string, [string, string][]> = {
     invites: [['inviter_account', 'TEXT'], ['accepted_by', 'TEXT'], ['accepted_at', 'TEXT']],
+    characters: [['handed', "TEXT DEFAULT 'right'"]],
   };
   for (const [table, cols] of Object.entries(added)) {
     const have = columns(table);

@@ -35,6 +35,7 @@ interface CharRow {
   level: number; experience: number; attr_points: number;
   strength: number; agility: number; endurance: number; intellect: number; perception: number; presence: number; willpower: number;
   health: number; stamina: number; focus: number; coins: number; bank: number; title: string | null; data: string; play_seconds: number;
+  handed: string | null;
 }
 
 function backgrounds(): Record<string, BackgroundDef> {
@@ -429,7 +430,7 @@ export function nameError(name: string): string | null {
 export const MAX_CHARACTERS = 5;
 
 /** Create a character with the kit of the chosen background. Returns the new id or an error message. */
-export function createCharacter(accountId: string, rawName: string, backgroundId: string): { id?: string; error?: string } {
+export function createCharacter(accountId: string, rawName: string, backgroundId: string, handed: 'right' | 'left' = 'right'): { id?: string; error?: string } {
   const name = cap(rawName.trim());
   const err = nameError(name);
   if (err) return { error: err };
@@ -443,9 +444,9 @@ export function createCharacter(accountId: string, rawName: string, backgroundId
   const attrs: Record<string, number> = {};
   for (const a of ATTRS) attrs[a] = 10 + (bg.attrs[a] ?? 0);
   const create = db.transaction(() => {
-    db.prepare(`INSERT INTO characters (id, account_id, name, background, room_id, bind_room, strength, agility, endurance, intellect,
-                perception, presence, willpower, coins) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .run(id, accountId, name, bg.id, world.startRoom, null, attrs.strength, attrs.agility, attrs.endurance, attrs.intellect,
+    db.prepare(`INSERT INTO characters (id, account_id, name, background, handed, room_id, bind_room, strength, agility, endurance, intellect,
+                perception, presence, willpower, coins) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(id, accountId, name, bg.id, handed, world.startRoom, null, attrs.strength, attrs.agility, attrs.endurance, attrs.intellect,
         attrs.perception, attrs.presence, attrs.willpower, bg.coins);
     for (const [skill, rank] of Object.entries(bg.skills)) {
       if (world.skills.has(skill)) db.prepare('INSERT INTO character_skills (character_id, skill_id, rank, xp) VALUES (?, ?, ?, 0)').run(id, skill, rank);
@@ -478,6 +479,7 @@ export function loadPlayer(characterId: string): Player | null {
   if (!row) return null;
   const p = new Player(row.id, row.account_id, row.name);
   p.background = row.background;
+  p.handed = row.handed === 'left' ? 'left' : 'right';
   p.roomId = row.room_id && world.rooms.has(row.room_id) ? row.room_id : world.startRoom;
   p.bindRoom = row.bind_room && world.rooms.has(row.bind_room) ? row.bind_room : null;
   p.level = clamp(row.level, 1, MAX_LEVEL);

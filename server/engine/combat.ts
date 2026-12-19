@@ -107,15 +107,33 @@ export function ensureSpawns(roomId: Id): void {
 
 interface Wielded { spec: WeaponSpec; inst: items.Inst | null; note?: string }
 
-/** The weapon a player fights with right now. */
+/** The weapon a player fights with right now: the favoured hand's, else the other hand's. */
 export function wielded(p: Player): Wielded {
-  const r = items.inHand(p.id, 'right_hand');
-  const l = items.inHand(p.id, 'left_hand');
-  const inst = r?.def.weapon ? r : l?.def.weapon ? l : null;
+  const a = items.inHand(p.id, p.handed === 'left' ? 'left_hand' : 'right_hand');
+  const b = items.inHand(p.id, p.handed === 'left' ? 'right_hand' : 'left_hand');
+  const inst = a?.def.weapon ? a : b?.def.weapon ? b : null;
   if (!inst || !inst.def.weapon) return { spec: UNARMED, inst: null };
+  return asWielded(inst);
+}
+
+function asWielded(inst: items.Inst): Wielded {
   const spec = inst.def.weapon;
+  if (!spec) return { spec: improvised(inst), inst, note: 'improvised' };
   if (spec.ranged?.firearm && !inst.state.loaded) return { spec: GUN_BUTT, inst, note: 'unloaded' };
   return { spec, inst };
+}
+
+/** Anything in hand will serve as a crude club: a hammer, a bottle, a salted fish. It serves badly. */
+function improvised(inst: items.Inst): WeaponSpec {
+  const heft = clamp(inst.def.weight, 0.2, 12);
+  return { skill: 'clubs', dmg: [1, Math.max(2, Math.round(2 + heft * 0.7))], type: 'crush', speed: 2.6 + heft * 0.12, accuracy: -4 };
+}
+
+/** Which hand holds this; null if it is not in a hand at all. */
+export function handOf(p: Player, inst: items.Inst): 'right' | 'left' | null {
+  if (items.inHand(p.id, 'right_hand') === inst) return 'right';
+  if (items.inHand(p.id, 'left_hand') === inst) return 'left';
+  return null;
 }
 
 function shieldOf(p: Player): items.Inst | undefined {
@@ -239,11 +257,16 @@ export function pvpAllowed(a: Player, b: Player): string | null {
   return `You cannot attack ${b.name} here. Challenge them to a DUEL, or settle it somewhere lawless.`;
 }
 
+/** Closing with a foe takes a moment — fewer for the quick and the practised. */
+export function engageDelayMs(p: Player): number {
+  return clamp(3600 - (ch.attr(p, 'agility') - 10) * 180 - ch.skillRank(p, 'tactics') * 25, 1500, 5000);
+}
+
 export function engageMob(p: Player, mob: Mob): void {
   p.target = { kind: 'mob', uid: mob.uid };
   p.lastCombatAt = Date.now();
   if (p.pose !== 'standing') { p.pose = 'standing'; p.send('text', 'You scramble to your feet.'); }
-  if (p.nextAttackAt < Date.now()) p.nextAttackAt = Date.now() + 400;
+  p.nextAttackAt = Math.max(p.nextAttackAt, Date.now() + engageDelayMs(p));
   if (!mob.targetId) mob.targetId = p.id;
   if (!mob.threat.has(p.id)) mob.threat.set(p.id, 0);
   if (mob.nextAttackAt < Date.now()) mob.nextAttackAt = Date.now() + rand(900, 1800);
@@ -254,13 +277,13 @@ export function engagePlayer(p: Player, other: Player): void {
   p.target = { kind: 'player', id: other.id };
   p.lastCombatAt = Date.now();
   if (p.pose !== 'standing') p.pose = 'standing';
-  if (p.nextAttackAt < Date.now()) p.nextAttackAt = Date.now() + 400;
+  p.nextAttackAt = Math.max(p.nextAttackAt, Date.now() + engageDelayMs(p));
   if (p.hidden) { p.hidden = false; p.ambush = true; }
   if (!other.target && !other.isDown) {
     other.target = { kind: 'player', id: p.id };
     other.lastCombatAt = Date.now();
     if (other.pose !== 'standing') other.pose = 'standing';
-    if (other.nextAttackAt < Date.now()) other.nextAttackAt = Date.now() + 1200;
+    other.nextAttackAt = Math.max(other.nextAttackAt, Date.now() + engageDelayMs(other));
   }
 }
 
@@ -281,11 +304,67 @@ function takeAmmo(p: Player, tag: string): ItemDef | null {
   return def;
 }
 
-function playerAttack(p: Player): void {
+export type StrikeKind = 'swing' | 'jab' | 'punch' | 'kick' | 'shoot' | 'auto';
+
+/** Each manoeuvre trades blow weight against recovery time. */
+const MOVES: Record<Exclude<StrikeKind, 'auto'>, { dmg: number; cd: number; acc: number }> = {
+  swing: { dmg: 1, cd: 1, acc: 0 },
+  jab: { dmg: 0.65, cd: 0.6, acc: 4 },
+  punch: { dmg: 1, cd: 0.8, acc: 2 },
+  kick: { dmg: 1.4, cd: 1.25, acc: -2 },
+  shoot: { dmg: 1, cd: 1, acc: 0 },
+};
+
+/**
+ * How long a blow takes to recover from: the manoeuvre, the weapon's heft against the arm swinging
+ * it, and practice. Never more than half a minute, never less than a heartbeat and a half.
+ */
+export function strikeCooldownMs(p: Player, w: Wielded, kind: Exclude<StrikeKind, 'auto'>): number {
+  const weight = w.inst?.def.weight ?? 0;
+  let secs = (w.spec.speed + weight * 0.22) * MOVES[kind].cd;
+  secs *= 1 - (ch.attr(p, 'agility') - 10) * 0.012 - (ch.attr(p, 'strength') - 10) * (weight >= 4 ? 0.012 : 0.004) - ch.skillRank(p, w.spec.skill) * 0.004;
+  if (p.sp <= 0) secs *= 1.4;
+  return Math.round(clamp(secs, 1.5, 30) * 1000);
+}
+
+/** Seconds until the player may strike again, or 0 if they are ready. */
+export function cooldownLeft(p: Player): number {
+  return Math.max(0, Math.ceil((p.nextAttackAt - Date.now()) / 1000));
+}
+
+/**
+ * One deliberate blow, struck because the player asked for it. `named` is a weapon the player
+ * called for by name ("swing crab with dagger"); otherwise the favoured hand's weapon serves.
+ * The harness's `auto` picks swing or shoot by what is wielded, as the old automatic rounds did.
+ */
+export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null): void {
   const target = p.target;
   if (!target) return;
-  const w = wielded(p);
   const now = Date.now();
+  if (now < p.busyUntil) { p.send('error', 'You are too busy to strike.'); return; }
+  if (now < p.nextAttackAt) {
+    if (kindIn !== 'auto') p.send('text', `You are still recovering — ready to strike again in ${cooldownLeft(p)}s.`);
+    return;
+  }
+
+  // What is struck with.
+  let w = named ? asWielded(named) : wielded(p);
+  let kind: Exclude<StrikeKind, 'auto'> = kindIn === 'auto' ? (w.spec.ranged && w.note !== 'unloaded' ? 'shoot' : 'swing') : kindIn;
+  if (kind === 'punch' || kind === 'kick') w = { spec: UNARMED, inst: null };
+  if (kind === 'shoot' && (!w.spec.ranged || w.note === 'unloaded')) {
+    p.send('error', w.note === 'unloaded' ? `Your ${items.bareName(w.inst as items.Inst)} is not loaded. (LOAD it first.)` : 'You hold nothing to shoot with. (A bow, a blowpipe or a firelock.)');
+    return;
+  }
+  if ((kind === 'swing' || kind === 'jab') && w.spec.ranged && !w.spec.ranged.firearm) {
+    p.send('error', `${cap(items.bareName(w.inst as items.Inst))} is no weapon for that — SHOOT with it, or swing with your fists.`);
+    return;
+  }
+  if (kind === 'jab' && !w.inst) kind = 'punch';
+  const move = MOVES[kind];
+
+  // The off hand is the weaker servant.
+  const hand = w.inst ? handOf(p, w.inst) : null;
+  const offHand = hand !== null && hand !== p.handed;
 
   // Resolve the target.
   let mob: Mob | undefined;
@@ -330,12 +409,12 @@ function playerAttack(p: Player): void {
     }
   }
 
-  const speed = clamp(spec.speed * (1 - (ch.attr(p, 'agility') - 10) * 0.012) * (p.sp <= 0 ? 1.4 : 1), 1.2, 8);
-  p.nextAttackAt = now + speed * 1000;
+  p.nextAttackAt = now + strikeCooldownMs(p, { ...w, spec }, kind);
   p.lastCombatAt = now;
-  p.sp = Math.max(0, p.sp - (spec.twoHanded ? 3 : 2));
+  p.sp = Math.max(0, p.sp - (spec.twoHanded || kind === 'kick' ? 3 : 2));
 
-  let accuracy = playerAccuracy(p, { ...w, spec });
+  let accuracy = playerAccuracy(p, { ...w, spec }) + move.acc;
+  if (offHand) accuracy -= 8;
   const handicapped = spec.twoHanded && w.inst && items.heldBy(p.id).length > 1;
   if (handicapped) accuracy -= 10;
 
@@ -364,12 +443,14 @@ function playerAttack(p: Player): void {
   const targetName = mob ? mobName(mob) : (foe as Player).name;
   const defense = mob ? mobDefense(mob.def) : playerDefense(foe as Player);
   const toHit = hitChance(accuracy - defense, PLAYER_EVEN, PLAYER_WORST, PLAYER_BEST);
-  const [verb] = VERBS[spec.type];
-  const weaponName = w.inst && spec !== UNARMED ? items.bareName(w.inst) : 'fists';
+  const typed = VERBS[spec.type][0];
+  const verb = kind === 'swing' || kind === 'shoot' ? typed : kind;
+  const weaponName = w.inst && spec !== UNARMED ? items.bareName(w.inst) : kind === 'kick' ? 'boot' : 'fists';
+  const offNote = offHand ? ' (off hand)' : '';
   const level = mob ? mob.def.level : (foe as Player).level;
 
   if (rand(1, 100) > toHit) {
-    p.send('combat', shot ? `Your shot goes wide of ${targetName}.` : `You ${spec === UNARMED ? 'swing at' : `${verb} at`} ${targetName} and miss.`);
+    p.send('combat', shot ? `Your shot goes wide of ${targetName}.` : `You ${kind === 'swing' && spec === UNARMED ? 'swing at' : `${verb} at`} ${targetName} and miss${offNote}.`);
     if (foe) foe.send('combat', `${p.name} ${fired ? 'fires at you and misses' : shot ? 'shoots at you and misses' : 'attacks you and misses'}.`);
     ch.gainSkill(p, spec.skill, 1, level * 2.5);
     if (foe) ch.gainSkill(foe, shieldOf(foe) || wielded(foe).spec.parry ? 'defense' : 'dodge', 2, p.level * 2.5);
@@ -378,7 +459,7 @@ function playerAttack(p: Player): void {
   }
 
   const roll = rollPlayerDamage(p, { ...w, spec });
-  let dmg = roll.dmg + ammoBonus;
+  let dmg = Math.max(1, Math.round(roll.dmg * move.dmg)) + ammoBonus;
   if (handicapped) dmg = Math.round(dmg * 0.6);
   if (mob) {
     dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * mobResist(mob.def, spec.type)));
@@ -396,7 +477,7 @@ function playerAttack(p: Player): void {
   const plain = severity(dmg, maxHp);
   const how = roll.crit && plain === 'a scratch' ? 'a light hit' : plain;
   const lead = wasAmbush ? 'Striking from hiding, you' : roll.crit ? '**A telling blow!** You' : 'You';
-  p.send('combat', `${lead} ${shot ? 'shoot' : verb} ${targetName} with your ${weaponName} — ${how}. (${dmg})`);
+  p.send('combat', `${lead} ${shot ? 'shoot' : verb} ${targetName} with your ${weaponName} — ${how}${offNote}. (${dmg})`);
 
   if (mob) {
     woundMob(p, mob, dmg, spec.type, roll.crit);
@@ -786,16 +867,33 @@ function fireKeepsBeastsOff(roomId: Id, def: CreatureDef): boolean {
   return (def.tags ?? []).includes('beast') && vocMod().hasFire(roomId);
 }
 
-/** Runs twice a second: player swings, creature behaviour. */
+/**
+ * The harness's stand-in for a player at the keys: one standard blow whenever ready. The game
+ * itself never swings for a player — every blow is typed (SWING, JAB, PUNCH, KICK, SHOOT).
+ */
+export function autoStrike(p: Player): void {
+  if (!p.target || p.isDown) return;
+  if (p.duel && !p.duel.active && p.target.kind === 'player') return;
+  const now = Date.now();
+  if (now >= p.nextAttackAt && now >= p.busyUntil) strike(p, 'auto');
+}
+
+/** Runs twice a second: duels starting, stale targets, creature behaviour. The players' own blows are typed. */
 export function combatTick(): void {
   const now = Date.now();
   for (const p of [...players.values()]) {
     if (p.duel && !p.duel.active && now >= p.duel.startsAt) beginDuel(p);
   }
+  // A target that has died, fled or left the room no longer holds the player in the fight.
   for (const p of players.values()) {
     if (!p.target || p.isDown) continue;
-    if (p.duel && !p.duel.active && p.target.kind === 'player') continue;
-    if (now >= p.nextAttackAt && now >= p.busyUntil) playerAttack(p);
+    if (p.target.kind === 'mob') {
+      const m = mobs.get(p.target.uid);
+      if (!m || m.roomId !== p.roomId) stopFighting(p);
+    } else {
+      const foe = players.get(p.target.id);
+      if (!foe || foe.roomId !== p.roomId || foe.isDown) stopFighting(p);
+    }
   }
 
   for (const roomId of occupiedRooms()) {

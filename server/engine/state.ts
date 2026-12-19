@@ -125,6 +125,8 @@ export class Player {
 
   // ── runtime ──
   target: Target | null = null;
+  /** Which hand the character favours: a weapon in the other is harder to land. */
+  handed: 'right' | 'left' = 'right';
   nextAttackAt = 0;
   stance: Stance = 'balanced';
   aiming = false;

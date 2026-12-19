@@ -152,7 +152,7 @@ function travel(p: Player, ex: ExitDef, leaveMsg: string, arriveMsg: string, dir
   const room = world.rooms.get(p.roomId);
   const dest = world.rooms.get(ex.to);
   if (!room || !dest) { p.send('error', 'That way leads nowhere yet.'); return false; }
-  if (p.target) { p.send('error', 'You are in the middle of a fight! (FLEE to run for it.)'); return false; }
+  if (p.target || mobsInRoom(p.roomId).some(m => m.targetId === p.id)) { p.send('error', 'You are in the middle of a fight! (RETREAT to back out of it, or FLEE to run for it.)'); return false; }
   if (!standUp(p)) return false;
   const blocked = passable(p, ex);
   if (blocked) { p.send('text', blocked); return false; }
@@ -265,7 +265,8 @@ export function visibleExits(p: Player, room: RoomDef): { dir: string; label: st
 // ─────────────────────────────── Fleeing ───────────────────────────────
 
 export function flee(p: Player): void {
-  if (!p.target) { p.send('text', 'You are not fighting anyone.'); return; }
+  const hunted = mobsInRoom(p.roomId).some(m => m.targetId === p.id);
+  if (!p.target && !hunted) { p.send('text', 'You are not fighting anyone.'); return; }
   const room = world.rooms.get(p.roomId);
   if (!room) return;
   if (p.duel?.active) {
@@ -280,8 +281,9 @@ export function flee(p: Player): void {
   for (const g of room.gates ?? []) if (!passable(p, g) && !g.check && world.rooms.has(g.to)) ways.push({ ex: g, dir: null });
   if (!ways.length) { p.send('combat', 'There is nowhere to run!'); return; }
   let foeLevel = 1;
-  if (p.target.kind === 'mob') foeLevel = mobs.get(p.target.uid)?.def.level ?? 1;
-  else foeLevel = players.get(p.target.id)?.level ?? 1;
+  if (p.target?.kind === 'mob') foeLevel = mobs.get(p.target.uid)?.def.level ?? 1;
+  else if (p.target?.kind === 'player') foeLevel = players.get(p.target.id)?.level ?? 1;
+  else foeLevel = Math.max(1, ...mobsInRoom(p.roomId).filter(m => m.targetId === p.id).map(m => m.def.level));
   const odds = clamp(55 + (ch.attr(p, 'agility') - 10) * 3 + ch.skillRank(p, 'dodge') / 3 - (foeLevel - p.level) * 3 - (ch.hasStatus(p, 'stunned') ? 30 : 0), 15, 92);
   if (!chance(odds / 100)) {
     p.send('combat', 'You try to break away, but cannot get clear!');

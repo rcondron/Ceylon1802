@@ -263,7 +263,8 @@
     busy(ev.target, async () => {
       fail('char-error');
       const background = document.querySelector('input[name="background"]:checked')?.value ?? '';
-      const res = await api('POST', '/api/characters', { name: $('char-name').value.trim(), background });
+      const handed = document.querySelector('#form-char input[name=handed]:checked')?.value ?? 'right';
+      const res = await api('POST', '/api/characters', { name: $('char-name').value.trim(), background, handed });
       if (!res.ok) { fail('char-error', res.data.error); return; }
       state.account.characters = res.data.characters;
       $('char-name').value = '';

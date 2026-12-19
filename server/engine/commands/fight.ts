@@ -32,43 +32,136 @@ function playerBar(p: Player, other: Player): string | null {
   return combat.pvpAllowed(p, other);
 }
 
-function attackMob(p: Player, mob: Mob): void {
-  if (p.target?.kind === 'mob' && p.target.uid === mob.uid) { p.send('text', `You are already fighting ${combat.mobName(mob)}.`); return; }
+/** How long until the newly engaged player may strike, in round words. */
+function readyLine(p: Player): string {
+  const secs = combat.cooldownLeft(p);
+  return `You close the distance and square up — ready to strike in about ${secs}s. (SWING, JAB, PUNCH, KICK or SHOOT.)`;
+}
+
+function attackMob(p: Player, mob: Mob): boolean {
+  if (p.target?.kind === 'mob' && p.target.uid === mob.uid) return true;
   const bar = mobBar(p, mob);
-  if (bar) { p.send('error', bar); return; }
+  if (bar) { p.send('error', bar); return false; }
   const fromHiding = p.hidden;
   const ranged = !!combat.wielded(p).spec.ranged;
   combat.engageMob(p, mob);
   p.send('combat', fromHiding ? (ranged ? `Unseen, you mark down ${combat.mobName(mob)}.` : `You spring from hiding at ${combat.mobName(mob)}!`) : `You attack ${combat.mobName(mob)}!`);
+  p.send('text', readyLine(p));
   toRoom(p.roomId, 'combat', `${p.name} attacks ${combat.mobName(mob)}!`, p);
+  return true;
 }
 
-function attackPlayer(p: Player, other: Player): void {
+function attackPlayer(p: Player, other: Player): boolean {
+  if (p.target?.kind === 'player' && p.target.id === other.id) return true;
   const bar = playerBar(p, other);
-  if (bar) { p.send('error', bar); return; }
-  if (p.target?.kind === 'player' && p.target.id === other.id) { p.send('text', `You are already fighting ${other.name}.`); return; }
+  if (bar) { p.send('error', bar); return false; }
   combat.engagePlayer(p, other);
   p.send('combat', `You attack ${other.name}!`);
+  p.send('text', readyLine(p));
   other.send('combat', `**${p.name} attacks you!**`);
   toRoom(p.roomId, 'combat', `${p.name} attacks ${other.name}!`, [p, other]);
+  return true;
 }
 
+/** Face a foe (and, if already squared up, land a standard blow). Every blow is the player's own doing. */
 function attack(p: Player, arg: string): void {
   const text = arg.trim();
   if (!text) {
-    if (p.target) { p.send('text', 'You press the attack.'); return; }
+    if (p.target) { combat.strike(p, 'auto'); return; }
     const foe = mobsInRoom(p.roomId).find(m => m.targetId === p.id);
     if (foe) { attackMob(p, foe); return; }
     p.send('text', 'Attack what? (ATTACK <creature>; CONSIDER <creature> to size it up first.)');
     return;
   }
+  const already = p.target && isCurrentTarget(p, text);
+  if (!engage(p, text)) return;
+  if (already) combat.strike(p, 'auto');
+}
+
+/** Whether the named thing is the foe the player already faces. */
+function isCurrentTarget(p: Player, text: string): boolean {
+  if (p.target?.kind === 'mob') { const m = findMob(p, text); return !!m && m.uid === p.target.uid; }
+  if (p.target?.kind === 'player') { const o = findPlayerHere(p, text); return !!o && o.id === p.target.id; }
+  return false;
+}
+
+/** Square up to whatever the words name. True if the player now faces it. */
+function engage(p: Player, text: string): boolean {
   const mob = findMob(p, text);
-  if (mob) { attackMob(p, mob); return; }
+  if (mob) return attackMob(p, mob);
   const other = findPlayerHere(p, text);
-  if (other) { attackPlayer(p, other); return; }
+  if (other) return attackPlayer(p, other);
   const npc = findNpc(p, text);
-  if (npc) { p.send('error', 'You think better of it. They have done you no harm — and they have friends here.'); return; }
+  if (npc) { p.send('error', 'You think better of it. They have done you no harm — and they have friends here.'); return false; }
   p.send('error', 'You see nothing like that to fight here.');
+  return false;
+}
+
+/**
+ * One typed blow: "SWING crab", "JAB crab WITH dagger", "PUNCH crab", "KICK crab". Naming a foe
+ * not yet faced squares up to them first; the blow itself waits until the fighter is ready.
+ */
+function strikeCmd(p: Player, arg: string, kind: combat.StrikeKind): void {
+  const parts = splitOn(arg, ['with', 'using']);
+  const targetText = (parts ? parts[0] : arg).trim();
+  const weaponText = parts ? parts[1].trim() : '';
+
+  let named: items.Inst | null = null;
+  if (weaponText) {
+    if (kind === 'punch' || kind === 'kick') { p.send('text', `A ${kind} wants no weapon — your own limbs serve.`); return; }
+    named = items.heldBy(p.id).find(i => itemNamed(i, weaponText)) ?? null;
+    if (!named) { p.send('error', 'You hold nothing like that. (HANDS shows what you hold.)'); return; }
+    if (!named.def.weapon && kind !== 'swing') { p.send('error', `${cap(items.nameOf(named, { article: 'the' }))} is no weapon — though you could SWING it.`); return; }
+  }
+
+  if (targetText) {
+    const already = isCurrentTarget(p, targetText);
+    if (!engage(p, targetText)) return;
+    if (!already) return; // Newly squared up: the blow comes when they are ready and strike again.
+  } else if (!p.target) {
+    const foe = mobsInRoom(p.roomId).find(m => m.targetId === p.id);
+    if (foe) { if (!attackMob(p, foe)) return; return; }
+    p.send('text', `${cap(kind === 'auto' ? 'strike' : kind)} what? You are not fighting anyone. (ATTACK <target> first.)`);
+    return;
+  }
+  combat.strike(p, kind, named);
+}
+
+/** Loose, bare matching of a held item by name. */
+function itemNamed(i: items.Inst, text: string): boolean {
+  const q = text.toLowerCase();
+  return items.matchNames(i).some(n => n.toLowerCase() === q || n.toLowerCase().includes(q));
+}
+
+/** Try to back out of the fight without running: a roll, and once clear you may walk away. */
+function retreat(p: Player): void {
+  const hostile = mobsInRoom(p.roomId).filter(m => m.targetId === p.id);
+  if (!p.target && !hostile.length) { p.send('text', 'You are not fighting anyone.'); return; }
+  if (p.duel?.active) {
+    const foe = players.get(p.duel.opponentId);
+    if (foe) { p.send('text', 'You step back and lower your guard — the duel is forfeit.'); combat.endDuel(foe, p, 'forfeit'); return; }
+  }
+  let foeLevel = 1;
+  if (p.target?.kind === 'mob') foeLevel = mobs.get(p.target.uid)?.def.level ?? 1;
+  else if (p.target?.kind === 'player') foeLevel = players.get(p.target.id)?.level ?? 1;
+  else if (hostile.length) foeLevel = Math.max(...hostile.map(m => m.def.level));
+  const odds = clamp(60 + (ch.attr(p, 'agility') - 10) * 3 + ch.skillRank(p, 'dodge') / 3 - (foeLevel - p.level) * 3 - (ch.hasStatus(p, 'stunned') ? 30 : 0), 20, 94);
+  if (Math.random() * 100 >= odds) {
+    p.send('combat', 'You try to back away, but your foe presses in — you cannot get clear!');
+    toRoom(p.roomId, 'combat', `${p.name} gives ground, but cannot break away.`, p);
+    p.nextAttackAt = Math.max(p.nextAttackAt, Date.now() + 2500);
+    return;
+  }
+  const now = Date.now();
+  for (const m of mobsInRoom(p.roomId)) {
+    if (m.targetId !== p.id && !m.threat.has(p.id)) continue;
+    m.threat.delete(p.id);
+    if (m.targetId === p.id) m.targetId = null;
+    m.noticed.set(p.id, now + 4000); // A few clear moments to withdraw before it takes new notice.
+  }
+  combat.stopFighting(p);
+  p.send('combat', '**You back away, guard up, out of the fight.** You may withdraw while the moment lasts.');
+  toRoom(p.roomId, 'combat', `${p.name} backs out of the fight, guard up.`, p);
 }
 
 function assist(p: Player, arg: string): void {
@@ -448,7 +541,13 @@ function partyCmd(p: Player, arg: string): void {
 
 // ─────────────────────────────── Commands ───────────────────────────────
 
-register(['attack', 'kill', 'fight', 'hit', 'shoot', 'fire', 'k', 'a'], (p, arg) => attack(p, arg), { cat: 'Fighting', usage: 'ATTACK <target> — start fighting. Blows are then traded automatically; FLEE to break away.' });
+register(['attack', 'kill', 'fight', 'k', 'a'], (p, arg) => attack(p, arg), { cat: 'Fighting', usage: 'ATTACK <target> — square up to a foe. Every blow is yours to call: SWING, JAB, PUNCH, KICK or SHOOT, each with its own recovery time. RETREAT or FLEE to get out.' });
+register(['swing', 'slash', 'hit'], (p, arg) => strikeCmd(p, arg, 'swing'), { cat: 'Fighting', usage: 'SWING <target> [WITH <weapon>] — a full blow with your weapon, or your fists.' });
+register(['jab', 'thrust', 'stab', 'poke'], (p, arg) => strikeCmd(p, arg, 'jab'), { cat: 'Fighting', usage: 'JAB <target> [WITH <weapon>] — a quick thrust: lighter, but quick to recover from.' });
+register(['punch'], (p, arg) => strikeCmd(p, arg, 'punch'), { cat: 'Fighting', usage: 'PUNCH <target> — a bare-knuckle blow, quickest of all to recover from.' });
+register(['kick'], (p, arg) => strikeCmd(p, arg, 'kick'), { cat: 'Fighting', usage: 'KICK <target> — a heavy kick: slow, but it lands harder than a fist.' });
+register(['shoot', 'fire', 'loose'], (p, arg) => strikeCmd(p, arg, 'shoot'), { cat: 'Fighting', usage: 'SHOOT <target> — loose a bow, blowpipe or firelock at your mark. (AIM first for a truer shot.)' });
+register(['retreat', 'disengage'], p => retreat(p), { cat: 'Fighting', usage: 'RETREAT — try to back out of the fight without running. Once clear, you may walk away.' });
 register(['assist'], (p, arg) => assist(p, arg), { cat: 'Fighting', usage: 'ASSIST [player] — join a companion against whatever they are fighting.' });
 register(['stance'], (p, arg) => stance(p, arg), { cat: 'Fighting', usage: 'STANCE [aggressive|balanced|defensive] — how you carry the fight.', busy: true });
 register(['aim'], (p, arg) => aim(p, arg), { cat: 'Fighting', usage: 'AIM [target] — steady a bow, blowpipe or firelock (or a throw) for a truer, harder shot.' });

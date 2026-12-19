@@ -88,6 +88,12 @@
           <legend>What were you, before the ship put in?</legend>
           <div id="background-list" class="backgrounds"></div>
         </fieldset>
+        <fieldset class="choices inline-choices">
+          <legend>Which hand do you favour?</legend>
+          <label><input type="radio" name="handed" value="right" checked> Right</label>
+          <label><input type="radio" name="handed" value="left"> Left</label>
+        </fieldset>
+        <p class="form-hint">A weapon in your favoured hand strikes truest; the other hand is clumsier.</p>
         <p class="form-error" id="char-error" role="alert" hidden></p>
         <button type="submit" class="btn primary">Step ashore</button>
         <p class="form-cancel" id="new-char-cancel" hidden><button type="button" class="link" id="btn-new-char-cancel">Cancel</button></p>

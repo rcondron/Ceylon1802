@@ -66,6 +66,8 @@ export function wait(seconds: number): void {
 /** Let a fraction of a second go by and run only the fighting beat: for playing out long fights quickly. */
 export function beat(ms = 500): void {
   skew += ms;
+  // The game no longer swings for a player: the harness stands in for the hands at the keys.
+  for (const p of players.values()) combat.autoStrike(p);
   combat.combatTick();
 }
 
@@ -220,6 +222,7 @@ export function withRandom<T>(value: number | (() => number), fn: () => T): T {
 
 /** One beat of every timer the server runs. */
 export function tickAll(): void {
+  for (const p of players.values()) combat.autoStrike(p);
   combat.combatTick();
   combat.slowTick();
   voc.tickBreath();

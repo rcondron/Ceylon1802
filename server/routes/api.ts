@@ -192,7 +192,8 @@ apiRouter.delete('/invites/:id', requireAccount, h((req, res) => {
 
 apiRouter.post('/characters', requireAccount, h((req, res) => {
   const account = req.account as AccountRow;
-  const result = ch.createCharacter(account.id, String(req.body?.name ?? ''), String(req.body?.background ?? ''));
+  const result = ch.createCharacter(account.id, String(req.body?.name ?? ''), String(req.body?.background ?? ''),
+    req.body?.handed === 'left' ? 'left' : 'right');
   if (result.error || !result.id) { res.status(400).json({ error: result.error ?? 'Could not create that character.' }); return; }
   res.json({ id: result.id, characters: characterList(account.id) });
 }));
