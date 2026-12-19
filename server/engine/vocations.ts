@@ -436,7 +436,12 @@ export function gather(p: Player, verb: string, arg: string): boolean {
   return true;
 }
 
+/** Kinds of tool that many different things can stand in for: named plainly, not after the cheapest example. */
+const PLAIN_TOOL: Record<string, string> = {
+  knife: 'a knife', hammer: 'a hammer', axe: 'an axe', skinning_knife: 'a skinning knife', peeling_knife: 'a peeling knife', fishing_rod: 'a line or a rod',
+};
 function toolName(tool: string): string {
+  if (PLAIN_TOOL[tool]) return PLAIN_TOOL[tool];
   const best = [...world.items.values()].filter(i => (i.tool ?? []).includes(tool)).sort((a, b) => a.value - b.value)[0];
   if (!best) return `a ${tool.replace(/_/g, ' ')}`;
   return /^[aeiou]/i.test(best.name) ? `an ${best.name}` : `a ${best.name}`;

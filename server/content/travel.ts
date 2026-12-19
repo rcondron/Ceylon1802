@@ -47,6 +47,16 @@ export const links: Link[] = [
     },
     backExit: { msg: 'You pass the hurdle and take the track north, down out of the King’s hills: a day and a half of forest and old gardens, with the country opening and drying as you go, until the track drops into a grassy road beside a squared stone.' },
   },
+  // ── The Kelani Valley ⇄ Kandy and the King’s country: through the thorn-gate of the Three Korales ──
+  {
+    from: 'kelani_frontier', dir: 'east', to: 'kandy_gravets',
+    exit: {
+      if: { any: [{ flag: 'kelani_frontier_leave' }, { minLevel: 14 }] },
+      blocked: 'The man with the staff looks at you across the hurdle, and does not lift it. “The King’s country is not for everybody who has legs. Come with the Disawa’s leaf in your hand, or come when the road has made something of you; today you are neither.” (Level 14, or the leaf of leave that the gate-warden gives to a friend of the King.)',
+      msg: 'The man with the staff lifts the hurdle on its pole, and lets it fall behind you. You wade the stream, which is colder than it looked. On the far bank the road is at once a different thing: a red trench two feet wide, worn knee-deep by bare feet, going up into forest by a stair of roots.',
+    },
+    backExit: { msg: 'You go down to the stream. A watcher lifts the thorn hurdle without a word, and you wade across into the King of England’s half of the water and up the bank on the other side.' },
+  },
 ];
 
 /**

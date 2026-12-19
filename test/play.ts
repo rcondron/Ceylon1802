@@ -74,7 +74,7 @@ for (const raw of lines) {
         if (!t) console.log('  (no such character)'); else me = t;
         break;
       }
-      case 'goto': show('  ', world.rooms.has(rest[0]) ? current().goto(rest[0]) : '(no such room)'); break;
+      case 'goto': show('  ', world.rooms.has(rest[0]) ? act(() => current().goto(rest[0])) : '(no such room)'); break;
       case 'give': {
         if (!world.items.has(rest[0])) { console.log('  (no such item)'); break; }
         const res = current().give(rest[0], parseInt(rest[1] ?? '1', 10) || 1);

@@ -3,7 +3,7 @@ import { check } from './cond';
 import * as items from './items';
 import { npcLocation } from './npcs';
 import type { Player, QuestState } from './state';
-import { listJoin, money } from './text';
+import { fmtDuration, listJoin, money } from './text';
 import type { Id, ObjectiveDef, QuestDef } from './types';
 import { world } from './world';
 
@@ -69,6 +69,24 @@ export function canOffer(p: Player, quest: QuestDef): boolean {
   }
   if (p.level < quest.level - 3) return false;
   return check(quest.if, { p, npcId: quest.giver });
+}
+
+/** Asked for work when there is none to give: say why, so that nobody is left guessing. */
+export function noWorkNote(p: Player, npcId: Id, name: string): string {
+  const all = world.questsByGiver.get(npcId) ?? [];
+  const times = (q: QuestDef) => p.quests.get(q.id)?.times ?? 0;
+  const active = all.filter(q => p.quests.get(q.id)?.status === 'active');
+  if (active.length) return `${name} has already given you ${listJoin(active.map(q => `**${q.name}**`))}. (QUEST <name> shows how it stands.)`;
+  const resting = all
+    .filter(q => q.repeat && times(q) > 0)
+    .map(q => ({ q, left: (q.repeat ?? 0) * 1000 - (Date.now() - (p.quests.get(q.id)?.completedAt ?? 0)) }))
+    .filter(x => x.left > 0)
+    .sort((a, b) => a.left - b.left)[0];
+  if (resting) return `${name} has nothing more for you just now. **${resting.q.name}** will be wanted again in about ${fmtDuration(Math.ceil(resting.left / 1000))}.`;
+  const later = all.filter(q => times(q) === 0 && p.level < q.level - 3).sort((a, b) => a.level - b.level)[0];
+  if (later) return `${name} looks you over, and keeps the matter back: there is work here, but not yet for somebody of your experience. (Come back at about level ${later.level - 3}.)`;
+  if (all.some(q => times(q) === 0)) return `${name} has no work for you just now. (That may change with what you do elsewhere.)`;
+  return `${name} has no work to offer you.`;
 }
 
 export function availableFrom(p: Player, npcId: Id): QuestDef[] {

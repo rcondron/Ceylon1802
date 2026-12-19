@@ -3,7 +3,7 @@ import * as combat from '../combat';
 import { apply, check, resolveText } from '../cond';
 import * as items from '../items';
 import { toRoom, type Player } from '../state';
-import { fmtDuration, matchesWords } from '../text';
+import { article, fmtDuration, matchesWords, withArticle } from '../text';
 import type { ActionDef, FeatureDef, RoomDef } from '../types';
 import { world } from '../world';
 import { canSee } from './movement';
@@ -49,7 +49,10 @@ function runAction(p: Player, room: RoomDef, f: FeatureDef, a: ActionDef, index:
     held = items.isHolding(p.id, a.item);
     if (!held) {
       const have = items.findCarried(p.id, a.item);
-      p.send('error', have ? `You need your ${items.bareName(have)} in hand for that.` : `You need ${items.refLabel(a.item)} for that.`);
+      const def = world.items.get(a.item);
+      const label = items.refLabel(a.item);
+      const need = def ? withArticle(def.name, def.article) : `${article(label)} ${label}`;
+      p.send('error', have ? `You need your ${items.bareName(have)} in hand for that.` : `You need ${need} in your hand for that.`);
       return;
     }
   }

@@ -246,6 +246,15 @@ export function chooseReward(p: Player, arg: string): void {
   quests.completeQuest(p, quest, choice);
 }
 
+/** The greeting that fits, and whether it is the general one (said to anybody) rather than one written for a circumstance. */
+function chooseGreeting(npc: NpcDef, ctx: { p: Player; npcId: Id }): { text: string; general: boolean } {
+  const g = npc.greeting;
+  if (!g) return { text: '', general: true };
+  if (typeof g === 'string') return { text: fillText(g, ctx), general: true };
+  for (const v of g) if (check(v.if, ctx)) return { text: fillText(v.text, ctx), general: v.if === undefined };
+  return { text: '', general: true };
+}
+
 /** TALK: greet an NPC, settle finished business, and hear what they can talk about. */
 export function greet(p: Player, npc: NpcDef): void {
   const ctx = { p, npcId: npc.id };
@@ -256,9 +265,13 @@ export function greet(p: Player, npc: NpcDef): void {
 
   const turnedIn = turnInQuests(p, npc);
   if (!turnedIn) {
-    let greeting = resolveText(npc.greeting, ctx);
+    const chosen = chooseGreeting(npc, ctx);
+    let greeting = chosen.text;
     if (!first && mem.affinity >= 30 && npc.react?.friend) greeting = fillText(npc.react.friend, ctx);
     else if (!first && mem.affinity <= -20 && npc.react?.disliked) greeting = fillText(npc.react.disliked, ctx);
+    // An introduction is made once. A face already known gets the shorter word kept for it,
+    // unless there is something particular to say (a greeting written for the circumstances).
+    else if (!first && chosen.general && npc.react?.returning) greeting = fillText(npc.react.returning, ctx);
     say(p, npc, greeting || '...');
   }
   if (first) {
@@ -315,11 +328,17 @@ export function converse(p: Player, npc: NpcDef, text: string): void {
   // Offers of work.
   const offers = quests.availableFrom(p, npc.id);
   const named = offers.find(q => lower.includes(q.name.toLowerCase()));
-  if (named || (offers.length && lower.split(/\s+/).some(w => WORK_WORDS.includes(w)) && !findTopicExact(p, npc, lower))) {
+  const wantsWork = lower.split(/\s+/).some(w => WORK_WORDS.includes(w));
+  if (named || (offers.length && wantsWork && !findTopicExact(p, npc, lower))) {
     const quest = named ?? offers[0];
     say(p, npc, quest.offer);
     p.send('quest', `${quests.questDetail(p, quest)}\n(ACCEPT ${quest.name.toUpperCase()} to take it on.)`);
     p.session.offered = quest.id;
+    return;
+  }
+  // Asked for work, and there is none: say why, rather than answer as if the question were strange.
+  if (wantsWork && !findTopic(p, npc, lower)) {
+    p.send('text', quests.noWorkNote(p, npc.id, npc.name));
     return;
   }
 
