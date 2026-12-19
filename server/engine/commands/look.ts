@@ -6,7 +6,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, toRoom, type Mob, type Player } from '../state';
-import { cap, chance, findMatch, listJoin, matchesWords, money, parseTarget, pick } from '../text';
+import { cap, chance, findMatch, listJoin, matchesWords, money, parseTarget, pick, pluralize } from '../text';
 import { SLOT_LABEL, WEAR_SLOTS, type RoomDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
@@ -179,6 +179,8 @@ export function itemDetails(p: Player, inst: items.Inst): string {
     const left = inst.state.fuel ?? def.light.minutes;
     out.push(inst.state.lit ? `It is alight, with perhaps ${Math.max(1, Math.round(left))} minutes of burning left.` : left > 0 ? `It is not lit. (LIGHT it.)` : 'It is spent.');
   }
+  if (items.isBundle(inst)) out.push(`There are ${inst.qty} here, tied together as one bundle. (UNBUNDLE takes one out; BUNDLE, with loose ones in your other hand, adds to it.)`);
+  if (def.lot) out.push(`Too cheap to trade singly: traders buy ${def.plural ?? pluralize(def.name)} only by the tied bundle of ${def.lot}.`);
   if (def.consume) out.push(`You could ${def.consume.verb ?? 'eat'} it.`);
   if (def.read) out.push('There is writing on it. (READ it.)');
   if (def.seed) out.push('It can be planted in tilled ground. (PLANT)');

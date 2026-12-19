@@ -5,7 +5,7 @@ import * as events from './events';
 import * as items from './items';
 import * as quests from './quests';
 import { occupiedRooms, playersInRoom, toRoom, type Player } from './state';
-import { cap, chance, clamp, listJoin, money, pick, rand } from './text';
+import { cap, chance, clamp, listJoin, money, pick, pluralize, rand } from './text';
 import type { Id, ItemDef, NpcDef, QuestDef, ShopEntry, Text, TopicDef } from './types';
 import { world } from './world';
 
@@ -606,10 +606,16 @@ export function sell(p: Player, npc: NpcDef, list: items.Inst[], qty: number): v
   let worthless = 0;
   let full = 0;
   let left = qty;
+  /** Something offered loose (or in the wrong count) that is only bought by the tied lot; and a true lot asked to be broken. */
+  let unlotted: items.Inst | undefined;
+  let partLot: items.Inst | undefined;
   for (const inst of list) {
     if (left <= 0) break;
     if (!buysItem(npc, inst.def)) { refused++; continue; }
     if (inst.def.container && items.contentsOf(inst).length) { full++; continue; }
+    const lot = inst.def.lot;
+    if (lot && !(inst.state.tied && inst.qty === lot)) { unlotted = unlotted ?? inst; continue; }
+    if (lot && left < inst.qty) { partLot = partLot ?? inst; continue; }
     const n = Math.min(left, inst.qty);
     const pay = offerPrice(p, npc, inst, n);
     if (pay <= 0) { worthless++; continue; }
@@ -618,12 +624,25 @@ export function sell(p: Player, npc: NpcDef, list: items.Inst[], qty: number): v
     sold.push(items.nameOf(inst, { qty: n }));
     const key = `${npc.id}:${inst.defId}`;
     const g = glut.get(key) ?? { n: 0, at: Date.now() };
-    g.n += n; glut.set(key, g);
+    // Goods that trade by the lot crowd the market by the lot, not by the piece.
+    g.n += lot ? 2 : n; glut.set(key, g);
     quests.questEvent(p, 'sell', inst.defId, n, { tags: inst.def.tags, npc: npc.id });
     events.scoreEvent(p, 'sell', inst.defId, n, inst.def.tags);
     items.setQty(inst, inst.qty - n);
   }
+  const odd = unlotted ?? partLot;
+  const lotNote = (): void => {
+    if (!odd) return;
+    const lot = odd.def.lot as number;
+    const plural = odd.def.plural ?? pluralize(odd.def.name);
+    say(p, npc, !unlotted ? `${cap(plural)} I buy by the bundle of ${lot}, and the bundle whole. I do not pick them over.`
+      : unlotted.state.tied ? `${cap(plural)} I take by the bundle of ${lot}, counted and tied. That one holds ${unlotted.qty}.`
+        : `${cap(plural)} I do not buy by the piece. Tie them in bundles of ${lot} and I will take every bundle you bring.`);
+    p.send('text', !unlotted ? '*(SELL BUNDLE sells the whole bundle.)*'
+      : `*(${cap(plural)} sell only in tied bundles of ${lot}. With some in your hands, BUNDLE ${lot} ${plural.toUpperCase()} counts out a bundle; then SELL BUNDLE.)*`);
+  };
   if (!sold.length) {
+    if (odd) { lotNote(); return; }
     say(p, npc, full ? 'Empty it first. I buy the bag, not what is in it.'
       : worthless ? 'That is not worth a challi to me. Bring me more of it, or bring me better.'
         : refused ? "That's not something I deal in." : 'You have nothing of the kind to sell.');
@@ -632,6 +651,7 @@ export function sell(p: Player, npc: NpcDef, list: items.Inst[], qty: number): v
   ch.addCoins(p, total);
   p.send('loot', `You sell ${listJoin(sold)} to ${npc.name} for ${money(total)}.`);
   toRoom(p.roomId, 'text', `${p.name} sells something to ${npc.name}.`, p);
+  lotNote();
   ch.gainSkill(p, 'bartering', 1 + Math.min(5, Math.floor(total / 60)), 10);
   ch.savePlayer(p);
 }

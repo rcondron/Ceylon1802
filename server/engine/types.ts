@@ -403,6 +403,8 @@ export interface ItemDef {
   value: number;
   /** Maximum stack size (stackable when > 1). */
   stack?: number;
+  /** Too cheap to trade singly: traders buy it only in tied bundles of exactly this many (10, 20 or 30). */
+  lot?: number;
   /** Hands needed to carry (2 = bulky load such as a log or a crate). */
   hands?: 1 | 2;
   slot?: WearSlot;

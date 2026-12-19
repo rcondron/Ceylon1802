@@ -160,7 +160,7 @@ export const arms: ItemDef[] = [
 
   // ───────────── Ammunition ─────────────
   item('clay_pellet', 'clay pellet', 'ammo', 0.05, 0.2,
-    'A sun-baked ball of clay the size of a marble.', { stack: 60, tags: ['pellet'], ammo: { type: 'pellet' } }),
+    'A sun-baked ball of clay the size of a marble.', { stack: 60, tags: ['pellet'], ammo: { type: 'pellet' }, lot: 30 }),
   item('reed_arrow', 'reed arrow', 'ammo', 0.1, 2,
     'A light arrow of river reed with a fire-hardened point and jungle-fowl fletching.', { stack: 40, tags: ['arrow'], ammo: { type: 'arrow' } }),
   item('iron_arrow', 'iron-headed arrow', 'ammo', 0.1, 6,

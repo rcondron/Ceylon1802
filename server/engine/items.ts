@@ -53,6 +53,8 @@ export interface InstState {
   maker?: string;
   /** Capacity override for this one container (tent kit chests take their size from the tent). */
   cap?: number;
+  /** Tied up as a bundle: the whole quantity moves, sells and packs as one lot, and never mixes with loose ones. */
+  tied?: boolean;
   [k: string]: unknown;
 }
 
@@ -179,6 +181,8 @@ export function setQty(inst: Inst, qty: number): void {
   if (qty <= 0) { destroyItem(inst); return; }
   inst.qty = qty;
   db.prepare('UPDATE item_instances SET qty = ? WHERE id = ?').run(qty, inst.id);
+  // One thing on its own is not a bundle.
+  if (inst.state.tied && qty <= 1) { delete inst.state.tied; saveState(inst); }
 }
 
 export function saveState(inst: Inst): void {
@@ -282,9 +286,13 @@ export function bulkOf(def: ItemDef): number {
 export function capacityOf(container: Inst): number {
   return container.state.cap ?? container.def.container?.capacity ?? 0;
 }
+/** Room one unit of this instance takes up in a container: a tied bundle packs a quarter tighter than the same things loose. */
+export function unitBulk(inst: Inst): number {
+  return bulkOf(inst.def) * (inst.state.tied ? 0.75 : 1);
+}
 export function loadOf(container: Inst): number {
   let total = 0;
-  for (const c of contentsOf(container)) total += bulkOf(c.def) * c.qty;
+  for (const c of contentsOf(container)) total += unitBulk(c) * c.qty;
   return total;
 }
 export function weightOf(inst: Inst): number {
@@ -301,6 +309,36 @@ export function carriedWeight(pid: string): number {
 
 export function isPlain(inst: Inst): boolean {
   return Object.keys(inst.state).length === 0;
+}
+
+// ── Bundles ──
+
+/** The most things one tied bundle will hold together. */
+export const BUNDLE_MAX = 30;
+/** How many of this kind can be tied into one bundle (1 = it cannot be bundled at all). */
+export function bundleCap(def: ItemDef): number {
+  if (def.container || def.fixed || def.bound || def.hands === 2) return 1;
+  return Math.min(BUNDLE_MAX, def.stack ?? 1);
+}
+/** A tied bundle of two or more. */
+export function isBundle(inst: Inst): boolean {
+  return !!inst.state.tied && inst.qty > 1;
+}
+/** Loose and fit to be tied: plain goods of a kind that stacks. */
+export function isLooseBundleable(inst: Inst): boolean {
+  return bundleCap(inst.def) > 1 && isPlain(inst);
+}
+/** Tie a loose handful into a bundle where it is. */
+export function tie(inst: Inst): void {
+  if (inst.qty < 2) return;
+  inst.state.tied = true;
+  saveState(inst);
+}
+/** Untie a bundle where it is: the same things, loose. */
+export function untie(inst: Inst): void {
+  if (!inst.state.tied) return;
+  delete inst.state.tied;
+  saveState(inst);
 }
 export function canStackWith(a: Inst, b: Inst): boolean {
   return a !== b && a.defId === b.defId && (a.def.stack ?? 1) > 1 && isPlain(a) && isPlain(b);
@@ -324,9 +362,10 @@ export function fitError(container: Inst, item: Inst, qty = item.qty): string | 
     return `Empty ${nameOf(item, { article: 'the' })} first — a full bag will not pack inside another.`;
   }
   if (!fixedStore && item.def.hands === 2) return `${cap(nameOf(item, { article: 'the' }))} is far too bulky for that.`;
-  const unit = bulkOf(item.def);
+  // Part of a tied bundle comes away loose, and packs loose.
+  const unit = qty < item.qty ? bulkOf(item.def) : unitBulk(item);
   const capacity = capacityOf(container);
-  if (unit > (spec.maxBulk ?? capacity)) return `${cap(nameOf(item, { article: 'the' }))} is too big to fit in ${nameOf(container, { article: 'the' })}.`;
+  if (bulkOf(item.def) > (spec.maxBulk ?? capacity)) return `${cap(nameOf(item, { article: 'the' }))} is too big to fit in ${nameOf(container, { article: 'the' })}.`;
   if (loadOf(container) + unit * qty > capacity + 1e-9) {
     return `There is not enough room in ${nameOf(container, { article: 'the' })}.`;
   }
@@ -337,6 +376,7 @@ export function fitCount(container: Inst, item: Inst): number {
   const spec = container.def.container;
   if (!spec || fitError(container, item, 1)) return 0;
   const room = capacityOf(container) - loadOf(container);
+  if (unitBulk(item) * item.qty <= room + 1e-9) return item.qty;
   return Math.min(item.qty, Math.floor((room + 1e-9) / bulkOf(item.def)));
 }
 
@@ -346,8 +386,10 @@ export function fitCount(container: Inst, item: Inst): number {
  */
 export function splitOff(inst: Inst, qty: number): Inst {
   if (qty >= inst.qty) return inst;
+  // Whatever is drawn out of a tied bundle comes away loose.
+  const { tied: _tied, ...state } = inst.state;
   setQty(inst, inst.qty - qty);
-  return createItem(inst.defId, qty, { nowhere: true }, { ...inst.state });
+  return createItem(inst.defId, qty, { nowhere: true }, state);
 }
 
 /** Move an instance somewhere, merging into a compatible stack already there. Returns the surviving instance. */
@@ -424,7 +466,9 @@ export function nameOf(inst: Inst, opts: NameOpts = {}): string {
   let out: string;
   if (qty > 1) {
     const plural = inst.state.name || inst.state.gem || inst.state.lb ? pluralize(base) : (inst.def.plural ?? pluralize(base));
-    out = opts.article === 'the' ? `the ${qty} ${plural}` : `${qty} ${plural}`;
+    // A tied bundle is named as one thing — unless only part of it is meant, which comes away loose.
+    if (inst.state.tied && qty === inst.qty) out = `${opts.article === 'the' ? 'the' : opts.article === '' ? '' : 'a'} ${/^bundles? /i.test(plural) ? 'load' : 'bundle'} of ${qty} ${plural}`.trim();
+    else out = opts.article === 'the' ? `the ${qty} ${plural}` : `${qty} ${plural}`;
   } else if (opts.article === 'the') {
     out = inst.def.article === '' ? base : `the ${base}`;
   } else if (opts.article === '') {
@@ -447,6 +491,7 @@ export function matchNames(inst: Inst): string[] {
   const names = [bareName(inst), inst.def.name, ...(inst.def.keywords ?? [])];
   if (inst.def.plural) names.push(inst.def.plural);
   if (inst.state.creature) names.push('carcass', 'body', 'corpse');
+  if (inst.state.tied) names.push('bundle', 'bundles', 'load', 'lot', `bundle of ${inst.def.plural ?? pluralize(inst.def.name)}`, `bundle of ${inst.def.name}`);
   return names;
 }
 
@@ -522,7 +567,8 @@ export function consumeCarried(pid: string, ref: string, qty: number): number {
   const all = carriedDeep(pid).filter(i => spendable(i, ref));
   // Things in hand go first; for generic requirements, the least valuable match goes first.
   const unit = (i: Inst) => (ref.startsWith('tag:') ? valueOf(i) / Math.max(1, i.qty) : 0);
-  all.sort((a, b) => Number(!!b.ownerId) - Number(!!a.ownerId) || unit(a) - unit(b));
+  // Loose stock is used up before a counted bundle is broken into.
+  all.sort((a, b) => Number(!!a.state.tied) - Number(!!b.state.tied) || Number(!!b.ownerId) - Number(!!a.ownerId) || unit(a) - unit(b));
   for (const i of all) {
     if (left <= 0) break;
     const take = Math.min(left, i.qty);

@@ -95,6 +95,14 @@ function sell(p: Player, arg: string): void {
   const pool = [...items.heldBy(p.id), ...stowedItems(p)];
   const matches = findAll(spec, pool, i => items.matchNames(i));
   if (!matches.length) { p.send('error', 'You have nothing like that in your hands or your open packs.'); return; }
+  // Goods that sell only by the lot: a counted, tied bundle is offered before loose ones.
+  const ready = (i: items.Inst) => Number(!!i.def.lot && !!i.state.tied && i.qty === i.def.lot);
+  matches.sort((x, y) => ready(y) - ready(x));
+  // SELL 2 BUNDLES counts bundles, not the things in them.
+  if (spec.hasQty && !spec.all && spec.words.some(w => /^bundles?$/.test(w)) && matches.every(i => i.state.tied)) {
+    npcs.sell(p, npc, matches.slice(0, spec.qty), Infinity);
+    return;
+  }
   const qty = spec.all ? Infinity : spec.hasQty ? spec.qty : matches[0].qty;
   npcs.sell(p, npc, spec.all || spec.hasQty ? matches : [matches[0]], qty);
 }
@@ -116,6 +124,12 @@ function value(p: Player, arg: string): void {
   voc.appraise(p, inst, false);
   const trader = pickNpc(p, '', n => !!n.shop);
   if (trader && npcs.shopOpen(trader)) {
+    const lot = inst.def.lot;
+    if (lot && npcs.dealsIn(trader, inst) && !(inst.state.tied && inst.qty === lot)) {
+      const each = npcs.offerPrice(p, trader, inst, lot);
+      p.send('text', `${trader.name} buys these only by the tied bundle of ${lot}${each > 0 ? ` — about ${money(each)} the bundle` : ''}. (BUNDLE ${lot} of them, then SELL BUNDLE.)`);
+      return;
+    }
     const all = npcs.dealsIn(trader, inst) ? npcs.offerPrice(p, trader, inst, inst.qty) : 0;
     p.send('text', all > 0 ? `${trader.name} would give you ${money(all)} for ${inst.qty > 1 ? 'the lot' : 'it'}.` : `${trader.name} has no use for ${inst.qty > 1 ? 'them' : 'it'}.`);
   }

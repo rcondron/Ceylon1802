@@ -4,7 +4,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { players, toRoom, type Player } from '../state';
-import { cap, findAll, findMatch, listJoin, matchesWords, money, parseMoney, parseTarget, type TargetSpec } from '../text';
+import { cap, findAll, findMatch, listJoin, matchesWords, money, parseMoney, parseTarget, pluralize, type TargetSpec } from '../text';
 import { SLOT_LABEL, WEAR_SLOTS, type HandSlot, type ItemDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { world } from '../world';
@@ -67,6 +67,8 @@ function douse(inst: items.Inst): boolean {
 interface FetchOpts {
   /** Take the whole stack rather than one. */
   whole?: boolean;
+  /** A tied bundle comes out whole, as the one thing it is. */
+  bundle?: boolean;
   /** Also look among worn things (drawing a slung musket). */
   worn?: boolean;
   filter?: (i: items.Inst) => boolean;
@@ -80,16 +82,18 @@ interface FetchOpts {
  */
 export function fetchToHand(p: Player, spec: TargetSpec, opts: FetchOpts = {}): items.Inst | null {
   const ok = opts.filter ?? (() => true);
-  const held = findMatch(spec, items.heldBy(p.id).filter(ok), i => items.matchNames(i));
+  // Loose ones come to hand before a counted bundle is broken into — unless it is the bundle that was asked for.
+  const order = (list: items.Inst[]) => (spec.words.some(w => /^bundles?$/.test(w)) ? list : [...list].sort((x, y) => Number(!!x.state.tied) - Number(!!y.state.tied)));
+  const held = findMatch(spec, order(items.heldBy(p.id).filter(ok)), i => items.matchNames(i));
   if (held) return held;
-  const pool = [...(opts.worn ? items.wornBy(p.id) : []), ...stowedItems(p)].filter(ok);
+  const pool = order([...(opts.worn ? items.wornBy(p.id) : []), ...stowedItems(p)].filter(ok));
   const found = findMatch(spec, pool, i => items.matchNames(i));
   if (!found) {
     const worn = !opts.worn ? findMatch(spec, items.wornBy(p.id).filter(ok), i => items.matchNames(i)) : undefined;
     p.send('error', worn ? `You are wearing ${the(worn)}. (REMOVE it first.)` : opts.missing ?? 'You are not carrying anything like that.');
     return null;
   }
-  const qty = opts.whole ? found.qty : 1;
+  const qty = opts.whole || (opts.bundle && found.state.tied) ? found.qty : 1;
   const hand = handFor(p, found);
   if (!hand) { p.send('error', found.def.hands === 2 ? `You need both hands free for ${the(found)}.` : FULL_HANDS); return null; }
   const source = found.containerId != null ? items.getItem(found.containerId) : undefined;
@@ -209,6 +213,10 @@ function putInto(p: Player, inst: items.Inst, cont: items.Inst, wanted: number):
   if (err) {
     const fits = items.fitCount(cont, inst);
     if (fits <= 0 || items.fitError(cont, inst, 1)) { p.send('error', err); return false; }
+    if (inst.state.tied && wanted >= inst.qty) {
+      p.send('error', `${cap(the(inst))} will not fit whole in ${cont.ownerId === p.id ? `your ${items.bareName(cont)}` : the(cont)}. (UNBUNDLE it to pack part of it.)`);
+      return false;
+    }
     qty = fits;
   }
   const lit = !cont.def.fixed && douse(inst);
@@ -260,7 +268,7 @@ function stowOne(p: Player, inst: items.Inst, preferWear: boolean): boolean {
     p.send('text', `You settle ${the(inst)} ${SLOT_LABEL[inst.def.slot]}.`);
     return true;
   }
-  const home = homes.find(c => items.fitCount(c, inst) > 0);
+  const home = homes.find(c => items.fitCount(c, inst) >= (inst.state.tied ? inst.qty : 1));
   if (!home) {
     p.send('error', homes.length ? `You have nowhere that ${the(inst)} will fit.` : `You have no open container to stow ${the(inst)} in. (WEAR a pack or pouch, and OPEN it.)`);
     return false;
@@ -279,6 +287,191 @@ function stow(p: Player, arg: string, sheathe: boolean): void {
   else list = findAll(parseTarget(word), held, i => items.matchNames(i)).slice(0, 1);
   if (!list.length) { p.send('error', sheathe && !word ? 'You are not holding a weapon.' : 'You are not holding anything like that.'); return; }
   for (const inst of list) stowOne(p, inst, sheathe || !!inst.def.weapon);
+}
+
+// ─────────────────────────────── Bundles ───────────────────────────────
+
+/** "10 firewood", "all coir", "bundle of hides": a count (or ALL), and whatever words are left to name the goods. */
+function countAndWords(arg: string): { n: number | null; all: boolean; spec: TargetSpec } {
+  let s = arg.trim().toLowerCase().replace(/^(?:the|my|a|an|some)\s+/, '');
+  let n: number | null = null;
+  let all = false;
+  let m = s.match(/^(?:all|everything|both)(?:\s+(?:of\s+)?(.*))?$/);
+  if (m) { all = true; s = (m[1] ?? '').trim(); }
+  else if ((m = s.match(/^(\d+)(?:\s+(?:of\s+)?(.*))?$/))) { n = Math.max(1, parseInt(m[1], 10)); s = (m[2] ?? '').trim(); }
+  const spec = parseTarget(s.replace(/^(?:the|my|these|those|them|it)\b\s*/, ''));
+  return { n, all, spec: { ...spec, ordinal: 1, qty: 1, hasQty: false, all: false } };
+}
+
+function kindName(def: ItemDef, qty: number): string {
+  return qty === 1 ? def.name : def.plural ?? pluralize(def.name);
+}
+function otherHand(slot: HandSlot): HandSlot {
+  return slot === 'right_hand' ? 'left_hand' : 'right_hand';
+}
+/** Why this thing can never be part of a bundle (null when it can). */
+function unbundleable(inst: items.Inst): string | null {
+  if (items.bundleCap(inst.def) <= 1) return `${cap(the(inst))} is not the kind of thing that ties up in a bundle. (Plain goods of a kind bundle together: firewood, coir, hides, leaves, shells and the like.)`;
+  if (!inst.state.tied && !items.isPlain(inst)) return `${cap(the(inst))} is a thing of its own, weighed and judged singly; it will not go in a bundle with others.`;
+  return null;
+}
+
+/**
+ * BUNDLE — tie loose things of one kind into a bundle, or work loose ones into a bundle already tied.
+ * It is done with the hands: the bundle in one, the loose ones in the other.
+ */
+function bundle(p: Player, arg: string): void {
+  const held = items.heldBy(p.id);
+  if (!held.length) { p.send('text', 'Your hands are empty. Hold what you mean to tie up: loose things of one kind, or a bundle in one hand and loose ones in the other.'); return; }
+  const { n, all, spec } = countAndWords(arg);
+  const words = spec.words.filter(w => w !== 'bundle' && w !== 'bundles' && w !== 'of' && w !== 'into' && w !== 'up' && w !== 'together');
+  let kind: items.Inst | undefined;
+  if (words.length) {
+    kind = findMatch({ ...spec, words }, held, i => items.matchNames(i));
+    if (!kind) {
+      const elsewhere = findMatch({ ...spec, words }, stowedItems(p), i => items.matchNames(i));
+      p.send('error', elsewhere ? `You need ${the(elsewhere)} in your hands to tie ${elsewhere.qty > 1 ? 'them' : 'it'} up. (GET ${kindName(elsewhere.def, 2).toUpperCase()} first.)` : 'You are not holding anything like that. (Things are bundled from your hands.)');
+      return;
+    }
+  } else {
+    const able = held.filter(i => !unbundleable(i));
+    if (!able.length) { p.send('error', unbundleable(held[0]) as string); return; }
+    if (able.length === 2 && able[0].defId !== able[1].defId) {
+      p.send('error', `You are holding two different things. Say which to tie up: BUNDLE ${kindName(able[0].def, 2).toUpperCase()}, or BUNDLE ${kindName(able[1].def, 2).toUpperCase()}.`);
+      return;
+    }
+    kind = able[0];
+  }
+  const why = unbundleable(kind);
+  if (why) { p.send('error', why); return; }
+  const def = kind.def;
+  const max = items.bundleCap(def);
+  const plural = kindName(def, 2);
+  const mine = held.filter(i => i.defId === def.id && !unbundleable(i));
+  const tied = mine.filter(i => i.state.tied);
+  const loose = mine.filter(i => !i.state.tied);
+  if (n !== null && n > max) { p.send('error', `No more than ${max} ${plural} will tie into one bundle.`); return; }
+  // A bundle made without naming a number is made to the count traders buy by, where there is one.
+  const goal = all ? max : n ?? def.lot ?? max;
+  const done = (b: items.Inst, note: string) => {
+    p.send('text', `${note}${def.lot && b.qty === def.lot ? ` *(A full lot of ${def.lot}: the count traders buy by.)*` : def.lot && b.state.tied ? ` *(Traders buy these by the bundle of ${def.lot}.)*` : ''}`);
+    toRoom(p.roomId, 'text', `${p.name} ties up a bundle of ${plural}.`, p);
+    afterGain(p, b);
+  };
+
+  // A bundle in one hand and loose ones in the other: work them in.
+  if (tied.length === 1 && loose.length === 1) {
+    const b = tied[0];
+    const l = loose[0];
+    const top = n !== null ? Math.min(max, b.qty + n) : all ? max : b.qty < (def.lot ?? max) ? def.lot ?? max : b.qty;
+    const add = Math.min(l.qty, top - b.qty);
+    if (n !== null && l.qty < n) { p.send('error', `You have only ${l.qty} loose ${kindName(def, l.qty)} in your other hand.`); return; }
+    if (add <= 0) {
+      p.send('text', `${b.qty >= max ? `The bundle holds ${b.qty} already, and no more will tie into it.`
+        : `The bundle is a full lot of ${b.qty} already — the count traders buy by. (BUNDLE ${Math.min(l.qty, max - b.qty)} adds more all the same.)`}${l.qty >= 2 ? ' (To tie another, STOW or DROP this one first.)' : ''}`);
+      return;
+    }
+    items.setQty(b, b.qty + add);
+    items.setQty(l, l.qty - add);
+    done(b, `You work ${add} more ${kindName(def, add)} into the bundle and pull the tie tight: ${a(b)} now${add < (n ?? add) || items.getItem(l.id) ? `, with ${l.qty} still loose in your other hand` : ''}.`);
+    return;
+  }
+  // Two bundles of a kind: one is fed into the other.
+  if (tied.length === 2) {
+    const [b, o] = tied[0].qty >= tied[1].qty ? tied : [tied[1], tied[0]];
+    const top = n !== null ? Math.min(max, b.qty + n) : all ? max : b.qty < (def.lot ?? max) ? def.lot ?? max : b.qty;
+    const add = Math.min(o.qty, top - b.qty);
+    if (add <= 0) { p.send('text', `The larger bundle holds ${b.qty} already${b.qty >= max ? ', and no more will tie into it' : ` — a full lot. (BUNDLE ALL ties both together, up to ${max}.)`}`.replace(/([^.)])$/, '$1.')); return; }
+    const left = o.qty - add;
+    items.setQty(b, b.qty + add);
+    items.setQty(o, left);
+    done(b, `You untie the smaller bundle and work ${add} of its ${plural} into the other: ${a(b)} now${left > 0 ? `, and ${left === 1 ? `a single ${def.name}` : `a bundle of ${left}`} left over` : ''}.`);
+    return;
+  }
+  // Loose in both hands: gathered into one bundle, with any over left loose.
+  if (loose.length === 2) {
+    const total = loose[0].qty + loose[1].qty;
+    const size = Math.min(total, goal);
+    const over = total - size;
+    if (n !== null && total < n) { p.send('error', `You are holding only ${total} ${kindName(def, total)}.`); return; }
+    if (over > (def.stack ?? 1)) { p.send('error', `That is more ${plural} than you can manage at once: put one handful down, and BUNDLE ${goal} from the other.`); return; }
+    const [b, o] = loose;
+    items.setQty(b, size);
+    items.tie(b);
+    items.setQty(o, over);
+    done(b, `You gather the ${plural} from both hands, square them up and tie them: ${a(b)}${over > 0 ? `, with ${over} left loose` : ''}.`);
+    return;
+  }
+  // One handful.
+  if (tied.length === 1) {
+    p.send('text', `${cap(the(tied[0]))} is tied already. Hold loose ${plural} in your other hand and BUNDLE to add to it; UNBUNDLE takes one out.`);
+    return;
+  }
+  const l = loose[0];
+  if (l.qty < 2) { p.send('text', `One ${def.name} is not a bundle. Hold more of them — in one hand, or some in each.`); return; }
+  if (n !== null && l.qty < n) { p.send('error', `You are holding only ${l.qty} ${kindName(def, l.qty)}.`); return; }
+  const free = items.freeHand(p.id);
+  if (!free) {
+    const other = items.inHand(p.id, otherHand(l.slot as HandSlot));
+    p.send('error', `Tying a bundle takes both hands. (STOW or DROP ${other ? the(other) : 'what is in your other hand'} first.)`);
+    return;
+  }
+  const size = Math.min(l.qty, goal);
+  if (size < 2) { p.send('text', 'A bundle is two things or more.'); return; }
+  if (size >= l.qty) {
+    items.tie(l);
+    done(l, `You square up the ${plural} and tie them round: ${a(l)}.`);
+    return;
+  }
+  const rest = l.qty - size;
+  const b = items.splitOff(l, size);
+  items.moveItem(b, { owner: p.id, slot: free });
+  items.tie(b);
+  done(b, `You count out ${size} ${plural} and tie them round: ${a(b)} in your ${HAND_NAME[free]}, and ${rest} left loose in your ${HAND_NAME[l.slot as HandSlot]}.`);
+}
+
+/** UNBUNDLE — take one thing (or several) out of a bundle in hand, or untie it altogether. */
+function unbundle(p: Player, arg: string): void {
+  const { n, all, spec } = countAndWords(arg);
+  const words = spec.words.filter(w => w !== 'bundle' && w !== 'bundles' && w !== 'of' && w !== 'from' && w !== 'out');
+  const named = { ...spec, words };
+  const bundles = items.heldBy(p.id).filter(i => items.isBundle(i));
+  const b = findMatch(named, bundles, i => items.matchNames(i));
+  if (!b) {
+    const packed = findMatch(named, stowedItems(p).filter(i => items.isBundle(i)), i => items.matchNames(i));
+    const held = words.length ? findMatch(named, items.heldBy(p.id), i => items.matchNames(i)) : undefined;
+    p.send('error', packed ? `${cap(the(packed))} is packed away. Take it in hand first. (GET BUNDLE)`
+      : held ? `${cap(the(held))} ${held.qty > 1 ? 'are' : 'is'} not tied in a bundle.` : 'You are not holding a bundle.');
+    return;
+  }
+  const def = b.def;
+  const plural = kindName(def, 2);
+  if (all || (n !== null && n >= b.qty)) {
+    const count = b.qty;
+    items.untie(b);
+    p.send('text', `You slip the tie and the bundle comes apart: ${count} ${plural}, loose in your ${HAND_NAME[b.slot as HandSlot]}.`);
+    toRoom(p.roomId, 'text', `${p.name} unties a bundle of ${plural}.`, p);
+    return;
+  }
+  const take = n ?? 1;
+  const slot = otherHand(b.slot as HandSlot);
+  const other = items.inHand(p.id, slot);
+  if (b.def.hands === 2 || (other && !(items.canStackWith(other, b) || (other.defId === b.defId && items.isPlain(other))))) {
+    p.send('error', `You need a free hand to draw anything out of the bundle. (STOW or DROP ${other ? the(other) : 'something'} — or UNBUNDLE ALL to untie it where it is.)`);
+    return;
+  }
+  if (other && other.qty + take > (def.stack ?? 1)) { p.send('error', `Your other hand cannot hold ${take} more ${kindName(def, take)}.`); return; }
+  const part = items.splitOff(b, take);
+  items.place(part, { owner: p.id, slot });
+  const left = items.getItem(b.id);
+  const rest = !left ? '' : left.state.tied ? `, leaving ${a(left)}` : `, leaving a single ${def.name} with nothing to tie it to`;
+  p.send('text', `You draw ${take === 1 ? withArticleOf(def) : `${take} ${plural}`} out of the bundle${rest}.`);
+  toRoom(p.roomId, 'text', `${p.name} draws something out of a bundle of ${plural}.`, p);
+}
+
+function withArticleOf(def: ItemDef): string {
+  if (def.article === '') return def.name;
+  return `${def.article ?? (/^[aeiou]/i.test(def.name) ? 'an' : 'a')} ${def.name}`;
 }
 
 // ─────────────────────────────── Hands ───────────────────────────────
@@ -532,10 +725,10 @@ function give(p: Player, arg: string): void {
   if (!inst) {
     const amount = /\d/.test(what) ? parseMoney(what) : null;
     if (amount !== null) { giveCoins(p, amount, whom); return; }
-    inst = fetchToHand(p, spec, { whole: spec.all, missing: 'You have nothing like that to give.' }) ?? undefined;
+    inst = fetchToHand(p, spec, { whole: spec.all, bundle: !spec.hasQty, missing: 'You have nothing like that to give.' }) ?? undefined;
     if (!inst) return;
   }
-  const qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : 1;
+  const qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : inst.state.tied ? inst.qty : 1;
   const npc = findNpc(p, whom);
   if (npc) {
     if (inst.def.bound && !npcs.wantsItem(p, npc, inst)) { p.send('error', `You cannot part with ${the(inst)} — not to ${npc.name}, at any rate.`); return; }
@@ -695,7 +888,7 @@ function light(p: Player, arg: string, on: boolean): void {
     toRoom(p.roomId, 'text', `${p.name} puts out ${a(lit)}.`, p);
     return;
   }
-  const inst = arg.trim() ? fetchToHand(p, spec, { filter: isLight, whole: false, worn: true, missing: 'You have nothing like that to light.' })
+  let inst = arg.trim() ? fetchToHand(p, spec, { filter: isLight, whole: false, worn: true, missing: 'You have nothing like that to light.' })
     : items.heldBy(p.id).find(isLight) ?? fetchToHand(p, parseTarget('torch'), { filter: isLight, missing: 'You have nothing to light. (A torch or a lamp.)' });
   if (!inst?.def.light) return;
   if (inst.state.lit) { p.send('text', `${cap(the(inst))} is already burning.`); return; }
@@ -705,6 +898,14 @@ function light(p: Player, arg: string, on: boolean): void {
   if ((room?.flags ?? []).includes('underwater')) { p.send('text', 'Not under water!'); return; }
   const flame = voc.stationsHere(p.roomId).has('fire') || items.ownedBy(p.id).some(i => i.state.lit) || !!items.carriedTool(p.id, 'tinderbox');
   if (!flame) { p.send('error', 'You have nothing to light it with. (A tinderbox — or any fire, hearth or brazier where you stand.)'); return; }
+  if (inst.qty > 1) {
+    // One is lit, not the handful: it is drawn out into the other hand.
+    const free = items.freeHand(p.id);
+    if (!free) { p.send('error', `You need a free hand to draw one out of ${the(inst)} and light it.`); return; }
+    const one = items.splitOff(inst, 1);
+    items.moveItem(one, { owner: p.id, slot: free });
+    inst = one;
+  }
   inst.state.lit = true;
   inst.state.fuel = fuelLeft;
   items.saveState(inst);
@@ -759,7 +960,7 @@ function empty(p: Player, arg: string): void {
     let moved = 0;
     for (const i of inside) {
       const n = items.fitCount(dest, i);
-      if (n <= 0) continue;
+      if (n <= 0 || (i.state.tied && n < i.qty)) continue;
       items.place(items.splitOff(i, n), { container: dest.id });
       moved++;
     }
@@ -785,6 +986,8 @@ register(['put', 'place'], (p, arg) => {
 }, { cat: 'Hands & inventory', usage: 'PUT <thing> IN <container> — put something you are holding into a pack, pouch, chest or sack.' });
 register(['stow', 'pack'], (p, arg) => stow(p, arg, false), { cat: 'Hands & inventory', usage: 'STOW [thing|LEFT|RIGHT|ALL] — tuck what you hold into the best container you carry.' });
 register(['sheathe', 'sheath', 'sling'], (p, arg) => stow(p, arg, true), { cat: 'Hands & inventory', usage: 'SHEATHE — put your weapon away in its scabbard, or sling it.' });
+register(['bundle', 'tie', 'bind'], (p, arg) => bundle(p, arg), { cat: 'Hands & inventory', usage: 'BUNDLE [number] [thing] — tie loose things of one kind into a bundle; with a bundle in one hand and loose ones in the other, work them in. BUNDLE 10 FIREWOOD counts out exactly ten.' });
+register(['unbundle', 'untie', 'unbind'], (p, arg) => unbundle(p, arg), { cat: 'Hands & inventory', usage: 'UNBUNDLE [number|ALL] — draw one thing (or several) out of a bundle into your free hand, or untie it altogether.' });
 register(['swap', 'switch'], p => swap(p), { cat: 'Hands & inventory', usage: 'SWAP — change what you hold from one hand to the other.' });
 register(['hands', 'held', 'holding'], p => p.send('inventory', handsText(p)), { cat: 'Hands & inventory', usage: 'HANDS — what is in each hand.', free: true });
 register(['inventory', 'i', 'inv', 'equipment', 'eq'], p => p.send('inventory', inventoryText(p), inventoryData(p)), { cat: 'Hands & inventory', usage: 'INVENTORY — everything you hold, wear and carry.', free: true });

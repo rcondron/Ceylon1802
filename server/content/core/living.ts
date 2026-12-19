@@ -348,8 +348,17 @@ HELP alone lists every topic. Good fortune go with you — ayubowan.`),
   WIELD <weapon> — draw a weapon into your right hand. SHEATHE puts it away, if you wear a scabbard or sling.
   WEAR <thing> / REMOVE <thing> — clothing, armour, packs, belts and jewelry. A shield is carried in a hand, not worn.
   GIVE <thing> TO <someone>. HANDS shows your hands; I (INVENTORY) shows everything.
+  BUNDLE / UNBUNDLE — tie loose things of one kind into a bundle, and take them out again (HELP BUNDLES).
   Two-handed things — a musket, a felling axe, a teak log — need both hands free.
   Weight matters: carry too much and you tire quickly. A better pack carries more.`),
+  help('bundles', 'Bundles and lots', ['bundle', 'unbundle', 'tie', 'untie', 'lot', 'lots', 'bundling'],
+    `Loose things of one kind — coconuts, hanks of coir, hides, betel leaves, arrows — can be tied together into a **bundle**. A bundle is one thing: it is picked up, dropped, packed, given and sold whole, it never gets mixed up with loose ones, and it packs a quarter tighter in a bag than the same things loose.
+  It is done with your hands:
+  BUNDLE — with loose things of a kind in one hand and the other hand **free**, ties them where they are. With some in **each** hand, gathers them into one bundle. With a **bundle in one hand and loose ones in the other**, works the loose ones into the bundle.
+  BUNDLE 10 COCONUTS — counts out exactly ten and ties them, leaving the rest loose. BUNDLE ALL ties as many as will go (thirty at the most).
+  UNBUNDLE — draws one thing out of the bundle into your free hand. UNBUNDLE 3 takes three. UNBUNDLE ALL unties it where it is.
+  A number still works on a bundle anywhere else (DROP 3 COCONUTS, GIVE 2 ARROWS TO ARJUN): that many come out loose and the rest stay tied.
+  **Lots.** Some goods are too cheap or too common to trade one at a time: coconuts, limes, clay and bamboo by the **ten**; areca nuts, betel, palm leaves, shells, vines and feathers by the **twenty**; coir and sling pellets by the **thirty**. A trader buys these only as a tied bundle of exactly that count, and a plain BUNDLE makes one of the right size. EXAMINE or VALUE a thing to see whether it sells by the lot. Then SELL BUNDLE, SELL 2 BUNDLES or SELL ALL COIR.`),
   help('containers', 'Bags, chests and storage', ['container', 'bag', 'chest', 'open', 'close', 'lock', 'unlock', 'storage', 'pack', 'sack', 'put'],
     `Sacks, packs, pouches, baskets, chests, crates, cupboards and barrels all hold things.
   OPEN <container> / CLOSE <container> — most have a lid or a flap. You cannot reach into a closed one.
@@ -400,6 +409,7 @@ HELP alone lists every topic. Good fortune go with you — ayubowan.`),
     `The island's money: 12 copper **challis** make a silver **fanam**; 12 fanams make a **rix-dollar**. PURSE shows what you carry.
   LIST — what a shopkeeper sells. BUY <thing>, SELL <thing> (SELL ALL FISH and the like work too). VALUE <thing> — what they would give.
   HAGGLE — try for a better price; your Bartering skill and your standing with the seller decide.
+  Cheap, common goods sell only by the **lot** — a tied bundle of ten, twenty or thirty (HELP BUNDLES).
   Shops buy only what they deal in, and pay less as you flood them. Prices differ from region to region — pepper is cheap in the hills and dear at the port — and change with events. MARKET shows what is dear and cheap where you stand.
   Some goods are **contraband**: cinnamon above all, a Crown monopoly. Honest merchants will not touch it. Others will.
   OFFER <thing> TO <player> FOR <price> — sell to another player. TRADE begins a full exchange.

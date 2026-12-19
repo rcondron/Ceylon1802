@@ -304,6 +304,11 @@ export function validateWorld(w: World): WorldReport {
       need(`${where}.weapon`, w.skills, i.weapon.skill, 'skill');
       if (i.weapon.ranged && !(w.itemsByTag.get(i.weapon.ranged.ammo) ?? []).length) err(where, `no ammunition carries tag "${i.weapon.ranged.ammo}"`);
     }
+    if (i.lot !== undefined) {
+      if (![10, 20, 30].includes(i.lot)) err(where, `lot must be 10, 20 or 30, not ${i.lot}`);
+      else if ((i.stack ?? 1) < i.lot) err(where, `sells in lots of ${i.lot} but stacks only to ${i.stack ?? 1}`);
+      if (i.bound || i.nosell || i.unique) err(where, 'a thing that cannot be sold, or is one of a kind, cannot be sold by the lot');
+    }
     if (i.consume?.leaves) needItem(`${where}.consume.leaves`, i.consume.leaves);
     if (i.fill) needItem(`${where}.fill`, i.fill);
     if (i.light?.fuel) needItem(`${where}.light.fuel`, i.light.fuel);

@@ -51,19 +51,19 @@ export const provisions: ItemDef[] = [
   food('honey_comb', 'piece of honeycomb', 0.4, 14, 14, 'Dripping wild comb, the bambara honey of the rock bees.', { plural: 'pieces of honeycomb', keywords: ['honey', 'honeycomb'], consume: { stamina: 25 } }),
 
   // ───────────── Fruit and nuts ─────────────
-  food('coconut', 'coconut', 2.0, 1, 8, 'A husked coconut. It sloshes when shaken.', { tags: ['fruit'] }),
+  food('coconut', 'coconut', 2.0, 1, 8, 'A husked coconut. It sloshes when shaken.', { tags: ['fruit'], lot: 10 }),
   food('mango', 'mango', 0.5, 2, 7, 'A ripe mango, yellow going to red, heavy with juice.', { plural: 'mangoes', tags: ['fruit', 'snare_bait'] }),
-  food('plantain', 'plantain', 0.3, 1, 6, 'A fat, sweet, red-skinned plantain.', { tags: ['fruit', 'snare_bait'], keywords: ['banana'] }),
+  food('plantain', 'plantain', 0.3, 1, 6, 'A fat, sweet, red-skinned plantain.', { tags: ['fruit', 'snare_bait'], keywords: ['banana'], lot: 10 }),
   food('jackfruit', 'jackfruit', 12.0, 6, 30, 'A green, knobbly fruit the size of a small pig. One feeds a family.', { stack: 2, tags: ['fruit'], hands: 2 }),
   food('breadfruit', 'breadfruit', 3.0, 3, 14, 'A round green fruit with starchy white flesh.', { tags: ['fruit'] }),
   food('wood_apple', 'wood apple', 0.6, 2, 7, 'A hard grey shell full of sticky brown pulp, sour and strange.', { tags: ['fruit'] }),
   food('papaya', 'papaya', 1.5, 2, 9, 'A long orange-fleshed fruit, cool and bland.', { tags: ['fruit'] }),
   food('pineapple', 'pineapple', 2.0, 4, 10, 'A spiny little pineapple of the kind the Portuguese brought.', { tags: ['fruit'] }),
-  food('lime', 'lime', 0.1, 1, 2, 'A small thin-skinned lime.', { tags: ['fruit'], stack: 20 }),
+  food('lime', 'lime', 0.1, 1, 2, 'A small thin-skinned lime.', { tags: ['fruit'], stack: 20, lot: 10 }),
   food('cashew_nuts', 'handful of cashew nuts', 0.2, 6, 6, 'Roasted cashews, still warm.', { plural: 'handfuls of cashew nuts', keywords: ['cashews', 'nuts'] }),
   food('wild_yam', 'wild yam', 1.0, 2, 9, 'A hairy, earthy tuber dug from the jungle floor. Roasted, it is as good as bread.', { tags: ['root', 'snare_bait'] }),
   food('lotus_root', 'lotus root', 0.6, 4, 9, 'A crisp white root pulled from the mud of a tank.', { tags: ['root'] }),
-  food('wild_berries', 'handful of wild berries', 0.2, 1, 5, 'Small dark jungle berries that stain the fingers.', { plural: 'handfuls of wild berries', keywords: ['berries'], tags: ['fruit', 'snare_bait'] }),
+  food('wild_berries', 'handful of wild berries', 0.2, 1, 5, 'Small dark jungle berries that stain the fingers.', { plural: 'handfuls of wild berries', keywords: ['berries'], tags: ['fruit', 'snare_bait'], lot: 10 }),
 
   // ───────────── Drinks ─────────────
   drink('water_gourd', 'gourd of water', 1.5, 1, 30, 'A stoppered bottle-gourd of clean water.', { plural: 'gourds of water', keywords: ['water', 'gourd'], consume: { leaves: 'empty_gourd', cures: ['sunstruck'] } }),
