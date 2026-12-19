@@ -3,7 +3,7 @@ import * as ch from './character';
 import { DAYS_PER_MONTH, DAYS_PER_YEAR, gameMinutes, gameTime, gameTimeAt, MONTHS } from './clock';
 import { config } from '../config';
 import * as items from './items';
-import { mobs, mobsInRoom, players, removeMob, toAll, type Player } from './state';
+import { mobs, mobsInRoom, players, removeMob, toAll, toRegion, type Player } from './state';
 import { cap, chance, clamp, fmtDuration, listJoin, money, pick, pluralize, rand } from './text';
 import type { CreatureDef, EventDef, Id, ItemDef, QuestDef } from './types';
 import { revertOverride, saveOverride, world } from './world';
@@ -54,6 +54,14 @@ export function eventMod(key: 'xp' | 'gather' | 'fish' | 'price' | 'gems' | 'sel
 
 // ─────────────────────────────── Starting and ending ───────────────────────────────
 
+
+/** Event news travels no further than the ground it concerns: a regional event speaks to its region, an island-wide one to all. */
+function announce(def: EventDef, message: string): void {
+  const where = def.region ?? (def.score?.region && world.regions.has(def.score.region) ? def.score.region : undefined);
+  if (where && world.regions.has(where)) toRegion(where, 'event', message);
+  else toAll('event', message);
+}
+
 export function startEvent(defId: Id, gameHours?: number, key?: string): ActiveEvent | null {
   const def = world.events.get(defId);
   if (!def || isEventActive(defId)) return null;
@@ -65,7 +73,7 @@ export function startEvent(defId: Id, gameHours?: number, key?: string): ActiveE
   const row: EventRow = { id: Number(info.lastInsertRowid), def_id: defId, status: 'active', started_at: now, ends_at: ends, data: '{}' };
   const ev = { row, def };
   active.push(ev);
-  toAll('event', `**${def.name}** — ${def.start}${def.score ? '\n(EVENTS for details, SCORES to see the standings.)' : ''}`);
+  announce(def, `**${def.name}** — ${def.start}${def.score ? '\n(EVENTS for details, SCORES to see the standings.)' : ''}`);
   ch.logDeed('event', `${def.name} began.`);
   spawnEventCreatures(ev);
   return ev;
@@ -137,7 +145,7 @@ export function endEvent(ev: ActiveEvent): void {
       summary = '\nNo one took part this time.';
     }
   }
-  toAll('event', `**${def.name}** — ${def.end}${summary}`);
+  announce(def, `**${def.name}** — ${def.end}${summary}`);
 }
 
 function ordinal(n: number): string {

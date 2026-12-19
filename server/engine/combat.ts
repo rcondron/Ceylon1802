@@ -4,7 +4,7 @@ import { check } from './cond';
 import { gameTime } from './clock';
 import * as items from './items';
 import {
-  addMob, mobs, mobsInRoom, moveMob, occupiedRooms, partyHere, players, playersInRoom, removeMob, toAll, toRoom,
+  addMob, mobs, mobsInRoom, moveMob, occupiedRooms, partyHere, players, playersInRoom, removeMob, toRoom,
   type Mob, type Player,
 } from './state';
 import { STATUSES } from './statuses';
@@ -660,7 +660,7 @@ function killMob(mob: Mob, killer: Player): void {
   }
   if (def.behavior === 'boss') {
     const who = [...credit].map(c => c.name).join(', ');
-    toAll('event', `**${cap(mobName(mob))} has been brought down by ${who}!**`);
+    toRoom(mob.roomId, 'event', `**${cap(mobName(mob))} has been brought down by ${who}!**`);
     ch.logDeed('boss', `${who} brought down ${mobName(mob)}.`);
   }
 }

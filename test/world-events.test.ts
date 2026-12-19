@@ -150,7 +150,9 @@ test('every event can be begun, looked up, scored in and ended, and says what it
   for (const def of world.events.values()) {
     const t = spawn(standIn('Herald', n++), { level: 20 });
     const s = def.score;
-    if (s?.region) t.goto((world.roomsByRegion.get(s.region) ?? [])[0]?.id ?? t.p.roomId);
+    // Event news now stays on its own ground: the herald must stand in the event's region to hear it.
+    const where = def.region ?? s?.region;
+    if (where && world.roomsByRegion.has(where)) t.goto((world.roomsByRegion.get(where) ?? [])[0]?.id ?? t.p.roomId);
     t.clear();
 
     const ev = events.startEvent(def.id, 12);
@@ -214,4 +216,20 @@ test('every event can be begun, looked up, scored in and ended, and says what it
   assert.ok(n >= 45, `only ${n} events were found`);
   assert.ok(prizes >= 25, `only ${prizes} first prizes were given`);
   assert.deepEqual(engineErrors.slice(errorsBefore), []);
+});
+
+test('event news stays on its own ground: a regional event is not heard across the island', () => {
+  const def = [...world.events.values()].find(d => (d.region ?? d.score?.region) && (d.region ?? d.score?.region) !== 'colombo');
+  assert.ok(def, 'some event belongs to a region other than Colombo');
+  const where = (def.region ?? def.score?.region) as string;
+  const far = spawn(standIn('Bystander', 90), { level: 5 }); // at the Colombo wharf
+  const near = spawn(standIn('Witness', 91), { level: 5 });
+  near.goto((world.roomsByRegion.get(where) ?? [])[0].id);
+  far.clear(); near.clear();
+  const ev = events.startEvent(def.id, 6);
+  assert.ok(ev);
+  assert.match(near.all(), new RegExp(def.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'heard where it happens');
+  assert.doesNotMatch(far.all(), /./s, 'silence a district away');
+  events.endEvent(ev);
+  far.leave(); near.leave();
 });

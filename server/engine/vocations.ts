@@ -6,7 +6,7 @@ import { gameTime, weatherNow } from './clock';
 import * as events from './events';
 import * as items from './items';
 import * as quests from './quests';
-import { mobsInRoom, partyOf, players, playersInRoom, toAll, toRoom, type Player } from './state';
+import { mobsInRoom, partyOf, players, playersInRoom, toRoom, type Player } from './state';
 import { cap, chance, clamp, fmtDuration, fold, listJoin, matchesWords, money, pick, rand, randf, weightedPick, withArticle } from './text';
 import type { CropDef, FishEntry, Id, ItemDef, NodeDef, NodeRef, ProjectDef, RecipeDef, RoomDef } from './types';
 import { exitOf, world } from './world';
@@ -595,7 +595,7 @@ function landFish(p: Player, e: FishEntry, lb: number): Landed {
     events.scoreEvent(p, 'catch', e.item, lb, def.tags, `${lb} lb ${def.name}`);
     const best = events.topRecord('biggest_fish');
     if (events.setRecord(p, 'biggest_fish', lb, def.name, 'max') && (!best || lb > best.score) && lb >= 10) {
-      toAll('event', `*${p.name} has landed a ${lb} lb ${def.name} — the heaviest fish anyone can remember!*`);
+      toRoom(p.roomId, 'event', `*${p.name} has landed a ${lb} lb ${def.name} — the heaviest fish anyone can remember!*`);
       ch.logDeed('fish', `${p.name} landed a record ${lb} lb ${def.name}.`);
     }
     ch.bump(p, 'fish');
@@ -649,7 +649,7 @@ export function reel(p: Player): void {
   ch.gainSkill(p, 'fishing', 6 + e.difficulty / 6, e.difficulty);
   if (e.legendary) {
     ch.setFlag(p, `legend_${e.item}`);
-    toAll('event', `**${p.name} has landed ${e.legendary}!** The fishermen will be telling this one for years.`);
+    toRoom(p.roomId, 'event', `**${p.name} has landed ${e.legendary}!** The fishermen will be telling this one for years.`);
     ch.logDeed('fish', `${p.name} landed ${e.legendary}.`);
     ch.addTitle(p, 'Master Angler');
   }
@@ -1294,7 +1294,7 @@ function finishIfDone(pr: ProjectDef, st: ProjectState): void {
   st.done = true;
   saveProject(pr.id, st);
   setWorldFlag(pr.flag);
-  toAll('event', `**${pr.name} is finished!** ${pr.complete}`);
+  toRoom(pr.room, 'event', `**${pr.name} is finished!** ${pr.complete}`);
   ch.logDeed('project', `${pr.name} was completed.`);
   events.addRumor(`${pr.name} is finished at last — the whole district is talking of it.`, 'project', 72);
   const rows = db.prepare('SELECT character_id, character_name, points FROM project_contrib WHERE project_id = ? ORDER BY points DESC').all(pr.id) as
