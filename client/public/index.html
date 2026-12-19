@@ -217,12 +217,13 @@
       </div>
     </header>
 
-    <div class="hud" id="hud" role="group" aria-label="Your condition">
+    <div class="hud" id="hud" role="group" aria-label="Your condition. Tap for details" tabindex="0" aria-expanded="false" title="Tap for details">
       <span class="meter hp" id="hud-hp-m" title="Health"><i id="hud-hp"></i></span>
       <span class="meter sp" id="hud-sp-m" title="Stamina"><i id="hud-sp"></i></span>
       <span class="meter fp" id="hud-fp-m" title="Focus"><i id="hud-fp"></i></span>
       <ul class="conditions" id="statuses" aria-label="Conditions"></ul>
       <span class="hud-text" id="hud-text"></span>
+      <div class="hud-details" id="hud-details" hidden></div>
     </div>
 
     <div class="target" id="target" hidden>

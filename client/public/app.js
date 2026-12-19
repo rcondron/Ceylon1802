@@ -730,7 +730,15 @@
     if (msg.type === 'vitals') { if (data) showVitals(data); return; }
     if (data?.names) { learnNames(data.names); return; }
     if (data?.commands) { state.library = data.commands; renderActions(); return; }
-    if (typeof msg.content === 'string' && msg.content) addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
+    let node = null;
+    if (typeof msg.content === 'string' && msg.content) node = addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
+    if (msg.type === 'room' && node && data?.room?.art && /^[a-z0-9_]+$/.test(data.room.art)) {
+      const img = el('img', 'room-art');
+      img.src = `art/${data.room.art}.webp`;
+      img.alt = '';
+      img.loading = 'lazy';
+      node.append(img);
+    }
     if (data?.room) showRoom(data.room);
     if (data?.topics) showChips(`Ask ${data.npc} about`, data.topics.map(t => ({ label: t, cmd: `ask about ${t}` })));
     if (data?.help) showChips('Help on', data.help.map(h => ({ label: h.title, cmd: `help ${h.id}` })));
@@ -755,7 +763,48 @@
 
   const pct = (value, max) => `${max > 0 ? Math.max(0, Math.min(100, Math.round((value / max) * 100))) : 0}%`;
 
+  /** The full account of the player's condition, shown when the bar above the story is tapped. */
+  function renderHudDetails() {
+    const v = state.vitals;
+    const box = $('hud-details');
+    if (!v || box.hidden) return;
+    const rows = [
+      ['Health', `${v.hp} of ${v.hpMax}`],
+      ['Stamina', `${v.sp} of ${v.spMax}`],
+      ['Focus', `${v.fp} of ${v.fpMax}`],
+      ['Level', `${v.level} \u2014 ${v.xp} of ${v.xpNext} experience`],
+      ['Purse', v.purse],
+      ['Carrying', `${v.weight} of ${v.cap} lb`],
+    ];
+    if (v.down) rows.push(['State', 'senseless']);
+    else if (v.hidden) rows.push(['State', 'hidden']);
+    else if (v.pose && v.pose !== 'standing') rows.push(['State', v.pose]);
+    for (const s of v.statuses ?? []) rows.push([`${s.icon || (s.good ? '\u2728' : '\u26a0\ufe0f')} ${s.name}`, s.desc || '']);
+    const party = v.party ?? [];
+    if (party.length) rows.push(['Company', party.map(m => `${m.name} (${Math.max(0, Math.min(100, m.pct))}% health)`).join(', ')]);
+    box.replaceChildren(...rows.flatMap(([k, val]) => [el('span', 'k', k), el('span', 'v', String(val))]));
+  }
+
+  $('hud').addEventListener('click', (e) => {
+    if (e.target.closest('#statuses') || e.target.closest('#hud-details')) return;
+    toggleHudDetails();
+  });
+  $('hud').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target !== e.currentTarget) return;
+    e.preventDefault();
+    toggleHudDetails();
+  });
+  function toggleHudDetails() {
+    const box = $('hud-details');
+    box.hidden = !box.hidden;
+    $('hud').setAttribute('aria-expanded', String(!box.hidden));
+    if (!box.hidden) renderHudDetails();
+  }
+
   function showVitals(v) {
+    state.vitals = v;
+    renderHudDetails();
     for (const [key, label, value, max] of [['hp', 'Health', v.hp, v.hpMax], ['sp', 'Stamina', v.sp, v.spMax], ['fp', 'Focus', v.fp, v.fpMax]]) {
       $(`hud-${key}`).style.width = pct(value, max);
       $(`hud-${key}-m`).title = `${label} ${value} of ${max}`;

@@ -289,6 +289,17 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
   padding: 0.4rem 0.9rem; background: var(--panel); border-bottom: 1px solid var(--line);
 }
 .hud .meter { flex: 0 1 4.5rem; min-width: 2.2rem; }
+.hud { flex-wrap: wrap; cursor: pointer; }
+.hud:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.hud-details {
+  flex: 1 1 100%; display: grid; grid-template-columns: max-content 1fr;
+  gap: 0.2rem 1rem; padding: 0.45rem 0.1rem 0.3rem; cursor: auto;
+  font-family: var(--ui); font-size: 0.82rem; color: var(--text);
+  border-top: 1px dashed var(--line); margin-top: 0.35rem;
+}
+.hud-details[hidden] { display: none; }
+.hud-details .k { color: var(--dim); white-space: nowrap; }
+.hud-details .v { min-width: 0; overflow-wrap: anywhere; }
 .conditions { display: flex; gap: 0.1rem; align-items: center; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .conditions::-webkit-scrollbar { display: none; }
 .conditions li { flex: none; }
@@ -488,4 +499,14 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* The painted view of a room, shown under its description when a player looks. */
+.room-art {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin: 0.6rem 0 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
