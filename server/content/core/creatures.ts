@@ -268,13 +268,13 @@ export const creatures: CreatureDef[] = [
       ],
       loot: [{ item: 'leopard_claw', qty: 4 }], skin: [{ item: 'leopard_pelt' }],
     }),
-  creature('maha_kimbula', 'Maha Kimbula', 26, 'boss', 'The Great Crocodile: twenty feet long, black with age, with a brass anklet grown into the scales of one foreleg. No one knows whose it was.',
+  creature('maha_kimbula', 'Maha Kimbula', 26, 'boss', 'The Great Crocodile: twenty feet long, black with age, with a brass anklet grown into the scales of the left foreleg. No one knows whose it was.',
     {
-      article: '', tags: [...beast, 'crocodile'], damageType: 'bite', tough: 2.5, worth: 4, armor: 12, keywords: ['crocodile', 'kimbula'],
+      article: '', tags: [...beast, 'crocodile'], damageType: 'bite', tough: 2.42, worth: 4, armor: 10, keywords: ['crocodile', 'kimbula', 'old one', 'great crocodile'],
       attacks: [
-        { name: 'bite', dmg: [22, 40], type: 'bite', status: ['bleeding', 30, 0.5], msg: 'Maha Kimbula’s jaws crash shut on {target}' },
-        { name: 'death roll', dmg: [26, 44], type: 'crush', status: ['stunned', 4, 0.35], msg: 'Maha Kimbula clamps its jaws on {target} and rolls, and rolls' },
-        { name: 'tail sweep', dmg: [18, 30], type: 'crush' },
+        { name: 'bite', dmg: [19, 33], type: 'bite', status: ['bleeding', 30, 0.4], msg: 'Maha Kimbula’s jaws crash shut on {target}' },
+        { name: 'death roll', dmg: [21, 36], type: 'crush', weight: 0.5, status: ['stunned', 4, 0.3], msg: 'Maha Kimbula clamps its jaws on {target} and rolls, and rolls' },
+        { name: 'tail sweep', dmg: [16, 28], type: 'crush', weight: 0.6 },
       ],
       loot: [{ item: 'crocodile_tooth', qty: [5, 8] }, { item: 'ancient_kahavanu', qty: [1, 3] }], skin: [{ item: 'crocodile_skin', qty: 2 }],
     }),

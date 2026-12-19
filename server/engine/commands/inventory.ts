@@ -257,13 +257,15 @@ function homesFor(p: Player, inst: items.Inst): items.Inst[] {
     || (y.def.container?.capacity ?? 0) - (x.def.container?.capacity ?? 0));
 }
 
-function stowOne(p: Player, inst: items.Inst, preferWear: boolean): boolean {
+function stowOne(p: Player, inst: items.Inst, preferWear: boolean, wanted = Infinity): boolean {
+  // STOW 2 BAMBOO puts away two of a loose stack and keeps the rest in hand; a tied bundle goes whole.
+  const want = inst.state.tied ? inst.qty : Math.max(1, Math.min(wanted, inst.qty));
   const homes = homesFor(p, inst);
   const tags = inst.def.tags ?? [];
-  const fitted = homes.find(c => (c.def.container?.prefers ?? c.def.container?.only ?? []).some(t => tags.includes(t)) && items.fitCount(c, inst) >= inst.qty);
-  if (fitted) return putInto(p, inst, fitted, inst.qty);
+  const fitted = homes.find(c => (c.def.container?.prefers ?? c.def.container?.only ?? []).some(t => tags.includes(t)) && items.fitCount(c, inst) >= want);
+  if (fitted) return putInto(p, inst, fitted, want);
   // A thing with a place on the body (a slung musket, a belt knife) goes there.
-  if (preferWear && inst.def.slot && items.wornInSlot(p.id, inst.def.slot).length < items.slotCapacity(inst.def.slot)) {
+  if (preferWear && want === inst.qty && inst.def.slot && items.wornInSlot(p.id, inst.def.slot).length < items.slotCapacity(inst.def.slot)) {
     douse(inst);
     items.moveItem(inst, { owner: p.id, slot: inst.def.slot });
     p.send('text', `You settle ${the(inst)} ${SLOT_LABEL[inst.def.slot]}.`);
@@ -274,7 +276,7 @@ function stowOne(p: Player, inst: items.Inst, preferWear: boolean): boolean {
     p.send('error', homes.length ? `You have nowhere that ${the(inst)} will fit.` : `You have no open container to stow ${the(inst)} in. (WEAR a pack or pouch, and OPEN it.)`);
     return false;
   }
-  return putInto(p, inst, home, inst.qty);
+  return putInto(p, inst, home, want);
 }
 
 function stow(p: Player, arg: string, sheathe: boolean): void {
@@ -282,12 +284,17 @@ function stow(p: Player, arg: string, sheathe: boolean): void {
   if (!held.length) { p.send('text', 'Your hands are empty.'); return; }
   const word = arg.trim().toLowerCase();
   let list: items.Inst[];
+  let wanted = Infinity;
   if (!word) list = sheathe ? held.filter(i => i.def.weapon).slice(0, 1) : [held[0]];
   else if (word === 'all' || word === 'both') list = held;
   else if (word === 'right' || word === 'left') list = held.filter(i => i.slot === `${word}_hand`);
-  else list = findAll(parseTarget(word), held, i => items.matchNames(i)).slice(0, 1);
+  else {
+    const spec = parseTarget(word);
+    list = findAll(spec, held, i => items.matchNames(i)).slice(0, 1);
+    if (spec.hasQty && !spec.all && Number.isFinite(spec.qty)) wanted = spec.qty;
+  }
   if (!list.length) { p.send('error', sheathe && !word ? 'You are not holding a weapon.' : 'You are not holding anything like that.'); return; }
-  for (const inst of list) stowOne(p, inst, sheathe || !!inst.def.weapon);
+  for (const inst of list) stowOne(p, inst, sheathe || !!inst.def.weapon, wanted);
 }
 
 // ─────────────────────────────── Bundles ───────────────────────────────
@@ -733,7 +740,18 @@ function give(p: Player, arg: string): void {
   const npc = findNpc(p, whom);
   if (npc) {
     if (inst.def.bound && !npcs.wantsItem(p, npc, inst)) { p.send('error', `You cannot part with ${the(inst)} — not to ${npc.name}, at any rate.`); return; }
-    if (!npcs.giveToNpc(p, npc, inst, qty)) p.send('text', `${npc.name} has no use for that, and hands it back.`);
+    if (!npcs.giveToNpc(p, npc, inst, qty)) { p.send('text', `${npc.name} has no use for that, and hands it back.`); return; }
+    // GIVE 3 TENTS: things that will not stack are handed over one after another, as far as the number asked for goes.
+    let left = spec.hasQty && !spec.all && Number.isFinite(spec.qty) ? spec.qty - qty : 0;
+    for (let guard = 0; left > 0 && guard < 40; guard++) {
+      const more = { ...spec, qty: left };
+      if (!findMatch(more, [...items.heldBy(p.id), ...stowedItems(p)], i => items.matchNames(i))) break;
+      const next = fetchToHand(p, more, { bundle: false });
+      if (!next || (next.def.bound && !npcs.wantsItem(p, npc, next))) break;
+      const n = Math.min(left, next.qty);
+      if (!npcs.giveToNpc(p, npc, next, n)) break;
+      left -= n;
+    }
     return;
   }
   const other = findPlayerHere(p, whom);

@@ -81,6 +81,34 @@ export const links: Link[] = [
       stamina: 16,
     },
   },
+  // ── Kandy ⇄ Rajarata and the dead cities: the salt road north by Matale and Dambulla ──
+  {
+    from: 'kandy_matale_road', dir: 'north', to: 'rajarata_dambulla_road',
+    exit: {
+      if: { any: [{ questDone: 'kandy_arrival' }, { minLevel: 19 }] },
+      blocked: 'A man comes out of the watch-hut at the gap, chewing, and lays his staff across the road. “North? That is seven days of forest, and tanks with nobody living at them, and bears. The King does not care to have strangers dying on his salt road with no name to send home. Have yours written by the Lekam in the city; or come back when you look as if you could bury yourself.” (Level 19, or have your name on the Lekam’s leaf in Kandy.)',
+      msg: 'The watch at the gap count you through the hurdle, and one of them says something to the others that makes them laugh. The road goes down in long loops, by the pepper-gardens of Matale, where the last cool night is; and then the hills simply stop. On the third day you are walking on flat red earth between thorn-trees, under a sky that has doubled in size, and the air has the smell of a kiln.',
+      stamina: 12,
+    },
+    backExit: {
+      msg: 'You take the road south. For a day it runs through the dry forest; then the ground begins to tilt, the thorn gives way to jak and pepper, and a stream is running beside you that is actually cold. On the third day the road climbs in loops to a gap in the hills, where four men and a thorn hurdle let you back into the King’s own country without comment.',
+      stamina: 14,
+    },
+  },
+  // ── The dry north ⇄ Rajarata: the old cart-track through the Vanni, from the Giant’s Tank to the Tank of the Clay Horses ──
+  {
+    from: 'north_vanni_road', dir: 'southeast', to: 'rajarata_vanni_track',
+    exit: {
+      if: { any: [{ questDone: 'north_arrival' }, { minLevel: 19 }] },
+      blocked: 'A cultivator mending the watch-platform sees which way you are facing, and comes down to you in a hurry. “That way? No, no. Six days, and not one village that you could call a village. Elephants own that track, and where they do not, worse. Nobody goes into the Vanni who has not business there, and you do not yet look as if you had business anywhere.” (Level 19, or finish your errand for the tide-waiter at Puttalam.)',
+      msg: 'You leave the great bank and take the old cart-track south-east. For six days it runs through the Vanni: forest, and then a tank with its bund breached and one family living where a thousand did; forest again; another tank, and nobody at all. You sleep in trees. You walk round elephants. On the sixth evening the palmyras come back, and a village fence, and a red glow that turns out to be a potter’s kiln; and on a bund under a banyan a whole regiment of clay horses is looking at you.',
+      stamina: 14,
+    },
+    backExit: {
+      msg: 'You take the cart-track north-west out of the village, with the clay horses at your back. Six days through the Vanni, from one dead tank to the next, sleeping in trees and giving the elephants the road. Then a bank stands up across the forest, as straight as a ruled line and as high as a house, and goes on to the right and left as far as you can see.',
+      stamina: 14,
+    },
+  },
 ];
 
 /**
