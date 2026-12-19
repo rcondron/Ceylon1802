@@ -96,7 +96,11 @@
 
     <p class="gate-foot">
       <span id="account-email"></span>
-      <button type="button" class="link" id="btn-account">Account and invitations</button>
+      <button type="button" class="link" data-page="account">Account</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link" data-page="invite">Invite a friend</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link" data-page="settings">Settings</button>
       <a class="link" id="link-admin" href="/admin" hidden>Keeper's page</a>
       <button type="button" class="link" id="btn-signout">Sign out</button>
     </p>
@@ -110,20 +114,32 @@
     </header>
 
     <section class="card" aria-labelledby="acct-heading">
-      <h2 id="acct-heading">Signed in</h2>
+      <h2 id="acct-heading">Your login</h2>
       <dl class="facts">
         <dt>E-mail</dt><dd id="acct-email"></dd>
         <dt>Since</dt><dd id="acct-since"></dd>
-        <dt>Characters</dt><dd id="acct-chars"></dd>
       </dl>
+      <p class="form-hint">You sign in with this e-mail address and your password. Changing the password signs you out on every other device.</p>
       <div class="row">
         <button type="button" class="btn" id="btn-password">Change password</button>
         <button type="button" class="btn" id="btn-signout-account">Sign out</button>
       </div>
     </section>
 
+    <p class="gate-foot">
+      <button type="button" class="link" data-back>Back to your characters</button>
+    </p>
+  </main>
+
+  <!-- ─────────────── Inviting a friend ─────────────── -->
+  <main id="view-invite" class="view gate" hidden>
+    <header class="masthead small">
+      <p class="masthead-year">Ceylon 1802</p>
+      <h1>Invite a friend</h1>
+    </header>
+
     <section class="card" aria-labelledby="inv-heading">
-      <h2 id="inv-heading">Invite friends</h2>
+      <h2 id="inv-heading">Invitations</h2>
       <p class="form-hint" id="inv-intro">Nobody finds this island by accident: a new player needs an invitation from someone who already plays. Each link you make lets one person create an account, once.</p>
       <button type="button" class="btn primary wide" id="btn-invite">Invite a friend</button>
       <p class="form-hint" id="inv-count"></p>
@@ -133,7 +149,39 @@
     </section>
 
     <p class="gate-foot">
-      <button type="button" class="link" id="btn-account-back">Back to your characters</button>
+      <button type="button" class="link" data-back>Back to your characters</button>
+    </p>
+  </main>
+
+  <!-- ─────────────── Settings ─────────────── -->
+  <main id="view-settings" class="view gate" hidden>
+    <header class="masthead small">
+      <p class="masthead-year">Ceylon 1802</p>
+      <h1>Settings</h1>
+    </header>
+
+    <section class="card">
+      <fieldset class="choices" id="set-size">
+        <legend><h2>Text size</h2></legend>
+        <label><input type="radio" name="size" value="small"> Small</label>
+        <label><input type="radio" name="size" value="normal"> Normal</label>
+        <label><input type="radio" name="size" value="large"> Large</label>
+      </fieldset>
+      <p class="sample" aria-hidden="true">The monsoon is coming in off the sea, and the cinnamon peelers hurry home.</p>
+    </section>
+
+    <section class="card">
+      <fieldset class="choices" id="set-theme">
+        <legend><h2>Appearance</h2></legend>
+        <label><input type="radio" name="theme" value="system"> Match this device</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>
+      <p class="form-hint">Settings are kept on this device.</p>
+    </section>
+
+    <p class="gate-foot">
+      <button type="button" class="link" data-back>Back to your characters</button>
     </p>
   </main>
 
@@ -147,16 +195,29 @@
       <div class="bar-right">
         <p id="clock" class="clock" title="The time and the weather where you stand"></p>
         <span id="conn" class="conn" data-state="off" role="status" aria-label="Connecting"></span>
-        <button type="button" class="icon-btn" id="btn-side" aria-controls="side" aria-expanded="false" aria-label="Character and pack">☰</button>
+        <div class="me">
+          <button type="button" class="me-btn" id="btn-me" aria-haspopup="menu" aria-expanded="false" aria-controls="me-menu">
+            <span class="avatar" id="me-avatar" aria-hidden="true"></span>
+            <span class="me-name" id="me-name"></span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="menu" id="me-menu" role="menu" aria-labelledby="btn-me" hidden>
+            <li role="none"><button type="button" role="menuitem" data-page="account">Account</button></li>
+            <li role="none"><button type="button" role="menuitem" data-page="settings">Settings</button></li>
+            <li role="none"><button type="button" role="menuitem" data-page="invite">Invite a Friend</button></li>
+            <li role="none" class="menu-sep"><button type="button" role="menuitem" id="btn-leave">Leave the Game</button></li>
+          </ul>
+        </div>
       </div>
     </header>
 
-    <button type="button" class="hud" id="hud" aria-label="Your condition. Open the character panel.">
-      <span class="meter hp" title="Health"><i id="hud-hp"></i></span>
-      <span class="meter sp" title="Stamina"><i id="hud-sp"></i></span>
-      <span class="meter fp" title="Focus"><i id="hud-fp"></i></span>
+    <div class="hud" id="hud" role="group" aria-label="Your condition">
+      <span class="meter hp" id="hud-hp-m" title="Health"><i id="hud-hp"></i></span>
+      <span class="meter sp" id="hud-sp-m" title="Stamina"><i id="hud-sp"></i></span>
+      <span class="meter fp" id="hud-fp-m" title="Focus"><i id="hud-fp"></i></span>
+      <ul class="conditions" id="statuses" aria-label="Conditions"></ul>
       <span class="hud-text" id="hud-text"></span>
-    </button>
+    </div>
 
     <div class="target" id="target" hidden>
       <span id="target-name"></span>
@@ -171,90 +232,43 @@
     <div class="dock">
       <div class="chips" id="chips" hidden></div>
       <nav class="ways" id="ways" aria-label="Ways on"></nav>
-      <div class="quick" id="quick" aria-label="Common commands">
-        <button type="button" data-cmd="look">Look</button>
-        <button type="button" data-cmd="inventory">Pack</button>
-        <button type="button" data-cmd="search">Search</button>
-        <button type="button" data-cmd="quests">Quests</button>
-        <button type="button" data-cmd="skills">Skills</button>
-        <button type="button" data-cmd="who">Who</button>
-        <button type="button" data-cmd="help">Help</button>
-      </div>
       <form id="form-cmd" class="entry" autocomplete="off">
+        <button type="button" class="bolt" id="btn-drawer" aria-controls="drawer" aria-expanded="false" aria-label="Quick actions" title="Quick actions">⚡</button>
         <label for="cmd" class="visually-hidden">Command</label>
         <input id="cmd" type="text" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="400" placeholder="What do you do?">
         <button type="submit" class="btn primary">Send</button>
       </form>
     </div>
 
-    <aside class="side" id="side" aria-label="Character and pack">
-      <div class="side-head">
-        <div>
-          <p class="side-name" id="side-name"></p>
-          <p class="side-title" id="side-title"></p>
-        </div>
-        <button type="button" class="icon-btn" id="btn-side-close" aria-label="Close panel">×</button>
+    <aside class="drawer" id="drawer" aria-labelledby="drawer-heading" hidden>
+      <div class="drawer-head">
+        <h2 id="drawer-heading">Quick actions</h2>
+        <button type="button" class="icon-btn" id="btn-drawer-close" aria-label="Close quick actions">×</button>
       </div>
-
-      <section aria-labelledby="h-vitals">
-        <h2 id="h-vitals">Condition</h2>
-        <dl class="bars">
-          <dt>Health</dt><dd><span class="meter hp"><i id="bar-hp"></i></span><b id="num-hp"></b></dd>
-          <dt>Stamina</dt><dd><span class="meter sp"><i id="bar-sp"></i></span><b id="num-sp"></b></dd>
-          <dt>Focus</dt><dd><span class="meter fp"><i id="bar-fp"></i></span><b id="num-fp"></b></dd>
-          <dt id="lbl-level">Level</dt><dd><span class="meter xp"><i id="bar-xp"></i></span><b id="num-xp"></b></dd>
-        </dl>
-        <ul class="statuses" id="statuses"></ul>
-      </section>
-
-      <section aria-labelledby="h-hands">
-        <h2 id="h-hands">Hands</h2>
-        <dl class="hands">
-          <dt>Right</dt><dd id="hand-right"></dd>
-          <dt>Left</dt><dd id="hand-left"></dd>
-        </dl>
-        <div class="row">
-          <button type="button" class="btn small" data-cmd="swap">Swap hands</button>
-          <button type="button" class="btn small" data-cmd="hands">Hands</button>
+      <section aria-labelledby="h-dirs">
+        <h3 id="h-dirs">Directions</h3>
+        <div class="compass" id="compass">
+          <button type="button" data-dir="northwest" aria-label="Northwest">NW</button>
+          <button type="button" data-dir="north" aria-label="North">N</button>
+          <button type="button" data-dir="northeast" aria-label="Northeast">NE</button>
+          <button type="button" data-dir="west" aria-label="West">W</button>
+          <button type="button" class="compass-look" data-act="look" aria-label="Look around">👁</button>
+          <button type="button" data-dir="east" aria-label="East">E</button>
+          <button type="button" data-dir="southwest" aria-label="Southwest">SW</button>
+          <button type="button" data-dir="south" aria-label="South">S</button>
+          <button type="button" data-dir="southeast" aria-label="Southeast">SE</button>
         </div>
+        <div class="compass-more" id="compass-more"></div>
       </section>
-
-      <section aria-labelledby="h-purse">
-        <h2 id="h-purse">Purse and burden</h2>
-        <p id="purse"></p>
-        <p id="burden" class="dim"></p>
-      </section>
-
-      <section aria-labelledby="h-party" id="party-section" hidden>
-        <h2 id="h-party">Company</h2>
-        <ul class="party" id="party"></ul>
-      </section>
-
-      <section aria-labelledby="h-pack">
-        <h2 id="h-pack">Worn and carried</h2>
-        <div id="pack" class="pack"><p class="dim">Press Refresh to see what you carry.</p></div>
-        <div class="row">
-          <button type="button" class="btn small" data-cmd="inventory">Refresh</button>
-        </div>
-      </section>
-
-      <section aria-labelledby="h-friends">
-        <h2 id="h-friends">Friends</h2>
-        <p class="dim side-note" id="friends-note">New players come by invitation only.</p>
-        <div class="row">
-          <button type="button" class="btn small" id="btn-account-game">Invite a friend</button>
-        </div>
-      </section>
-
-      <section aria-labelledby="h-leave">
-        <h2 id="h-leave">Leaving</h2>
-        <div class="row">
-          <button type="button" class="btn small" id="btn-leave">Leave the game</button>
-          <button type="button" class="btn small" id="btn-text">Text size</button>
-        </div>
+      <section aria-labelledby="h-acts" class="drawer-acts">
+        <h3 id="h-acts">Actions</h3>
+        <label for="act-search" class="visually-hidden">Search the commands</label>
+        <input id="act-search" type="search" placeholder="Search commands…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div id="act-list" class="act-list"></div>
       </section>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
+
   </div>
 
   <!-- ─────────────── Dialogs ─────────────── -->

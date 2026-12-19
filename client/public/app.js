@@ -62,12 +62,16 @@
 
   // ─────────────────────────────── Views ───────────────────────────────
 
+  const VIEWS = ['sign', 'chars', 'account', 'invite', 'settings', 'game'];
+  /** The pages reached from the name menu in the game, or from the foot of the list of characters. */
+  const PAGE_TITLES = { account: 'Your account', invite: 'Invite a friend', settings: 'Settings' };
+
   function show(view) {
     // Leaving the list of characters folds away the form for another one.
     if (view !== 'chars') state.newChar = false;
-    for (const name of ['sign', 'chars', 'account', 'game']) $(`view-${name}`).hidden = name !== view;
+    for (const name of VIEWS) $(`view-${name}`).hidden = name !== view;
     state.view = view;
-    if (view !== 'game') document.title = view === 'account' ? 'Your account — Ceylon 1802' : 'Ceylon 1802';
+    if (view !== 'game') document.title = PAGE_TITLES[view] ? `${PAGE_TITLES[view]} — Ceylon 1802` : 'Ceylon 1802';
     window.scrollTo(0, 0);
   }
 
@@ -106,15 +110,12 @@
     $('invite-only-text').textContent = res.data.playerInvites
       ? 'New accounts are by invitation only. Anyone who already plays can send you a link, which works once.'
       : 'New accounts are by invitation only. Ask the keepers of this island for one.';
-    // The same facts, as a player sees them on the account screen and in the game's side panel.
+    // The same facts, as a player sees them on the page for inviting a friend.
     const open = !!res.data.openRegistration;
     $('inv-intro').textContent = !res.data.playerInvites
       ? 'New players come by invitation, and on this island the keepers send them. Ask a keeper to invite your friend.'
       : open ? 'Bring a friend to the island. Each link you make lets one person create an account, once.'
         : 'Nobody finds this island by accident: a new player needs an invitation from someone who already plays. Each link you make lets one person create an account, once.';
-    $('friends-note').textContent = !res.data.playerInvites ? 'On this island the keepers send the invitations.'
-      : open ? 'Send a friend a link that brings them straight in.' : 'New players come by invitation only.';
-    $('btn-account-game').textContent = res.data.playerInvites ? 'Invite a friend' : 'Your account';
     const n = res.data.online;
     $('meta-line').textContent = `${n === 0 ? 'Nobody is' : n === 1 ? 'One traveller is' : `${n} travellers are`} abroad in the island just now.`;
     renderBackgrounds();
@@ -327,29 +328,35 @@
     if (!account) return;
     $('acct-email').textContent = account.email;
     $('acct-since').textContent = account.since ? day(account.since) : 'before records were kept';
-    $('acct-chars').textContent = account.characters.length ? account.characters.map(c => c.name).join(', ') : 'None yet';
   }
 
-  /** The account screen can be opened from the character list or from inside the game; the game stays connected behind it. */
-  function openAccount(from) {
+  /** Account, invitations and settings open from the character list or from inside the game; the game stays connected behind them. */
+  function openPage(view, from) {
     state.back = from;
-    $('btn-account-back').textContent = from === 'game' ? 'Back to the game' : 'Back to your characters';
-    renderAccountFacts();
-    fail('inv-error');
-    show('account');
-    loadInvites();
+    for (const button of document.querySelectorAll('[data-back]')) {
+      button.textContent = from === 'game' ? 'Back to the game' : 'Back to your characters';
+    }
+    if (view === 'account') renderAccountFacts();
+    if (view === 'settings') renderSettings();
+    show(view);
+    if (view === 'invite') { fail('inv-error'); loadInvites(); }
+    $(`view-${view}`).querySelector('h1').focus?.();
   }
 
-  $('btn-account').addEventListener('click', () => openAccount('chars'));
-  $('btn-account-game').addEventListener('click', () => { closeSide(); openAccount('game'); });
-  $('btn-account-back').addEventListener('click', () => {
-    if (state.back === 'game' && state.wanted) {
-      show('game');
-      log.scrollTop = log.scrollHeight;
-    } else {
-      backToCharacters();
-    }
-  });
+  for (const button of document.querySelectorAll('#view-chars [data-page]')) {
+    button.addEventListener('click', () => openPage(button.dataset.page, 'chars'));
+  }
+  for (const button of document.querySelectorAll('[data-back]')) {
+    button.addEventListener('click', () => {
+      if (state.back === 'game' && state.wanted) {
+        show('game');
+        log.scrollTop = log.scrollHeight;
+        $('btn-me').focus();
+      } else {
+        backToCharacters();
+      }
+    });
+  }
 
   /** Tell a screen reader what has just happened; the short pause makes a repeated message be read again. */
   function announce(text) {
@@ -635,7 +642,6 @@
     log.replaceChildren();
     $('chips').hidden = true;
     $('ways').replaceChildren();
-    $('pack').replaceChildren(el('p', 'dim', 'Press Refresh to see what you carry.'));
     show('game');
     connect();
     if (matchMedia('(min-width: 62rem)').matches) $('cmd').focus();
@@ -697,12 +703,13 @@
 
   async function backToCharacters() {
     disconnect();
-    closeSide();
+    closeMenu();
+    closeDrawer();
     if (!(await loadAccount())) return;
-    // Someone reading their account screen is left there; its way back now leads to the characters.
-    if (state.view === 'account' && state.back === 'game') {
+    // Someone reading one of the pages is left there; its way back now leads to the characters.
+    if (PAGE_TITLES[state.view] && state.back === 'game') {
       state.back = 'chars';
-      $('btn-account-back').textContent = 'Back to your characters';
+      for (const button of document.querySelectorAll('[data-back]')) button.textContent = 'Back to your characters';
     } else {
       show('chars');
     }
@@ -719,11 +726,11 @@
     }
     if (msg.type === 'vitals') { if (data) showVitals(data); return; }
     if (data?.names) { learnNames(data.names); return; }
+    if (data?.commands) { state.library = data.commands; renderActions(); return; }
     if (typeof msg.content === 'string' && msg.content) addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
     if (data?.room) showRoom(data.room);
     if (data?.topics) showChips(`Ask ${data.npc} about`, data.topics.map(t => ({ label: t, cmd: `ask about ${t}` })));
     if (data?.help) showChips('Help on', data.help.map(h => ({ label: h.title, cmd: `help ${h.id}` })));
-    if (data?.inventory) showPack(data.inventory);
     if (data?.bye) farewell(data.bye);
   }
 
@@ -746,50 +753,46 @@
   const pct = (value, max) => `${max > 0 ? Math.max(0, Math.min(100, Math.round((value / max) * 100))) : 0}%`;
 
   function showVitals(v) {
-    $('hud-hp').style.width = $('bar-hp').style.width = pct(v.hp, v.hpMax);
-    $('hud-sp').style.width = $('bar-sp').style.width = pct(v.sp, v.spMax);
-    $('hud-fp').style.width = $('bar-fp').style.width = pct(v.fp, v.fpMax);
-    $('bar-xp').style.width = pct(v.xp, v.xpNext);
-    $('num-hp').textContent = `${v.hp} / ${v.hpMax}`;
-    $('num-sp').textContent = `${v.sp} / ${v.spMax}`;
-    $('num-fp').textContent = `${v.fp} / ${v.fpMax}`;
-    $('num-xp').textContent = `${v.xp} / ${v.xpNext}`;
-    $('lbl-level').textContent = `Level ${v.level}`;
+    for (const [key, label, value, max] of [['hp', 'Health', v.hp, v.hpMax], ['sp', 'Stamina', v.sp, v.spMax], ['fp', 'Focus', v.fp, v.fpMax]]) {
+      $(`hud-${key}`).style.width = pct(value, max);
+      $(`hud-${key}-m`).title = `${label} ${value} of ${max}`;
+    }
     const state_ = v.down ? 'senseless · ' : v.hidden ? 'hidden · ' : v.pose && v.pose !== 'standing' ? `${v.pose} · ` : '';
     $('hud-text').textContent = `${state_}Lv ${v.level} · ${v.purse}`;
-    $('hud').setAttribute('aria-label', `Health ${v.hp} of ${v.hpMax}, stamina ${v.sp} of ${v.spMax}, focus ${v.fp} of ${v.fpMax}. Open the character panel.`);
+    $('hud-text').title = `Level ${v.level}: ${v.xp} of ${v.xpNext} experience. Carrying ${v.weight} of ${v.cap} lb.`;
+    $('hud').setAttribute('aria-label', `Health ${v.hp} of ${v.hpMax}, stamina ${v.sp} of ${v.spMax}, focus ${v.fp} of ${v.fpMax}.`);
 
-    $('side-name').textContent = v.name;
-    $('side-title').textContent = v.title || '';
+    $('me-name').textContent = v.name;
+    $('me-avatar').textContent = (v.name || '?').charAt(0).toUpperCase();
+    $('btn-me').setAttribute('aria-label', `${v.name}${v.title ? `, ${v.title}` : ''}. Menu`);
+    $('btn-me').title = v.title ? `${v.name}, ${v.title}` : v.name;
     $('clock').textContent = `${v.clock} · ${v.weather}`;
-    $('purse').textContent = v.purse;
-    $('burden').textContent = `Carrying ${v.weight} lb of ${v.cap} lb`;
 
-    for (const [id, held] of [['hand-right', v.right], ['hand-left', v.left]]) {
-      $(id).textContent = held || 'empty';
-      $(id).classList.toggle('empty', !held);
+    const conditions = (v.statuses ?? []).map(s => condition(s.icon || (s.good ? '✨' : '⚠️'), s.name, s.desc, s.good ? 'good' : 'bad'));
+    const party = v.party ?? [];
+    if (party.length) {
+      conditions.push(condition('👥', 'Company', party.map(m => `${m.name} (${Math.max(0, Math.min(100, m.pct))}% health)`).join(', '), 'party'));
     }
-
-    const statuses = $('statuses');
-    statuses.replaceChildren(...(v.statuses ?? []).map(s => el('li', s.good ? 'good' : '', s.name)));
+    $('statuses').replaceChildren(...conditions);
 
     $('target').hidden = !v.target;
     if (v.target) {
       $('target-name').textContent = v.target.name;
       $('target-bar').style.width = `${Math.max(0, Math.min(100, v.target.pct))}%`;
     }
+  }
 
-    const party = v.party ?? [];
-    $('party-section').hidden = party.length === 0;
-    $('party').replaceChildren(...party.map(m => {
-      const item = el('li');
-      const meter = el('span', 'meter hp');
-      const fill = el('i');
-      fill.style.width = `${Math.max(0, Math.min(100, m.pct))}%`;
-      meter.append(fill);
-      item.append(el('span', '', m.name), meter);
-      return item;
-    }));
+  /** One icon beside the bars. Hovering shows what it means; tapping it (there is no hover on a phone) says so in the story. */
+  function condition(icon, name, desc, kind) {
+    const li = el('li', kind);
+    const button = el('button', 'cond', icon);
+    button.type = 'button';
+    const words = desc ? `${name}: ${desc}` : name;
+    button.title = words;
+    button.setAttribute('aria-label', words);
+    button.addEventListener('click', () => addLine('note', `${icon} ${words}`));
+    li.append(button);
+    return li;
   }
 
   function showRoom(room) {
@@ -800,6 +803,8 @@
       state.roomId = room.id;
       $('chips').hidden = true;
     }
+    state.exits = room.exits;
+    renderCompass();
     const ways = $('ways');
     ways.replaceChildren();
     if (!room.exits.length) ways.append(el('span', 'ways-none', 'No obvious way out'));
@@ -827,34 +832,6 @@
     chips.scrollLeft = 0;
   }
 
-  function packNode(item) {
-    const li = el('li');
-    li.append(item.name);
-    if (item.container && !item.open) li.append(el('span', 'shut', ' (closed)'));
-    if (item.contents?.length) {
-      const ul = el('ul');
-      ul.append(...item.contents.map(packNode));
-      li.append(ul);
-    }
-    return li;
-  }
-
-  function showPack(inv) {
-    const pack = $('pack');
-    pack.replaceChildren();
-    const worn = el('ul');
-    for (const item of inv.worn) worn.append(packNode(item));
-    if (inv.worn.length) pack.append(worn);
-    else pack.append(el('p', 'dim', 'You are wearing nothing worth the name.'));
-    for (const [label, held] of [['Right hand', inv.right], ['Left hand', inv.left]]) {
-      if (!held || !held.contents?.length) continue;
-      pack.append(el('p', 'slot', `${label}: ${held.name}`));
-      const ul = el('ul');
-      ul.append(...held.contents.map(packNode));
-      pack.append(ul);
-    }
-  }
-
   // ─────────────────────────────── Typing and tapping ───────────────────────────────
 
   const cmd = $('cmd');
@@ -875,6 +852,8 @@
   cmd.addEventListener('keydown', ev => {
     if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
     if (!state.history.length) return;
+    // In an empty box the arrows walk (see "Walking with the keyboard"); Shift pages back through what you typed all the same.
+    if (cmd.value === '' && !ev.shiftKey) return;
     ev.preventDefault();
     if (ev.key === 'ArrowUp') state.historyAt = state.historyAt < 0 ? state.history.length - 1 : Math.max(0, state.historyAt - 1);
     else if (state.historyAt < 0) return;
@@ -889,7 +868,6 @@
     const button = ev.target instanceof Element ? ev.target.closest('button[data-cmd]') : null;
     if (!button) return;
     send(button.dataset.cmd);
-    if (button.closest('#side') && !matchMedia('(min-width: 62rem)').matches) closeSide();
   });
 
   // Start typing anywhere and the words go to the command line.
@@ -900,42 +878,214 @@
     cmd.focus();
   });
 
-  function openSide() {
-    $('side').classList.add('open');
-    $('scrim').hidden = false;
-    $('btn-side').setAttribute('aria-expanded', 'true');
-    $('btn-side-close').focus();
-  }
-  function closeSide() {
-    $('side').classList.remove('open');
-    $('scrim').hidden = true;
-    $('btn-side').setAttribute('aria-expanded', 'false');
-  }
-  $('btn-side').addEventListener('click', openSide);
-  $('hud').addEventListener('click', openSide);
-  $('btn-side-close').addEventListener('click', closeSide);
-  $('scrim').addEventListener('click', closeSide);
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSide(); });
+  // ─────────────────────────────── The drawer of quick actions ───────────────────────────────
 
+  // Opened by the ⚡ beside the command box: a compass at the top, and below it every command, with a search box.
+  const COMMON = ['look', 'inventory', 'search', 'quests', 'skills', 'who', 'help'];
+  const drawer = $('drawer');
+  const drawerNarrow = () => !matchMedia('(min-width: 62rem)').matches;
+  function openDrawer() {
+    drawer.hidden = false;
+    $('scrim').hidden = false;
+    $('btn-drawer').setAttribute('aria-expanded', 'true');
+    renderCompass();
+    $('act-search').focus({ preventScroll: true });
+  }
+  function closeDrawer(refocus = false) {
+    if (drawer.hidden) return;
+    drawer.hidden = true;
+    $('scrim').hidden = true;
+    $('btn-drawer').setAttribute('aria-expanded', 'false');
+    if (refocus) cmd.focus();
+  }
+  $('btn-drawer').addEventListener('click', () => (drawer.hidden ? openDrawer() : closeDrawer(true)));
+  $('btn-drawer-close').addEventListener('click', () => closeDrawer(true));
+  $('scrim').addEventListener('click', () => closeDrawer());
+  drawer.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closeDrawer(true); } });
+
+  /** The compass lights the ways that lead somewhere from here; ways that are not compass points get buttons of their own. */
+  function renderCompass() {
+    const exits = state.exits ?? [];
+    const byDir = new Map(exits.map(e => [e.dir, e]));
+    for (const button of $('compass').querySelectorAll('[data-dir]')) {
+      const exit = byDir.get(button.dataset.dir);
+      button.disabled = !exit;
+      button.classList.toggle('gate', !!exit?.gate);
+      button.title = exit ? exit.label : `No way ${button.dataset.dir}`;
+    }
+    const compassDirs = new Set([...$('compass').querySelectorAll('[data-dir]')].map(b => b.dataset.dir));
+    $('compass-more').replaceChildren(...exits.filter(e => !compassDirs.has(e.dir)).map(exit => {
+      const button = el('button', exit.gate ? 'gate' : '', exit.label);
+      button.type = 'button';
+      button.dataset.dir = exit.dir;
+      return button;
+    }));
+  }
+  drawer.addEventListener('click', ev => {
+    const button = ev.target instanceof Element ? ev.target.closest('button') : null;
+    if (!button || button.disabled) return;
+    if (button.dataset.dir) {
+      // Walking keeps the drawer open on a wide screen, so you can go on walking; a phone needs the story back.
+      const exit = (state.exits ?? []).find(e => e.dir === button.dataset.dir);
+      send(exit?.gate ? `go ${exit.dir}` : button.dataset.dir);
+      if (drawerNarrow()) closeDrawer();
+    } else if (button.dataset.act) {
+      const command = button.dataset.act;
+      closeDrawer();
+      if (button.dataset.arg) {
+        // A command that needs something named is put in the box to be finished.
+        cmd.value = `${command} `;
+        cmd.focus();
+      } else {
+        send(command);
+      }
+    }
+  });
+
+  function actionButton(c) {
+    const button = el('button', 'act');
+    button.type = 'button';
+    button.dataset.act = c.name;
+    if (c.arg) button.dataset.arg = '1';
+    const said = c.usage.split(' — ');
+    button.append(el('b', '', c.name), el('span', '', said.length > 1 ? said.slice(1).join(' — ') : said[0]));
+    button.title = c.usage;
+    return button;
+  }
+  function renderActions() {
+    const list = $('act-list');
+    const library = state.library ?? [];
+    const query = $('act-search').value.trim().toLowerCase();
+    list.replaceChildren();
+    if (!library.length) { list.append(el('p', 'dim', 'The commands arrive when you are in the game.')); return; }
+    if (!query) {
+      const common = COMMON.map(n => library.find(c => c.name === n)).filter(Boolean);
+      list.append(el('h4', '', 'Common'), ...common.map(actionButton));
+    }
+    const groups = new Map();
+    for (const c of library) {
+      if (query && !c.name.includes(query) && !c.usage.toLowerCase().includes(query) && !c.cat.toLowerCase().includes(query)) continue;
+      if (!groups.has(c.cat)) groups.set(c.cat, []);
+      groups.get(c.cat).push(c);
+    }
+    // Commands whose name matches the search come first.
+    if (query) for (const cmds of groups.values()) cmds.sort((a, b) => Number(!a.name.startsWith(query)) - Number(!b.name.startsWith(query)));
+    for (const [cat, cmds] of groups) list.append(el('h4', '', cat), ...cmds.map(actionButton));
+    if (query && !groups.size) list.append(el('p', 'dim', `No command matches “${$('act-search').value.trim()}”.`));
+  }
+  $('act-search').addEventListener('input', renderActions);
+  $('act-search').addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter') return;
+    ev.preventDefault();
+    $('act-list').querySelector('button')?.click();
+  });
+
+  // ─────────────────────────────── The name menu ───────────────────────────────
+
+  const menu = $('me-menu');
+  const menuItems = () => [...menu.querySelectorAll('[role="menuitem"]')];
+  function openMenu(focusLast = false) {
+    menu.hidden = false;
+    $('btn-me').setAttribute('aria-expanded', 'true');
+    const items = menuItems();
+    (focusLast ? items[items.length - 1] : items[0]).focus();
+  }
+  function closeMenu(refocus = false) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    $('btn-me').setAttribute('aria-expanded', 'false');
+    if (refocus) $('btn-me').focus();
+  }
+  $('btn-me').addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
+  $('btn-me').addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ev.stopPropagation(); openMenu(ev.key === 'ArrowUp'); }
+  });
+  menu.addEventListener('keydown', ev => {
+    const items = menuItems();
+    const at = items.indexOf(document.activeElement);
+    let next = -1;
+    if (ev.key === 'ArrowDown') next = (at + 1) % items.length;
+    else if (ev.key === 'ArrowUp') next = (at - 1 + items.length) % items.length;
+    else if (ev.key === 'Home') next = 0;
+    else if (ev.key === 'End') next = items.length - 1;
+    else if (ev.key === 'Escape') { ev.preventDefault(); closeMenu(true); return; }
+    else if (ev.key === 'Tab') { closeMenu(); return; }
+    else return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    items[next].focus();
+  });
+  document.addEventListener('click', ev => {
+    if (!menu.hidden && ev.target instanceof Node && !$('btn-me').parentElement.contains(ev.target)) closeMenu();
+  });
+  for (const button of menu.querySelectorAll('[data-page]')) {
+    button.addEventListener('click', () => { closeMenu(); openPage(button.dataset.page, 'game'); });
+  }
   $('btn-leave').addEventListener('click', () => {
-    closeSide();
+    closeMenu();
     if (state.ready) send('quit');
     else backToCharacters();
   });
 
-  const SIZES = ['normal', 'large', 'small'];
+  // ─────────────────────────────── Walking with the keyboard ───────────────────────────────
+
+  // The arrow keys walk the four ways; a number pad also walks the diagonals (7 9 1 3), and + and − go up and down.
+  // In the command box the arrows walk only while it is empty: with words in it, Up and Down page through what you
+  // typed before, and Shift with Up or Down always does.
+  const ARROWS = { ArrowUp: 'north', ArrowDown: 'south', ArrowLeft: 'west', ArrowRight: 'east' };
+  const NUMPAD = {
+    Numpad8: 'north', Numpad2: 'south', Numpad4: 'west', Numpad6: 'east',
+    Numpad7: 'northwest', Numpad9: 'northeast', Numpad1: 'southwest', Numpad3: 'southeast',
+    NumpadAdd: 'up', NumpadSubtract: 'down',
+  };
+  function walkKey(ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return null;
+    return NUMPAD[ev.code] ?? ARROWS[ev.key] ?? null;
+  }
+  document.addEventListener('keydown', ev => {
+    if ($('view-game').hidden || !menu.hidden || ev.defaultPrevented) return;
+    const dir = walkKey(ev);
+    if (!dir) return;
+    const active = document.activeElement;
+    if (active === cmd) { if (cmd.value !== '') return; }
+    else if (active && (active.closest('input, textarea, select, dialog, [role="menu"]'))) return;
+    ev.preventDefault();
+    send(dir);
+  });
+
+  // ─────────────────────────────── Settings ───────────────────────────────
+
+  const SIZES = ['small', 'normal', 'large'];
+  const THEMES = ['system', 'light', 'dark'];
   function applySize(size) {
     if (size === 'normal') delete document.documentElement.dataset.size;
     else document.documentElement.dataset.size = size;
   }
-  $('btn-text').addEventListener('click', () => {
-    const now = document.documentElement.dataset.size ?? 'normal';
-    const next = SIZES[(SIZES.indexOf(now) + 1) % SIZES.length];
-    applySize(next);
-    saved.set('size', next === 'normal' ? null : next);
-    if (state.stick) log.scrollTop = log.scrollHeight;
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const light = theme === 'light' || (theme === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f3ead6' : '#14110e');
+  }
+  const savedSize = () => (SIZES.includes(saved.get('size')) ? saved.get('size') : 'normal');
+  // "Match this device" follows the phone or computer, light or dark, until the player picks one.
+  const savedTheme = () => (THEMES.includes(saved.get('theme')) ? saved.get('theme') : 'system');
+  function renderSettings() {
+    for (const input of document.querySelectorAll('#set-size input')) input.checked = input.value === savedSize();
+    for (const input of document.querySelectorAll('#set-theme input')) input.checked = input.value === savedTheme();
+  }
+  $('set-size').addEventListener('change', ev => {
+    const size = ev.target.value;
+    applySize(size);
+    saved.set('size', size === 'normal' ? null : size);
   });
-  applySize(SIZES.includes(saved.get('size')) ? saved.get('size') : 'normal');
+  $('set-theme').addEventListener('change', ev => {
+    const theme = ev.target.value;
+    applyTheme(theme);
+    saved.set('theme', theme === 'system' ? null : theme);
+  });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => applyTheme(savedTheme()));
+  applySize(savedSize());
+  applyTheme(savedTheme());
 
   // ─────────────────────────────── Start ───────────────────────────────
 

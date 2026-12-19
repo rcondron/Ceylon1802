@@ -61,8 +61,15 @@ an invitation, start the server with `OPEN_REGISTRATION=1`.
 
 ## Invitations
 
-Every player has an **account screen**: *Account and invitations* under the character list, or
-*Invite a friend* in the game's side panel (☰), which opens without leaving the game.
+Every player has an **invitations page**: *Invite a friend* under the character list, or in the
+menu under their name at the top right of the game, which opens it without leaving the game. The
+same menu holds *Account* (e-mail, password, signing out), *Settings* (text size; light, dark or
+matching the device) and *Leave the Game*.
+
+In the game, the ⚡ beside the command box opens a drawer with a compass and every command, with
+a search box. The arrow keys walk north, south, east and west while the command box is empty, and
+a number pad also walks the diagonals (7, 9, 1, 3) and up and down (+ and −); Shift with Up or Down
+pages back through what you typed.
 
 - **Invite a friend** makes a link of the form `https://your-site/join/<code>`. The same code
   also works as `https://your-site/join?code=<code>`.

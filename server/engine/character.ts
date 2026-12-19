@@ -137,11 +137,14 @@ export function statusMod(p: Player, key: ModKey, base: number): number {
   }
   return value;
 }
-export function activeStatuses(p: Player): { id: string; name: string; good: boolean; left: number }[] {
+export interface ActiveStatus { id: string; name: string; icon: string; good: boolean; desc: string; left: number }
+
+export function activeStatuses(p: Player): ActiveStatus[] {
   const now = Date.now();
-  const out: { id: string; name: string; good: boolean; left: number }[] = [];
+  const out: ActiveStatus[] = [];
   for (const [id, s] of p.statuses) {
-    if (s.until > now && STATUSES[id]) out.push({ id, name: STATUSES[id].name, good: STATUSES[id].good, left: Math.round((s.until - now) / 1000) });
+    const def = STATUSES[id];
+    if (s.until > now && def) out.push({ id, name: def.name, icon: def.icon, good: def.good, desc: def.desc, left: Math.round((s.until - now) / 1000) });
   }
   return out;
 }
@@ -591,7 +594,7 @@ export function sendVitals(p: Player): void {
     right: r ? items.nameOf(r, { notes: true }) : null,
     left: l ? items.nameOf(l, { notes: true }) : (r && r.def.hands === 2 ? '(both hands)' : null),
     weight: Math.round(items.carriedWeight(p.id)), cap: carryCap(p),
-    statuses: activeStatuses(p).map(s => ({ name: s.name, good: s.good })),
+    statuses: activeStatuses(p).map(s => ({ name: s.name, icon: s.icon, good: s.good, desc: s.desc })),
     target, pose: p.pose, down: p.isDown, hidden: p.hidden,
     clock: clockText(t), tod: t.timeOfDay, weather: region ? weatherNow(region.climate) : 'clear',
     party: party ? [...party.members].map(id => players.get(id)).filter((m): m is Player => !!m && m !== p)

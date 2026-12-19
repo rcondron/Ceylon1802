@@ -6,6 +6,7 @@ import * as ch from './engine/character';
 import { gameTime, weatherNow, weatherText } from './engine/clock';
 import * as combat from './engine/combat';
 import { handleCommand } from './engine/commands';
+import { allCommands } from './engine/commands/registry';
 import { leaveParty } from './engine/commands/fight';
 import { showRoom } from './engine/commands/look';
 import { isOutdoors, noteRoom } from './engine/commands/movement';
@@ -36,6 +37,20 @@ interface Client {
 const BUCKET = 12;
 const REFILL_PER_SEC = 4;
 const LINGER_MS = 20_000;
+
+/** The library of commands, for the page's drawer of quick actions: everything but the keepers' own and plain walking. */
+let library: { name: string; cat: string; usage: string; arg: boolean }[] | null = null;
+function commandLibrary(): typeof library {
+  library ??= allCommands()
+    .filter(c => !c.opts.admin && c.opts.cat && c.opts.cat !== 'Keepers' && c.opts.usage)
+    .map(c => {
+      const usage = c.opts.usage as string;
+      // A command that cannot be used without naming something is put in the command box to be finished, not sent.
+      const bare = new RegExp(`(^|[.,;—] *)${c.name}( —|[.,;]|$)`, 'i').test(usage);
+      return { name: c.name, cat: c.opts.cat as string, usage, arg: !bare && /</.test(usage) };
+    });
+  return library;
+}
 
 /** Every character's name, and every name and description by which the island's people are known. */
 function namesList(): { players: string[]; npcs: string[] } {
@@ -90,6 +105,7 @@ function enterGame(client: Client, account: AccountRow, characterId: string): vo
   raw(client.ws, { type: 'system', content: '', data: { ready: true, character: { id: p.id, name: p.name } } });
   // The page colours the names of players and of the island's people, so it is told who is who.
   raw(client.ws, { type: 'system', content: '', data: { names: namesList() } });
+  raw(client.ws, { type: 'system', content: '', data: { commands: commandLibrary() } });
   if (fresh) {
     for (const o of players.values()) if (o !== p) o.conn?.send({ type: 'system', content: '', data: { names: { players: [p.name], add: true } } });
   }
