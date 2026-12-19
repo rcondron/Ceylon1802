@@ -56,7 +56,7 @@ function exitsLine(p: Player, room: RoomDef): string {
   if (!ways.length) return 'There is no obvious way out.';
   const dirs = ways.filter(w => !w.gate).map(w => w.label);
   const gates = ways.filter(w => w.gate).map(w => `${w.label} (GO ${w.dir.toUpperCase()})`);
-  return `Ways on: ${[...dirs, ...gates].join(', ')}.`;
+  return `**Ways on:** ${[...dirs, ...gates].join(', ')}.`;
 }
 
 export function roomData(p: Player, room: RoomDef): unknown {

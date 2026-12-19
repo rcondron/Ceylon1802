@@ -509,13 +509,42 @@
   const log = $('log');
   const MAX_LINES = 700;
 
+  // ── Names: players in one colour, the island's people in another ──
+  const names = { players: new Set(), npcs: [], re: null };
+  const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function learnNames(data) {
+    if (!data.add) names.players.clear();
+    for (const n of data.players ?? []) names.players.add(n);
+    if (data.npcs) names.npcs = data.npcs;
+    const players = [...names.players].sort((a, b) => b.length - a.length).map(escapeRe);
+    // A description or title may open a sentence ("A stout gentleman…", "The Venerable…"): its first letter goes either way.
+    const npcs = [...names.npcs].filter(Boolean).sort((a, b) => b.length - a.length)
+      .map(n => `[${n[0].toUpperCase()}${n[0].toLowerCase()}]${escapeRe(n.slice(1))}`);
+    const parts = [];
+    if (players.length) parts.push(`(${players.join('|')})`); else parts.push('(?!)');
+    if (npcs.length) parts.push(`(${npcs.join('|')})`); else parts.push('(?!)');
+    names.re = new RegExp(`(?<![\\w'’-])(?:${parts.join('|')})(?![\\w'’-])`, 'g');
+  }
+  /** Plain text, with the names in it picked out. */
+  function addText(node, text) {
+    if (!names.re || !text) { node.append(text); return; }
+    let at = 0;
+    names.re.lastIndex = 0;
+    for (let m; (m = names.re.exec(text));) {
+      if (m.index > at) node.append(text.slice(at, m.index));
+      node.append(el('span', m[1] ? 'name-pc' : 'name-npc', m[0]));
+      at = m.index + m[0].length;
+    }
+    if (at < text.length) node.append(text.slice(at));
+  }
+
   /** `**bold**` and `*italic*`, nested either way. Anything unbalanced is shown exactly as written. */
   function inline(text, parent) {
     const root = document.createDocumentFragment();
     const stack = [root];
     let buf = '';
     const top = () => stack[stack.length - 1];
-    const flush = () => { if (buf) { top().append(buf); buf = ''; } };
+    const flush = () => { if (buf) { addText(top(), buf); buf = ''; } };
     const toggle = tag => {
       flush();
       if (top().nodeName === tag) { stack.pop(); return true; }
@@ -528,11 +557,11 @@
     for (let i = 0; i < text.length; i++) {
       if (text[i] !== '*') { buf += text[i]; continue; }
       const bold = text[i + 1] === '*';
-      if (!toggle(bold ? 'B' : 'I')) { parent.append(text); return; }
+      if (!toggle(bold ? 'B' : 'I')) { addText(parent, text); return; }
       if (bold) i++;
     }
     flush();
-    if (stack.length > 1) { parent.append(text); return; }
+    if (stack.length > 1) { addText(parent, text); return; }
     parent.append(root);
   }
 
@@ -689,6 +718,7 @@
       return;
     }
     if (msg.type === 'vitals') { if (data) showVitals(data); return; }
+    if (data?.names) { learnNames(data.names); return; }
     if (typeof msg.content === 'string' && msg.content) addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
     if (data?.room) showRoom(data.room);
     if (data?.topics) showChips(`Ask ${data.npc} about`, data.topics.map(t => ({ label: t, cmd: `ask about ${t}` })));

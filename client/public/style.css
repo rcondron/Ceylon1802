@@ -16,6 +16,8 @@
   --jade: #5fb89c;
   --sea: #7fb2d6;
   --plum: #c59bd1;
+  --pc: #6fd6e6;      /* players' names */
+  --npc: #e597b6;     /* the names of the island's people */
   --hp: #c8503c;
   --sp: #c9a33f;
   --fp: #4f93b8;
@@ -43,6 +45,8 @@
     --jade: #1f7a60;
     --sea: #1f5f8b;
     --plum: #7a4a8a;
+    --pc: #0b6b7a;
+    --npc: #94305a;
   }
 }
 
@@ -308,6 +312,8 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .m-status { color: var(--dim); font-family: var(--ui); font-size: 0.86em; }
 .m-echo { color: var(--faint); font-family: var(--ui); font-size: 0.82em; margin-bottom: 0.3em; }
 .m-echo::before { content: "› "; }
+.name-pc { color: var(--pc); font-weight: 600; }
+.name-npc { color: var(--npc); }
 .m-note { color: var(--faint); font-family: var(--ui); font-size: 0.82em; text-align: center; }
 
 .more {

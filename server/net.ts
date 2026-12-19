@@ -37,6 +37,17 @@ const BUCKET = 12;
 const REFILL_PER_SEC = 4;
 const LINGER_MS = 20_000;
 
+/** Every character's name, and every name and description by which the island's people are known. */
+function namesList(): { players: string[]; npcs: string[] } {
+  const chars = (db.prepare('SELECT name FROM characters').all() as { name: string }[]).map(r => r.name);
+  const npcNames = new Set<string>();
+  for (const n of world.npcs.values()) {
+    npcNames.add(n.name);
+    if (n.short) npcNames.add(n.short);
+  }
+  return { players: chars, npcs: [...npcNames] };
+}
+
 function raw(ws: WebSocket, msg: GameMessage): void {
   if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
 }
@@ -77,6 +88,11 @@ function enterGame(client: Client, account: AccountRow, characterId: string): vo
   client.conn = conn;
   client.player = p;
   raw(client.ws, { type: 'system', content: '', data: { ready: true, character: { id: p.id, name: p.name } } });
+  // The page colours the names of players and of the island's people, so it is told who is who.
+  raw(client.ws, { type: 'system', content: '', data: { names: namesList() } });
+  if (fresh) {
+    for (const o of players.values()) if (o !== p) o.conn?.send({ type: 'system', content: '', data: { names: { players: [p.name], add: true } } });
+  }
 
   if (fresh) {
     const firstTime = p.playSeconds === 0 && !(p.data.seen ?? []).length;

@@ -2,7 +2,7 @@
 # A newcomer steps ashore at Colombo and looks about.
 look
 !expect The Landing Wharf
-!expect Ways on: north, south, east, west.
+!expect **Ways on:** north, south, east, west.
 inventory
 !expect Right hand: nothing
 hands
