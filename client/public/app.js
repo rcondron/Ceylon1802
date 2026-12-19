@@ -32,6 +32,7 @@
     historyAt: -1,
     stick: true,        // keep the log scrolled to the newest line
     view: null,         // which screen is showing: sign, chars, account or game
+    newChar: false,     // the player has opened the form for another character
     back: 'chars',      // where the account screen was opened from
   };
 
@@ -62,6 +63,8 @@
   // ─────────────────────────────── Views ───────────────────────────────
 
   function show(view) {
+    // Leaving the list of characters folds away the form for another one.
+    if (view !== 'chars') state.newChar = false;
     for (const name of ['sign', 'chars', 'account', 'game']) $(`view-${name}`).hidden = name !== view;
     state.view = view;
     if (view !== 'game') document.title = view === 'account' ? 'Your account — Ceylon 1802' : 'Ceylon 1802';
@@ -176,7 +179,7 @@
 
   function signedIn(data) {
     setToken(data.token);
-    state.account = { email: data.email, isAdmin: data.isAdmin, since: data.since, characters: data.characters };
+    state.account = { email: data.email, isAdmin: data.isAdmin, since: data.since, characters: data.characters, maxCharacters: data.maxCharacters };
     renderAccount();
     show('chars');
   }
@@ -222,8 +225,37 @@
       list.append(item);
     }
     $('char-none').hidden = account.characters.length > 0;
+    renderNewChar();
     renderAccountFacts();
   }
+
+  /**
+   * The form for a new character stands open until the player has one. After that it is folded away
+   * under a link, and once the account holds as many characters as it may, a note takes the link's place.
+   */
+  function renderNewChar() {
+    const account = state.account;
+    const count = account.characters.length;
+    const room = count < (account.maxCharacters ?? Infinity);
+    const open = room && (count === 0 || state.newChar);
+    $('new-char').hidden = !open;
+    $('new-char-open').hidden = !room || open;
+    $('new-char-cancel').hidden = count === 0;
+    $('char-full').hidden = room;
+  }
+
+  $('btn-new-char').addEventListener('click', () => {
+    state.newChar = true;
+    renderNewChar();
+    $('char-name').focus({ preventScroll: true });
+    $('new-char').scrollIntoView({ block: 'start' });
+  });
+  $('btn-new-char-cancel').addEventListener('click', () => {
+    state.newChar = false;
+    fail('char-error');
+    renderNewChar();
+    $('btn-new-char').focus();
+  });
 
   $('form-char').addEventListener('submit', ev => {
     ev.preventDefault();

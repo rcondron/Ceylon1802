@@ -173,12 +173,21 @@ test('signing up, signing in and keeping characters', async () => {
   assert.equal(me.json.email, email);
   assert.equal(me.json.isAdmin, false);
   assert.deepEqual(me.json.characters, []);
+  assert.equal(me.json.maxCharacters, 5, 'the page is told how many characters an account may keep');
 
   assert.equal((await call('POST', '/api/characters', { name: 'x', background: 'deckhand' }, token)).status, 400);
   assert.equal((await call('POST', '/api/characters', { name: 'Quillon', background: 'no_such_trade' }, token)).status, 400);
   const id = await newCharacter(token, 'Quillon');
   const other = await signUp('second@example.test');
   assert.equal((await call('POST', '/api/characters', { name: 'quillon', background: 'deckhand' }, other)).status, 400, 'names are unique');
+
+  // An account keeps five characters at most: a sixth is refused, and says why.
+  for (const name of ['Zephyrine', 'Zebulon', 'Zinnia', 'Zoltan', 'Zuleika']) await newCharacter(other, name);
+  const sixth = await call('POST', '/api/characters', { name: 'Zenobia', background: 'deckhand' }, other);
+  assert.equal(sixth.status, 400);
+  assert.match(sixth.json.error, /as many as one account may keep/);
+  const full = await call('GET', '/api/me', undefined, other);
+  assert.equal(full.json.characters.length, full.json.maxCharacters);
 
   // Another account can neither see nor delete this character.
   assert.equal((await call('DELETE', `/api/characters/${id}`, { confirm: 'Quillon' }, other)).status, 404);

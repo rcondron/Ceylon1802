@@ -48,12 +48,14 @@ function characterList(accountId: string): CharacterSummary[] {
 }
 
 /** What a signed-in player's own pages are told about their account. */
-function accountView(account: AccountRow): { email: string; isAdmin: boolean; since: string | null; characters: CharacterSummary[] } {
+function accountView(account: AccountRow): {
+  email: string; isAdmin: boolean; since: string | null; characters: CharacterSummary[]; maxCharacters: number;
+} {
   // SQLite keeps UTC as "YYYY-MM-DD HH:MM:SS"; the page is given a proper timestamp, or nothing if the old row holds none.
   const made = new Date(`${String(account.created_at ?? '').replace(' ', 'T')}Z`);
   return {
     email: account.email, isAdmin: !!account.is_admin, since: Number.isNaN(made.getTime()) ? null : made.toISOString(),
-    characters: characterList(account.id),
+    characters: characterList(account.id), maxCharacters: ch.MAX_CHARACTERS,
   };
 }
 

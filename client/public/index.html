@@ -71,9 +71,14 @@
       <h2 id="chars-heading">Your characters</h2>
       <ul id="char-list" class="char-list"></ul>
       <p class="form-hint" id="char-none" hidden>You have no characters yet. Make one below.</p>
+      <p class="form-hint" id="char-full" hidden>That is as many characters as one account may keep. To make another, delete one first.</p>
     </section>
 
-    <section class="card" aria-labelledby="new-heading">
+    <p class="new-char-open" id="new-char-open" hidden>
+      <button type="button" class="link" id="btn-new-char" aria-controls="new-char">Create a new character</button>
+    </p>
+
+    <section class="card" id="new-char" aria-labelledby="new-heading">
       <h2 id="new-heading">A new arrival</h2>
       <form id="form-char" novalidate>
         <label for="char-name">Name</label>
@@ -85,6 +90,7 @@
         </fieldset>
         <p class="form-error" id="char-error" role="alert" hidden></p>
         <button type="submit" class="btn primary">Step ashore</button>
+        <p class="form-cancel" id="new-char-cancel" hidden><button type="button" class="link" id="btn-new-char-cancel">Cancel</button></p>
       </form>
     </section>
 

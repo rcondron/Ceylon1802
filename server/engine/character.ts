@@ -422,6 +422,9 @@ export function nameError(name: string): string | null {
   return null;
 }
 
+/** The most characters one account may keep. */
+export const MAX_CHARACTERS = 5;
+
 /** Create a character with the kit of the chosen background. Returns the new id or an error message. */
 export function createCharacter(accountId: string, rawName: string, backgroundId: string): { id?: string; error?: string } {
   const name = cap(rawName.trim());
@@ -431,7 +434,7 @@ export function createCharacter(accountId: string, rawName: string, backgroundId
   if (!bg) return { error: 'Unknown background.' };
   if (db.prepare('SELECT 1 FROM characters WHERE name = ? COLLATE NOCASE').get(name)) return { error: 'That name is already taken.' };
   const count = (db.prepare('SELECT COUNT(*) AS n FROM characters WHERE account_id = ?').get(accountId) as { n: number }).n;
-  if (count >= 5) return { error: 'You already have five characters.' };
+  if (count >= MAX_CHARACTERS) return { error: `You already have ${MAX_CHARACTERS} characters, as many as one account may keep. Delete one to make room.` };
 
   const id = uuid();
   const attrs: Record<string, number> = {};
