@@ -1,5 +1,5 @@
 import './env';
-import { accounts, characters, invites, PASSWORDS, v1 } from './v1-database';
+import { accounts, characters, invites, nameNow, PASSWORDS, v1, type OldCharacter } from './v1-database';
 import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
 import fs from 'fs';
@@ -20,7 +20,8 @@ import { boot, db, engineErrors, enter, items, world } from './harness';
 boot();
 
 const tables = (): string[] => (db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).map(r => r.name);
-const row = (name: string): Record<string, any> => db.prepare('SELECT * FROM characters WHERE name = ?').get(name) as Record<string, any>;
+const row = (id: string): Record<string, any> => db.prepare('SELECT * FROM characters WHERE id = ?').get(id) as Record<string, any>;
+const byName = (name: string): OldCharacter => characters.find(c => c.name === name) as OldCharacter;
 
 /** Everything a character has anywhere: on them, in what they carry, and in their strongbox. */
 function holdings(id: string): Map<string, number> {
@@ -76,8 +77,8 @@ test('accounts keep their passwords, and invitations and reports come through', 
 test('characters keep their level, their make and the worth of their purse', () => {
   assert.equal((db.prepare('SELECT COUNT(*) AS c FROM characters').get() as { c: number }).c, characters.length);
   for (const c of characters) {
-    const r = row(c.name);
-    assert.equal(r.id, c.id);
+    const r = row(c.id);
+    assert.equal(r.name, nameNow(c));
     assert.equal(r.account_id, c.account);
     assert.equal(r.background, c.background);
     assert.equal(r.level, c.level);
@@ -89,9 +90,23 @@ test('characters keep their level, their make and the worth of their purse', () 
     const copper = c.copper + 100 * c.silver + 10000 * c.gold;
     assert.equal(r.coins, Math.max(60, Math.floor(copper / 4)), `${c.name}'s purse`);
   }
-  assert.equal(row('Adawen').coins, 137);
-  assert.equal(row('Adatwo').coins, 60);
-  assert.equal(row('Benhur').coins, 3007);
+  assert.equal(row(byName('Adawen').id).coins, 137);
+  assert.equal(row(byName('Adatwo').id).coins, 60);
+  assert.equal(row(byName('Benhur').id).coins, 3007);
+});
+
+test('two characters with one name but for its capitals are told apart, and both can be played', () => {
+  // The present game holds a name to be the same name whatever its capitals; version 1 did not.
+  const first = byName('Adawen');
+  const second = byName('ADAWEN');
+  assert.equal(row(first.id).name, 'Adawen', 'the one made first keeps the name');
+  assert.equal(row(second.id).name, 'ADAWENII');
+  assert.equal((db.prepare("SELECT COUNT(*) AS c FROM characters WHERE name = 'adawen'").get() as { c: number }).c, 1);
+  const t = enter(second.id);
+  assert.equal(t.p.name, 'ADAWENII');
+  assert.equal(t.hand('right'), 'walking_stick');
+  assert.ok(t.worn().includes('cotton_robe'));
+  t.leave();
 });
 
 test('what was worn is worn, what was in a hand is in it, and nothing that still exists is lost', () => {
@@ -113,8 +128,8 @@ test('what was worn is worn, what was in a hand is in it, and nothing that still
   }
 
   // The newcomers' few things are all on them; the old hand's hoard overflows into a strongbox.
-  assert.equal(items.contentsOf(items.vaultOf(characters[0].id)).length, 0);
-  const benhur = characters[2];
+  assert.equal(items.contentsOf(items.vaultOf(byName('Adawen').id)).length, 0);
+  const benhur = byName('Benhur');
   const sack = items.wornBy(benhur.id).find(i => i.def.id === 'canvas_sack') as items.Inst;
   assert.ok(items.loadOf(sack) > 0 && items.loadOf(sack) <= items.capacityOf(sack), 'the sack should be filled, and not past its capacity');
   assert.ok(items.contentsOf(items.vaultOf(benhur.id)).length > 0, 'what would not fit should be in the strongbox');
@@ -144,7 +159,7 @@ test('skills come through under their present names', () => {
 
 test('an upgraded character walks into the present world and can use what it carries', () => {
   const errors = engineErrors.length;
-  const t = enter(characters[0].id);
+  const t = enter(byName('Adawen').id);
   assert.equal(t.room, world.startRoom, 'an upgraded character lands where newcomers land');
   assert.ok(t.flag('legacy_note'), 'the note that explains the change should be waiting for them');
   const inv = t.cmd('inventory');
@@ -161,9 +176,9 @@ test('an upgraded character walks into the present world and can use what it car
   assert.match(purse, /11 fanams|137|5 challis/i, purse);
   t.leave();
 
-  const old = enter(characters[2].id);
-  assert.match(old.cmd('score'), /Sergeant|level 4|4/i);
-  assert.equal(old.skill('dodge'), characters[2].skills.dodge_skill);
+  const old = enter(byName('Benhur').id);
+  assert.match(old.cmd('score'), /Sergeant/);
+  assert.equal(old.skill('dodge'), byName('Benhur').skills.dodge_skill);
   old.leave();
   assert.deepEqual(engineErrors.slice(errors), []);
 });

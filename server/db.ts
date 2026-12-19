@@ -1,5 +1,7 @@
 import Database, { Database as DatabaseType } from 'better-sqlite3';
+import crypto from 'crypto';
 import fs from 'fs';
+import path from 'path';
 import { config } from './config';
 
 /**
@@ -316,6 +318,48 @@ export function backupDatabase(label: string): string | null {
   return target;
 }
 
+/** Copies of the database already set aside under a label, oldest first. */
+function backupsOf(label: string): string[] {
+  if (config.dbPath === ':memory:') return [];
+  const prefix = `${path.basename(config.dbPath)}.bak-${label}-`;
+  const dir = path.dirname(config.dbPath);
+  try {
+    return fs.readdirSync(dir).filter(f => f.startsWith(prefix) && /^\d{14}$/.test(f.slice(prefix.length))).sort().map(f => path.join(dir, f));
+  } catch { return []; }
+}
+
+/** A copy already set aside under this label that is byte for byte the database as it now stands, if there is one. */
+function exactBackup(label: string): string | null {
+  const newest = backupsOf(label).pop();
+  if (!newest || !fs.existsSync(config.dbPath)) return null;
+  const hash = (file: string): string => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  try {
+    db.pragma('wal_checkpoint(TRUNCATE)');
+    return fs.statSync(newest).size === fs.statSync(config.dbPath).size && hash(newest) === hash(config.dbPath) ? newest : null;
+  } catch { return null; }
+}
+
+const NUMERALS = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+/**
+ * A name is now one name whatever its capitals. Version 1 let "Perera" and "perera" both be made:
+ * the one made first keeps the name, and each later one takes a numeral after it.
+ */
+function partLegacyNamesakes(table: string): void {
+  const rows = db.prepare(`SELECT id, name FROM ${table} ORDER BY created_at, rowid`).all() as { id: string; name: string }[];
+  const used = new Set(rows.map(r => r.name.toLowerCase()));
+  const held = new Set<string>();
+  for (const r of rows) {
+    const lower = r.name.toLowerCase();
+    if (!held.has(lower)) { held.add(lower); continue; }
+    let name = r.name;
+    for (let n = 0; used.has(name.toLowerCase()); n++) name = `${r.name.slice(0, 12)}${NUMERALS[n] ?? `X${'I'.repeat(n - NUMERALS.length + 1)}`}`;
+    used.add(name.toLowerCase());
+    db.prepare(`UPDATE ${table} SET name = ? WHERE id = ?`).run(name, r.id);
+    console.log(`[db] Two characters had one name but for its capitals: the later-made "${r.name}" is now "${name}".`);
+  }
+}
+
 /**
  * One-time upgrade of a version-1 database (world stored in tables with random UUIDs,
  * `inventory` + `room_items`) to the current layout. Player accounts, characters, skills
@@ -324,8 +368,12 @@ export function backupDatabase(label: string): string | null {
  * `legacy_skills` and converted by `engine/legacy.ts` once the world is loaded.
  */
 function migrateLegacy(): void {
-  const backup = backupDatabase('v1');
-  console.log(`[db] Version 1 database detected — upgrading.${backup ? ` Backup written to ${backup}` : ''}`);
+  // An upgrade that fails is undone and tried again at the next start, perhaps over and over by a
+  // service manager. The database is then just as it was, and the copy already made of it will do.
+  const kept = exactBackup('v1');
+  const backup = kept ?? backupDatabase('v1');
+  console.log(`[db] Version 1 database detected — upgrading. ${kept ? `The backup from an earlier attempt is still exact: ${kept}`
+    : backup ? `Backup written to ${backup}` : 'No backup: the database is not a file.'}`);
 
   if (columns('accounts').includes('username') && !columns('accounts').includes('email')) {
     db.exec('ALTER TABLE accounts RENAME COLUMN username TO email');
@@ -374,6 +422,7 @@ function migrateLegacy(): void {
       db.exec(`DROP TABLE IF EXISTS ${t}`);
     }
     db.exec(SCHEMA);
+    partLegacyNamesakes('characters_v1');
     // Old money was copper/silver/gold at 100:1. New money is challis (12 to the fanam, 144 to the rix-dollar).
     db.exec(`
       INSERT INTO characters (id, account_id, name, background, room_id, level, experience, attr_points,

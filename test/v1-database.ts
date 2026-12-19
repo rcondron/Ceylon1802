@@ -108,7 +108,16 @@ export const characters: OldCharacter[] = [
       { key: LOST_ITEM, qty: 2, slot: null }],
     skills: { ...Object.fromEntries(SKILLS.map((key, i) => [key, 1 + (i % 9)])), [LOST_SKILL]: 5 },
   },
+  { // made after Adawen, on another account, under the same name in other capitals: version 1 allowed that
+    id: uuid(), name: 'ADAWEN', account: accounts.ben, background: 'temple_student', level: 1, copper: 50, silver: 5, gold: 0, title: null,
+    attrs: { strength: 10, agility: 10, endurance: 10 },
+    carried: [...worn('cotton_robe', 'brown_leather_pants', 'canvas_sack', 'brown_leather_boots'),
+      { key: 'walking_stick', qty: 1, slot: 'right_hand' }, { key: 'bread_loaf', qty: 1, slot: null }],
+    skills: { clubs: 1, defense: 1, lore: 3 },
+  },
 ];
+/** What each character is called once upgraded: one of two namesakes takes a numeral. */
+export const nameNow = (c: OldCharacter): string => (c.name === 'ADAWEN' ? 'ADAWENII' : c.name);
 
 const insertCharacter = db.prepare(`INSERT INTO characters (id, account_id, name, background, room_id, level, experience,
   strength, agility, endurance, currency_copper, currency_silver, currency_gold, title)
