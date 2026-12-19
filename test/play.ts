@@ -1,5 +1,6 @@
 import { boot, BUILDS, ch, enter, engineErrors, fightOut, outfit, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
 import fs from 'fs';
+import { setWorldFlag } from '../server/engine/cond';
 
 /**
  * A scripted player for trying the game from the command line, without a browser or a server:
@@ -25,6 +26,7 @@ import fs from 'fs';
  *   !fight                       fight until the room is clear or the character falls, at the engine's own pace
  *   !random <0..1|off>           fix every dice roll (0 = low, 0.99 = high)
  *   !relog                       leave the game and come back in
+ *   !worldflag <key> [value]     set a flag on the world itself (a finished project, the state of a feud)
  *
  * Nothing is saved: the world lives in memory and is gone when the script ends.
  */
@@ -113,6 +115,7 @@ for (const raw of lines) {
         show('  ', me.all());
         break;
       }
+      case 'worldflag': setWorldFlag(rest[0], rest[1] === undefined ? 1 : Number.isNaN(Number(rest[1])) ? rest[1] : Number(rest[1])); break;
       default: console.log('  (unknown directive)');
     }
     others(marks);

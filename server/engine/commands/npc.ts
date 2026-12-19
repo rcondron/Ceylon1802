@@ -187,13 +187,24 @@ function service(p: Player, name: string, want: (n: NpcDef) => boolean, none: st
 }
 
 function travel(p: Player, arg: string): void {
-  const npc = service(p, '', n => !!n.services?.transport?.length, 'Nobody here is offering passage. (Boatmen, carters and bearers wait at landings, gates and resthouses.)');
-  if (!npc) return;
-  if (!arg.trim()) { p.send('text', npcs.transportOptions(p, npc)); return; }
+  const carriers = npcs.npcsInRoom(p.roomId).filter(n => n.services?.transport?.length);
+  if (!carriers.length) { p.send('error', 'Nobody here is offering passage. (Boatmen, carters and bearers wait at landings, gates and resthouses.)'); return; }
+  // Several carriers may wait at one landing: the one being spoken with is asked first, then whoever goes to the place named.
+  const partner = p.convo && p.convo.until > Date.now() ? carriers.find(n => n.id === p.convo?.npcId) : undefined;
+  const order = partner ? [partner, ...carriers.filter(n => n !== partner)] : carriers;
+  const npc = order.find(n => npcs.findPassage(n, arg));
+  if (!npc) {
+    // No place named, or nobody here goes there: everybody's fares.
+    const willing = order.filter(n => npcs.serves(p, n));
+    if (willing.length) p.send('text', npcs.transportOptions(p, willing));
+    else npcs.willServe(p, order[0]);
+    return;
+  }
+  if (!npcs.willServe(p, npc)) return;
   if (notWhileFighting(p)) return;
   const booked = npcs.bookPassage(p, npc, arg);
   if (!booked) return;
-  toRoom(p.roomId, 'text', `${p.name} sets out with ${npc.name}.`, p);
+  toRoom(p.roomId, 'text', `${p.name} takes passage with ${npc.name}.`, p);
   relocate(p, booked.to, booked.msg);
   ch.savePlayer(p);
 }

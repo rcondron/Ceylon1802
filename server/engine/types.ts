@@ -562,7 +562,8 @@ export interface TransportDef {
   label: string;
   cost: number;
   if?: Cond;
-  blocked?: string;
+  /** Spoken by the carrier when `if` fails, so it is written as speech: a gesture goes in brackets. Variants let them give the true reason (no ship yet, or not yet fit to go). */
+  blocked?: Text;
   /** Travel narration. */
   msg?: string;
   /** Cannot sail in storms. */

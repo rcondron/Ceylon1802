@@ -6,7 +6,7 @@ import * as items from './items';
 import * as quests from './quests';
 import { occupiedRooms, playersInRoom, toRoom, type Player } from './state';
 import { cap, chance, clamp, fold, listJoin, matchScore, matchesWords, money, pick, pluralize, rand } from './text';
-import type { Id, ItemDef, NpcDef, QuestDef, ShopEntry, Text, TopicDef } from './types';
+import type { Id, ItemDef, NpcDef, QuestDef, ShopEntry, Text, TopicDef, TransportDef } from './types';
 import { world } from './world';
 
 /**
@@ -917,21 +917,36 @@ export function rentBed(p: Player, npc: NpcDef): void {
   ch.savePlayer(p);
 }
 
-export function transportOptions(p: Player, npc: NpcDef): string {
+/** The fares of one carrier, or of everybody on the landing who carries passengers. */
+export function transportOptions(p: Player, carriers: NpcDef | NpcDef[]): string {
+  const blocks = (Array.isArray(carriers) ? carriers : [carriers]).map(npc => {
+    const ctx = { p, npcId: npc.id };
+    const lines = (npc.services?.transport ?? []).map(o => `  ${o.label} — ${o.cost ? money(o.cost) : 'no charge'}${check(o.if, ctx) ? '' : ' *(not available to you yet)*'}`);
+    return `**${npc.name} can take you:**\n${lines.join('\n')}`;
+  });
+  return `${blocks.join('\n')}\n(TRAVEL <place>)`;
+}
+
+/** The passage this carrier sells that answers to the place a traveller names, if there is one. */
+export function findPassage(npc: NpcDef, arg: string): TransportDef | undefined {
   const t = npc.services?.transport ?? [];
-  const ctx = { p, npcId: npc.id };
-  const lines = t.map(o => `  ${o.label} — ${o.cost ? money(o.cost) : 'no charge'}${check(o.if, ctx) ? '' : ' *(not available to you yet)*'}`);
-  return `**${npc.name} can take you:**\n${lines.join('\n')}\n(TRAVEL <place>)`;
+  const q = arg.trim().toLowerCase().replace(/^to\s+/, '');
+  if (!q) return undefined;
+  // "galle" is the passage whose label begins so; a word that fits two passages picks neither, and the fares are read out instead.
+  const one = (hits: TransportDef[]): TransportDef | undefined => (hits.length === 1 ? hits[0] : undefined);
+  const starts = t.filter(o => o.label.toLowerCase().startsWith(q));
+  if (starts.length) return one(starts);
+  const within = t.filter(o => o.label.toLowerCase().includes(q));
+  if (within.length) return one(within);
+  return one(t.filter(o => (world.rooms.get(o.to)?.title ?? '').toLowerCase().includes(q)));
 }
 
 /** TRAVEL <place>: returns the destination room if the fare was paid, for the movement code to act on. */
 export function bookPassage(p: Player, npc: NpcDef, arg: string): { to: Id; msg: string } | null {
-  const t = npc.services?.transport ?? [];
   const ctx = { p, npcId: npc.id };
-  const q = arg.trim().toLowerCase().replace(/^to\s+/, '');
-  const opt = t.find(o => o.label.toLowerCase().includes(q)) ?? t.find(o => (world.rooms.get(o.to)?.title ?? '').toLowerCase().includes(q));
-  if (!opt || !q) { p.send('text', transportOptions(p, npc)); return null; }
-  if (!check(opt.if, ctx)) { say(p, npc, opt.blocked ?? 'I cannot take you there. Not yet.'); return null; }
+  const opt = findPassage(npc, arg);
+  if (!opt) { p.send('text', transportOptions(p, npc)); return null; }
+  if (!check(opt.if, ctx)) { say(p, npc, (opt.blocked && resolveText(opt.blocked, ctx)) || 'I cannot take you there. Not yet.'); return null; }
   if (opt.sea) {
     const region = world.regions.get(regionOf(p));
     // eslint-disable-next-line @typescript-eslint/no-var-requires
