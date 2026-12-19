@@ -142,7 +142,10 @@ database now** on the keeper's page.
   the director.
 - **AI**: choose Anthropic (Claude) or OpenAI, paste an API key, pick a model, and set what it
   may be used for and how many calls a day. The key is stored in the database and is never
-  shown again; only its last characters are displayed. *Test the connection* checks it.
+  shown again; only its last characters are displayed. *Test the connection* checks it. With
+  a key, people answer in character what nobody wrote a reply for, and a storyteller moves
+  the world on every twelve minutes while players are about; whatever it proposes is checked
+  against the world before it is applied. Without one, the built-in director does that work.
 - **Server**: database backup, keeper password, and a record of what keepers have done.
 
 Accounts marked as keepers also get the `@` commands inside the game (teleport, grant items,
@@ -185,6 +188,10 @@ npm run balance -- 12
   checked line by line: arrival, hands and containers, a first quest, a fight in the godowns,
   darkness and defeat, the trades, farm, bank and games, two players together, combat and
   hunting, buying and selling, travel, leaving and coming back, events, and the director.
+- **The AI paths** (`test/ai.test.ts`): the keeper's key and limits, a person answering in
+  their own voice, and the storyteller's plan being applied to the world. The real SDKs make
+  real requests, but to a stand-in for the provider's API on a spare port: no key is used and
+  nothing is spent. What a real model will write is the one thing this cannot show.
 - **The whole world** (`test/world-*.test.ts`): every room is looked at by day and by night,
   with each detail and feature in it; every person is found, greeted and asked about
   everything they know; every item is held and used; every creature is fought and, where it

@@ -370,14 +370,12 @@ function directorBrief(): string {
     const r = world.rooms.get(p.roomId)?.region;
     if (r) where.set(r, (where.get(r) ?? 0) + 1);
   }
-  const spawned = new Set<string>();
-  for (const r of world.rooms.values()) for (const sp of r.spawns ?? []) spawned.add(sp.creature);
-  const hunt = [...spawned].map(id => world.creatures.get(id))
-    .filter((c): c is NonNullable<typeof c> => !!c && !c.protected && c.behavior !== 'boss' && c.level >= lo - 4 && c.level <= hi + 4)
+  // The same creatures and goods the built-in director draws on, so that a notice is never posted for something
+  // that cannot be found, must not be killed, or that nobody would pay to be rid of.
+  const shuffled = <T>(list: T[]): T[] => list.map(x => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+  const hunt = shuffled(events.huntCandidates().filter(c => c.level >= lo - 4 && c.level <= hi + 4))
     .slice(0, 30).map(c => `${c.id} (${c.name}, level ${c.level})`);
-  const supply = [...world.items.values()]
-    .filter(i => ['material', 'food'].includes(i.type) && i.value > 0 && i.value <= 60 && !i.bound && (i.stack ?? 1) > 1)
-    .sort(() => Math.random() - 0.5).slice(0, 30).map(i => `${i.id} (${i.name})`);
+  const supply = shuffled(events.supplyCandidates()).slice(0, 30).map(i => `${i.id} (${i.name})`);
   const surprise = [...world.events.values()].filter(e => e.director && !events.isEventActive(e.id)).map(e => `${e.id} (${e.name}: ${e.desc})`);
   const bounties = events.activeBounties().map(q => q.name);
   const chronicle = getWorldState<string[]>('chronicle', []).slice(-8);

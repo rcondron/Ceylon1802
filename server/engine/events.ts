@@ -5,7 +5,7 @@ import { config } from '../config';
 import * as items from './items';
 import { mobs, mobsInRoom, players, removeMob, toAll, type Player } from './state';
 import { cap, chance, clamp, fmtDuration, listJoin, money, pick, pluralize, rand } from './text';
-import type { CreatureDef, EventDef, Id, QuestDef } from './types';
+import type { CreatureDef, EventDef, Id, ItemDef, QuestDef } from './types';
 import { revertOverride, saveOverride, world } from './world';
 
 /**
@@ -462,7 +462,8 @@ export function makeBounty(spec: { kind: 'hunt' | 'supply'; target: string; qty:
   if (spec.kind === 'hunt') {
     const c = world.creatures.get(spec.target);
     // Not the protected, not a boss, and not a creature with a name of its own: there is only one Grey Boar.
-    if (!c || c.protected || c.behavior === 'boss' || c.article === '') return null;
+    // Nor one that is abroad only by night, in a storm or while some event lasts: a hunter must be able to find it.
+    if (!c || c.protected || c.behavior === 'boss' || c.article === '' || !spawnedCreatureIds().includes(c.id)) return null;
     const many = pluralize(c.name);
     // Beasts are put down; robbers and deserters are beaten and driven off, which is what a fight with them comes to.
     const person = !!c.tags?.includes('human');
@@ -501,6 +502,22 @@ function spawnedCreatureIds(): Id[] {
   const ids = new Set<Id>();
   for (const r of world.rooms.values()) for (const s of r.spawns ?? []) if (!s.if) ids.add(s.creature);
   return [...ids];
+}
+
+/**
+ * Creatures a reward might be posted for. The headmen pay for what troubles people: beasts that
+ * attack, robbers, vermin. Nobody posts a reward for herons.
+ */
+export function huntCandidates(): CreatureDef[] {
+  const nuisance = (c: CreatureDef) => ['territorial', 'aggressive', 'pack'].includes(c.behavior) || !!c.tags?.includes('vermin');
+  return spawnedCreatureIds().map(id => world.creatures.get(id))
+    .filter((c): c is CreatureDef => !!c && !c.protected && c.behavior !== 'boss' && c.article !== '' && nuisance(c));
+}
+
+/** Goods a buyer might post a notice for: cheap, plentiful, and nothing the law would ask about. */
+export function supplyCandidates(): ItemDef[] {
+  return [...world.items.values()].filter(i => ['material', 'food'].includes(i.type) && i.value > 0 && i.value <= 60
+    && !i.bound && !i.unique && !i.fixed && (i.stack ?? 1) > 1 && !i.tags?.includes('contraband'));
 }
 
 /** A market tag as people speak of it, and whether it takes a plural verb. */
@@ -554,12 +571,10 @@ export function proceduralBeat(): void {
     const avg = levels.length ? levels.reduce((a, b) => a + b, 0) / levels.length : 3;
     let quest: QuestDef | null = null;
     if (chance(0.6)) {
-      // The headmen pay for what troubles people: beasts that attack, robbers, vermin. Nobody posts a reward for herons.
-      const nuisance = (c: CreatureDef) => ['territorial', 'aggressive', 'pack'].includes(c.behavior) || !!c.tags?.includes('vermin');
-      const pool = spawnedCreatureIds().map(id => world.creatures.get(id)).filter((c): c is CreatureDef => !!c && !c.protected && c.article !== '' && nuisance(c) && Math.abs(c.level - avg) <= 5);
+      const pool = huntCandidates().filter(c => Math.abs(c.level - avg) <= 5);
       if (pool.length) quest = makeBounty({ kind: 'hunt', target: pick(pool).id, qty: rand(4, 8) });
     } else {
-      const pool = [...world.items.values()].filter(i => ['material', 'food'].includes(i.type) && i.value > 0 && i.value <= 60 && !i.bound && (i.stack ?? 1) > 1);
+      const pool = supplyCandidates();
       if (pool.length) quest = makeBounty({ kind: 'supply', target: pick(pool).id, qty: rand(4, 10) });
     }
     if (quest) { postBounty(quest, 24, 'director'); applied.push(`bounty: ${quest.name}`); }
