@@ -90,7 +90,6 @@ const creatures: CreatureDef[] = [
 // ─────────────────────────────── Items ───────────────────────────────
 
 const items: ItemDef[] = [
-  food('uva_aggala', 'ball of aggala', 0.15, 5, 20, 'A ball of roasted rice flour kneaded with kitul treacle and a great deal of black pepper, rolled hard between the palms. It keeps a month in a waist-cloth, bites back, and warms a person from the inside: the hill traveller’s bread.', { stack: 12, keywords: ['aggala', 'ball', 'sweet', 'rice ball'], plural: 'balls of aggala' }),
   food('uva_venison_curry', 'bowl of black venison curry', 0.6, 16, 36, 'Venison of the high plains, cut small and cooked almost dry with roasted pepper, goraka and a fistful of wild lemon-grass, until the gravy is black and clings. It is eaten with a mound of red hill rice, and it is the reason the tavalam men climb the pass singing.', { stack: 4, keywords: ['curry', 'venison', 'bowl', 'black curry'], plural: 'bowls of black venison curry' }),
   mat('uva_milk', 'pot of hill milk', 0.8, 3, 'A small clay pot of milk from one of the little black cattle of the terraces, still warm, with a leaf tied over the mouth. In these hills the first of the milking is not drunk; it is owed.', ['milk'], { stack: 12, keywords: ['milk', 'pot', 'hill milk', 'kiri'], plural: 'pots of hill milk' }),
   mat('uva_rath_mal', 'spray of maha rath mal', 0.1, 3, 'A twig from one of the gnarled trees of the high plain, carrying a single great truss of flowers the colour of fresh blood. The hill people call it the great red flower, and say that it blooms for the god of the Peak; they carry it down to the temples when they come from the hunting.', ['offering', 'flower'], { stack: 12, keywords: ['flower', 'flowers', 'rath mal', 'spray', 'rhododendron', 'red flower'], plural: 'sprays of maha rath mal' }),
@@ -202,7 +201,7 @@ const rooms: RoomDef[] = [
     },
     fixtures: [
       { id: 'cairn', item: 'stone_cist', name: 'huntsmen’s cairn', desc: 'A heap of flat stones no higher than a knee, at the foot of one of the red-flowering trees. One slab lifts. Under it the huntsmen leave, for whoever is caught on the plain by weather, what a person caught by weather wants; and custom says that you put something back.', hidden: 17, open: true,
-        contents: [{ item: 'dried_venison', qty: [1, 3], chance: 0.8 }, { item: 'uva_aggala', qty: [2, 4], chance: 0.8 }, { item: 'tinderbox', chance: 0.4 }, { item: 'torch', qty: [1, 2], chance: 0.6 }, { item: 'ginger_warmer', chance: 0.5 }, { item: 'iron_arrow', qty: [3, 8], chance: 0.4 }, { item: 'uva_cumbly', chance: 0.2 }],
+        contents: [{ item: 'dried_venison', qty: [1, 3], chance: 0.8 }, { item: 'aggala', qty: [2, 4], chance: 0.8 }, { item: 'tinderbox', chance: 0.4 }, { item: 'torch', qty: [1, 2], chance: 0.6 }, { item: 'ginger_warmer', chance: 0.5 }, { item: 'iron_arrow', qty: [3, 8], chance: 0.4 }, { item: 'uva_cumbly', chance: 0.2 }],
         restock: 21600 },
     ],
     nodes: ['uva_rath_mal_tree', 'maana_grass', 'herb_patch', 'berry_bushes'],
@@ -479,7 +478,7 @@ const rooms: RoomDef[] = [
       combs: 'The great black bees of the hills build in the open, on the underside of a cliff, a single comb to a swarm; and where one swarm has prospered, fifty follow. Men are let down to them on ladders of cane, at night, with a smoking torch, by a brother-in-law. It is always a brother-in-law: nobody else is thought to have so good a reason to hold the rope.',
       road: 'Cut into the side of the gorge, a cart’s width at the best and less at the worst, paved in the steep places with flat stones set on edge to give a hoof something to bite on. There is a cairn at this elbow, and each driver adds a stone to it on the way up.',
     },
-    nodes: ['bee_rock', 'gravel_bar', 'deadfall', 'medicinal_grove'],
+    nodes: ['bee_rock', 'gravel_bar', 'deadfall', 'medicinal_grove', 'sandalwood_tree'],
     spawns: [
       { creature: 'false_yakka', max: 2, respawn: 600, if: { time: ['dusk', 'night'] } },
       { creature: 'uva_ravine_bear', max: 1, respawn: 900, if: { time: ['dawn', 'day'] } },
@@ -866,7 +865,7 @@ const rooms: RoomDef[] = [
       pits: 'Shafts as deep as a house, roofed with a few poles and a sheet of bark, each with its heap of washed gravel. The blue clay under these streams carries stones, and now and then one of the colour of a lotus at sunrise, for which a king’s agent will pay a field. More often it carries nothing, for months.',
       furrows: 'Long troughs in the mud, a hand deep, where something has been rooting for bamboo shoots with its face. The edges are fresh.',
     },
-    nodes: ['deep_gem_pit', 'gem_pit', 'bamboo_clump', 'timber_trees', 'cardamom_thicket', 'hollow_bee_tree'],
+    nodes: ['deep_gem_pit', 'gem_pit', 'bamboo_clump', 'timber_trees', 'cardamom_thicket', 'hollow_bee_tree', 'sandalwood_tree'],
     spawns: [{ creature: 'uva_hill_boar', max: 2, respawn: 480 }, { creature: 'uva_ravine_bear', max: 1, respawn: 900 }, { creature: 'jungle_fowl', max: 2, respawn: 240 }],
     discover: ['The shoulder of Namunukula', 130],
   },
@@ -913,11 +912,6 @@ const nodes: NodeDef[] = [
 // ─────────────────────────────── Recipes ───────────────────────────────
 
 const recipes: RecipeDef[] = [
-  {
-    id: 'uva_r_aggala', name: 'aggala', skill: 'cooking', rank: 4, category: 'Sweetmeats', station: 'fire', tools: ['pot'],
-    inputs: [['rice', 2], ['jaggery', 1], ['pepper', 1]], output: 'uva_aggala', qty: 4, time: 4, xp: 10,
-    desc: 'Rice roasted dry in the pot until it smells of nuts, pounded, and kneaded hot with melted jaggery and a reckless quantity of pepper; then rolled between the palms into balls that will keep a month.',
-  },
   {
     id: 'uva_r_venison_curry', name: 'black venison curry', skill: 'cooking', rank: 28, category: 'Pot dishes', station: 'fire', tools: ['pot'],
     inputs: [['venison', 1], ['pepper', 1], ['red_onions', 1], ['tamarind', 1]], output: 'uva_venison_curry', qty: 2, time: 6, xp: 30,

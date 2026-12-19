@@ -177,7 +177,8 @@ export function parseTarget(input: string): TargetSpec {
       spec.ordinal = ORDINALS[first]; s = s.slice(first.length).trim();
     }
   }
-  spec.words = s.replace(/^(the|a|an|some|my)\s+/, '').split(/\s+/).filter(Boolean);
+  // A typed "Mr. Quint" or "Dr. Cobb," names the same person as "mr quint": the stop is no part of the word.
+  spec.words = s.replace(/^(the|a|an|some|my)\s+/, '').split(/\s+/).map(w => w.replace(/[.,;:!?]+$/, '')).filter(Boolean);
   return spec;
 }
 

@@ -150,7 +150,7 @@ export const gallePeople: NpcDef[] = [
       'stands a moment at the veranda rail, looking at the two waters, with his one hand behind his back.',
     ],
     react: { weapon: 'You may wear that on my veranda, tuan. You may not lay it on my table.', returning: 'Your place is laid, tuan.' },
-    shop: { sells: ['galle_ambul_thiyal', 'rice_and_curry', 'hoppers', 'string_hoppers', 'rice_ball', 'lime_juice', 'king_coconut', 'arrack', 'betel_quid'], buys: ['food'], buyRate: 0.45 },
+    shop: { sells: ['ambul_thiyal', 'rice_and_curry', 'hoppers', 'string_hoppers', 'rice_ball', 'lime_juice', 'king_coconut', 'arrack', 'betel_quid'], buys: ['food'], buyRate: 0.45 },
     services: { inn: { cost: 14 }, game: 'pancha', stake: [0, 40], train: { skills: ['cooking'], max: 40, cost: 4 } },
     persona: 'A dignified, exact old Malay sergeant of the former Dutch Malay regiment, now keeper of the Bentota rest-house. Courteous, dry, fatalistic about having always served the losing side. Addresses guests as "tuan". A fine cook and a dangerous dice-player.',
     knowledge: [
@@ -1151,7 +1151,7 @@ export const galleQuests: QuestDef[] = [
       { id: 'fish', type: 'catch', target: 'tag:fish', qty: 3, text: 'Catch three fish' },
       { id: 'bring', type: 'have', target: 'tag:fish', qty: 3, text: 'Bring three fish to the rest-house keeper' },
     ],
-    rewards: { xp: 380, coins: 36, items: [['galle_ambul_thiyal', 4]], skillXp: [['cooking', 120], ['fishing', 80]] },
+    rewards: { xp: 380, coins: 36, items: [['ambul_thiyal', 4]], skillXp: [['cooking', 120], ['fishing', 80]] },
   },
   {
     id: 'galle_herbs', name: 'Hanuman’s Crumbs', giver: 'galle_vedarala', level: 9, category: 'side',

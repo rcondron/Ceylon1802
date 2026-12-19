@@ -469,7 +469,7 @@ export const kandyPeople: NpcDef[] = [
     },
     react: { weapon: 'Is it loaded? Then point it at the ground while you are in my shed, or I will take it from you and tell you what is wrong with it.', returning: 'You. Has she been firing true? Let me see the pan.', friend: 'Sit, friend, and hand me that turn-screw. No, the small one. I have something to show you that the King has not seen yet.' },
     shop: {
-      sells: ['bondikula', 'fowling_piece', 'gun_sling', 'gun_kit', 'gun_lock', 'gun_barrel', 'gunpowder', 'lead_balls', 'paper_cartridge', 'cartridge_paper', 'lead_bar', 'charcoal', 'saltpetre', 'mortar_and_pestle', 'gunmakers_notes', { item: 'sulphur', stock: 2, restock: 7200 }],
+      sells: ['bondikula', 'fowling_piece', 'gun_sling', 'gun_kit', 'gun_lock', 'gun_barrel', 'gunpowder', 'lead_balls', 'paper_cartridge', 'cartridge_paper', 'tallow', 'lead_bar', 'charcoal', 'saltpetre', 'mortar_and_pestle', 'gunmakers_notes', { item: 'sulphur', stock: 2, restock: 7200 }],
       buys: ['firearm', 'cartridge', 'metal'], buyRate: 0.45,
       backroom: {
         intro: 'Fifty times, and you have never once asked me to sell you a gun I had not tried myself. Come behind the racks. These are the King’s patterns, and the pieces I made too well to send up to a guard who would leave them out in the rain. They are not for sale. But I am allowed to lose one now and then.',

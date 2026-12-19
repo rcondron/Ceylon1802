@@ -67,7 +67,6 @@ const creatures: CreatureDef[] = [
 ];
 
 const items: ItemDef[] = [
-  food('galle_ambul_thiyal', 'ambul thiyal', 0.6, 14, 34, 'Chunks of tunny cooked dry and black in a clay pot with pepper and the sour rind of the goraka fruit, the way the south coast does it. It keeps for a week in any weather and tastes better on the fourth day.', { keywords: ['ambul', 'thiyal', 'fish', 'curry'] }),
   food('galle_kalu_dodol', 'slab of kalu dodol', 0.4, 9, 20, 'A dark, glossy, toffee-like sweet of kitul jaggery, rice flour and coconut milk, stirred over a fire for half a day by people with strong opinions about how it should be stirred.', { keywords: ['dodol', 'sweet', 'slab'] }),
   weapon('galle_boarding_axe', 'boarding axe', 'clubs', [7, 15], 'slash', 3.0, 3.6, 760, 'A short ship’s axe with a hooked beard and a spike on the back of the head, for cutting away wreckage, clearing a tangle of rigging, or discouraging people from coming over the side.', { level: 12, tool: ['axe'], keywords: ['axe', 'hatchet'] }),
   weapon('galle_fish_gig', 'three-tined fish-gig', 'polearms', [7, 15], 'pierce', 3.1, 4.4, 620, 'A long shaft of kitul wood ending in three barbed iron tines. The reef fishermen spear seer-fish with it by torchlight; it does not much care what it is used on.', { level: 11, w: { twoHanded: true }, keywords: ['gig', 'trident', 'spear'] }),
@@ -314,7 +313,7 @@ const rooms: RoomDef[] = [
       roads: 'The anchorage is deep and the holding good, but the bay is open to the south-west, and in the monsoon a ship must lie with three anchors down and her topmasts struck.',
       office: 'A room with a telescope on a stand, a slate of arrivals and departures, and a shelf of ledgers bound in sailcloth.',
     },
-    nodes: ['tideline'],
+    nodes: [{ node: 'tideline', desc: 'Beside the jetty steps the tide has left a wrack of weed and shells on the shingle.' }],
     spawns: [{ creature: 'wharf_rat', max: 2, respawn: 240 }],
     discover: ['The landing-place of Galle', 20],
   },
@@ -606,11 +605,6 @@ const recipes: RecipeDef[] = [
     inputs: [['galle_lace', 4], ['thread', 1]], output: 'galle_lace_fichu', time: 6, xp: 22,
     desc: 'Four lengths of Galle lace joined into a collar, so that nobody can find the joins.',
   },
-  {
-    id: 'galle_r_ambul_thiyal', name: 'ambul thiyal', skill: 'cooking', rank: 9, category: 'Pot dishes', station: 'fire', tools: ['pot'],
-    inputs: [['tag:fish', 1], ['pepper', 1], ['tamarind', 1], ['sea_salt', 1]], output: 'galle_ambul_thiyal', qty: 3, time: 5, xp: 16,
-    desc: 'Fish cooked dry with pepper and something sour until it will keep for a week: the sailor’s curry of the south coast.',
-  },
 ];
 
 export const pack: ContentPack = {
@@ -647,7 +641,7 @@ export const pack: ContentPack = {
         { rank: 2, coins: 130, xp: 250 },
         { rank: 3, coins: 70, xp: 150 },
       ],
-      participation: { xp: 60, items: [['galle_ambul_thiyal', 1]] },
+      participation: { xp: 60, items: [['ambul_thiyal', 1]] },
       gossip: ['The bar is nearly dry. You could wade to the old Dutchman, they say, if you did not mind what else is wading.', 'Every diver on the coast is out over the wreck today. The Master Attendant is counting copper on the jetty.'],
     },
     {

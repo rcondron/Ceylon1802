@@ -174,7 +174,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['He buys forest produce at half its worth and keeps travellers’ money; his credit is good with Vaithilingam Chetty at Trincomalee.', 'Five roads meet at Habarana: to Dambulla, Minneriya, Ritigala, the Sacred City, and Trincomalee by Kantale.', 'The frontier between the King’s country and the English is at Kantale, and is unguarded.'],
   },
   {
-    id: 'rajarata_rest_keeper', name: 'Punchi Menika', short: 'a tall, raw-boned woman of forty with a ladle in her fist and a voice that carries down five roads', pronoun: 'she', keywords: ['punchi', 'menika', 'keeper', 'rest-house', 'woman', 'cook', 'hostess'],
+    id: 'rajarata_rest_keeper', name: 'Punchi Menika', short: 'a tall, raw-boned woman of forty with a ladle in her fist and a voice that carries down five roads', pronoun: 'she', keywords: ['punchi', 'menika', 'keeper', 'woman', 'cook', 'hostess'],
     desc: 'A tall, raw-boned woman of forty with her cloth kilted to the knee, a brass ladle in her fist and forearms scarred by thirty years of spitting oil. She keeps the rest-house at the crossways, feeds the pilgrims’ shed beside it at cost, and conducts both in a voice that the bullock-drivers swear they can hear at Dambulla. Nothing in her kitchen has ever been burned, or dared to be.',
     room: 'rajarata_habarana', doing: 'is feeding the fire under three pots at once, and tasting from each in turn', faction: 'merchants',
     greeting: [
@@ -848,7 +848,7 @@ export const rajarataPeople: NpcDef[] = [
     },
     react: { weapon: 'Ground your arms in my store, friend. I’ve a loaded carbine under this counter, and twenty-nine years’ practice.', returning: 'You again. Money first; character after.', friend: 'Stand easy! Come round the counter; there’s a stool, and something in the locker that never saw a return.' },
     shop: {
-      sells: ['flintlock_pistol', 'fowling_piece', 'brown_bess', 'blunderbuss', 'paper_cartridge', 'fine_cartridge', 'gunpowder', 'lead_balls', 'cartridge_paper', 'gun_kit', 'gun_sling', 'naval_hanger', 'officers_sabre', 'rajarata_boarding_axe', 'steel_cap', 'hobnailed_boots', 'jackboots', 'leather_belt', 'tinderbox'],
+      sells: ['flintlock_pistol', 'fowling_piece', 'brown_bess', 'blunderbuss', 'paper_cartridge', 'fine_cartridge', 'gunpowder', 'lead_balls', 'cartridge_paper', 'tallow', 'gun_kit', 'gun_sling', 'naval_hanger', 'officers_sabre', 'rajarata_boarding_axe', 'steel_cap', 'hobnailed_boots', 'jackboots', 'leather_belt', 'tinderbox'],
       buys: ['weapon', 'firearm', 'armor', 'shield', 'cartridge', 'metal'], buyRate: 0.45,
       backroom: {
         intro: 'Fifty separate purchases, all paid on the nail, and you’ve never once asked me for anything on tick. That’s what I call regular. Step into the inner store; mind your head on the arch. — None of this is on the strength. Sent out for trial, or left by officers that’s under the glacis now. If the Agent asks, you had ’em off a country ship.',

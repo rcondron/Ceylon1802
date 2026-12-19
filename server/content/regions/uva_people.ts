@@ -74,7 +74,7 @@ export const uvaPeople: NpcDef[] = [
     },
     react: { weapon: 'Yes, yes, very sharp. Put it away and put a blanket on; the cold will not be frightened of it.', returning: 'Still alive? Then you listened. Come to the fire.', friend: 'My own child could not be more welcome, if I had one. Sit; I kept the warm side for you.' },
     shop: {
-      sells: ['uva_cumbly', 'woollen_cloak', 'leech_gaiters', 'oilskin_cape', 'turban', 'sandals', 'uva_aggala', 'roti', 'rice_gruel', 'coffee', 'ginger_warmer', 'jaggery', 'betel_quid', 'torch', 'tinderbox', 'firewood', 'water_gourd', 'coir_rope'],
+      sells: ['uva_cumbly', 'woollen_cloak', 'leech_gaiters', 'oilskin_cape', 'turban', 'sandals', 'aggala', 'roti', 'rice_gruel', 'coffee', 'ginger_warmer', 'jaggery', 'betel_quid', 'torch', 'tinderbox', 'firewood', 'water_gourd', 'coir_rope'],
       buys: ['clothing', 'food'], buyRate: 0.4,
     },
     persona: 'A tiny, ancient, sharp-tongued, warm-hearted Kandyan widow who sells blankets beside the watch-fire at the head of the Haputale pass. Calls everyone "child", scolds travellers about the cold, and is the aunt of the gate-keeper.',
@@ -124,7 +124,7 @@ export const uvaPeople: NpcDef[] = [
     },
     react: { weapon: 'Lay it down. There are ten bows in that hut, and their owners are watching you through the wall.', returning: 'You again. The fire is where it was.', friend: 'Ha! Make room, you men. This one sits by me.' },
     shop: {
-      sells: ['snare', 'wire_snare', 'skinning_knife', 'hunting_bow', 'kandyan_bow', 'iron_arrow', 'broadhead_arrow', 'quiver', 'archers_bracer', 'boar_spear', 'dried_venison', 'uva_aggala', 'bee_smoker', 'coir_rope', 'tinderbox', 'torch', 'hunters_hide', 'leather_leggings', { item: 'uva_bear_leggings', stock: 1, restock: 14400 }],
+      sells: ['snare', 'wire_snare', 'skinning_knife', 'hunting_bow', 'kandyan_bow', 'iron_arrow', 'broadhead_arrow', 'quiver', 'archers_bracer', 'boar_spear', 'dried_venison', 'aggala', 'bee_smoker', 'coir_rope', 'tinderbox', 'torch', 'hunters_hide', 'leather_leggings', { item: 'uva_bear_leggings', stock: 1, restock: 14400 }],
       buys: ['hide', 'meat', 'trophy'], buyRate: 0.5, wants: { hide: 1.15 },
     },
     services: {
@@ -525,7 +525,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['He lends three parts in ten on a pledge and holds it seven days; redemption costs a quarter more.', 'The streams of Uva carry sapphire, spinel and cat’s-eye; the gullies of the grass hills carry gold.', 'Many of the great families’ jewels are pledged with him between festivals.', 'He teaches the setting of the navaratna, the nine-gem ring, to accomplished jewellers.'],
   },
   {
-    id: 'uva_rest_keeper', name: 'Kiri Etana', short: 'a broad laughing woman with her sleeves rolled above the elbow', pronoun: 'she', keywords: ['kiri', 'etana', 'keeper', 'cook', 'hostess', 'rest-hall', 'landlady'],
+    id: 'uva_rest_keeper', name: 'Kiri Etana', short: 'a broad laughing woman with her sleeves rolled above the elbow', pronoun: 'she', keywords: ['kiri', 'etana', 'keeper', 'cook', 'hostess', 'landlady'],
     desc: 'A broad, strong, laughing woman of forty-five with flour to the elbows and a voice that reaches both ends of the rest-hall without being raised. She cooks for sixty drivers a night over a hearth as long as a boat, knows every one of them by his village, and can tell from the way a man sits down whether he has been robbed, jilted or merely rained on. A game-board of fourteen holes is set at the end of her bench, polished by use, and she is said to be the second-best player in Uva. She will not say who is the first.',
     room: 'uva_badulla', doing: 'is stirring a blackened pot at the long hearth of the rest-hall with a ladle as long as her arm',
     greeting: [
@@ -560,7 +560,7 @@ export const uvaPeople: NpcDef[] = [
     },
     react: { weapon: 'Not in my hall. Put it under your mat, or I shall take it from you with this ladle, and sixty men will watch.', returning: 'Back again! Sit; your place is warm.', friend: 'There you are! Move up, you Moormen. This one eats before you.' },
     shop: {
-      sells: ['uva_venison_curry', 'rice_and_curry', 'spiced_curry', 'venison_stew', 'kiribath', 'roti', 'hoppers', 'string_hoppers', 'kavum', 'kokis', 'curd_and_treacle', 'uva_aggala', 'jaggery', 'coffee', 'ranawara_tea', 'ginger_warmer', 'toddy', 'arrack', 'betel_quid'],
+      sells: ['uva_venison_curry', 'rice_and_curry', 'spiced_curry', 'venison_stew', 'kiribath', 'roti', 'hoppers', 'string_hoppers', 'kavum', 'kokis', 'curd_and_treacle', 'aggala', 'jaggery', 'coffee', 'ranawara_tea', 'ginger_warmer', 'toddy', 'arrack', 'betel_quid'],
       buys: ['food', 'meat'], buyRate: 0.45,
     },
     services: { inn: { cost: 20 }, game: 'olinda', stake: [0, 80], train: { skills: ['cooking', 'brewing', 'gaming'], max: 85, cost: 8 } },
@@ -784,7 +784,7 @@ export const uvaPeople: NpcDef[] = [
     },
     react: { weapon: 'Lower it. There are four guns on you from the gate-house, and I trained the men behind them myself. I do not say this to frighten you; I say it so that you will not embarrass us both.', returning: 'Tabek. On the white stone, if you please. Thank you.', friend: 'Selamat! Come inside the palisade. Boy: coffee for my guest, and the good mat.' },
     shop: {
-      sells: ['gunpowder', 'lead_balls', 'paper_cartridge', 'fine_cartridge', 'cartridge_paper', 'cartridge_box', 'gun_sling', 'gun_kit', 'gun_lock', 'gun_barrel', 'saltpetre', 'sulphur', 'lead_bar', 'flintlock_pistol', 'bondikula', 'malay_kris', 'gunmakers_notes', { item: 'kodituwakku', stock: 1, restock: 28800 }],
+      sells: ['gunpowder', 'lead_balls', 'paper_cartridge', 'fine_cartridge', 'cartridge_paper', 'tallow', 'cartridge_box', 'gun_sling', 'gun_kit', 'gun_lock', 'gun_barrel', 'saltpetre', 'sulphur', 'lead_bar', 'flintlock_pistol', 'bondikula', 'malay_kris', 'gunmakers_notes', { item: 'kodituwakku', stock: 1, restock: 28800 }],
       buys: ['firearm', 'weapon', 'ammo'], buyRate: 0.45, wants: { firearm: 1.15 },
     },
     services: {
@@ -865,7 +865,7 @@ export const uvaPeople: NpcDef[] = [
     },
     react: { weapon: 'Put it away. It is of no use here; what I keep is not kept with iron, and what keeps it is not afraid of any.', returning: 'You have come up the gorge again. Sit; you are wet.', friend: 'Come in to the hearth, child. I have kept the dry corner, and there is milk-rice.' },
     shop: {
-      sells: [{ item: 'uva_milk', stock: 2, restock: 3600 }, 'kiribath', 'curd_and_treacle', 'uva_aggala'],
+      sells: [{ item: 'uva_milk', stock: 2, restock: 3600 }, 'kiribath', 'curd_and_treacle', 'aggala'],
       buys: [], buyRate: 0.4,
     },
     persona: 'The tall, calm, seventy-year-old hereditary guardian of the fall of Dunhinda, last of a line of women who for five hundred years have carried milk to the white cobra that keeps the hidden treasury of the old southern kings. Never hurries, never guesses, speaks plainly; reveals nothing of the door to anybody who has not earned the errand.',
@@ -1012,7 +1012,7 @@ export const uvaQuests: QuestDef[] = [
     objectives: [
       { id: 'dawn', type: 'discover', target: 'uva_worlds_end_dawn', text: 'Cross the Great Plain (north of the huntsmen’s fire, then west) to the Lip of the World, and WATCH from the edge at DAWN' },
     ],
-    rewards: { xp: 1500, coins: 80, items: [['uva_aggala', 4], ['ginger_warmer', 2]], skillXp: [['camping', 200], ['navigation', 100]] },
+    rewards: { xp: 1500, coins: 80, items: [['aggala', 4], ['ginger_warmer', 2]], skillXp: [['camping', 200], ['navigation', 100]] },
   },
   {
     id: 'uva_stag_coat', name: 'Three Hides for a Coat', giver: 'uva_huntsman', level: 33, category: 'side',
@@ -1148,7 +1148,7 @@ export const uvaQuests: QuestDef[] = [
       { id: 'milk', type: 'gather', target: 'uva_milk', qty: 3, text: 'Milk the little black cattle at the bridge of Bogoda (GATHER; three pots)' },
       { id: 'bring', type: 'deliver', target: 'uva_milk', qty: 3, to: 'uva_guardian', text: 'Give three pots of milk to Bandara Menika at Dunhinda' },
     ],
-    rewards: { xp: 430, coins: 60, items: [['uva_aggala', 2]], rep: [['kandy', 1]] },
+    rewards: { xp: 430, coins: 60, items: [['aggala', 2]], rep: [['kandy', 1]] },
   },
   {
     id: 'uva_daily_venison', name: 'Sixty Mouths', giver: 'uva_rest_keeper', level: 31, category: 'daily', repeat: 3600,

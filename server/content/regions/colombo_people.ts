@@ -223,7 +223,7 @@ export const colomboPeople: NpcDef[] = [
     },
     react: { returning: 'You. Good. Mind the gutter.', friend: 'My friend, my friend! Come out of the sun.' },
     shop: {
-      sells: ['gunny_sack', 'wooden_crate', 'coir_rope', 'canvas_sack', 'ships_biscuit', 'salt_pork', 'empty_bottle',
+      sells: ['gunny_sack', 'wooden_crate', 'coir_rope', 'canvas_sack', 'belaying_pin', 'ships_biscuit', 'salt_pork', 'empty_bottle',
         { item: 'sea_chest', stock: 1, restock: 3600 }, { item: 'sailors_jacket', stock: 2, restock: 1800 }, { item: 'candle', stock: 6, restock: 300 }],
       buys: ['container'], buyRate: 0.3, sellRate: 0.85, hours: [6, 19],
     },
@@ -469,7 +469,7 @@ export const colomboPeople: NpcDef[] = [
     },
     react: { returning: 'Close the door. Ja, good.', friend: 'Ah! Come in, come in. I have something on the bench you will like to see.' },
     shop: {
-      sells: ['paper_cartridge', 'gun_kit', 'gunpowder', 'lead_balls', 'cartridge_paper', 'cartridge_box', 'gun_sling',
+      sells: ['paper_cartridge', 'gun_kit', 'gunpowder', 'lead_balls', 'cartridge_paper', 'tallow', 'cartridge_box', 'gun_sling',
         { item: 'fine_cartridge', stock: 12, restock: 300 }, { item: 'flintlock_pistol', stock: 1, restock: 3600 },
         { item: 'fowling_piece', stock: 1, restock: 3600 }, { item: 'gun_lock', stock: 2, restock: 1800 }, { item: 'gun_barrel', stock: 2, restock: 1800 }],
       buys: ['firearm', 'cartridge'], buyRate: 0.45, hours: [6, 19],
@@ -534,7 +534,7 @@ export const colomboPeople: NpcDef[] = [
     },
     react: { returning: 'My customer returns! What did you forget?', friend: 'My friend, my own cousin! Boy — the good mat!', disliked: 'Yes? Be quick. I am counting.' },
     shop: {
-      sells: ['canvas_sack', 'shoulder_bag', 'belt_pouch', 'palm_basket', 'gunny_sack', 'knife_sheath', 'small_knife', 'kaththa', 'tinderbox', 'torch', 'candle', 'clay_lamp', 'lamp_oil',
+      sells: ['canvas_sack', 'shoulder_bag', 'belt_pouch', 'palm_basket', 'gunny_sack', 'knife_sheath', 'small_knife', 'kaththa', 'tinderbox', 'torch', 'candle', 'tallow', 'clay_lamp', 'lamp_oil',
         'coir_rope', 'empty_gourd', 'cooking_pot', 'water_pot', 'mammoty', 'sickle', 'straw_hat', 'sandals', 'cotton_shirt', 'cotton_sarong', 'palm_shelter', 'bandage',
         { item: 'rattan_pack', stock: 2, restock: 1200 }, { item: 'lantern', stock: 2, restock: 1800 }, { item: 'canvas_tent', stock: 1, restock: 3600 },
         { item: 'crowbar', stock: 1, restock: 1800 }, { item: 'talipot_shade', stock: 3, restock: 900 }, { item: 'brass_compass', stock: 1, restock: 7200 },

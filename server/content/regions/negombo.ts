@@ -161,7 +161,6 @@ const rooms: RoomDef[] = [
       lock: 'Brick below, timber above, and built to last: the mortar is harder than the bricks. A stone let into the wall reads G. TOUSSAINT SLUYSMEESTER 1731.',
       cottage: 'One room and a loft, lime-washed, with a Dutch half-door and a bed of marigolds. The gable is cut in steps, like the houses along a canal in Holland.',
       barges: 'Padda-boats out of Colombo and Puttalam. The bargemen are Moors and Sinhalese mixed, and play draughts with bottle-stoppers while they wait.',
-      stone: 'G. TOUSSAINT SLUYSMEESTER 1731 — the lock-master who built it, cut deep and filled with lead.',
     },
     features: [
       { id: 'sluice_wheels', name: 'sluice wheels', keywords: ['wheels', 'wheel', 'sluice', 'sluices', 'pier'],
@@ -405,7 +404,7 @@ const rooms: RoomDef[] = [
       cross: 'A wooden cross twice the height of a man, tarred against the weather. Travellers touch its foot as they pass, whatever their religion.',
       'pingo-bearers': 'Each carries his own weight in dried fish on a springy pole, at a trot, for twenty miles a day.',
     },
-    nodes: ['king_coconut_palms', 'coconut_husks'],
+    nodes: ['king_coconut_palms', 'coconut_husks', 'cashew_trees'],
     spawns: [{ creature: 'jackal', max: 1, respawn: 600 }, { creature: 'hare', max: 1, respawn: 300 }],
   },
   // ─────────────────────────────── The cinnamon country ───────────────────────────────

@@ -194,7 +194,7 @@ const rooms: RoomDef[] = [
       furnaces: 'A pit in the ground, a clay hood, and a pair of goatskin bellows worked by a boy with his feet. The mould goes in upside down, with the crucible of metal luted to its mouth, and is turned over when the colour of the flame says so.',
       wax: 'Everything is first made in wax, down to the last feather; then coated in clay and baked, so that the wax runs out and leaves its shape behind for the brass to fill. Each mould is broken to get the casting out. Nothing here is ever made twice.',
     },
-    nodes: ['clay_bank', 'hollow_bee_tree'],
+    nodes: [{ node: 'clay_bank', desc: 'Behind the yards lies the pit of smooth grey clay from which the casters coat their wax.' }, 'hollow_bee_tree'],
     spawns: [{ creature: 'peafowl', max: 1, respawn: 400 }],
     discover: ['The brass-founders’ hamlet at Gadaladeniya', 40],
   },
@@ -490,7 +490,7 @@ const rooms: RoomDef[] = [
       pond: 'You do not see it. You see a forester, sitting on a rock where a side-path leaves, with a staff across his knees; and you keep to the path you are on.',
     },
     nodes: ['orchid_branch', 'herb_patch', 'berry_bushes'],
-    spawns: [{ creature: 'toque_macaque', max: 3, respawn: 300 }, { creature: 'giant_squirrel', max: 1, respawn: 300 }, { creature: 'python', max: 1, respawn: 900, chance: 0.3 }, { creature: 'cobra', max: 1, respawn: 600, chance: 0.3 }],
+    spawns: [{ creature: 'toque_macaque', max: 3, respawn: 300 }, { creature: 'giant_squirrel', max: 1, respawn: 300 }, { creature: 'python', max: 1, respawn: 900, chance: 0.3 }, { creature: 'cobra', max: 1, respawn: 600, chance: 0.3 }, { creature: 'slender_loris', max: 1, respawn: 900, chance: 0.5, if: { time: 'night' } }],
     discover: ['The King’s forest of Udawattekele', 50],
   },
   {

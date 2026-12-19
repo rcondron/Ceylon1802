@@ -1,6 +1,6 @@
 import type { ContentPack, CreatureDef, ItemDef, NodeDef, RecipeDef, RegionDef, RoomDef } from '../../engine/types';
 import { creature } from '../core/creatures';
-import { food, item, weapon, wear } from '../kit';
+import { item, weapon, wear } from '../kit';
 import { ratnapuraPeople, ratnapuraQuests } from './ratnapura_people';
 
 /**
@@ -64,8 +64,6 @@ const creatures: CreatureDef[] = [
 ];
 
 const items: ItemDef[] = [
-  food('ratnapura_aggala', 'aggala', 0.3, 6, 18, 'A ball of pounded rice-flour, kitul treacle and a good deal of pepper, rolled hard between the palms. It is what pilgrims carry up the mountain, because it weighs little, keeps for a month, and warms a man from the inside at the cold stream.', { stack: 20, keywords: ['aggala', 'ball', 'sweet'] }),
-  food('ratnapura_treacle', 'pot of kitul treacle', 0.8, 12, 16, 'A small clay pot of kitul sap boiled down to a dark syrup that smells of smoke and tastes of the whole forest. Eaten with curd, it is the best thing in Sabaragamuwa. Eaten with a finger, standing up, it is still very good.', { keywords: ['treacle', 'pot', 'peni', 'syrup'] }),
   weapon('ratnapura_pit_bar', 'gemmer’s pit-bar', 'clubs', [7, 15], 'crush', 3.2, 4.0, 640, 'Four feet of octagonal iron, chisel-ended, for prising boulders out of the gravel at the bottom of a pit. It has no balance at all and does not need any.', { level: 12, tool: ['crowbar'], keywords: ['bar', 'pit-bar', 'crowbar', 'iron'] }),
   weapon('ratnapura_pilgrim_staff', 'iron-shod pilgrim’s staff', 'polearms', [8, 16], 'crush', 3.0, 3.0, 700, 'A staff of kitul heartwood, black and heavy as horn, with an iron ferrule at the foot and a thong for the wrist. It has been up the mountain so many times that the grip is worn to the shape of a hand.', { level: 13, skillBonus: { climbing: 3 }, keywords: ['staff', 'stick', 'pole'] }),
   weapon('ratnapura_royal_piha', 'Mohottala’s piha', 'blades', [9, 19], 'pierce', 2.2, 0.9, 1700, 'A knife of the King’s own workshop: a heavy single-edged blade inlaid with silver creeper-work, a hilt of carved rock-crystal bound in gold, and a sheath of silver with a stylus tucked beside the blade for writing on palm-leaf. Such knives are not sold. They are given, by the Palace, and remembered.', { level: 16, unique: true, article: 'the', tool: ['knife'], bonus: { presence: 1 }, keywords: ['piha', 'knife', 'dagger'] }),
@@ -147,7 +145,7 @@ const rooms: RoomDef[] = [
     },
     fixtures: [
       { id: 'niche', item: 'stone_cist', name: 'hermit’s niche', desc: 'A square hole cut in the rock wall at the height of a seated man’s hand, with a slab of slate leaned across it for a door. A hermit kept what little he owned here. People who shelter in the cave still leave something for the next comer.', open: false,
-        contents: [{ item: 'clay_lamp' }, { item: 'lamp_oil', qty: [1, 2] }, { item: 'tinderbox', chance: 0.6 }, { item: 'ratnapura_aggala', qty: [1, 3], chance: 0.7 }, { item: 'blessed_thread', chance: 0.4 }, { item: 'herbal_tonic', chance: 0.3 }],
+        contents: [{ item: 'clay_lamp' }, { item: 'lamp_oil', qty: [1, 2] }, { item: 'tinderbox', chance: 0.6 }, { item: 'aggala', qty: [1, 3], chance: 0.7 }, { item: 'blessed_thread', chance: 0.4 }, { item: 'herbal_tonic', chance: 0.3 }],
         restock: 14400 },
     ],
     discover: ['Diva Guhava, the Cave of the Lamp', 50],
@@ -324,7 +322,7 @@ const rooms: RoomDef[] = [
       trenches: 'Chest-deep and roughly propped. They go in until the digger loses his nerve, and then somebody else starts another.',
       valley: 'The Kalu Ganga coming down in loops as brown as a snake, the green squares of paddy, and far to the northeast, over everything, the mountain.',
     },
-    nodes: ['plumbago_seam', 'iron_outcrop', 'stone_quarry', 'deadfall'],
+    nodes: ['plumbago_seam', 'iron_outcrop', 'stone_quarry', 'deadfall', 'copper_vein'],
     spawns: [{ creature: 'porcupine', max: 1, respawn: 400 }, { creature: 'wild_boar', max: 1, respawn: 400 }, { creature: 'russells_viper', max: 1, respawn: 600, chance: 0.5 }, { creature: 'sloth_bear', max: 1, respawn: 900, chance: 0.4, if: { time: ['night', 'dusk'] } }],
     discover: ['The black-lead diggings', 30],
   },
@@ -469,7 +467,7 @@ const rooms: RoomDef[] = [
       orchids: 'White, yellow and a purple like a bruise, each sitting in its fork with its roots in the air. The physicians of the valley pay well for one kind.',
       'fallen tree': 'A hora that came down in some storm and lies across the slope like a wall. Its upper side has been clawed, deeply, in long parallel strokes, higher than you can reach.',
     },
-    nodes: ['medicinal_grove', 'orchid_branch', 'cardamom_thicket', 'snakeroot_bank', 'hollow_bee_tree'],
+    nodes: ['medicinal_grove', 'orchid_branch', 'cardamom_thicket', 'snakeroot_bank', 'hollow_bee_tree', 'calamander_trees'],
     spawns: [{ creature: 'ratnapura_green_viper', max: 2, respawn: 400 }, { creature: 'ratnapura_purple_langur', max: 2, respawn: 300 }, { creature: 'sambar', max: 1, respawn: 600 }, { creature: 'sloth_bear', max: 1, respawn: 900, chance: 0.4 }, { creature: 'leopard', max: 1, respawn: 1200, chance: 0.4, if: { time: ['night'] } }],
     discover: ['The Peak Wilderness', 40],
   },
@@ -528,7 +526,6 @@ const rooms: RoomDef[] = [
     exits: { down: { to: 'ratnapura_chains', stamina: 8, msg: 'You let yourself over the edge, feel for the first link with your foot, and go down the chain with your face to the rock.' } },
     details: {
       footprint: 'A hollow in the living rock, five feet and more from heel to toe, edged with a rim of plaster and strewn with flowers. Whatever made it, a great many people have worn it deeper with their foreheads.',
-      bell: 'Bronze, green with weather, with a wooden striker on a cord. You ring it once for each time you have come. Some of the old people take a long while over it.',
       view: 'On a clear morning: the sea at Colombo to the west, the sea at Hambantota to the south, and northward range behind range of the King’s mountains, going away blue into Kandy.',
       roof: 'Four posts of iron-wood and a roof of planks, held down against the wind with chains.',
     },
@@ -549,7 +546,7 @@ const rooms: RoomDef[] = [
           ],
         } },
       { id: 'summit_bell', name: 'pilgrims’ bell', keywords: ['bell', 'striker', 'post'],
-        desc: 'A bronze bell hanging from a post beside the shrine, with a wooden striker on a cord. A pilgrim rings it once for each time he has stood on this rock. (You could RING it.)',
+        desc: 'A bronze bell, green with weather, hanging from a post beside the shrine, with a wooden striker on a cord. A pilgrim rings it once for each time of standing on this rock, and some of the old people take a long while over it. (You could RING it.)',
         actions: [
           { verbs: ['ring', 'strike', 'toll'], cooldown: 3600,
             do: [{ msg: 'You take the striker and ring the bell. The note goes out over the edge of the terrace and down into the cloud, and it seems a long time before it stops. An old man beside you nods, as to somebody who has done a thing properly.', roomMsg: '{name} rings the pilgrims’ bell, and the note goes out over all the low country.', status: ['blessed', 1800] }] },
@@ -580,16 +577,6 @@ const nodes: NodeDef[] = [
 ];
 
 const recipes: RecipeDef[] = [
-  {
-    id: 'ratnapura_r_treacle', name: 'kitul treacle', skill: 'cooking', rank: 6, category: 'Sweetmeats', station: 'fire', tools: ['pot'],
-    inputs: [['kitul_sap', 3]], output: 'ratnapura_treacle', time: 5, xp: 12,
-    desc: 'Kitul sap boiled slowly and skimmed until it draws a thread: the dark syrup of the hill villages.',
-  },
-  {
-    id: 'ratnapura_r_aggala', name: 'aggala', skill: 'cooking', rank: 10, category: 'Sweetmeats', station: 'fire', tools: ['pot'],
-    inputs: [['rice', 2], ['ratnapura_treacle', 1], ['pepper', 1]], output: 'ratnapura_aggala', qty: 4, time: 5, xp: 16,
-    desc: 'Roasted rice-flour, treacle and pepper, rolled into hard balls for the mountain road.',
-  },
   {
     id: 'ratnapura_r_pilgrim_staff', name: 'pilgrim’s staff', skill: 'carpentry', rank: 20, category: 'Whittling', station: 'workbench', tools: ['knife'], learned: true,
     inputs: [['kitul_heartwood', 2], ['iron_fittings', 1]], output: 'ratnapura_pilgrim_staff', time: 6, xp: 28,

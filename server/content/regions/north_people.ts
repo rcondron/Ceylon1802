@@ -77,7 +77,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['He buys hides, horn, shells, stones and jungle produce at half their worth, and keeps deposits in a strong-box (bank).', 'The hunter Mudalihamy lives at the lakes of Pomparippu, a day north.', 'He does not deal in pearls; the Chetties and Marakkayars at the camp do.'],
   },
   {
-    id: 'north_puttalam_innkeeper', name: 'Saveriamma', short: 'a broad, brisk widow in a blue cloth, with a silver cross at her neck and a ladle in her hand', pronoun: 'she', keywords: ['saveriamma', 'innkeeper', 'widow', 'cook', 'woman', 'rest-house', 'keeper'],
+    id: 'north_puttalam_innkeeper', name: 'Saveriamma', short: 'a broad, brisk widow in a blue cloth, with a silver cross at her neck and a ladle in her hand', pronoun: 'she', keywords: ['saveriamma', 'innkeeper', 'widow', 'cook', 'woman', 'keeper'],
     desc: 'A broad, quick-moving woman of forty-five in a blue cotton cloth, with her hair oiled back into a knot, a small silver cross on a black thread, and forearms like a boatman’s. She keeps the rest-house at the north end of the street, as her husband did before the fever had him, and it is the only house in Puttalam where a carrier, a clerk and a pearl-buyer will be found eating out of the same pot.',
     room: 'north_puttalam', doing: 'is stirring a pot nearly as wide as the hearth, and directing two girls with her chin', faction: 'fishers',
     greeting: [
@@ -223,6 +223,10 @@ export const northPeople: NpcDef[] = [
       topic('report|inform|law|declare', [
         { if: { flag: 'north_to_crown' }, text: 'Reported, entered, fined and paid. I wish all my business ended so.' },
         { text: 'If you have anything to report concerning the banks, I will hear it at any hour. I had rather be woken for a fact than sleep on a rumour.' },
+      ]),
+      topic('rovers|grabs|pirates|guard-boat', [
+        { if: { event: 'north_rovers' }, text: 'They are lying under Kudiramalai at this moment: two grabs, with their people ashore on the headland and along the coast track. The guard-boat is at Mannar having her bottom cleaned, by an arrangement of Providence at which I have ceased to wonder. I have no soldiers. I have a fishery fund, and I am prepared to be liberal with it toward anybody who will drive them back to their boats; my peons will bring me the count.' },
+        { text: 'The Malabar rovers come over two or three times in a season, in armed grabs, and lie under the red cliff at Kudiramalai, where the guard-boat cannot find them, or does not. They have no use for oysters. They want pearls that have already been washed out, which is to say that they want my divers. When they come you will hear of it; the whole coast does. I pay from the fishery fund for every one driven off.' },
       ]),
       topic('doric|house|governor|palace', 'His Excellency saw the bluff, and saw in his mind a temple. I am an accountant: I saw a house built of brick, in a place where every brick must come by sea, to be lived in for six weeks in one year out of five. It is to have four columns. Meanwhile I keep the tallies of the richest fishery in Asia in its cellar, among the lime-barrels, and His Excellency’s columns are employed in holding up a tarpaulin.'),
       topic('divers|binder|charmer|conjuror', 'Not one diver will go over the side unless the shark-binder is standing on the beach; and so the Government pays him. I, a member of the Church of England, sign a voucher every morning of a fishery for “conjuring sharks”, and send it to the Board of Revenue, and the Board passes it. I have been eleven fisheries on this coast and on the other. In that time I have seen a shark take a diver exactly twice. I do not know what to make of that, and I have stopped trying.'),
@@ -514,6 +518,11 @@ export const northPeople: NpcDef[] = [
         { if: { questActive: 'north_dacoits' }, text: 'Two days south, where the track crosses the great old bank: they come out at dusk and work till the small hours. Four of them, and I’ll take your word for it; I’ve neither men nor leave to go and count.' },
         { text: 'Broken men. Sepoys that ran from the Poligar wars on the Coast, and coolies that ran from their debts, and they’ve gone to ground in the Vanni where no magistrate has ever set foot. They stop the carts by the great tank, two days south, after dark. I’ve twenty men and orders not to stir from this gate. But there’s a fund for “the security of the road”, and no rule that I can find about who earns it.' },
       ]),
+      topic('chief|sash|head|price', [
+        { if: { questDone: 'north_dacoit_chief' }, text: 'On his knees on the tank road, crying “Enough”, and his gang gone like smoke. I’ve had three letters since, from three Collectors, each explaining why the other two should pay. The fund paid. The fund always does.' },
+        { if: { questActive: 'north_dacoit_chief' }, text: 'Full dark, by the great bank, and not every night. He’s a head taller than the rest of them. That long axe opens a man so that he bleeds, and he’ll put the boss of his shield in your face first to make you stand still for it; so keep moving, and don’t let the common sort get round behind you.' },
+        { text: 'There’s a head to that gang, by all accounts: a big scarred man in an officer’s sash, with a price on him in three provinces. I’ll talk of him when the common sort have been thinned.' },
+      ]),
       topic('fort|garrison|sepoys|men', 'Twenty sepoys of the Ceylon Native Infantry, Malabar lads mostly, steady as you could wish and bored to death. Four iron guns the Dutchmen left, one of which I’d stand behind. A well, thank God. And the fever every October, regular as pay. I’ve had worse posts. I’ve had posts where they shot back.'),
       topic('crocodile|night|shallows|danger', 'There’s one works the ford after dark. A sea-going brute, fifteen foot if he’s an inch; he had a bullock off the tail of a tavalam last month, and the drover standing with the rope still in his hand. I’ve put a ball in him twice and he took no more notice than of a fly. Don’t wade by night. If you must, carry a light and make a noise.'),
       topic('jaffna|peninsula|north|town', 'A day’s march over the ford, through gardens the whole way; you’d think yourself in Holland, bar the heat and the palms. The fort’s the finest I ever saw that wasn’t on a print. There’s a conductor of ordnance in the armoury there, Varney, who’ll sell you a sound piece if he likes your face and a rusty one if he don’t.'),
@@ -630,7 +639,7 @@ export const northPeople: NpcDef[] = [
     fallback: ['That is too deep for a cook, child. Have some more.', 'I could not tell you. Ask the next man who comes in; he will know, or say he does.'],
     barks: ['folds a jak-leaf into a cup in one movement and fills it without spilling a drop.', 'laughs at something said at the far end of the room, and answers it over six heads.', 'throws a handful of red chillies into the pot from where she stands.'],
     react: { weapon: 'Not at my pot! Hang it on the post, and wash your hands.', returning: 'Back for more! I knew it. Sit.', friend: 'There you are! Up to the top of the room, by me. Girl, the big cup, and a crab-claw in it.' },
-    shop: { sells: ['north_kool', 'rice_and_curry', 'crab_curry', 'string_hoppers', 'hoppers', 'north_pinattu', 'north_palmyra_toddy', 'coffee', 'king_coconut', 'jaggery', 'betel_quid'], buys: ['food', 'meat', 'fish'], buyRate: 0.35 },
+    shop: { sells: ['kool', 'rice_and_curry', 'crab_curry', 'string_hoppers', 'hoppers', 'north_pinattu', 'north_palmyra_toddy', 'coffee', 'king_coconut', 'jaggery', 'betel_quid'], buys: ['food', 'meat', 'fish'], buyRate: 0.35 },
     services: {
       inn: { cost: 12 }, game: 'pancha', stake: [0, 50], train: { skills: ['cooking', 'brewing'], max: 50, cost: 4 },
       recipes: [{ recipe: 'r_kool', cost: 160, if: { skill: ['cooking', 28] }, refuse: 'My own pot? Child, you would boil a crab to string and call it kool, and then people would say that Rasamma taught you. Cook the plain one until your neighbours come without being asked, and then we shall see.' }],
@@ -873,6 +882,18 @@ export const northQuests: QuestDef[] = [
       { id: 'kill', type: 'kill', target: 'dacoit', qty: 4, text: 'Defeat four dacoits on the Vanni road, by the Giant’s Tank' },
     ],
     rewards: { xp: 1000, coins: 230, rep: [['crown', 3]] },
+  },
+  {
+    id: 'north_dacoit_chief', name: 'The Man in the Sash', giver: 'north_pass_sergeant', level: 18, category: 'bounty',
+    if: { all: [{ minLevel: 15 }, { questDone: 'north_dacoits' }] },
+    desc: 'The gang on the Vanni road has a head: a big scarred man in an officer’s sash, who carries a long Kandyan axe and has a price on him in three provinces. He comes down to the bank of the Giant’s Tank when it is full dark, to see what his men have taken. Serjeant Gudgeon wants him stopped.',
+    offer: 'You did for four of them, and four more came, as I said they would. There’s a reason for that, and he wears a sash. A big scarred brute with an officer’s sash round his middle, and I’d give a month’s pay to know which officer he had it off; carries one of those long Kandy axes, and a shield. He’s the head of it. The Collector at Jaffna has put a price on him, and the one at Mannar, and they tell me there’s a third at Trincomalee, so he’s a travelled man. He don’t come out with the common sort at dusk. He comes when it’s full dark, to see what they’ve taken, and he’s gone before light. Bring him down and the road’s quiet till Christmas. I’ll not ask for the sash. I’d not know what to do with it.',
+    progress: 'The big man in the sash. He comes down to the bank of the Giant’s Tank when it’s full dark, not at dusk with the rest, and not every night. Two days south of the Pass.',
+    complete: 'Down on his knees, and said “Enough”? (He takes the pipe out of his mouth, which he does for very little.) Well, I’m damned. That sash has been walking about the Vanni since before we had the place. I’ll write to all three Collectors tonight, and each of ’em will say the other two should pay; so here’s the fund’s money meanwhile, which is the only money of the four you’ll ever see. Sit down. There’s the keg.',
+    objectives: [
+      { id: 'kill', type: 'kill', target: 'dacoit_chief', qty: 1, text: 'Bring down the dacoit chief on the Vanni road, by the Giant’s Tank (he comes at full dark, and not every night)' },
+    ],
+    rewards: { xp: 1900, coins: 460, rep: [['crown', 4], ['jaffna', 2]] },
   },
   {
     id: 'north_wreckers', name: 'A Lantern in a Palmyra', giver: 'north_chank_merchant', level: 20, category: 'side',

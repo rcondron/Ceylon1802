@@ -8,7 +8,7 @@ import * as items from './items';
 import * as quests from './quests';
 import { mobsInRoom, partyOf, players, playersInRoom, toAll, toRoom, type Player } from './state';
 import { cap, chance, clamp, fmtDuration, fold, listJoin, matchesWords, money, pick, rand, randf, weightedPick, withArticle } from './text';
-import type { CropDef, FishEntry, Id, ItemDef, NodeDef, ProjectDef, RecipeDef, RoomDef } from './types';
+import type { CropDef, FishEntry, Id, ItemDef, NodeDef, NodeRef, ProjectDef, RecipeDef, RoomDef } from './types';
 import { exitOf, world } from './world';
 
 /**
@@ -321,9 +321,10 @@ const nodeState = new Map<string, { charges: number; readyAt: number }>();
 function nodeDefsHere(p: Player, room: RoomDef): NodeDef[] {
   const out: NodeDef[] = [];
   for (const n of room.nodes ?? []) {
-    const ref = typeof n === 'string' ? { node: n } : n;
+    const ref: NodeRef = typeof n === 'string' ? { node: n } : n;
     const def = world.nodes.get(ref.node);
-    if (def && check(ref.if, { p })) out.push(def);
+    // A placement may say how the node looks in this room; everything else about it is the node's own.
+    if (def && check(ref.if, { p })) out.push(ref.desc ? { ...def, desc: ref.desc } : def);
   }
   return out;
 }
@@ -735,7 +736,9 @@ export function checkSnare(p: Player): void {
 export function skin(p: Player, arg: string): void {
   const words = arg.toLowerCase().split(/\s+/).filter(Boolean);
   const pool = items.inRoom(p.roomId).filter(i => i.state.creature);
-  const carcass = pool.find(i => matchesWords(words, items.matchNames(i)));
+  // Of the carcasses that answer, one with something on it comes before one with nothing worth the knife.
+  const named = pool.filter(i => matchesWords(words, items.matchNames(i)));
+  const carcass = named.find(i => world.creatures.get(i.state.creature as string)?.skin?.length) ?? named[0];
   if (!carcass) { p.send('error', 'There is no carcass here to skin.'); return; }
   const def = world.creatures.get(carcass.state.creature as string);
   if (!def?.skin?.length) { p.send('text', 'There is nothing on that worth taking.'); return; }
@@ -968,6 +971,27 @@ function recipeLine(p: Player, r: RecipeDef): string {
   return `  ${rank >= r.rank ? '' : '*'}${r.name}${rank >= r.rank ? '' : '*'} (${r.rank}) — ${ing}${needs ? ` — ${needs}` : ''}`;
 }
 
+/** What takes both arms cannot be held beside a tool: laid at the maker's feet, it is as good as in hand. */
+function bulkyAtFeet(p: Player, ref: string): items.Inst[] {
+  return items.looseInRoom(p.roomId).filter(i => i.def.hands === 2 && items.matchesRef(i, ref));
+}
+function toHand(p: Player, ref: string): number {
+  return items.countCarried(p.id, ref) + bulkyAtFeet(p, ref).reduce((sum, i) => sum + i.qty, 0);
+}
+function useUp(p: Player, ref: string, n: number): void {
+  let left = n - items.consumeCarried(p.id, ref, n);
+  for (const i of bulkyAtFeet(p, ref)) {
+    if (left <= 0) break;
+    const take = Math.min(left, i.qty);
+    left -= take;
+    items.setQty(i, i.qty - take);
+  }
+}
+/** Could this be something that takes both arms? Then the maker is told it may lie on the ground. */
+function mayBeBulky(ref: string): boolean {
+  return [...world.items.values()].some(i => i.hands === 2 && !i.fixed && (ref.startsWith('tag:') ? (i.tags ?? []).includes(ref.slice(4)) || i.type === ref.slice(4) : i.id === ref));
+}
+
 /** The recipe a player means by a few words: by its own name, or what it makes. Of several, the one within reach. */
 function findRecipe(p: Player, typed: string): RecipeDef | undefined {
   const all = knownRecipes(p);
@@ -983,7 +1007,10 @@ function findRecipe(p: Player, typed: string): RecipeDef | undefined {
   const loose = exact.length || starts.length ? [] : all.filter(r => { const hay = names(r).join(' '); return words.length > 0 && words.every(w => hay.includes(w)); });
   const pool = exact.length ? exact : starts.length ? starts : loose;
   const within = (r: RecipeDef): number => (ch.skillRank(p, r.skill) >= r.rank ? 1 : 0);
-  return pool.sort((a, b) => within(b) - within(a) || a.rank - b.rank)[0];
+  // Of two ways to the same name, the one whose place and makings are to hand is the one meant.
+  const here = stationsHere(p.roomId);
+  const ready = (r: RecipeDef): number => ((!r.station || here.has(r.station)) && r.inputs.every(([ref, n]) => toHand(p, ref) >= n) ? 1 : 0);
+  return pool.sort((a, b) => within(b) - within(a) || ready(b) - ready(a) || a.rank - b.rank)[0];
 }
 
 export function recipesText(p: Player, arg: string): string {
@@ -1032,14 +1059,21 @@ export function craft(p: Player, arg: string): void {
     const held = items.heldTool(p.id, t);
     if (!held) {
       const have = items.carriedTool(p.id, t);
-      p.send('error', have ? `You need your ${items.bareName(have)} in hand for that.` : `You need ${toolName(t)} in hand for that.`);
+      // Arms full of the jackfruit that is to go into the pot: say that it may be set down.
+      const armful = items.heldBy(p.id).find(i => i.def.hands === 2 && recipe.inputs.some(([ref]) => items.matchesRef(i, ref)));
+      const hint = armful ? ` The ${items.bareName(armful)} can lie at your feet while you work: DROP it here.` : '';
+      p.send('error', (have ? `You need your ${items.bareName(have)} in hand for that.` : `You need ${toolName(t)} in hand for that.`) + hint);
       return;
     }
     tools.push(held);
   }
   for (const [ref, n] of recipe.inputs) {
-    const have = items.countCarried(p.id, ref);
-    if (have < n) { p.send('error', `You need ${n} ${items.refLabel(ref, n)} (you have ${have}).`); return; }
+    const have = toHand(p, ref);
+    if (have < n) {
+      const hint = mayBeBulky(ref) && !ref.startsWith('tag:') ? ' What takes both arms can lie at your feet while you work: DROP it here.' : '';
+      p.send('error', `You need ${n} ${items.refLabel(ref, n)} (you have ${have}).${hint}`);
+      return;
+    }
   }
   const out = world.items.get(recipe.output) as ItemDef;
   if (!needStamina(p, 3)) return;
@@ -1048,7 +1082,7 @@ export function craft(p: Player, arg: string): void {
   const roomId = p.roomId;
   work(p, recipe.time ?? 3, () => {
     if (p.roomId !== roomId) return;
-    for (const [ref, n] of recipe.inputs) if (items.countCarried(p.id, ref) < n) { p.send('error', 'You no longer have everything you need.'); return; }
+    for (const [ref, n] of recipe.inputs) if (toHand(p, ref) < n) { p.send('error', 'You no longer have everything you need.'); return; }
     p.sp = Math.max(0, p.sp - 3);
     const focus = Math.min(p.fp, 3);
     p.fp -= focus;
@@ -1065,7 +1099,7 @@ export function craft(p: Player, arg: string): void {
     if (!res.success) {
       for (const [ref, n] of recipe.inputs) {
         if (ref === 'tag:cut_gem') continue; // a botched setting does not destroy the stone
-        items.consumeCarried(p.id, ref, Math.ceil(n / 2));
+        useUp(p, ref, Math.ceil(n / 2));
       }
       p.send('text', `It goes wrong under your hands, and you have to scrap the attempt. Some of the materials are wasted.`);
       ch.gainSkill(p, recipe.skill, 3, difficulty);
@@ -1079,7 +1113,7 @@ export function craft(p: Player, arg: string): void {
     }
     for (const [ref, n] of recipe.inputs) {
       if (ref === 'tag:cut_gem' && gem) { if (n > 1) items.consumeCarried(p.id, ref, n - 1); continue; }
-      items.consumeCarried(p.id, ref, n);
+      useUp(p, ref, n);
     }
     if (out.quality) {
       state.q = clamp(Math.round(40 + res.margin * 0.6 + (rank - recipe.rank) * 0.5 + tools.reduce((s, t) => s + (t.def.tier ?? 1) * 2, 0)), 5, 100);

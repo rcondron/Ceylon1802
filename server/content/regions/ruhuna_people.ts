@@ -73,7 +73,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['The fort of Tangalle has two guns and thirty Malay soldiers.', 'Salt-runners work the dunes of Karagan and the red ground of Ussangoda by night.', 'The hunters’ camp at Palatupana, east of Kirinda, is kept by a discharged serjeant.', 'Mr. Thwaite is the Agent of Revenue at Hambantota.'],
   },
   {
-    id: 'ruhuna_rest_keeper', name: 'Podi Singho Appu', short: 'a round, bustling man in a white jacket buttoned to the throat, with a ladle thrust through his belt like a sword', pronoun: 'he', keywords: ['podi', 'singho', 'appu', 'keeper', 'cook', 'rest-house', 'resthouse', 'butler'],
+    id: 'ruhuna_rest_keeper', name: 'Podi Singho Appu', short: 'a round, bustling man in a white jacket buttoned to the throat, with a ladle thrust through his belt like a sword', pronoun: 'he', keywords: ['podi', 'singho', 'appu', 'keeper', 'cook', 'resthouse', 'butler'],
     desc: 'A round, quick man of fifty in a white jacket buttoned to the throat and a tortoise-shell comb in his knot of hair, who moves about the long verandah of the rest-house as if it were the deck of a ship of which he was captain. He was head cook to the last Dutch commandeur of Matara, and the keeping of the Government rest-house at Tangalle is, in his view, a come-down that he bears for the sake of the kitchen. A ladle hangs through his belt. He has been known to draw it.',
     room: 'ruhuna_tangalle', doing: 'is driving a boy with a broom along the rest-house verandah, a yard at a time', faction: 'crown',
     greeting: [
@@ -132,7 +132,7 @@ export const ruhunaPeople: NpcDef[] = [
     },
     react: { weapon: 'Sir, that is an article of value, and you are showing it to a man who lends upon such. Three rix-dollars; or put it away.', returning: 'Your servant, again. The book is open.', friend: 'Ah! Pray come in. I have put something by that I thought of you for; no obligation, none at all.' },
     shop: {
-      sells: ['ledger_book', 'sword_scabbard', 'knife_sheath', 'belt_pouch', 'leather_belt', 'tricorne_hat', 'sailors_jacket', 'woollen_cloak', 'leather_boots', 'candle', 'lantern', 'empty_bottle', { item: 'hobnailed_boots', stock: 1, restock: 7200 }, { item: 'redcoat', stock: 1, restock: 7200 }, { item: 'sea_chest', stock: 1, restock: 7200 }, { item: 'small_strongbox', stock: 1, restock: 7200 }, { item: 'spyglass', stock: 1, restock: 14400 }, { item: 'brass_compass', stock: 1, restock: 14400 }, { item: 'knox_relation', stock: 1, restock: 14400 }, { item: 'sailing_directions', stock: 1, restock: 14400 }, { item: 'officers_sabre', stock: 1, restock: 14400 }, { item: 'silver_ring', stock: 1, restock: 14400 }],
+      sells: ['ledger_book', 'sword_scabbard', 'knife_sheath', 'belt_pouch', 'leather_belt', 'tricorne_hat', 'sailors_jacket', 'woollen_cloak', 'leather_boots', 'candle', 'tallow', 'lantern', 'empty_bottle', { item: 'hobnailed_boots', stock: 1, restock: 7200 }, { item: 'redcoat', stock: 1, restock: 7200 }, { item: 'sea_chest', stock: 1, restock: 7200 }, { item: 'small_strongbox', stock: 1, restock: 7200 }, { item: 'spyglass', stock: 1, restock: 14400 }, { item: 'brass_compass', stock: 1, restock: 14400 }, { item: 'knox_relation', stock: 1, restock: 14400 }, { item: 'sailing_directions', stock: 1, restock: 14400 }, { item: 'officers_sabre', stock: 1, restock: 14400 }, { item: 'silver_ring', stock: 1, restock: 14400 }],
       buys: ['treasure', 'jewelry', 'gem', 'weapon', 'armor', 'book'], buyRate: 0.45, wants: { curio: 1.15, fine: 1.1 },
       backroom: {
         intro: 'Fifty transactions, and not one dispute over the change. I have had governors’ aides of whom I could not say as much. Come behind the curtain; mind the dinner. — These came to me from estates where the widow wished nothing said, and from one gentleman who sailed in a hurry. They are not for the nail.',
@@ -292,7 +292,7 @@ export const ruhunaPeople: NpcDef[] = [
     barks: ['lifts the corner of a plantain leaf, looks at the curd beneath, and lets the leaf down again without a word.', 'tests a pan of milk with the inside of her wrist, and counts under her breath.', 'breaks a used pot against the door-post with one tap, and sweeps the pieces onto a red heap.'],
     react: { weapon: 'Not in the shed. Curd will turn for a loud voice; I do not like to think what it would do for that.', returning: 'The raft is on the other side. It always is. Sit down.', friend: 'There you are. I kept the pot from the back row for you; it had the thickest skin.' },
     shop: {
-      sells: ['ruhuna_curd', 'curd_and_treacle', 'ruhuna_talapa', 'jaggery', 'kiribath', 'plantain', 'king_coconut', 'water_gourd'],
+      sells: ['ruhuna_curd', 'curd_and_treacle', 'talapa', 'jaggery', 'kiribath', 'plantain', 'king_coconut', 'water_gourd'],
       buys: ['food'], buyRate: 0.4,
     },
     services: { train: { skills: ['cooking'], max: 70, cost: 6 } },
@@ -578,7 +578,7 @@ export const ruhunaPeople: NpcDef[] = [
     barks: ['draws the rake back in one long pull, and a ridge of salt stands up behind it.', 'shouts a name across the white, and a figure half a mile off changes direction.', 'lays a palm-leaf on a finished cone of salt, and presses it down against the wind.'],
     react: { weapon: 'Put that up. You are standing on a floor that will rust it by nightfall, among forty women with rakes.', returning: 'You came back. Most do not, after the first day’s sun.', friend: 'There is my raker! Come under the shed; I have water with lime in it.' },
     shop: {
-      sells: ['ruhuna_salt_rake', 'straw_hat', 'talipot_shade', 'water_gourd', 'gunny_sack', 'ruhuna_talapa', 'lime_juice'],
+      sells: ['ruhuna_salt_rake', 'straw_hat', 'talipot_shade', 'water_gourd', 'gunny_sack', 'talapa', 'lime_juice'],
       buys: ['food'], buyRate: 0.4,
     },
     services: { train: { skills: ['foraging'], max: 70, cost: 6 } },
@@ -697,7 +697,7 @@ export const ruhunaPeople: NpcDef[] = [
     barks: ['closes a channel with one stroke of the mammoty and opens the next, sharing a trickle between two fields.', 'crumbles a clod in his hand and lets the dust blow away.', 'looks at a cloud the size of a hand, and then, deliberately, at something else.'],
     react: { weapon: 'Put it down, friend. The only thing worth fighting for in this village is water, and you cannot cut water.', returning: 'You again. The plots are where they were; so is the sky.', friend: 'Come and sit under the tamarind. My wife has made talapa, and there is a little curd.' },
     shop: {
-      sells: ['kurakkan_seed', 'chilli_seed', 'brinjal_seed', 'pumpkin_seed', 'paddy_seed', 'manioc_cutting', 'onion_sets', 'cotton_seed', 'mammoty', 'sickle', 'kaththa', 'water_pot', 'palm_basket', 'kurakkan', 'ruhuna_talapa', 'pumpkin', 'brinjal'],
+      sells: ['kurakkan_seed', 'chilli_seed', 'brinjal_seed', 'pumpkin_seed', 'paddy_seed', 'manioc_cutting', 'onion_sets', 'cotton_seed', 'mammoty', 'sickle', 'kaththa', 'water_pot', 'palm_basket', 'kurakkan', 'talapa', 'pumpkin', 'brinjal'],
       buys: ['food', 'seed', 'material'], buyRate: 0.4,
     },
     services: { train: { skills: ['farming', 'woodcutting'], max: 80, cost: 6 } },
@@ -1049,7 +1049,7 @@ export const ruhunaPeople: NpcDef[] = [
     barks: ['counts heads along the row of leaves, and adds another measure of rice to the pot.', 'tosses rice in a winnowing-fan, and the chaff goes off on the wind in a pale cloud.', 'puts a ball of millet into a child’s hand as she passes, without stopping or looking down.'],
     react: { weapon: 'Not at my hearth. There are forty hungry people between you and the door, and I have not finished serving.', returning: 'You again. Sit at the end; I shall count you in.', friend: 'There you are! I kept a leaf for you near the fire. Sit, sit; you are thinner.' },
     shop: {
-      sells: ['rice_and_curry', 'kiribath', 'ruhuna_talapa', 'ruhuna_belimal', 'curd_and_treacle', 'kavum', 'plantain', 'king_coconut', 'jaggery', 'water_gourd', 'ranawara_tea'],
+      sells: ['rice_and_curry', 'kiribath', 'talapa', 'ruhuna_belimal', 'curd_and_treacle', 'kavum', 'plantain', 'king_coconut', 'jaggery', 'water_gourd', 'ranawara_tea'],
       buys: ['food'], buyRate: 0.4,
     },
     services: { inn: { cost: 12 }, train: { skills: ['cooking'], max: 65, cost: 6 } },
@@ -1316,7 +1316,7 @@ export const ruhunaQuests: QuestDef[] = [
       { id: 'rake', type: 'gather', target: 'sea_salt', qty: 12, text: 'Gather twelve measures of salt on the Great Lewaya (HARVEST the pans, or HARVEST THE CRUST with the salt-rake in your hand)' },
       { id: 'store', type: 'deliver', target: 'sea_salt', qty: 12, to: 'ruhuna_storekeeper', after: 'rake', text: 'Give the twelve measures of salt to Don Lourens Abeywardena at the Government store in Hambantota' },
     ],
-    rewards: { xp: 880, coins: 110, items: [['ruhuna_talapa', 3]], skillXp: [['foraging', 300]], rep: [['crown', 1], ['fishers', 1]] },
+    rewards: { xp: 880, coins: 110, items: [['talapa', 3]], skillXp: [['foraging', 300]], rep: [['crown', 1], ['fishers', 1]] },
   },
   {
     id: 'ruhuna_curd_making', name: 'The Skin on the Curd', giver: 'ruhuna_curd_woman', turnIn: 'ruhuna_rest_keeper', level: 25, category: 'vocation',

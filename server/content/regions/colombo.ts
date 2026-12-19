@@ -85,7 +85,7 @@ const rooms: RoomDef[] = [
         desc: 'The Union flag snaps at the masthead where, six years ago, the Company’s tricolour flew. The halyards rattle in the wind.' },
     ],
     spawns: [{ creature: 'land_crab', max: 2, respawn: 240 }],
-    nodes: ['tideline'],
+    nodes: [{ node: 'tideline', desc: 'At the foot of the wall the tide has left a wrack of weed and shells among the rocks.' }],
     discover: ['The view from the Sea Rampart', 15],
   },
   {
@@ -241,11 +241,10 @@ const rooms: RoomDef[] = [
     exits: { north: 'colombo_king_street', west: 'colombo_armoury', east: 'colombo_kayman_gate', south: 'colombo_galle_face' },
     details: {
       redcoats: 'Wool coats, leather stocks, sixty rounds and a ten-pound musket, at noon, eight degrees from the Equator. Nobody has fainted yet today.',
-      butts: 'Banks of earth faced with plank, painted with the rough figure of a man. He has been hit most often in the hat.',
     },
     features: [
       { id: 'butts', name: 'musketry butts', keywords: ['butts', 'target', 'targets'],
-        desc: 'Earth banks with plank targets. Recruits are allowed to practise here when the sergeant is in a good mood. (With a firearm in your hands: SHOOT TARGET.)',
+        desc: 'Earth banks faced with plank, painted with the rough figure of a man; he has been hit most often in the hat. Recruits are allowed to practise here when the sergeant is in a good mood. (With a firearm in your hands: SHOOT TARGET.)',
         actions: [{ verbs: ['aim', 'shoot', 'fire'], if: { holding: 'tag:firearm' }, else: 'You have no firearm in your hands.', cooldown: 60,
           check: { skill: 'firearms', difficulty: 6, fail: 'You squint, squeeze, and jerk. Splinters fly from the rampart a good yard above the target. A watching drummer-boy sniggers.' },
           do: [
@@ -370,7 +369,6 @@ const rooms: RoomDef[] = [
     exits: { north: 'colombo_bazaar', west: 'colombo_lanes', east: 'colombo_wolvendaal' },
     details: {
       tree: 'A jak tree a century old. The carpenters look at it the way a cat looks at a canary.',
-      forge: 'A clay hearth, a goatskin bellows worked by a small boy with his foot, and an anvil set in a log.',
     },
     fixtures: [
       { id: 'forge', item: 'smithy_forge' },
@@ -537,12 +535,11 @@ const rooms: RoomDef[] = [
     desc: 'A square of earth beaten as hard as a threshing-floor, fenced with bamboo rails polished by the elbows of spectators. Posts wrapped in coir rope stand at one side, hacked half through. Here the regiment practises with the kris and the sword, and here — by long custom — anyone with a quarrel or a wager may fight it out under the eye of the Subedar. The lines are to the north.',
     exits: { north: 'colombo_slave_island' },
     details: {
-      posts: 'Pells for sword practice. The rope binding is cut to ribbons at exactly throat height.',
       rails: 'Initials, tallies of wagers, and one careful drawing of a fighting cock.',
     },
     features: [
       { id: 'pell', name: 'practice post', keywords: ['post', 'pell', 'posts'],
-        desc: 'A stout post wrapped in rope, for practising cuts. (STRIKE or HIT the post with a weapon in hand.)',
+        desc: 'A stout post wrapped in rope, for practising cuts; the binding is hacked to ribbons at exactly throat height. (STRIKE or HIT the post with a weapon in hand.)',
         actions: [{ verbs: ['strike', 'hit', 'cut', 'practise', 'practice', 'attack'], if: { holding: 'tag:weapon' }, else: 'You need a weapon in your hand.', cooldown: 20,
           do: [
             { msg: 'You square up to the post and work through cut, guard and cut again until your arm burns. A watching Malay corrects your elbow with one finger, without comment.', stamina: -8, xp: 4, questProgress: ['colombo_lanes', 'post'] },
@@ -587,6 +584,7 @@ const rooms: RoomDef[] = [
       { creature: 'toque_macaque', max: 2, respawn: 300 },
       { creature: 'wild_boar', max: 1, respawn: 600 },
       { creature: 'cobra', max: 1, respawn: 900, chance: 0.5 },
+      { creature: 'pangolin', max: 1, respawn: 900, chance: 0.4, if: { time: 'night' } },
     ],
   },
 ];

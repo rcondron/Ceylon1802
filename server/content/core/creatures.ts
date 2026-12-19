@@ -121,7 +121,7 @@ export const creatures: CreatureDef[] = [
     {
       damageType: 'pierce', tags: [...beast, 'game'],
       attacks: [{ name: 'gore', dmg: [4, 10], type: 'pierce', status: ['bleeding', 15, 0.2] }, { name: 'charge', dmg: [5, 9], type: 'crush' }],
-      loot: [{ item: 'boar_meat', qty: [1, 2] }, { item: 'boar_tusk', chance: 0.4 }], skin: [{ item: 'boar_hide' }],
+      loot: [{ item: 'boar_meat', qty: [1, 2] }, { item: 'boar_tusk', chance: 0.4 }], skin: [{ item: 'boar_hide' }, { item: 'tallow', chance: 0.5 }],
     }),
   creature('spotted_deer', 'spotted deer', 4, 'skittish', 'A chital: white spots on red-gold, enormous dark eyes, and one hoof always lifted to run.',
     { tags: [...beast, 'game', 'deer'], loot: [{ item: 'venison', qty: [1, 2] }, { item: 'deer_antler', chance: 0.3 }], skin: [{ item: 'deer_hide' }, { item: 'sinew', qty: [1, 2], chance: 0.7 }] }),
@@ -142,7 +142,7 @@ export const creatures: CreatureDef[] = [
     {
       damageType: 'crush', tags: beast, tough: 1.4, armor: 4,
       attacks: [{ name: 'hook', dmg: [8, 16], type: 'pierce', status: ['bleeding', 20, 0.25] }, { name: 'trample', dmg: [9, 17], type: 'crush', status: ['stunned', 3, 0.2] }],
-      loot: [{ item: 'buffalo_horn', qty: [1, 2], chance: 0.8 }], skin: [{ item: 'buffalo_hide' }, { item: 'sinew', qty: [2, 4], chance: 0.8 }],
+      loot: [{ item: 'buffalo_horn', qty: [1, 2], chance: 0.8 }], skin: [{ item: 'buffalo_hide' }, { item: 'sinew', qty: [2, 4], chance: 0.8 }, { item: 'tallow', qty: [1, 2], chance: 0.6 }],
     }),
   creature('sloth_bear', 'sloth bear', 13, 'aggressive', 'A shaggy black bear with a long pale muzzle and claws like bill-hooks. The villagers fear it more than the leopard: it goes for the face.',
     {
@@ -227,7 +227,7 @@ export const creatures: CreatureDef[] = [
   creature('river_pirate', 'river pirate', 9, 'pack', 'A raft-robber of the upper river, stripped to a loincloth and oiled so that no hand can hold him.',
     { tags: human, damageType: 'slash', coins: [8, 36], flee: 0.2, loot: [{ item: 'kaththa', chance: 0.06 }, { item: 'arrack', chance: 0.25 }], nocorpse: true, death: 'The pirate dives into the brown water and does not come up where you can see.' }),
   creature('dacoit', 'dacoit', 13, 'pack', 'A highway robber with a spear, a shield, and a blackened face.',
-    { tags: human, damageType: 'pierce', coins: [14, 60], flee: 0.15, loot: [{ item: 'javelin', chance: 0.08 }, { item: 'hide_shield', chance: 0.03 }, { item: 'herbal_tonic', chance: 0.2 }], nocorpse: true, death: 'The dacoit falls back, bleeding, and is dragged off by his fellows.' }),
+    { tags: human, damageType: 'pierce', coins: [14, 60], flee: 0.15, loot: [{ item: 'javelin', chance: 0.08 }, { item: 'hide_shield', chance: 0.03 }, { item: 'herbal_tonic', chance: 0.2 }, { item: 'monkey_paw', chance: 0.06 }], nocorpse: true, death: 'The dacoit falls back, bleeding, and is dragged off by his fellows.' }),
   creature('dacoit_chief', 'dacoit chief', 16, 'boss', 'A big scarred man in a stolen officer’s sash, with a keteriya axe over his shoulder and a price on his head in three provinces.',
     {
       tags: human, tough: 2.4, worth: 4, coins: [150, 320], damageType: 'slash',
@@ -236,7 +236,7 @@ export const creatures: CreatureDef[] = [
       death: 'The chief crashes to his knees. "Enough," he says. "Enough." His men are already running.',
     }),
   creature('sea_rover', 'sea rover', 20, 'pack', 'A pirate of the Malabar coast in a quilted coat, with a long knife in each hand.',
-    { tags: human, damageType: 'slash', coins: [30, 110], flee: 0.15, loot: [{ item: 'malay_kris', chance: 0.05 }, { item: 'old_arrack', chance: 0.1 }, { item: 'silver_ducatoon', chance: 0.2 }], nocorpse: true, death: 'The rover vaults the rail and is gone.' }),
+    { tags: human, damageType: 'slash', coins: [30, 110], flee: 0.15, loot: [{ item: 'malay_kris', chance: 0.05 }, { item: 'old_arrack', chance: 0.1 }, { item: 'silver_ducatoon', chance: 0.2 }], nocorpse: true, death: 'The rover breaks off and runs for the boats.' }),
   creature('renegade', 'renegade mercenary', 28, 'pack', 'A soldier of fortune who has sold his sword to five flags and betrayed four. His kit is superb and none of it matches.',
     {
       tags: human, damageType: 'slash', coins: [60, 200], flee: 0.1, armor: 9,

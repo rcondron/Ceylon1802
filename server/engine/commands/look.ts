@@ -6,7 +6,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, toRoom, type Mob, type Player } from '../state';
-import { cap, chance, findMatch, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pick, pluralize } from '../text';
+import { cap, chance, findMatch, fold, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pick, pluralize } from '../text';
 import { SLOT_LABEL, WEAR_SLOTS, type RoomDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
@@ -301,6 +301,27 @@ function findThing(p: Player, text: string): items.Inst | undefined {
   return undefined;
 }
 
+/**
+ * Does somebody or something here go by exactly these words: a person's name or keyword, a
+ * creature's name (or its last word: the "shark" of a bull shark), a thing called just that,
+ * a feature's name or keyword? The beginning of a word does not count here, nor its plural.
+ */
+function namedExactly(p: Player, room: RoomDef, text: string, words: string[]): boolean {
+  const typed = fold(words.join(' '));
+  const is = (n?: string): boolean => !!n && fold(n) === typed;
+  for (const n of npcs.npcsInRoom(p.roomId)) {
+    const name = new Set(fold(n.name).split(/[\s\-,.()]+/));
+    if (is(n.short) || (n.keywords ?? []).some(is) || words.every(w => name.has(fold(w)))) return true;
+  }
+  if (findPlayerHere(p, text)) return true;
+  for (const m of mobsInRoom(p.roomId)) {
+    if (is(m.def.name) || is(m.def.name.split(/\s+/).pop()) || (m.def.keywords ?? []).some(is)) return true;
+  }
+  const thing = findThing(p, text);
+  if (thing && is(thing.def.name)) return true;
+  return visibleFeatures(p, room).some(f => is(f.name) || (f.keywords ?? []).some(is));
+}
+
 export function lookIn(p: Player, text: string): void {
   if (!canSee(p)) { p.send('error', 'It is too dark to see.'); return; }
   const inst = findThing(p, text);
@@ -335,15 +356,28 @@ export function lookAt(p: Player, raw: string): void {
     return;
   }
 
+  // A thing in the room's own description, asked for by the very word the description uses ("water",
+  // "pilgrims", "dhoneys"), is what was meant, though a person, a creature or something carried may
+  // answer loosely to the same word: unless one of them goes by exactly that.
+  const asked = parseTarget(text).words;
+  const typed = fold(asked.join(' '));
+  const detail = Object.entries(room.details ?? {}).find(([key]) => key.split('|').some(k => fold(k) === typed))?.[1];
+  if (detail !== undefined && !namedExactly(p, room, text, asked)) { p.send('text', detail); return; }
+
   const npc = findNpc(p, text);
   if (npc) {
     // A person answers to their keywords and to the beginning of any word ("rake" finds the raker,
     // "kavadi" the kavadi-maker), but not ahead of a thing in reach that is called exactly what
     // was typed (the rake in your hand, the kavadi on your shoulder), unless that is also the
     // person's own name or appearance.
-    const words = parseTarget(text).words;
-    const thing = matchesWholeWords(words, [npc.name, npc.short]) ? undefined : findThing(p, text);
-    if (thing && matchesWholeWords(words, [thing.def.name])) { p.send('text', itemDetails(p, thing)); return; }
+    // A thing's full name, typed to the letter ("straw hat"), means the thing even where somebody's
+    // appearance mentions one; only the person's own name stands ahead of it.
+    const thing = findThing(p, text);
+    if (thing) {
+      const toTheLetter = fold(thing.def.name) === typed;
+      const person = matchesWholeWords(asked, toTheLetter ? [npc.name] : [npc.name, npc.short]);
+      if (!person && matchesWholeWords(asked, [thing.def.name])) { p.send('text', itemDetails(p, thing)); return; }
+    }
     p.send('text', describeNpc(p, npc.id));
     return;
   }

@@ -160,7 +160,7 @@ export const bintennePeople: NpcDef[] = [
     fallback: ['I would not know. I know what is in the pot.', 'Ask the ferryman; he hears everything twice, once from each bank.'],
     barks: ['tastes the pot from the brass ladle, and adds salt with the air of a judge.', 'shakes out a mat and lays it down square to the pillars.', 'moves a sheet of drying weeds one inch out of her way, and looks to see whether she was observed.'],
     react: { weapon: 'Put that under your mat, not in your hand. This is the King’s hall, and I am the King in it.', returning: 'Your mat is where you left it. Have you eaten?', friend: 'There you are! Sit. I kept the marrow-bone back, and I have not told the gentleman it exists.' },
-    shop: { sells: ['rice_and_curry', 'bintenne_talapa', 'kurakkan_roti', 'hoppers', 'fish_curry', 'curd_and_treacle', 'dried_venison', 'rice_ball', 'ranawara_tea', 'king_coconut', 'toddy', 'jaggery', 'betel_quid'], buys: ['food', 'meat', 'fish'], buyRate: 0.35 },
+    shop: { sells: ['rice_and_curry', 'talapa', 'kurakkan_roti', 'hoppers', 'fish_curry', 'curd_and_treacle', 'dried_venison', 'rice_ball', 'ranawara_tea', 'king_coconut', 'toddy', 'jaggery', 'betel_quid'], buys: ['food', 'meat', 'fish'], buyRate: 0.35 },
     services: { inn: { cost: 12 }, game: 'olinda', stake: [0, 50], train: { skills: ['cooking'], max: 60, cost: 5 } },
     persona: 'The brisk, motherly, sharp-eyed keeper of the King’s rest-hall at the ferry. Feeds everybody, rules the hall with a ladle, plays olinda for small stakes, and is amused and exasperated by the Englishman’s drying weeds.',
     knowledge: ['The rest-hall is free to all travellers; she sells the food and a night’s comfort.', 'An English plant-collector, Mr. Pell, has had a corner of the hall for twenty days, with a Malay servant.', 'Great crocodiles have come down the river; nobody should bathe above the tamarinds.'],
@@ -932,7 +932,7 @@ export const bintenneQuests: QuestDef[] = [
       { id: 'reap', type: 'gather', target: 'kurakkan', qty: 10, text: 'Reap ten measures of kurakkan in the chena (HARVEST KURAKKAN, with a sickle in your hand)' },
       { id: 'give', type: 'deliver', target: 'kurakkan', qty: 8, to: 'bintenne_gamarala', after: 'reap', text: 'Give eight measures of kurakkan to the Gamarala' },
     ],
-    rewards: { xp: 700, coins: 60, items: [['bintenne_talapa', 4], ['kurakkan_seed', 6]], skillXp: [['farming', 280]], rep: [['kandy', 2]] },
+    rewards: { xp: 700, coins: 60, items: [['talapa', 4], ['kurakkan_seed', 6]], skillXp: [['farming', 280]], rep: [['kandy', 2]] },
   },
   {
     id: 'bintenne_bow', name: 'One Piece of the Kobbe Tree', giver: 'bintenne_bowyer', level: 20, category: 'vocation',
@@ -956,7 +956,7 @@ export const bintenneQuests: QuestDef[] = [
     objectives: [
       { id: 'ore', type: 'deliver', target: 'iron_ore', qty: 4, to: 'bintenne_bellows_girl', text: 'Bring four baskets of iron ore to Rammali' },
     ],
-    rewards: { xp: 310, coins: 50, items: [['bintenne_talapa', 2]], rep: [['kandy', 1]] },
+    rewards: { xp: 310, coins: 50, items: [['talapa', 2]], rep: [['kandy', 1]] },
   },
   {
     id: 'bintenne_daily_fish', name: 'Fish for the Pilgrims’ Pot', giver: 'bintenne_rest_keeper', level: 18, category: 'daily', repeat: 3600,

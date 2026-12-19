@@ -243,6 +243,8 @@ export interface NodeRef {
   /** Override respawn seconds. */
   respawn?: number;
   if?: Cond;
+  /** How this node looks in this particular room, where the node's own general wording would not fit the place. */
+  desc?: string;
 }
 
 /** A fixed object in a room: chest, crate, table, workbench… created from an item def with `fixed: true`. */

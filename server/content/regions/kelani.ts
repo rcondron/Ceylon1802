@@ -63,7 +63,6 @@ const creatures: CreatureDef[] = [
 const items: ItemDef[] = [
   // Eating and drinking
   food('kelani_polos_curry', 'bowl of polos curry', 0.5, 6, 13, 'Young jak-fruit cooked dark and slow with roasted spices until it is as rich as meat, ladled over rice in a plantain-leaf cup. It is what the rest-houses of the river road feed to carters, and carters know.', { article: 'a' }),
-  food('kelani_treacle', 'pot of kitul treacle', 0.6, 9, 8, 'A small clay pot of kitul sap boiled down to a syrup the colour of old mahogany. Poured over curd it is a feast; on its own it is a temptation.', { article: 'a' }),
   // Arms and gear
   weapon('kelani_raft_pole', 'raftsman’s pole', 'polearms', [4, 9], 'crush', 3.1, 3.5, 48, 'A ten-foot bamboo shod with an iron spike and a hook, for fending rafts off rocks and crocodiles off rafts. The men of the Timber Reach are said to be able to pick a mango with one.', { level: 5, w: { twoHanded: true } }),
   weapon('kelani_kesslers_hanger', 'Kessler’s hanger', 'blades', [7, 14], 'slash', 2.5, 2.3, 760, 'A short, heavy, slightly curved infantry sword with a brass hilt, notched along the back from use as a camp tool. The blade is engraved, very small, RÉGIMENT DE MEURON, and under it someone has scratched three flags and struck each one through.', { level: 10, unique: true, article: '', keywords: ['hanger', 'sword', 'kessler'] }),
@@ -228,7 +227,7 @@ const rooms: RoomDef[] = [
       marks: 'Every log is branded on the butt: a fish, a wheel, three strokes. A log with its brand hacked off is a log somebody is going to be hanged about.',
       'saw-pit': 'A trench the length of a tree, with a frame over it. One sawyer stands on the log, the other in the pit underneath, eating sawdust.',
     },
-    nodes: ['timber_trees', 'bamboo_clump', 'rattan_thicket', 'deadfall'],
+    nodes: ['timber_trees', 'bamboo_clump', 'rattan_thicket', 'deadfall', 'teak_stand'],
     spawns: [
       { creature: 'water_monitor', max: 1, respawn: 300 },
       { creature: 'mugger_crocodile', max: 1, respawn: 900, chance: 0.5 },
@@ -266,7 +265,7 @@ const rooms: RoomDef[] = [
       { if: { all: [{ not: { wearing: 'tag:leechproof' } }, { chance: 0.45 }] },
         do: [{ msg: 'Something cold is fastened to your ankle. Then you see the others: leeches, looping over the wet leaves toward you from every side.', status: ['leeches', 180] }] },
     ],
-    nodes: ['lac_trees', 'medicinal_grove', 'rattan_thicket', 'hollow_bee_tree', 'orchid_branch', 'timber_trees'],
+    nodes: ['lac_trees', 'medicinal_grove', 'rattan_thicket', 'hollow_bee_tree', 'orchid_branch', 'timber_trees', 'calamander_trees'],
     spawns: [
       { creature: 'kelani_leaf_monkey', max: 2, respawn: 300 },
       { creature: 'spotted_deer', max: 2, respawn: 300 },
@@ -288,7 +287,7 @@ const rooms: RoomDef[] = [
       adit: 'A tunnel driven by the Dutch after something they did not find. The floor is ankle-deep in bat dung, and the walls are furred white with a bitter salt.',
       windlass: 'A log on two forked sticks, turned by hand, with a rope of twisted creeper.',
     },
-    nodes: ['kelani_shallow_seam', 'plumbago_seam', 'iron_outcrop', 'nitre_earth'],
+    nodes: ['kelani_shallow_seam', 'plumbago_seam', 'iron_outcrop', { node: 'nitre_earth', desc: 'The floor of the old adit is deep in the droppings of its bats, crusted white with nitre.' }, 'copper_vein'],
     spawns: [{ creature: 'scorpion', max: 2, respawn: 300 }, { creature: 'giant_centipede', max: 1, respawn: 400 }, { creature: 'fruit_bat', max: 2, respawn: 300, if: { time: ['night', 'dusk'] } }],
     discover: ['The plumbago pits', 20],
   },
@@ -341,6 +340,7 @@ const rooms: RoomDef[] = [
       { creature: 'giant_squirrel', max: 2, respawn: 300 }, { creature: 'toque_macaque', max: 2, respawn: 300 },
       { creature: 'palm_civet', max: 2, respawn: 300, if: { time: ['night', 'dusk'] } },
       { creature: 'porcupine', max: 1, respawn: 500, if: { time: ['night'] } },
+      { creature: 'slender_loris', max: 1, respawn: 900, chance: 0.5, if: { time: 'night' } },
     ],
   },
   {
@@ -453,7 +453,7 @@ const rooms: RoomDef[] = [
         do: [{ msg: 'The sacks under the lean-to are stencilled C. L. — Cassim Lebbe. You turn one over, and something falls out of its folds: a knotted cord with a strip of palm-leaf tied to it. A carriers’ tally. Whoever robbed them did not think it worth burning. (READ it.)',
           giveItem: 'kelani_areca_tally', setFlag: 'kelani_found_tally', questProgress: ['kelani_areca', 'tally'] }] },
     ],
-    nodes: ['vine_tangle', 'stone_quarry'],
+    nodes: ['vine_tangle', { node: 'stone_quarry', desc: 'Behind the ramparts stands the face of banded grey gneiss the city was cut from, still scored by the wedges.' }],
     spawns: [{ creature: 'deserter', max: 3, respawn: 300 }, { creature: 'toque_macaque', max: 1, respawn: 400 }],
     discover: ['The lost city of Sitawaka', 40],
   },
@@ -568,11 +568,6 @@ const nodes: NodeDef[] = [
 /** Things this valley knows how to make. */
 const recipes: RecipeDef[] = [
   {
-    id: 'kelani_r_treacle', name: 'kitul treacle', skill: 'cooking', rank: 0, category: 'Sweetmeats', station: 'fire', tools: ['pot'],
-    inputs: [['kitul_sap', 2]], output: 'kelani_treacle', time: 4, xp: 10,
-    desc: 'Kitul sap boiled down slowly and skimmed until it coats the ladle, and stopped before it sets to jaggery.',
-  },
-  {
     id: 'kelani_r_polos', name: 'polos curry', skill: 'cooking', rank: 7, category: 'Pot dishes', station: 'fire', tools: ['pot'],
     inputs: [['jackfruit', 1], ['coconut', 1], ['chillies', 1], ['turmeric', 1]], output: 'kelani_polos_curry', qty: 3, time: 5, xp: 14,
     desc: 'Young jak-fruit simmered half a day with roasted spice and coconut milk, the way the rest-houses of the river road make it.',
@@ -618,7 +613,7 @@ export const pack: ContentPack = {
         { rank: 2, coins: 100, xp: 190 },
         { rank: 3, coins: 50, xp: 110 },
       ],
-      participation: { xp: 45, items: [['kelani_treacle', 1]] },
+      participation: { xp: 45, items: [['kitul_treacle', 1]] },
       gossip: ['The river is rising. Sardiel Baas wants every log in the valley on the bank by sundown.', 'They say a man from the Timber Reach once felled forty trees in a day. They say his arms fell off the next morning.'],
     },
     {

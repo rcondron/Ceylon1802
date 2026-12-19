@@ -101,7 +101,6 @@ const creatures: CreatureDef[] = [
 
 const items: ItemDef[] = [
   food('ruhuna_curd', 'pot of buffalo curd', 1.0, 9, 28, 'A shallow red pot of mi-kiri: buffalo milk boiled, cooled to the warmth of a hand, set with a spoonful of yesterday’s and left overnight under a leaf. It cuts like soft cheese and tastes cold even at noon. The south eats it with palm treacle and thinks the rest of the island unfortunate.', { stack: 6, keywords: ['curd', 'pot', 'mi-kiri', 'meekiri', 'buffalo curd'], plural: 'pots of buffalo curd' }),
-  food('ruhuna_talapa', 'ball of kurakkan talapa', 0.4, 4, 22, 'Finger-millet flour stirred into boiling water until the spoon stands, and turned out as a dark, heavy, steaming ball: the bread of the chena lands. It is pinched off, dipped in whatever curry there is, and swallowed without chewing, because chewing gets a stranger nowhere.', { stack: 10, keywords: ['talapa', 'kurakkan', 'ball', 'millet'], plural: 'balls of kurakkan talapa' }),
   food('ruhuna_sate', 'skewer of sate', 0.2, 8, 22, 'Morsels of goat threaded on a sliver of coconut rib, steeped in tamarind, coriander and palm sugar, and grilled over coconut-shell coals until the edges catch. The Malays of the garrison brought the way of it from Java with their krises and their grandmothers.', { stack: 10, keywords: ['sate', 'satay', 'skewer', 'goat'], plural: 'skewers of sate' }),
   food('ruhuna_watalappam', 'slice of watalappam', 0.3, 10, 24, 'A dark, trembling custard of coconut milk, eggs and black kitul jaggery, steamed with cardamom and a scrape of nutmeg until it is full of small holes like a sponge. It is a Malay sweet, served at weddings and at the end of the fast, and argued over at both.', { stack: 10, keywords: ['watalappam', 'slice', 'pudding', 'custard', 'sweet'], plural: 'slices of watalappam' }),
   drink('ruhuna_belimal', 'cup of beli-flower tea', 0.3, 3, 16, 'The dried flowers of the beli tree, boiled to a clear amber water that smells faintly of honey, and drunk hot with a lump of jaggery held in the cheek. In the dry country it is what is offered before anybody asks your business.', { stack: 6, keywords: ['beli', 'belimal', 'tea', 'cup', 'flower tea'], plural: 'cups of beli-flower tea' }),
@@ -213,7 +212,7 @@ const rooms: RoomDef[] = [
               { if: { objectiveOpen: ['ruhuna_turtles', 'watch'] }, questProgress: ['ruhuna_turtles', 'watch'], msg: '(You have watched a turtle lay. Now CLEAR her tracks, before anyone else reads them.)' },
             ] },
         ] },
-      { id: 'sand', name: 'dry sand above the tide-line', keywords: ['sand', 'nests', 'hollows', 'sticks', 'dry sand'], if: { not: { time: 'night' } },
+      { id: 'sand', name: 'dry sand above the tide-line', keywords: ['sand', 'nests', 'hollows', 'dry sand'], if: { not: { time: 'night' } },
         desc: 'Soft pale sand above the reach of the tide, pocked with old hollows, and planted here and there with a stick and a rag whose meaning is known to one old man. By day there is nothing on it but crabs. (The turtles come up at NIGHT; that is the time to WATCH.)',
         actions: [
           { verbs: ['watch', 'observe'],
@@ -721,11 +720,10 @@ const rooms: RoomDef[] = [
     details: {
       'elephant rock': 'A single mass of granite a hundred feet high, standing on the edge of the sea with the surf at its knees: head, shoulder and back, as plain as if it had been carved. The fishers of Kirinda take one of their sea-marks from it.',
       'water-hole': 'A rock basin that holds rain through the drought. Everything on the plain comes to it once a day, in an order that everything understands: the deer first, quickly; the pig; the buffalo, slowly; and at dusk the elephants, who stay.',
-      elephants: 'A herd of cows with their calves, and two or three young bulls on the outside of it. They are not to be shot; the King’s law and the Company’s were the same in that, and the Crown’s is no different. They know it, apparently. (You could WATCH them, from a sensible distance.)',
     },
     features: [
       { id: 'herd', name: 'elephant herd', keywords: ['herd', 'elephants', 'elephant', 'cows', 'calf', 'calves'],
-        desc: 'Thirty or forty, strung out across the glade: old cows with torn ears, half-grown calves, and one very small one that walks underneath its mother and keeps getting left behind. They move like a slow weather. (You could WATCH them, from down the wind.)',
+        desc: 'Thirty or forty, strung out across the glade: old cows with torn ears, half-grown calves, and one very small one that walks underneath its mother and keeps getting left behind. They move like a slow weather. They are not to be shot: the King’s law and the Company’s were the same in that, and the Crown’s is no different; and they know it, apparently. (You could WATCH them, from down the wind.)',
         actions: [
           { verbs: ['watch', 'observe'], cooldown: 1800,
             do: [
@@ -871,7 +869,6 @@ const rooms: RoomDef[] = [
       curtain: 'Seven curtains, they say, one behind another, and behind the last no image at all but a casket that is never opened. A god who is not shown cannot be argued about; which may be why four kinds of people can pray at one door.',
       booths: 'Camphor, coconuts, garlands of jasmine, red cloth, milk in pots, peacock feathers, small lances of silver and of tin. Everything sold in this street is meant to be given away at the other end of it.',
       mosque: 'Low, white, with a green flag, beside a spring. The Moormen say that the Green One, the prophet who drank the water of life, rested at this spring and is not far from it now; and they have been coming here, they say, for as long as anybody.',
-      chief: 'The Basnayake Nilame, the lay lord of the god’s lands, appointed from the King’s court: for this is the King’s country, whatever flag flies at Hambantota. He sits on the verandah of the god’s storehouse in a white hat like a cake, and people bring him their disputes.',
       pilgrims: 'Some have vowed to come if a child lived. Some are paying for a sin. Some want a lawsuit won. A good many, when you ask them, say only that their mothers came.',
     },
     features: [
@@ -928,7 +925,7 @@ const rooms: RoomDef[] = [
       lamps: 'Clay saucers of coconut oil with a twist of rag, set in niches round the foot of the dome. There are some hundreds of niches, and by midnight every one is lit.',
     },
     features: [
-      { id: 'path', name: 'walking-path round the dome', keywords: ['path', 'walking-path', 'round', 'circuit', 'dome'],
+      { id: 'path', name: 'walking-path round the dome', keywords: ['path', 'walking-path', 'round', 'circuit'],
         desc: 'A path of slabs worn smooth, going round the foot of the dagoba inside a low rail. Everybody on it is going the same way, with the dome on the right hand. (You could CIRCLE the dagoba.)',
         actions: [
           { verbs: ['circle'], cooldown: 1800,
@@ -1071,11 +1068,6 @@ const nodes: NodeDef[] = [
 // ─────────────────────────────── Recipes ───────────────────────────────
 
 const recipes: RecipeDef[] = [
-  {
-    id: 'ruhuna_r_talapa', name: 'kurakkan talapa', skill: 'cooking', rank: 2, category: 'Country food', station: 'fire', tools: ['pot'],
-    inputs: [['kurakkan', 2]], output: 'ruhuna_talapa', qty: 2, time: 4, xp: 8,
-    desc: 'Finger-millet flour shaken into boiling salted water and beaten with a stick until the stick stands up by itself; then turned out and rolled into balls with wet hands.',
-  },
   {
     id: 'ruhuna_r_curd_pot', name: 'curd pots', skill: 'construction', rank: 0, category: 'Pottery and brick', station: 'kiln', learned: true,
     inputs: [['clay', 3], ['firewood', 1]], output: 'ruhuna_curd_pot', qty: 4, time: 6, xp: 14,

@@ -85,7 +85,6 @@ const creatures: CreatureDef[] = [
 
 const items: ItemDef[] = [
   food('bintenne_honey_meat', 'strip of honey-cured venison', 0.3, 16, 34, 'A strip of venison that has lain for a season in wild honey, sealed with clay in the hollow of a tree: dark, tough, sweet, and as sound as the day it was put by. It is the forest people’s granary. Nothing else they own is kept for tomorrow.', { stack: 10, keywords: ['venison', 'meat', 'strip', 'honey-meat'], plural: 'strips of honey-cured venison' }),
-  food('bintenne_talapa', 'ball of kurakkan talapa', 0.5, 3, 14, 'Kurakkan flour stirred into boiling water until the spoon stands up in it, then turned out and rolled into a brown ball the size of a fist. It is eaten with a pinch of salt and a scrap of anything, and a man can cut a day’s chena on one.', { stack: 20, lot: 10, keywords: ['talapa', 'ball', 'kurakkan', 'porridge'], plural: 'balls of kurakkan talapa' }),
   food('bintenne_nelli', 'handful of nelli fruit', 0.2, 3, 6, 'Small, hard, pale-green fruits, ribbed like little melons and sour enough to shut one eye; but a drink of water taken after them tastes as sweet as sugar. The third of the physicians’ three fruits.', { stack: 30, lot: 10, tags: ['herb'], keywords: ['nelli', 'fruit', 'gooseberry', 'handful'], plural: 'handfuls of nelli fruit' }),
   medicine('bintenne_triphala', 'gourd of three-fruit decoction', 0.4, 46, { verb: 'drink', heal: 26, cures: ['weakened'], status: ['fortified', 600], msg: 'You swallow the decoction. It is bitter, then sour, then sweet, in that order, and it settles your insides like a firm hand.' },
     'Aralu and nelli boiled down with wild honey until the water is the colour of strong coffee, and stoppered in a small gourd; the physicians add bulu when they have it, and call the result the three fruits. There is hardly a prescription in the island that does not begin with it.', { stack: 6, keywords: ['decoction', 'gourd', 'three-fruit', 'triphala', 'tonic'], plural: 'gourds of three-fruit decoction' }),
@@ -243,7 +242,7 @@ const rooms: RoomDef[] = [
         ] },
     ],
     nodes: ['timber_trees', 'kobbe_stand', 'hollow_bee_tree'],
-    spawns: [{ creature: 'spotted_deer', max: 1, respawn: 400 }, { creature: 'giant_squirrel', max: 1, respawn: 300 }, { creature: 'bintenne_forest_python', max: 1, respawn: 800, chance: 0.3 }],
+    spawns: [{ creature: 'spotted_deer', max: 1, respawn: 400 }, { creature: 'giant_squirrel', max: 1, respawn: 300 }, { creature: 'bintenne_forest_python', max: 1, respawn: 800, chance: 0.3 }, { creature: 'pangolin', max: 1, respawn: 900, chance: 0.4, if: { time: 'night' } }],
     discover: ['The stone of the silent trade', 70],
   },
   {
@@ -760,11 +759,6 @@ const recipes: RecipeDef[] = [
     id: 'bintenne_r_honey_meat', name: 'honey-cured venison', skill: 'cooking', rank: 0, category: 'Larder', learned: true,
     inputs: [['venison', 2], ['honey_comb', 1]], output: 'bintenne_honey_meat', qty: 3, time: 5, xp: 14,
     desc: 'Venison cut along the grain into strips, dried a day over smoke, and packed down in wild honey until no air can come at it: the forest people’s one way of keeping meat, and a better one than salt.',
-  },
-  {
-    id: 'bintenne_r_talapa', name: 'kurakkan talapa', skill: 'cooking', rank: 0, category: 'Pot dishes', station: 'fire', tools: ['pot'],
-    inputs: [['kurakkan', 1]], output: 'bintenne_talapa', qty: 3, time: 4, xp: 8,
-    desc: 'Millet pounded to flour and stirred into boiling water until the spoon stands up in it, then rolled into balls with a wet hand.',
   },
   {
     id: 'bintenne_r_arrow_blade', name: 'iron arrow-blades', skill: 'smithing', rank: 0, category: 'Tools and ironware', station: 'forge', tools: ['hammer'],

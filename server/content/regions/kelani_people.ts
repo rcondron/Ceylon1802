@@ -404,7 +404,7 @@ export const kelaniPeople: NpcDef[] = [
       'holds a flint to the light, turns it, and knaps one edge with three small taps.',
     ],
     shop: {
-      sells: ['paper_cartridge', 'gunpowder', 'lead_balls', 'lead_bar', 'cartridge_paper', 'saltpetre', 'sulphur', 'charcoal', 'mortar_and_pestle', 'gun_kit', 'cartridge_box', 'gun_sling',
+      sells: ['paper_cartridge', 'gunpowder', 'lead_balls', 'lead_bar', 'cartridge_paper', 'tallow', 'saltpetre', 'sulphur', 'charcoal', 'mortar_and_pestle', 'gun_kit', 'cartridge_box', 'gun_sling',
         { item: 'flintlock_pistol', stock: 1, restock: 3600 }, { item: 'fowling_piece', stock: 1, restock: 3600 }],
       buys: ['firearm', 'cartridge'], buyRate: 0.4,
     },
@@ -590,7 +590,7 @@ export const kelaniPeople: NpcDef[] = [
       'goes up a bamboo ladder like a man going upstairs in his own house.',
       '“Not yet… not yet… now!” — and swings the pan off the fire.',
     ],
-    shop: { sells: ['jaggery', 'kelani_treacle', 'kitul_sap', 'tapping_knife', 'climbing_loop', 'cardamom'], buys: ['food', 'spice'], buyRate: 0.4 },
+    shop: { sells: ['jaggery', 'kitul_treacle', 'kitul_sap', 'tapping_knife', 'climbing_loop', 'cardamom'], buys: ['food', 'spice'], buyRate: 0.4 },
     services: { train: { skills: ['climbing', 'cooking'], max: 30, cost: 3 } },
     persona: 'A cheerful, wiry sixty-eight-year-old kitul tapper and jaggery-maker on the slopes above Hanwella. Talks constantly, jokes about his wife and son, guards the secret of treating the palm flower. Loves sweet things and visitors.',
     knowledge: [
@@ -954,7 +954,7 @@ export const kelaniQuests: QuestDef[] = [
     grant: [['tapping_knife', 1], ['cooking_pot', 1]],
     objectives: [
       { id: 'tap', type: 'gather', target: 'kitul_sap', qty: 4, text: 'Tap four measures of kitul sap on the slopes' },
-      { id: 'boil', type: 'craft', target: 'kelani_treacle', qty: 2, after: 'tap', text: 'Boil two pots of kitul treacle at the fire' },
+      { id: 'boil', type: 'craft', target: 'kitul_treacle', qty: 2, after: 'tap', text: 'Boil two pots of kitul treacle at the fire' },
     ],
     rewards: { xp: 320, coins: 24, items: [['kelani_tappers_belt', 1]], skillXp: [['climbing', 100], ['cooking', 80]] },
   },

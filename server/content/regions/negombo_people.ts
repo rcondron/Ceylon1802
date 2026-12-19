@@ -221,9 +221,9 @@ export const negomboPeople: NpcDef[] = [
       'polishes his spectacles on his sarong and pushes them back up on his forehead, unused.',
     ],
     shop: {
-      sells: ['peeling_knife', 'tapping_knife', 'climbing_loop', 'mammoty', 'sickle', 'small_knife', 'kaththa', 'worn_cutlass', 'bamboo_staff', 'fishing_spear', 'pellet_bow', 'clay_pellet',
+      sells: ['peeling_knife', 'tapping_knife', 'climbing_loop', 'mammoty', 'sickle', 'small_knife', 'negombo_gutting_knife', 'kaththa', 'worn_cutlass', 'bamboo_staff', 'fishing_spear', 'pellet_bow', 'clay_pellet',
         'wicker_shield', 'leather_cap', 'padded_jacket', 'straw_hat', 'sandals', 'leech_gaiters', 'cotton_sarong', 'canvas_sack', 'rattan_pack', 'belt_pouch', 'palm_basket',
-        'torch', 'clay_lamp', 'lantern', 'lamp_oil', 'tinderbox', 'candle', 'coir_rope', 'cooking_pot', 'water_gourd', 'rice', 'sea_salt', 'coconut_oil', 'chillies', 'beeswax', 'bandage', 'snakebite_poultice',
+        'torch', 'clay_lamp', 'lantern', 'lamp_oil', 'tinderbox', 'candle', 'tallow', 'coir_rope', 'cooking_pot', 'water_gourd', 'rice', 'sea_salt', 'coconut_oil', 'chillies', 'beeswax', 'bandage', 'snakebite_poultice',
         { item: 'diving_stone', stock: 2, restock: 1800 }, { item: 'snare', stock: 3, restock: 1200 }],
       buys: ['all'], buyRate: 0.4,
       backroom: {

@@ -54,7 +54,7 @@ export const ratnapuraPeople: NpcDef[] = [
     fallback: ['I know palms. Ask me about palms.', 'That is valley talk. Ask it down in the bazaar.'],
     barks: ['draws a thread of treacle between finger and thumb, looks at it against the light, and shakes his head: not yet.', 'calls up into a palm, as to a person, and seems to get an answer.', '“Treacle! Jaggery! Yesterday’s sap, today’s sugar!”'],
     react: { returning: 'Back for more? I knew it. Nobody eats it once.' },
-    shop: { sells: ['ratnapura_treacle', 'jaggery', 'kitul_sap', 'toddy', 'ratnapura_aggala', 'tapping_knife', 'climbing_loop', 'coir_rope', 'cooking_pot'], buys: ['food', 'drink'], buyRate: 0.4 },
+    shop: { sells: ['kitul_treacle', 'jaggery', 'kitul_sap', 'toddy', 'aggala', 'tapping_knife', 'climbing_loop', 'coir_rope', 'cooking_pot'], buys: ['food', 'drink'], buyRate: 0.4 },
     services: { train: { skills: ['climbing'], max: 40, cost: 5 } },
     persona: 'A cheerful, wiry kitul tapper and treacle-boiler of Kuruwita. Talks of his palms as if they were temperamental cows. Proud of his treacle; full of small practical proverbs.',
     knowledge: ['Kitul sap is tapped from the bound flower of the fishtail palm and boiled to treacle and jaggery.', 'The Bo-Leaf Falls lie west of Kuruwita; the Cave of the Lamp is up the hill to the east and is dark.'],
@@ -540,7 +540,7 @@ export const ratnapuraPeople: NpcDef[] = [
     fallback: ['That I have not heard, and I hear most things in this hall.', 'Ask it in the bazaar at first light. By noon they will have made up an answer.'],
     barks: ['raps a pilgrim’s knuckles with her ladle for taking curd before his elders.', 'moves seven seeds round an olinda board with a rattle like rain, and looks up, pleased.', 'counts the sleepers on her mats, and then counts the mats.'],
     react: { returning: 'Your mat is where you left it. Sit.' },
-    shop: { sells: ['rice_and_curry', 'hoppers', 'kiribath', 'curd_and_treacle', 'rice_ball', 'ratnapura_aggala', 'ratnapura_treacle', 'ranawara_tea', 'king_coconut', 'toddy', 'betel_quid'], buys: ['food'], buyRate: 0.45 },
+    shop: { sells: ['rice_and_curry', 'hoppers', 'kiribath', 'curd_and_treacle', 'rice_ball', 'aggala', 'kitul_treacle', 'ranawara_tea', 'king_coconut', 'toddy', 'betel_quid'], buys: ['food'], buyRate: 0.45 },
     services: { inn: { cost: 10 }, game: 'olinda', stake: [0, 40], train: { skills: ['cooking'], max: 45, cost: 4 } },
     persona: 'A stately, sharp, humorous Kandyan gentlewoman fallen on modest times who keeps the travellers’ rest-house at Ratnapura. Rules pilgrims and gem-buyers alike with a ladle. Unbeaten at olinda. Hears everything.',
     knowledge: ['The pilgrim road runs from the devale east by the cutters’ lane to Gilimale, then by forest, the Cold Stream and the iron chains to the summit.', 'Boats go down the Kalu Ganga from the landing to Kalutara in two days.', 'Street sellers pass off bottle-glass as sapphire; the Hadjiar is dear but honest.'],
@@ -676,7 +676,7 @@ export const ratnapuraPeople: NpcDef[] = [
     fallback: ['That is not on the path, and I do not know it.', 'Ask the mountain. Or ask the monk at the top, who is nearer to it.'],
     barks: ['counts a band of pilgrims on his fingers, frowns, and counts again.', 'sings the first line of a road-verse, and forty voices answer him out of the dark.', 'looks at a young man’s bare shins, shakes his head, and hands him a lime.'],
     react: { returning: 'Down again, and walking. Good. Sit; show me your feet.' },
-    shop: { sells: ['pilgrim_whites', 'ratnapura_aggala', 'torch', 'tinderbox', 'citronella_oil', 'leech_gaiters', 'talipot_shade', 'water_gourd', 'lime', 'blessed_thread', 'coir_rope', 'ratnapura_pilgrim_staff'], buys: ['food'], buyRate: 0.35 },
+    shop: { sells: ['pilgrim_whites', 'aggala', 'torch', 'tinderbox', 'citronella_oil', 'leech_gaiters', 'talipot_shade', 'water_gourd', 'lime', 'blessed_thread', 'coir_rope', 'ratnapura_pilgrim_staff'], buys: ['food'], buyRate: 0.35 },
     services: {
       inn: { cost: 3 }, game: 'pancha', stake: [0, 30], train: { skills: ['climbing', 'camping'], max: 55, cost: 5 },
       recipes: [{ recipe: 'ratnapura_r_pilgrim_staff', cost: 240, if: { skill: ['carpentry', 20] } }],
@@ -833,7 +833,7 @@ export const ratnapuraQuests: QuestDef[] = [
     objectives: [
       { id: 'sap', type: 'deliver', target: 'kitul_sap', qty: 4, to: 'ratnapura_tapper', text: 'Bring four pots of kitul sap to Pinhamy' },
     ],
-    rewards: { xp: 560, coins: 50, items: [['ratnapura_treacle', 2], ['jaggery', 3]], skillXp: [['climbing', 200]] },
+    rewards: { xp: 560, coins: 50, items: [['kitul_treacle', 2], ['jaggery', 3]], skillXp: [['climbing', 200]] },
   },
   {
     id: 'ratnapura_viper', name: 'Green on Green', giver: 'ratnapura_vedarala', level: 13, category: 'side',
@@ -861,7 +861,7 @@ export const ratnapuraQuests: QuestDef[] = [
       { id: 'chains', type: 'visit', target: 'ratnapura_chains', after: 'stream', text: 'Climb the open rock to the iron chains' },
       { id: 'summit', type: 'visit', target: 'ratnapura_summit', after: 'chains', text: 'Go up the chains to the Sacred Footprint' },
     ],
-    rewards: { xp: 1100, coins: 0, items: [['ratnapura_saman_thread', 1], ['ratnapura_aggala', 4]], rep: [['sangha', 4]], title: 'Pilgrim of the Peak' },
+    rewards: { xp: 1100, coins: 0, items: [['ratnapura_saman_thread', 1], ['aggala', 4]], rep: [['sangha', 4]], title: 'Pilgrim of the Peak' },
   },
   {
     id: 'ratnapura_kalu_kotiya', name: 'The Shadow on the Pilgrim Road', giver: 'ratnapura_tracker', level: 18, category: 'side',

@@ -883,14 +883,13 @@ const rooms: RoomDef[] = [
     details: {
       cliff: 'Sheer, and in places overhanging, so that a stone dropped from the ledge falls clear into the sea. The swallows nest half-way down it. The fishermen, passing underneath, lower their sails.',
       cleft: 'A split that runs from the brink to the water, as if the rock had been struck with a sword. The people say a demon-king did it, in a rage, when his mother’s funeral could not be held here. The sea goes into it like a fist into a glove.',
-      ledge: 'A shelf of bare rock a few feet wide, blackened with a thousand years of lamp-smoke, which neither the Portuguese nor the Dutch thought worth carrying away. There is nothing on it but a brass tray, and the ash of camphor.',
     },
     features: [
       { id: 'pillar', name: 'Dutch pillar', keywords: ['pillar', 'dutch pillar', 'column', 'monument', 'writing', 'inscription'],
         desc: 'A square column of stuccoed brick, ten feet high, standing by itself a few paces from the edge, with a tablet let into the seaward face. The salt wind has had it for more than a century. (You could READ the pillar.)',
         read: 'Most of the tablet has gone the way of the stucco. “TER GEDACHTENIS VAN … JUFFROUW … A° 1687 DEN 24 APRIL.” To the memory of a young lady, then; the name is eaten out. The soldiers will tell you that she was betrothed to an officer, that he sailed for Holland without a word, and that she ran along this rock as his ship cleared the harbour mouth, and did not stop at the edge. They call the place the Lover’s Leap. The priest, if you ask him, will tell you that his grandfather saw the church book in the Dutch time, and that the lady in question was married eight years after the date on that stone. To somebody else.' },
       { id: 'brink', name: 'offering ledge', keywords: ['ledge', 'offering ledge', 'brink', 'offering', 'rite', 'puja', 'edge'],
-        desc: 'This is all the temple there is: a shelf of rock at the lip of the cliff, with the whole Bay of Bengal in front of it. The god is below. Every evening at the going down of the sun the offering is made here, as it has been made without one day’s break since the house fell. (You might WATCH it, at dusk.)',
+        desc: 'This is all the temple there is: a shelf of bare rock at the lip of the cliff, blackened with a thousand years of lamp-smoke, with nothing on it but a brass tray and the ash of camphor, and the whole Bay of Bengal in front of it. The god is below. Every evening at the going down of the sun the offering is made here, as it has been made without one day’s break since the house fell. (You might WATCH it, at dusk.)',
         actions: [
           { verbs: ['watch', 'observe'], cooldown: 3600,
             if: { time: 'dusk' }, else: 'There is nothing on the ledge now but the brass tray and the wind. The offering is made at dusk.',
@@ -926,7 +925,7 @@ const rooms: RoomDef[] = [
             ] },
         ] },
     ],
-    nodes: ['coral_bank', 'sponge_reef', 'chank_bed'],
+    nodes: ['sponge_reef', 'chank_bed'],
     spawns: [
       { creature: 'bull_shark', max: 1, respawn: 900, chance: 0.5 }, { creature: 'moray_eel', max: 1, respawn: 480 },
       { creature: 'sea_snake', max: 1, respawn: 480 }, { creature: 'great_barracuda', max: 1, respawn: 480 }, { creature: 'sea_turtle', max: 1, respawn: 600 },
@@ -963,7 +962,7 @@ const rooms: RoomDef[] = [
       nets: 'The great shore-seine is two hundred fathoms long, and takes forty people to haul. Everybody who lays a hand on the rope has a share in what comes up; a child of six may earn a fish.',
       steelyard: 'An iron beam with a hook at one end and a sliding weight. It is the only scale on the beach, it belongs to the headman, and nobody has ever proposed checking it.',
     },
-    nodes: ['salt_pan', 'tideline', 'coconut_palms', 'driftwood', 'palmyra_palms'],
+    nodes: ['salt_pan', 'tideline', 'coconut_palms', 'driftwood', 'palmyra_palms', { node: 'coral_bank', desc: 'Along the tide-mark the storms have thrown up a bank of dead coral from the island’s reef: the lime-burners’ quarry.' }],
     discover: ['The fishing beach of Nilaveli', 80],
   },
 ];

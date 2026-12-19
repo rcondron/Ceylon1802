@@ -75,7 +75,6 @@ const creatures: CreatureDef[] = [
 ];
 
 const items: ItemDef[] = [
-  food('north_kool', 'bowl of kool', 0.9, 14, 30, 'The broth of the Jaffna coast: crab, prawn, cuttle and whatever the nets brought in, boiled with tamarind, long beans and red chillies and thickened with the flour of the palmyra root. It is eaten from a jak-leaf folded into a cup, by a whole family round one pot, and it will bring out a sweat on a stone.', { keywords: ['kool', 'broth', 'soup', 'bowl'], plural: 'bowls of kool' }),
   food('north_pinattu', 'slab of palmyra leather', 0.2, 4, 10, 'Pinattu: the orange pulp of the ripe palmyra fruit, spread on mats and dried in the sun, layer upon layer, until it is a tough, sweet, fibrous sheet that keeps for a year. A man can walk from Jaffna to Mannar on a roll of it.', { stack: 20, lot: 10, keywords: ['pinattu', 'leather', 'slab', 'palmyra'], plural: 'slabs of palmyra leather' }),
   drink('north_palmyra_toddy', 'pot of palmyra toddy', 1.0, 5, 16, 'Sap drawn at dawn from the flower-spathe of a palmyra, eighty feet up, and already working by the time it reaches the ground: thin, sour-sweet and cloudy, in a pot of black clay.', { keywords: ['toddy', 'pot', 'kallu', 'palmyra'], plural: 'pots of palmyra toddy' }),
   mat('north_chaya_root', 'bundle of chaya root', 0.3, 6, 'Thin, wiry, orange-barked roots as long as a hand, dug out of pure sea-sand. Boiled, they give the red of the Coromandel painted cloths: a red that washing only makes brighter, and for which the Dutch Company once kept a whole caste of diggers at work.', ['dye'], { stack: 30, lot: 10, keywords: ['chaya', 'root', 'roots', 'dye', 'bundle'], plural: 'bundles of chaya root' }),
@@ -117,7 +116,7 @@ const rooms: RoomDef[] = [
       thorn: 'Low grey scrub armed at every joint, with a few stunted trees standing in it. Game paths run through it like tunnels.',
       wells: 'Ringed with coral-stone and forty feet deep, with a sweep of palmyra trunk to raise the bucket. A village is exactly as large as its well allows.',
     },
-    nodes: ['palmyra_palms', 'wood_apple_trees', 'deadfall'],
+    nodes: ['palmyra_palms', 'wood_apple_trees', 'deadfall', 'cashew_trees'],
     spawns: [{ creature: 'jackal', max: 1, respawn: 500 }, { creature: 'hare', max: 1, respawn: 300 }, { creature: 'spotted_deer', max: 1, respawn: 400 }, { creature: 'peafowl', max: 1, respawn: 400 }],
     discover: ['The edge of the dry country', 40],
   },
@@ -156,7 +155,7 @@ const rooms: RoomDef[] = [
       flamingos: 'Thousands of them, at certain seasons, sieving the brine with their bent beaks. When they rise, the whole lagoon seems to lift a pink sleeve.',
       rakers: 'They work bent double, with a wooden rake and a basket, their legs white to the knee and cracked with salt. Their hire is paid in a measure of what they rake.',
     },
-    nodes: ['salt_pan', 'clay_bank', 'tideline'],
+    nodes: ['salt_pan', { node: 'clay_bank', desc: 'Beyond the last beds the lagoon shore is a bank of smooth grey clay, the stuff the leways are walled with.' }, 'tideline'],
     spawns: [{ creature: 'land_crab', max: 2, respawn: 240 }],
     discover: ['The salt pans of Puttalam', 40],
   },
@@ -192,7 +191,7 @@ const rooms: RoomDef[] = [
       offerings: 'Hung on the wall beside the statue: silver fish, silver boats, a silver leg, a baby’s cap. Each is a promise kept.',
     },
     features: [
-      { id: 'candle_rack', name: 'iron candle-rack', keywords: ['rack', 'candle-rack', 'candles', 'candle', 'stand', 'statue'],
+      { id: 'candle_rack', name: 'iron candle-rack', keywords: ['rack', 'candle-rack', 'candles', 'candle', 'stand'],
         desc: 'A stand of wrought iron before the statue, with spikes for forty candles and the wax of ten thousand others run down it in a frozen fall. Any pilgrim may add one. (With a candle in your hand, you could LIGHT A CANDLE AT THE RACK.)',
         actions: [
           { verbs: ['light', 'offer', 'place', 'put'], item: 'candle', consume: true, cooldown: 3600,
@@ -440,7 +439,7 @@ const rooms: RoomDef[] = [
       pilgrims: 'From every part of the island and of every caste, with their heads shaved and a brass pot apiece. The crossing is thirty miles. They are in no hurry; the journey is the greater part of the merit.',
       customs: 'A table, an umbrella, a pair of scales, and a clerk who has heard every story a bale can tell.',
     },
-    nodes: ['driftwood'],
+    nodes: [{ node: 'driftwood', desc: 'Under the end of the quay the tide has left a line of bleached driftwood on the sand.' }],
     spawns: [{ creature: 'wharf_rat', max: 2, respawn: 240 }],
     discover: ['The quay of Mannar', 40],
   },
@@ -486,11 +485,10 @@ const rooms: RoomDef[] = [
       church: 'Mud walls, a thatch, and a door that is never shut. At the far end, on a table, stands a statue a foot and a half high, dressed in a cope of faded silk, with a great many small lamps before it.',
       floor: 'Red earth, swept every morning. By the altar it has been scooped into a hollow by the fingers of a hundred years of pilgrims, and every morning the hollow is filled again from a basket.',
       tree: 'A palu, with a trunk four men could not span, and iron-hard red berries that the bears come for. A wooden cross is nailed to it at the height of a man’s head.',
-      shed: 'A long roof on posts, open at the sides, with a hearth at each end. Anybody may sleep in it, and nobody is asked what he is.',
     },
     features: [
       { id: 'pilgrim_shed', name: 'pilgrims’ shed', keywords: ['shed', 'madam', 'shelter', 'rest', 'hearth'],
-        desc: 'A thatch forty feet long on posts of palu wood, with a floor of raised earth worn smooth by sleepers. (You could REST IN THE SHED.)',
+        desc: 'A thatch forty feet long on posts of palu wood, open at the sides, with a hearth at each end and a floor of raised earth worn smooth by sleepers. Anybody may sleep in it, and nobody is asked who they are. (You could REST IN THE SHED.)',
         actions: [
           { verbs: ['rest', 'sit', 'lie', 'sleep'], cooldown: 900,
             do: [{ msg: 'You put your bundle under your head and lie down among the pilgrims. Nobody speaks to you. Somebody’s child comes and looks at you gravely for a while, and goes away. When you wake, the light has moved, and the road has gone out of your bones.', roomMsg: '{name} lies down for a while in the pilgrims’ shed.', heal: 40, stamina: 80 }] },
@@ -541,8 +539,8 @@ const rooms: RoomDef[] = [
             do: [{ msg: 'You sit down in the shade of the new roof with your back against cool stone, and listen to water running where there has been none since the kings went. It is a good sound to rest by.', roomMsg: '{name} rests a while in the shade of the new sluice-house.', heal: 40, stamina: 80 }] },
         ] },
     ],
-    nodes: ['stone_quarry', 'clay_bank', 'deadfall', 'lotus_pond'],
-    spawns: [{ creature: 'wild_buffalo', max: 2, respawn: 500 }, { creature: 'mugger_crocodile', max: 1, respawn: 600 }, { creature: 'elephant', max: 1, respawn: 900, chance: 0.5 }, { creature: 'dacoit', max: 2, respawn: 500, if: { time: ['night', 'dusk'] } }, { creature: 'sloth_bear', max: 1, respawn: 800, chance: 0.4 }],
+    nodes: [{ node: 'stone_quarry', desc: 'Beside the track a knoll of banded grey gneiss has been quarried with wedges and fire: by the builders of the bank, or by somebody since.' }, { node: 'clay_bank', desc: 'Where the bank was breached, the old bed of the tank shows smooth grey clay under the grass.' }, 'deadfall', 'lotus_pond'],
+    spawns: [{ creature: 'wild_buffalo', max: 2, respawn: 500 }, { creature: 'mugger_crocodile', max: 1, respawn: 600 }, { creature: 'elephant', max: 1, respawn: 900, chance: 0.5 }, { creature: 'dacoit', max: 2, respawn: 500, if: { time: ['night', 'dusk'] } }, { creature: 'dacoit_chief', max: 1, respawn: 1500, chance: 0.85, if: { all: [{ time: 'night' }, { questActive: 'north_dacoit_chief' }] } }, { creature: 'sloth_bear', max: 1, respawn: 800, chance: 0.4 }],
     discover: ['The Giant’s Tank in the Vanni', 80],
   },
   {
@@ -616,7 +614,7 @@ const rooms: RoomDef[] = [
       islands: 'Seven of any size. On the farthest the Dutch bred horses for their cavalry, and walled the whole island into paddocks; the walls are standing, and the horses are nobody’s now.',
       jetty: 'Coral-stone, with iron rings. The Company’s elephants were shipped from here, slung under the belly and swayed aboard with every sign of disapproval.',
     },
-    nodes: ['driftwood'],
+    nodes: [{ node: 'driftwood', desc: 'The tide has left a line of bleached driftwood along the edge of the flats.' }],
     spawns: [{ creature: 'wharf_rat', max: 2, respawn: 240 }],
     discover: ['The lagoon quay of Jaffna', 40],
   },
@@ -755,11 +753,6 @@ const recipes: RecipeDef[] = [
     desc: 'A bolt of cotton boiled with pounded chaya root, sunned, and boiled again, until the red has gone into the thread for good.',
   },
   {
-    id: 'north_r_kool', name: 'kool', skill: 'cooking', rank: 10, category: 'Pot dishes', station: 'fire', tools: ['pot'],
-    inputs: [['crab_meat', 1], ['tag:fish', 1], ['tamarind', 1], ['chillies', 1]], output: 'north_kool', qty: 3, time: 6, xp: 16,
-    desc: 'Crab, fish and whatever else the net brought in, boiled with tamarind and red chillies in one great pot, and thickened at the last with flour.',
-  },
-  {
     id: 'north_r_fish_spear', name: 'Mannar fish-spear', skill: 'smithing', rank: 22, category: 'Tools and ironware', station: 'forge', tools: ['hammer'],
     inputs: [['iron_ingot', 2], ['kitul_heartwood', 1], ['coir_rope', 1]], output: 'north_fish_spear', time: 7, xp: 30,
     desc: 'Three prongs drawn out of bar-iron, barbed with a chisel while they are red, and lashed and wedged to the head of a seven-foot shaft.',
@@ -827,6 +820,22 @@ export const pack: ContentPack = {
       participation: { xp: 40 },
       mods: { sell: 1.15 },
       gossip: ['The Raja’s people will have none but Jaffna leaf. They say the other kinds give a man no reason to stay awake.', 'Sell your leaf today, cured or rolled. Tomorrow the brokers will remember that they are poor men.'],
+    },
+    {
+      id: 'north_rovers', name: 'Rovers under Horse Point', kind: 'hunt', region: 'north',
+      desc: 'The armed grabs of the Malabar coast come over on the land-wind when the pearl boats are full and the Government’s guard-boat is somewhere else. They lie under the red cliff of Kudiramalai, where no revenue officer goes, and put their men ashore on the headland and along the coast track, to stop whoever is carrying anything worth the trouble. The Superintendent at Aripo pays out of the fishery fund for every rover driven back to his boat.',
+      schedule: { everyDays: 7, offset: 5, hour: 17, hours: 10 },
+      start: 'A chank-boat has run in to Mannar under oars with her sail cut to ribbons: two Malabar grabs are lying under the red cliff of Kudiramalai, and their men are ashore on Horse Point and the coast track. Rovers on the pearl coast! The Superintendent at Aripo will pay for every one driven off while they lie there.',
+      end: 'The grabs under Kudiramalai have hoisted in their boats and stood away to the north-west. The rovers are gone from the pearl coast, until the next time the guard-boat is somewhere else.',
+      score: { type: 'kill', target: 'sea_rover', mode: 'sum', label: 'rovers driven off', region: 'north', min: 3 },
+      spawns: [{ room: 'north_kudiramalai', creature: 'sea_rover', max: 3, respawn: 240 }, { room: 'north_coast_road', creature: 'sea_rover', max: 2, respawn: 300 }],
+      prizes: [
+        { rank: 1, coins: 380, items: [['old_arrack', 2]], title: 'Scourge of the Rovers', xp: 560 },
+        { rank: 2, coins: 200, xp: 330 },
+        { rank: 3, coins: 110, xp: 200 },
+      ],
+      participation: { xp: 50 },
+      gossip: ['The rovers took a Kilakarai boat off the Cheval bank last year, and put the divers ashore at Kudiramalai without a rag or a drop of water. They walked to Aripo. It took them three days.', 'A grab draws no more water than a dhoni and carries six guns. The guard-boat has two, and a commander who is commonly at dinner.', 'They do not want oysters. They want the man who has already opened his.'],
     },
   ],
 };
