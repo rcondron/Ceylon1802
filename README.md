@@ -195,8 +195,10 @@ npm run balance -- 12
 - **The whole world** (`test/world-*.test.ts`): every room is looked at by day and by night,
   with each detail and feature in it; every person is found, greeted and asked about
   everything they know; every item is held and used; every creature is fought and, where it
-  has one, skinned; every gathering place is worked; every recipe is made; and every item,
-  ingredient and creature is shown to have somewhere it comes from.
+  has one, skinned; every gathering place is worked; every recipe is made; every event is
+  begun, scored in and ended with its prizes given out, and every competition is shown to be
+  winnable where it is held; and every item, ingredient and creature is shown to have
+  somewhere it comes from.
 
 ### Writing a play-through
 

@@ -55,12 +55,12 @@ properly once the engine has put a name in front of it.
 `npm test` needs no telling about new content: the `test/world-*.test.ts` files walk whatever
 the world holds. Every room is looked at by day and by night, with each detail and feature in
 it; every person is greeted and asked each of their topics; every item is held and used; every
-creature is fought and skinned; every node is worked; every recipe is made. They fail on a
-sentence with a hole in it (`undefined`, an unfilled `{name}`), on an engine error, and on a
-thing nobody can come by. They cannot tell a good sentence from a dull one, nor whether a quest
-can be finished. For a quest line or a puzzle worth keeping safe, put a script of your own in
-`test/scripts/`, beginning `!seed 1802` so that it plays out the same every time; the README
-shows how.
+creature is fought and skinned; every node is worked; every recipe is made; every event is
+begun and ended. They fail on a sentence with a hole in it (`undefined`, an unfilled
+`{name}`), on an engine error, and on a thing nobody can come by. They cannot tell a good
+sentence from a dull one, nor whether a quest can be finished. For a quest line or a puzzle
+worth keeping safe, put a script of your own in `test/scripts/`, beginning `!seed 1802` so
+that it plays out the same every time; the README shows how.
 
 The admin page can edit any definition live (stored as overrides in the database). Use that to
 tune a running game; write new regions in code.
@@ -278,6 +278,9 @@ Competitions need `score.min` (the least score that can win) so that a lone entr
 take the purse for nothing; see that the mark can be reached with what the place offers.
 Festivals change prices and what people say (`gossip`); world events add `spawns`. Regional
 events set `region`. An event needs a `schedule` or `director: true`, or it never runs.
+The tests begin, score and end every event, and fail on a competition that nobody could win
+where it is held: a catch no water there holds, goods no trader there buys, a game nobody
+there plays.
 
 Between events the world's director moves markets, starts rumours and posts bounties, drawing
 on whatever the loaded regions hold. It writes its notices from the names you give things, so
