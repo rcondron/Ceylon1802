@@ -1,0 +1,85 @@
+!seed 1802
+# Getting about: carriers and their fares, the sea gates, what a bystander sees, night, and the yathra at Dodanduwa.
+!spawn Greenhorn
+!spawn Watcher
+!as Greenhorn
+!level 3
+!coins 2000
+!hour 9
+talk mestre
+!expect TRAVEL to see where they can take you.
+
+# Everyone on the wharf who carries is heard, with every fare; what is closed to a newcomer says so.
+travel
+!expect Mestre Jacinto Rozairo can take you
+!expect Galle, down the south-west coast — 5 fanams (not available to you yet)
+!expect Mannar, up the west coast by the pearl banks — 9 fanams (not available to you yet)
+!expect Siman Tindal can take you
+!expect Mutwal Point, by the shore — 3 challis
+# A refusal is spoken by the carrier; a place nobody goes to brings the list again.
+travel galle
+!expect Mestre Jacinto Rozairo says
+!expect To Galle? Not yet.
+!absent You pay
+travel kandy
+!expect Mestre Jacinto Rozairo can take you
+!absent You pay
+
+# A pass from the Government opens the northern passage; those left on the wharf see the going.
+!give travel_pass 1
+travel mannar
+!expect You pay your nine fanams and are rowed out to the sloop.
+!expect Mannar: the Dhoni Quay
+!expect [Watcher] Greenhorn takes passage with Mestre Jacinto Rozairo.
+!absent Greenhorn is gone.
+talk muttu
+travel
+!expect Muttu Karuppan can take you
+!expect Jaffna, up the coast inside the shoals — 6 fanams
+!expect Colombo, down the west coast — 9 fanams
+# Part of a place's name will do; and those on the quay see the coming.
+travel col
+!expect You pay your nine fanams and step down among the bales.
+!expect The Landing Wharf
+!expect [Watcher] Greenhorn arrives.
+
+# A short hop along the shore, by the other carrier.
+travel mutwal
+!expect You pay Siman three challis and take a place among the bales.
+!expect [Watcher] Greenhorn takes passage with Siman Tindal.
+travel
+!goto colombo_wharf
+
+# At night the boatmen have gone home.
+!hour 22
+travel
+!expect Nobody here is offering passage.
+travel galle
+!expect Nobody here is offering passage.
+!hour 9
+
+# Standing enough opens Galle without a pass.
+!level 9
+travel
+!expect Galle, down the south-west coast — 5 fanams
+!absent Galle, down the south-west coast — 5 fanams (not available to you yet)
+travel galle
+!expect You pay your five fanams
+
+# The yathra at Dodanduwa: a keel and ribs until the builders finish her, then a ship that goes round the island.
+!goto galle_hikkaduwa
+talk abaran
+!expect a pilot without a ship
+travel
+!expect Colombo, north up the palm coast — 4 fanams (not available to you yet)
+travel colombo
+!expect In what? There is the ship: a keel, some ribs, and the Baas’s good intentions.
+!absent You pay
+!worldflag galle_yathra_built
+travel
+!expect Colombo, north up the palm coast — 4 fanams
+!expect Trincomalee, east about round the Basses — 1 rix-dollar and 2 fanams (not available to you yet)
+travel colombo
+!expect You pay your four fanams and are paddled out on a raft to the yathra.
+!expect The Landing Wharf
+!expect [Watcher] Greenhorn arrives.

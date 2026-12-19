@@ -1,0 +1,50 @@
+!seed 1802
+# A dark cellar, a light, and what happens to somebody who picks a fight far above them.
+!goto colombo_godowns
+get torch
+!expect You pick up 2 torches.
+down
+!expect Darkness
+!expect It is pitch dark.
+!expect Something moves in the blackness nearby.
+search nest
+!expect You grope about in the dark
+# No tinderbox, and no fire down here.
+light torch
+!expect You have nothing to light it with.
+up
+# One torch of the two is lit at the watchman's brazier, and drawn into the other hand.
+light torch
+!expect You hold it to the fire. The torch catches and burns up
+hands
+!expect Left hand: a torch (lit).
+down
+!expect The Cinnamon Godown Cellar
+!expect great rat-nest
+look in chest
+!expect In the gnawed tea-chest
+search nest
+!expect You grit your teeth and plunge both arms into the reeking heap
+# A light set down lights the room as well as one in the hand.
+drop torch
+look
+!expect The Cinnamon Godown Cellar
+get torch
+extinguish torch
+!expect You put out the torch.
+look
+!expect It is pitch dark.
+
+# Bare hands against the Godown King, in the dark: struck down, carried off, and charged for it.
+attack king
+!expect You attack the Godown King!
+!fight
+!expect You fall senseless to the ground.
+look
+!expect You are senseless on the ground.
+release
+!expect You wake on a rope cot
+!expect the bearers' fee
+!expect The Military Hospital
+effects
+!expect Weakened

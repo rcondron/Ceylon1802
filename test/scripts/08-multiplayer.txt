@@ -1,0 +1,130 @@
+!seed 1802
+# Two players on the wharf: talk, channels, gifts, a party, following, ignoring, a duel and a sale.
+!spawn Anula deckhand
+!spawn Kumara former_soldier
+!as Anula
+look
+!expect Kumara is here.
+look kumara
+!expect Kumara has the look of a former soldier
+say Good morning to you. New off the boat?
+!expect You ask, "Good morning to you. New off the boat?"
+!expect [Kumara] Anula asks, "Good morning to you. New off the boat?"
+!as Kumara
+whisper anula keep your purse close here
+!expect [Anula] Kumara whispers to you, "keep your purse close here"
+emote tips his hat.
+!expect [Anula] Kumara tips his hat.
+bow anula
+!expect [Anula] Kumara bows to you.
+!as Anula
+tell kumara can you hear me from anywhere?
+!expect [Kumara] [From Anula] can you hear me from anywhere?
+!as Kumara
+reply I can.
+!expect [Anula] [From Kumara] I can.
+ooc hello everyone
+!expect [Anula] [OOC] Kumara: hello everyone
+trade selling one cutlass, barely used
+!expect [Anula] [Trade] Kumara: selling one cutlass, barely used
+shout Any ship for Galle?
+!expect [Anula] Kumara shouts, "ANY SHIP FOR GALLE?"
+who
+!expect Abroad on the island (2)
+
+# Giving: a thing comes out of the pack into the hand and across; coin goes from purse to purse.
+!as Anula
+give biscuit to kumara
+!expect You give a ship’s biscuit to Kumara.
+!expect [Kumara] Anula gives you a ship’s biscuit.
+!as Kumara
+give 3 challis to anula
+!expect [Anula] Kumara gives you 3 challis.
+stow all
+
+# A party: invited, joined, spoken in, followed, left.
+!as Anula
+party invite kumara
+!expect [Kumara] Anula invites you to join their party. (ACCEPT or DECLINE)
+!as Kumara
+accept
+!expect Kumara joins the party. (Anula (leader), Kumara)
+pt testing the party line
+!expect [Anula] [Party] Kumara: testing the party line
+!as Anula
+follow kumara
+!expect You fall in behind Kumara.
+!as Kumara
+follow anula
+!expect you cannot both follow each other
+north
+!expect The Old Dutch Godowns
+!as Anula
+look
+!expect The Old Dutch Godowns
+# Fighting together: one attacks, the other comes in beside them and binds their wounds after.
+get cutlass
+attack rat
+!expect [Kumara] Anula attacks the wharf rat!
+!as Kumara
+assist anula
+!expect You attack the wharf rat!
+!rounds 14
+!as Anula
+party leave
+!expect [Kumara] Anula has left the party.
+
+# Ignoring: the ignored are simply not heard, and are not told so.
+!as Kumara
+ignore anula
+!expect You will no longer hear Anula.
+!as Anula
+say can you hear this?
+!absent [Kumara]
+tell kumara and this?
+!absent [Kumara]
+!as Kumara
+unignore anula
+!expect You will hear Anula again.
+report anula testing the report command
+!expect Your report about Anula has been sent.
+
+# In a safe town nobody is attacked: a quarrel is a duel, and a duel has a stake and no deaths.
+!goto colombo_wharf
+!as Anula
+!goto colombo_wharf
+attack kumara
+!expect You cannot attack Kumara here. Challenge them to a DUEL, or settle it somewhere lawless.
+duel kumara 12 challis
+!expect [Kumara] Anula challenges you to a duel for 1 fanam a side. (ACCEPT or DECLINE)
+!as Kumara
+decline
+!expect [Anula] Kumara declines your challenge.
+!seasoned 8
+!as Anula
+duel kumara 12 challis
+!as Kumara
+accept
+!expect Anula and Kumara square off for a duel — 1 fanam a side!
+!rounds 3
+!expect Fight!
+!rounds 40
+!expect Anula is beaten — Kumara wins the duel and takes the 2 fanams stake!
+duel
+!expect Your duelling record: 1 won, 0 lost
+# Nobody is the worse for a friendly bout.
+tend anula
+!expect Anula is not hurt.
+
+# A sale between players: offered at a price, examined, accepted, paid.
+!as Anula
+offer cutlass to kumara for 8 challis
+!expect [Kumara] Anula offers you a worn cutlass for 8 challis.
+!as Kumara
+accept
+!expect Your hands are full.
+# The offer stands while the buyer makes room.
+stow left
+accept
+!expect You pay Anula 8 challis and take a worn cutlass.
+!expect [Anula] Kumara pays you 8 challis for a worn cutlass.

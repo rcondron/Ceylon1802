@@ -1,0 +1,100 @@
+!seed 1802
+# Two hands, and what is in each: taking out, putting away, swapping, dropping, wearing.
+talk clerk
+accept come ashore
+!expect New quest: Come Ashore
+get cutlass
+!expect You take a worn cutlass from your canvas sack.
+hands
+!expect Right hand: a worn cutlass.
+!expect Left hand: empty.
+get biscuit
+hands
+!expect Left hand: 3 ship’s biscuits.
+# Both hands are full: nothing more can be taken up.
+get rope
+!expect Your hands are full.
+swap
+!expect You swap hands. Right: 3 ship’s biscuits. Left: a worn cutlass.
+put biscuit in sack
+!expect You put 3 ship’s biscuits in your canvas sack.
+wield cutlass
+!expect You already have the worn cutlass in your left hand.
+get rope from sack
+!expect You take a coil of coir rope from your canvas sack.
+drop rope
+!expect You drop a coil of coir rope.
+look
+!expect coil of coir rope
+get rope
+!expect You pick up a coil of coir rope.
+
+# A closed container gives nothing up, and takes nothing in.
+close sack
+!expect You close the canvas sack.
+get gourd
+!expect You see nothing like that here.
+open sack
+!expect You open the canvas sack. Inside: a gourd of water and 3 ship’s biscuits.
+get gourd
+!expect Your hands are full.
+stow rope
+!expect You put a coil of coir rope in your canvas sack.
+look in sack
+!expect In the canvas sack (
+!expect a gourd of water
+examine cutlass
+!expect A short, heavy sea-sword
+
+# Clothes come off into a hand and go on from one.
+remove jacket
+!expect You take off the sailor’s jacket and hold it in your right hand.
+wear jacket
+!expect You put on the sailor’s jacket.
+
+# DROP by hand, and both at once.
+get gourd
+drop left
+!expect You drop a worn cutlass.
+drop right
+!expect You drop a gourd of water.
+drop both
+!expect Your hands are empty.
+get all
+!expect You pick up
+hold cutlass
+!expect cutlass
+hands
+!expect a worn cutlass
+sheathe cutlass
+!expect You put a worn cutlass in your canvas sack.
+
+# Things to read and look at that belong to the place.
+read notice
+!expect BY HIS EXCELLENCY
+look post
+!expect An old ship’s cannon sunk muzzle-down
+fish
+!expect You need a fishing line or rod in hand
+
+# ALL by itself means what is in the hands: it never reaches into the pack or takes the coat off one's back.
+stow all
+hands
+!expect Right hand: empty
+drop all
+!expect Your hands are empty.
+!absent jacket
+put all in sack
+!expect Your hands are empty.
+eat all
+!expect Your hands are empty.
+give all to gunner
+!expect Your hands are empty.
+remove all
+!expect One thing at a time: whatever you take off, you must hold.
+remove trousers
+!expect You take off the canvas trousers and hold them in your right hand.
+wear all
+!expect You put on the canvas trousers.
+look all
+!expect Ways on

@@ -1,114 +1,287 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <meta name="description" content="Ceylon 1802 — a multiplayer text adventure on the island of cinnamon, gems and kings.">
   <title>Ceylon 1802</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Login/Register Screen -->
-  <div id="screen-auth" class="screen active">
-    <div class="auth-container">
-      <h1 class="game-title">Ceylon 1802</h1>
-      <p class="subtitle">A Text Adventure in the Age of Spice</p>
 
-      <div id="auth-login" class="auth-panel">
-        <input type="email" id="login-email" placeholder="Email" autocomplete="email">
-        <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
-        <button id="btn-login" class="btn-primary">Enter Game</button>
-        <p class="auth-hint">Need an account? Ask a player to <strong>invite</strong> you.</p>
-        <div id="login-error" class="error-msg"></div>
+  <!-- ─────────────── Signing in ─────────────── -->
+  <main id="view-sign" class="view gate" hidden>
+    <header class="masthead">
+      <p class="masthead-year">Anno 1802</p>
+      <h1>Ceylon</h1>
+      <p class="masthead-line">An island of cinnamon, gems and kings.<br>A world you share with everyone in it.</p>
+    </header>
+
+    <section class="card" aria-labelledby="sign-heading">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login">Sign in</button>
+        <button type="button" class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="form-register" hidden>New account</button>
       </div>
-    </div>
-  </div>
+      <h2 id="sign-heading" class="visually-hidden">Sign in or create an account</h2>
 
-  <!-- Character Select/Create Screen -->
-  <div id="screen-character" class="screen">
-    <div class="auth-container">
-      <h2>Choose Your Character</h2>
-      <div id="character-list"></div>
+      <form id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" autocomplete="username" inputmode="email" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">Sign in</button>
+      </form>
 
-      <div id="character-create-link" style="display:none;margin-top:12px;">
-        <button id="btn-show-create" class="btn-link">+ Create New Character</button>
-      </div>
+      <form id="form-register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+        <label for="register-email">E-mail</label>
+        <input id="register-email" type="email" autocomplete="username" inputmode="email" required>
+        <label for="register-password">Password</label>
+        <input id="register-password" type="password" autocomplete="new-password" required aria-describedby="register-hint">
+        <p class="form-hint" id="register-hint">At least eight characters. A sentence you can remember is better than a short jumble.</p>
+        <p class="form-error" id="register-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">Create account</button>
+      </form>
 
-      <div id="character-create" class="char-create" style="display:none;">
-        <h3>Create New Character</h3>
-        <input type="text" id="char-name" placeholder="Character Name (letters only)" maxlength="20">
-        <select id="char-background">
-          <option value="deckhand">Deckhand — Strong, tough, ready for labor</option>
-          <option value="ships_clerk">Ship's Clerk — Smart, perceptive, organized</option>
-          <option value="traders_assistant">Trader's Assistant — Charming, sharp, social</option>
-          <option value="runaway_apprentice">Runaway Apprentice — Quick, observant</option>
-          <option value="farmers_child">Farmer's Child — Tough, strong, hardworking</option>
-          <option value="former_soldier">Former Soldier — Strongest fighter start</option>
-          <option value="temple_student">Temple Student — Wise, willful, spiritual</option>
-          <option value="fishermans_kin">Fisherman's Kin — Perceptive, nimble, fishing gear</option>
-        </select>
-        <button id="btn-create-char" class="btn-primary">Create Character</button>
-        <div id="char-error" class="error-msg"></div>
-      </div>
-
-      <button id="btn-logout" class="btn-link">Logout</button>
-    </div>
-  </div>
-
-  <!-- Game Screen -->
-  <div id="screen-game" class="screen">
-    <!-- Top bar: room title + description (tap to collapse) -->
-    <div id="top-bar">
-      <div id="room-title-box" class="room-title-box">
-        <div id="room-title-row" class="room-title-row" title="Click to collapse or expand description">
-          <div id="room-title">Ceylon 1802</div>
-          <span class="room-title-chevron" aria-hidden="true">▼</span>
-        </div>
-        <div class="room-desc-row">
-          <div id="room-description-text" class="room-description-text"></div>
-          <div id="room-compass-mount" class="room-compass-mount" aria-live="polite">
-            <button type="button" id="btn-map" class="btn-map" title="Map" aria-label="Map">⊞</button>
+      <div id="invite-only" hidden>
+        <p class="form-hint" id="invite-only-text">New accounts are by invitation only.</p>
+        <form id="form-code" class="code-form" novalidate>
+          <label for="code-input">Been invited? Paste your link or code</label>
+          <div class="row">
+            <input id="code-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="400" required>
+            <button type="submit" class="btn">Use it</button>
           </div>
+          <p class="form-error" id="code-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <p class="gate-foot" id="meta-line"></p>
+  </main>
+
+  <!-- ─────────────── Choosing a character ─────────────── -->
+  <main id="view-chars" class="view gate" hidden>
+    <header class="masthead small">
+      <p class="masthead-year">Ceylon 1802</p>
+      <h1>Who comes ashore?</h1>
+    </header>
+
+    <section class="card" aria-labelledby="chars-heading">
+      <h2 id="chars-heading">Your characters</h2>
+      <ul id="char-list" class="char-list"></ul>
+      <p class="form-hint" id="char-none" hidden>You have no characters yet. Make one below.</p>
+    </section>
+
+    <section class="card" aria-labelledby="new-heading">
+      <h2 id="new-heading">A new arrival</h2>
+      <form id="form-char" novalidate>
+        <label for="char-name">Name</label>
+        <input id="char-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="16" required aria-describedby="char-name-hint">
+        <p class="form-hint" id="char-name-hint">Three to sixteen letters. This is how everyone will know you.</p>
+        <fieldset>
+          <legend>What were you, before the ship put in?</legend>
+          <div id="background-list" class="backgrounds"></div>
+        </fieldset>
+        <p class="form-error" id="char-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">Step ashore</button>
+      </form>
+    </section>
+
+    <p class="gate-foot">
+      <span id="account-email"></span>
+      <button type="button" class="link" id="btn-account">Account and invitations</button>
+      <a class="link" id="link-admin" href="/admin" hidden>Keeper's page</a>
+      <button type="button" class="link" id="btn-signout">Sign out</button>
+    </p>
+  </main>
+
+  <!-- ─────────────── The account: who you are, and inviting friends ─────────────── -->
+  <main id="view-account" class="view gate" hidden>
+    <header class="masthead small">
+      <p class="masthead-year">Ceylon 1802</p>
+      <h1>Your account</h1>
+    </header>
+
+    <section class="card" aria-labelledby="acct-heading">
+      <h2 id="acct-heading">Signed in</h2>
+      <dl class="facts">
+        <dt>E-mail</dt><dd id="acct-email"></dd>
+        <dt>Since</dt><dd id="acct-since"></dd>
+        <dt>Characters</dt><dd id="acct-chars"></dd>
+      </dl>
+      <div class="row">
+        <button type="button" class="btn" id="btn-password">Change password</button>
+        <button type="button" class="btn" id="btn-signout-account">Sign out</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="inv-heading">
+      <h2 id="inv-heading">Invite friends</h2>
+      <p class="form-hint" id="inv-intro">Nobody finds this island by accident: a new player needs an invitation from someone who already plays. Each link you make lets one person create an account, once.</p>
+      <button type="button" class="btn primary wide" id="btn-invite">Invite a friend</button>
+      <p class="form-hint" id="inv-count"></p>
+      <p class="form-error" id="inv-error" role="alert" hidden></p>
+      <p class="visually-hidden" id="inv-live" role="status" aria-live="polite"></p>
+      <ul id="inv-list" class="invites"></ul>
+    </section>
+
+    <p class="gate-foot">
+      <button type="button" class="link" id="btn-account-back">Back to your characters</button>
+    </p>
+  </main>
+
+  <!-- ─────────────── The game ─────────────── -->
+  <div id="view-game" class="view game" hidden>
+    <header class="bar">
+      <div class="bar-place">
+        <h1 id="room-title">Ceylon</h1>
+        <p id="room-region"></p>
+      </div>
+      <div class="bar-right">
+        <p id="clock" class="clock" title="The time and the weather where you stand"></p>
+        <span id="conn" class="conn" data-state="off" role="status" aria-label="Connecting"></span>
+        <button type="button" class="icon-btn" id="btn-side" aria-controls="side" aria-expanded="false" aria-label="Character and pack">☰</button>
+      </div>
+    </header>
+
+    <button type="button" class="hud" id="hud" aria-label="Your condition. Open the character panel.">
+      <span class="meter hp" title="Health"><i id="hud-hp"></i></span>
+      <span class="meter sp" title="Stamina"><i id="hud-sp"></i></span>
+      <span class="meter fp" title="Focus"><i id="hud-fp"></i></span>
+      <span class="hud-text" id="hud-text"></span>
+    </button>
+
+    <div class="target" id="target" hidden>
+      <span id="target-name"></span>
+      <span class="meter foe"><i id="target-bar"></i></span>
+    </div>
+
+    <main class="log-wrap">
+      <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+      <button type="button" class="more" id="btn-more" hidden>New lines below ↓</button>
+    </main>
+
+    <div class="dock">
+      <div class="chips" id="chips" hidden></div>
+      <nav class="ways" id="ways" aria-label="Ways on"></nav>
+      <div class="quick" id="quick" aria-label="Common commands">
+        <button type="button" data-cmd="look">Look</button>
+        <button type="button" data-cmd="inventory">Pack</button>
+        <button type="button" data-cmd="search">Search</button>
+        <button type="button" data-cmd="quests">Quests</button>
+        <button type="button" data-cmd="skills">Skills</button>
+        <button type="button" data-cmd="who">Who</button>
+        <button type="button" data-cmd="help">Help</button>
+      </div>
+      <form id="form-cmd" class="entry" autocomplete="off">
+        <label for="cmd" class="visually-hidden">Command</label>
+        <input id="cmd" type="text" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="400" placeholder="What do you do?">
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </div>
+
+    <aside class="side" id="side" aria-label="Character and pack">
+      <div class="side-head">
+        <div>
+          <p class="side-name" id="side-name"></p>
+          <p class="side-title" id="side-title"></p>
         </div>
+        <button type="button" class="icon-btn" id="btn-side-close" aria-label="Close panel">×</button>
       </div>
-      <div id="player-stats" style="display:none">
-        <span id="stat-hp" class="stat" title="Health">HP: --</span>
-        <span id="stat-sp" class="stat" title="Stamina">SP: --</span>
-        <span id="stat-level" class="stat" title="Level">Lv: --</span>
-      </div>
-    </div>
 
-    <!-- Exit chips -->
-    <div id="exits-bar"></div>
+      <section aria-labelledby="h-vitals">
+        <h2 id="h-vitals">Condition</h2>
+        <dl class="bars">
+          <dt>Health</dt><dd><span class="meter hp"><i id="bar-hp"></i></span><b id="num-hp"></b></dd>
+          <dt>Stamina</dt><dd><span class="meter sp"><i id="bar-sp"></i></span><b id="num-sp"></b></dd>
+          <dt>Focus</dt><dd><span class="meter fp"><i id="bar-fp"></i></span><b id="num-fp"></b></dd>
+          <dt id="lbl-level">Level</dt><dd><span class="meter xp"><i id="bar-xp"></i></span><b id="num-xp"></b></dd>
+        </dl>
+        <ul class="statuses" id="statuses"></ul>
+      </section>
 
-    <!-- Map modal (full window) -->
-    <div id="map-modal" class="map-modal hidden">
-      <button type="button" id="map-modal-close" class="map-modal-close" aria-label="Close">×</button>
-      <div id="map-modal-title" class="map-modal-title"></div>
-      <div id="map-canvas-wrap" class="map-canvas-wrap">
-        <canvas id="map-canvas"></canvas>
-      </div>
-    </div>
+      <section aria-labelledby="h-hands">
+        <h2 id="h-hands">Hands</h2>
+        <dl class="hands">
+          <dt>Right</dt><dd id="hand-right"></dd>
+          <dt>Left</dt><dd id="hand-left"></dd>
+        </dl>
+        <div class="row">
+          <button type="button" class="btn small" data-cmd="swap">Swap hands</button>
+          <button type="button" class="btn small" data-cmd="hands">Hands</button>
+        </div>
+      </section>
 
-    <!-- Main text output -->
-    <div id="game-log"></div>
+      <section aria-labelledby="h-purse">
+        <h2 id="h-purse">Purse and burden</h2>
+        <p id="purse"></p>
+        <p id="burden" class="dim"></p>
+      </section>
 
-    <!-- Entities panel -->
-    <div id="entities-panel" class="hidden">
-      <div id="entities-list"></div>
-    </div>
+      <section aria-labelledby="h-party" id="party-section" hidden>
+        <h2 id="h-party">Company</h2>
+        <ul class="party" id="party"></ul>
+      </section>
 
-    <!-- Bottom controls -->
-    <div id="bottom-controls">
-      <!-- Text input -->
-      <div id="input-row">
-        <input type="text" id="cmd-input" placeholder="Type command..." autocomplete="off" autocapitalize="off" spellcheck="false">
-        <button id="btn-send">Send</button>
-      </div>
-    </div>
+      <section aria-labelledby="h-pack">
+        <h2 id="h-pack">Worn and carried</h2>
+        <div id="pack" class="pack"><p class="dim">Press Refresh to see what you carry.</p></div>
+        <div class="row">
+          <button type="button" class="btn small" data-cmd="inventory">Refresh</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-friends">
+        <h2 id="h-friends">Friends</h2>
+        <p class="dim side-note" id="friends-note">New players come by invitation only.</p>
+        <div class="row">
+          <button type="button" class="btn small" id="btn-account-game">Invite a friend</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-leave">
+        <h2 id="h-leave">Leaving</h2>
+        <div class="row">
+          <button type="button" class="btn small" id="btn-leave">Leave the game</button>
+          <button type="button" class="btn small" id="btn-text">Text size</button>
+        </div>
+      </section>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- ─────────────── Dialogs ─────────────── -->
+  <dialog id="dlg-password">
+    <form method="dialog" id="form-password" novalidate>
+      <h2>Change password</h2>
+      <label for="pw-current">Current password</label>
+      <input id="pw-current" type="password" autocomplete="current-password" required>
+      <label for="pw-next">New password</label>
+      <input id="pw-next" type="password" autocomplete="new-password" required>
+      <p class="form-hint">Changing it signs you out everywhere else.</p>
+      <p class="form-error" id="pw-error" role="alert" hidden></p>
+      <div class="row end">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Change password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-delete">
+    <form method="dialog" id="form-delete" novalidate>
+      <h2>Delete <span id="del-name"></span>?</h2>
+      <p>Everything this character owns and has done will be gone for good. This cannot be undone.</p>
+      <label for="del-confirm">Type the character's name to confirm</label>
+      <input id="del-confirm" type="text" autocomplete="off" spellcheck="false" required>
+      <p class="form-error" id="del-error" role="alert" hidden></p>
+      <div class="row end">
+        <button type="button" class="btn" data-close>Keep</button>
+        <button type="submit" class="btn danger">Delete for ever</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

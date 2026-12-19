@@ -1,0 +1,97 @@
+!seed 1802
+# Trades: a line in the water, a lesson, what grows by the road, the cooking fire and the lapidary's wheel.
+!spawn Fisher fishermans_kin
+!goto colombo_mutwal
+talk fisherman
+!expect Old Juse says
+ask fisherman about work
+!expect A Line in the Water (level 1, from Old Juse)
+accept
+!expect New quest: A Line in the Water
+get line
+!expect You take a hand-line from your canvas sack.
+!random 0.5
+fish
+!expect You bait the hook with an earthworm and cast out.
+!expect A sharp tug on the line! (REEL!)
+reel
+!expect You bring it in hand over hand and swing it ashore
+!expect A Line in the Water: Catch two fish of any kind (1/2)
+fish
+reel
+!expect A Line in the Water: Catch two fish of any kind (2/2)
+!random off
+# Nothing on the hook: REEL says so.
+reel
+!expect You have no line in the water. (FISH to cast.)
+stow all
+talk fisherman
+!expect Quest complete: A Line in the Water
+
+# A teacher drills a skill, for a fee, as far as the teacher's own limit.
+train
+!expect Old Juse can teach (up to rank 25):
+train fishing
+!expect Old Juse drills you patiently in fishing.
+!expect Your Fishing skill rises to
+
+# What grows by the road wants a free hand, and sometimes a tool or a knack.
+!goto colombo_colpetty
+climb palm
+!expect You need a climbing loop in hand for that.
+pick coconut
+!expect Your work pays off. You get
+tap palm
+!expect You lack the knack for that yet (Climbing 5 needed; you have 0).
+
+# COOK FISH is the grilled fish, not the fishing line.
+!goto colombo_tavern
+!give small_fish 2
+!random 0.01
+cook fish
+!expect You set to work making a grilled fish...
+!expect You have made a grilled fish.
+!random off
+!wait 8
+eat grilled fish
+!expect You eat a grilled fish.
+drop both
+
+# What takes both arms may lie at the maker's feet: a jackfruit, with the pot in hand.
+!goto colombo_yard
+!give jackfruit
+!give cooking_pot
+!give coconut
+!give chillies
+!give turmeric
+!skill cooking 30
+make polos curry
+!expect You need your cooking pot in hand for that. The jackfruit can lie at your feet while you work: DROP it here.
+drop jackfruit
+hold cooking pot
+!random 0.01
+make polos curry
+!expect You have made 3 bowls of polos curry.
+!random off
+!wait 9
+drop both
+
+# A rough stone, a dop stick and the wheel.
+!goto colombo_goldsmith
+!coins 5000
+buy rough garnet
+!expect You buy a rough garnet from Ponnambalam Asari
+buy dop stick
+!random 0.01
+cut garnet
+!expect You dop the stone on its stick
+!expect You have made a superb cut garnet
+!random off
+!wait 8
+cut garnet
+!expect That stone has been cut already.
+recipes cooking
+!expect Cooking (your rank: 30)
+!expect grilled fish (0) — 1 fish — at a fire
+make iron nails
+!expect That is beyond you yet: pound of nails needs Smithing 3 (you have 0).

@@ -1,0 +1,80 @@
+!seed 1802
+# The world's own director: markets move, rumours go round, and a notice goes up that anyone may take from anywhere.
+!spawn Keeper deckhand admin
+!spawn Hunter
+!seasoned 6
+!as Hunter
+bounties
+!expect The notice boards are bare just now.
+market
+!expect Prices here are steady.
+
+# One turn of the director: a market shifts somewhere, and the talk of it travels.
+!director
+!expect market: grain dear in Galle and the Southern Coast
+news
+!expect Grain is fetching high prices in Galle and the Southern Coast
+# Another: a glut elsewhere, and a reward posted for a nuisance about the right size for those playing.
+!director
+!expect market: herbs cheap in the Kelani Valley
+!expect [Keeper] A new notice goes up on the boards: Wanted: Mongooses
+news
+!expect The markets of the Kelani Valley are glutted with herbs; they are going for a song.
+bounties
+!expect Notices posted across the island
+!expect Wanted: Mongooses (level 3) — The headmen will pay for 4 mongooses put down.
+
+# A bounty is taken up from wherever one stands, and the work counted as it is done.
+accept mongooses
+!expect New quest: Wanted: Mongooses
+!expect [ ] Put down 4 mongooses (0/4)
+bounties
+!expect (taken)
+!goto colombo_gardens
+!expect A mongoose is here.
+attack mongoose
+!fight
+!expect Put down 4 mongooses (1/4)
+# (The keeper sets out three more, to spare the waiting.)
+!as Keeper
+!goto colombo_gardens
+@spawn mongoose 3
+!as Hunter
+attack mongoose
+!fight
+!expect (2/4)
+attack mongoose
+!fight
+attack mongoose
+!fight
+# The reward is paid when the work is done, with nobody to report to.
+!expect Quest complete: Wanted: Mongooses
+!expect The bounty is paid without quibble.
+bounties
+!expect (done)
+
+# Prices really are different where the talk says they are.
+!goto galle_fort
+market
+!expect Dear here just now: grain.
+!goto kelani_hanwella
+market
+!expect Cheap here just now: herbs.
+
+# The other kind of notice: goods wanted. The money is paid when enough of them are in hand.
+!random 0.68
+!director
+!random off
+!expect bounty: Wanted: Lengths of sinew
+bounties
+!expect Wanted: Lengths of sinew (level 1) — The merchants of the Pettah are short of lengths of sinew: 8 wanted, and good prices paid.
+accept sinew
+!expect [ ] Get together 8 lengths of sinew (0/8)
+stow all
+!give sinew 8
+drop sinew
+get sinew
+!expect Quest complete: Wanted: Lengths of sinew
+!expect A runner from the buyers finds you out, counts the goods and pays over the money.
+inventory
+!absent sinew

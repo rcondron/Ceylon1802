@@ -1,0 +1,56 @@
+!seed 1802
+# The first fight: six rats in the godown lane, for the Government storekeeper.
+!goto colombo_godowns
+talk storekeeper
+!expect Don Bastian Wijesekera says
+!expect Work on offer: Rats in the Godowns (level 1)
+ask storekeeper about work
+!expect Reward: 90 experience and 2 fanams.
+# A bare ACCEPT takes what was just offered.
+accept
+!expect New quest: Rats in the Godowns
+!expect [ ] Kill wharf rats in the godown lane (0/6)
+get cutlass
+consider rat
+!expect The wharf rat (level 1, unhurt). You should have the better of it.
+attack rat
+!expect You attack the wharf rat!
+!fight
+!expect The rat squeals and lies still.
+!expect Rats in the Godowns: Kill wharf rats in the godown lane (1/6)
+!expect It leaves behind a rat tail.
+attack rat
+!fight
+!expect (2/6)
+# A breather: wounds mend with time, and more rats come out.
+!wait 240
+attack rat
+!fight
+!expect (3/6)
+attack rat
+!fight
+!expect (4/6)
+!wait 240
+attack rat
+!fight
+!expect (5/6)
+quests
+!expect [ ] Kill wharf rats in the godown lane (5/6)
+# Asked how it stands, the giver says what is still wanted.
+talk storekeeper
+!expect About Rats in the Godowns:
+attack rat
+!fight
+!expect Rats in the Godowns: Kill wharf rats in the godown lane (6/6)
+!expect Rats in the Godowns — all done. Speak to Don Bastian Wijesekera.
+!expect You have reached level 2!
+score
+!expect Tester — level 2 · Deckhand
+talk storekeeper
+!expect Quest complete: Rats in the Godowns
+!expect You gain 90 experience.
+quests
+!expect Quests completed: 1.
+# The next piece of work is now on offer from the same man.
+talk storekeeper
+!expect The Godown King
