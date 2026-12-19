@@ -163,7 +163,7 @@ export class Tester {
   hand(slot: 'right' | 'left'): string | null { return items.inHand(this.p.id, `${slot}_hand`)?.def.id ?? null; }
   worn(): string[] { return items.wornBy(this.p.id).map(i => i.def.id); }
   skill(id: string): number { return ch.baseSkill(this.p, id); }
-  setSkill(id: string, rank: number): void { this.p.skills.set(id, { rank, xp: 0 }); this.p.dirty = true; }
+  setSkill(id: string, rank: number): void { ch.setSkill(this.p, id, rank); this.p.dirty = true; }
   flag(key: string): string | number | undefined { return ch.getFlag(this.p, key); }
   quest(id: string): string { return this.p.quests.get(id)?.status ?? 'none'; }
   mobs(): Mob[] { return mobsInRoom(this.p.roomId); }
@@ -331,7 +331,11 @@ export function outfit(t: Tester, build: Build, level: number): string {
   }
   if (weapon) items.createItem(weapon.id, 1, { owner: p.id, slot: 'right_hand' }, items.freshState(weapon, 55));
   if (shield) items.createItem(shield.id, 1, { owner: p.id, slot: 'left_hand' }, items.freshState(shield, 55));
-  for (const a of armour) items.createItem(a.id, 1, { owner: p.id, slot: a.slot as string }, items.freshState(a, 55));
+  for (const a of armour) {
+    // Whatever was worn where the armour goes (the straw hat a farmer's child lands in) makes way for it.
+    for (const worn of items.wornBy(p.id)) if (worn.slot === a.slot) items.destroyItem(worn);
+    items.createItem(a.id, 1, { owner: p.id, slot: a.slot as string }, items.freshState(a, 55));
+  }
   t.setSkill(weapon?.weapon?.skill ?? 'brawling', Math.max(t.skill(weapon?.weapon?.skill ?? 'brawling'), build.weapon(level)));
   t.setSkill('defense', Math.max(t.skill('defense'), build.defense(level)));
   t.setSkill('dodge', Math.max(t.skill('dodge'), build.dodge(level)));

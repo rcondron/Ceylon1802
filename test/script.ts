@@ -66,8 +66,10 @@ export function runScript(text: string, log: (line: string) => void = () => { /*
 
   const show = (label: string, out: string): void => {
     if (!out.trim()) return;
-    last += `${out}\n`;
-    log(out.split('\n').map(l => `${label}${l}`).join('\n'));
+    const lines = out.split('\n').map(l => `${label}${l}`);
+    // What another member of the cast saw is kept with its "[Name] " label, so a script can expect it of them.
+    last += `${lines.map(l => l.trim()).join('\n')}\n`;
+    log(lines.join('\n'));
   };
   const current = (): Tester => {
     if (!me) { me = spawn('Tester'); cast.set('tester', me); show('  ', me.all()); }

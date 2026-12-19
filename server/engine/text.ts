@@ -182,6 +182,11 @@ export function parseTarget(input: string): TargetSpec {
   return spec;
 }
 
+/** ALL or EVERYTHING typed by itself, with no thing named after it. */
+export function bareAll(spec: TargetSpec): boolean {
+  return spec.all && !spec.words.length;
+}
+
 /** Singularise a simple plural word for matching ("arrows" → "arrow"). */
 function singular(w: string): string {
   if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
@@ -266,6 +271,8 @@ export function matchesWholeWords(words: string[], names: (string | undefined)[]
 
 /** Pick from a list of candidates using a parsed target spec. */
 export function findMatch<T>(spec: TargetSpec, candidates: T[], names: (c: T) => (string | undefined)[]): T | undefined {
+  // A bare ALL or EVERYTHING is not the name of any one thing: commands that take it say what it covers themselves.
+  if (bareAll(spec)) return undefined;
   const hits = candidates.filter(c => matchesWords(spec.words, names(c)));
   if (hits.length === 0) return undefined;
   if (spec.ordinal === 1 && spec.words.length) {

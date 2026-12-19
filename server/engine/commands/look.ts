@@ -6,7 +6,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, toRoom, type Mob, type Player } from '../state';
-import { cap, chance, findMatch, fold, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pick, pluralize } from '../text';
+import { bareAll, cap, chance, findMatch, fold, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pick, pluralize } from '../text';
 import { SLOT_LABEL, WEAR_SLOTS, type RoomDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
@@ -337,7 +337,8 @@ export function lookIn(p: Player, text: string): void {
 
 export function lookAt(p: Player, raw: string): void {
   const text = raw.trim().replace(/^at\s+/i, '');
-  if (!text) { showRoom(p, true); return; }
+  // LOOK ALL, EXAMINE EVERYTHING: the whole place, which is what LOOK shows.
+  if (!text || bareAll(parseTarget(text))) { showRoom(p, true); return; }
   const lower = text.toLowerCase();
   const inside = lower.match(/^(?:in|inside|into|on)\s+(.+)$/);
   if (inside) { lookIn(p, inside[1]); return; }

@@ -1,0 +1,81 @@
+!seed 1802
+# Leaving the game and coming back: the same hands, the same pack, the same errands, the same money in the same place.
+!spawn Anula deckhand
+!coins 800
+talk clerk
+accept
+east
+talk searcher
+!goto colombo_pettah
+!hour 10
+talk outfitter
+buy tinderbox
+put tinderbox in sack
+buy belt pouch
+wear pouch
+open pouch
+!give rough_garnet
+put garnet in pouch
+!expect You put a rough garnet in your belt pouch.
+close pouch
+!give coconut 7
+bundle
+hold cutlass
+swap
+hands
+!expect Right hand: a worn cutlass.
+!expect Left hand: a bundle of 7 coconuts.
+!goto colombo_shroff
+deposit 100
+!expect On deposit: 8 fanams and 4 challis.
+drop bundle
+!give coir_rope
+deposit rope
+!expect Muttiah Chetty locks a coil of coir rope away in your strongbox.
+get bundle
+!skill fishing 30
+!goto colombo_tavern
+score
+!expect on deposit 8 fanams and 4 challis
+quests
+!expect [x] Walk through the fort to the Pettah
+
+!relog
+# Back where she left, and the people she has met are still known by name.
+!expect The Blue Anchor
+hands
+!expect Right hand: a worn cutlass.
+!expect Left hand: a bundle of 7 coconuts.
+inv
+!expect a belt pouch (closed) — hung from your belt
+!expect a tinderbox
+!expect a pair of canvas trousers — on your legs
+score
+!expect Anula — level 1 · Deckhand
+!expect on deposit 8 fanams and 4 challis
+quests
+!expect Come Ashore
+!expect [x] Report to the Searcher at the Customs House
+!expect [x] Walk through the fort to the Pettah
+skills
+!expect Fishing           30
+discoveries
+!expect The Landing Wharf at Colombo
+# A closed pouch came back closed, with what was in it.
+look in pouch
+!expect The belt pouch is closed.
+open pouch
+!expect Inside: a rough garnet.
+# The bundle is still a bundle.
+stow cutlass
+unbundle 2
+!expect You draw 2 coconuts out of the bundle, leaving a bundle of 5 coconuts.
+drop all
+!goto colombo_shroff
+balance
+!expect You have 8 fanams and 4 challis on deposit
+!expect Your strongbox holds a coil of coir rope.
+withdraw rope
+!expect coil of coir rope
+!goto colombo_wharf
+!expect Pieter Jansz is checking bales

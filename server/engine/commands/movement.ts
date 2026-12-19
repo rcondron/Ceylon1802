@@ -117,15 +117,18 @@ function arrive(p: Player, from: RoomDef | undefined, silentLook = false): void 
   ch.sendVitals(p);
 }
 
-/** Put a player somewhere directly (waking at an infirmary, a ferry crossing, a puzzle's trapdoor). */
-export function relocate(p: Player, roomId: string, msg?: string): void {
+/**
+ * Put a player somewhere directly (waking at an infirmary, a ferry crossing, a puzzle's trapdoor).
+ * `told` when those left behind have already been told how the player went.
+ */
+export function relocate(p: Player, roomId: string, msg?: string, told = false): void {
   const dest = world.rooms.get(roomId);
   if (!dest) return;
   const from = world.rooms.get(p.roomId);
   combat.stopFighting(p);
   leaveSessions(p);
   for (const m of mobsInRoom(p.roomId)) if (m.targetId === p.id) m.targetId = null;
-  if (from && from.id !== roomId && !p.hidden) toRoom(from.id, 'text', `${p.name} is gone.`, p);
+  if (from && from.id !== roomId && !p.hidden && !told) toRoom(from.id, 'text', `${p.name} is gone.`, p);
   setPlayerRoom(p, roomId);
   if (msg) p.send('text', msg);
   if (!p.hidden) toRoom(roomId, 'text', `${p.name} arrives.`, p);

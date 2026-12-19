@@ -4,7 +4,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { players, toRoom, type Player } from '../state';
-import { cap, findAll, findMatch, listJoin, matchesWords, money, parseMoney, parseTarget, pluralize, type TargetSpec } from '../text';
+import { bareAll, cap, findAll, findMatch, listJoin, matchesWords, money, parseMoney, parseTarget, pluralize, type TargetSpec } from '../text';
 import { SLOT_LABEL, WEAR_SLOTS, type HandSlot, type ItemDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { world } from '../world';
@@ -25,6 +25,9 @@ const HAND_NAME: Record<HandSlot, string> = { right_hand: 'right hand', left_han
 /** A strongbox is kept by a banker, not carried: putting things in it and taking them out are DEPOSIT and WITHDRAW. */
 const STRONGBOX = /^(?:my |the )?(?:strongbox|strong box|vault)$/i;
 const FULL_HANDS = 'Your hands are full. (DROP something, STOW it in a container you carry, or WEAR it.)';
+const EMPTY_HANDS = 'Your hands are empty.';
+/** "it", or "them" for several things or a pair of boots. */
+const it = (i: items.Inst) => (items.many(i) ? 'them' : 'it');
 
 function the(i: items.Inst, qty?: number): string {
   return items.nameOf(i, { article: 'the', qty });
@@ -82,6 +85,13 @@ interface FetchOpts {
  */
 export function fetchToHand(p: Player, spec: TargetSpec, opts: FetchOpts = {}): items.Inst | null {
   const ok = opts.filter ?? (() => true);
+  // A bare ALL means what is in hand: it does not go rummaging in the pack, or take the coat off one's back.
+  if (bareAll(spec)) {
+    const inHand = items.heldBy(p.id);
+    const first = inHand.find(ok);
+    if (!first) p.send('error', inHand.length ? opts.missing ?? 'You are holding nothing of that kind.' : EMPTY_HANDS);
+    return first ?? null;
+  }
   // Loose ones come to hand before a counted bundle is broken into — unless it is the bundle that was asked for.
   const order = (list: items.Inst[]) => (spec.words.some(w => /^bundles?$/.test(w)) ? list : [...list].sort((x, y) => Number(!!x.state.tied) - Number(!!y.state.tied)));
   const held = findMatch(spec, order(items.heldBy(p.id).filter(ok)), i => items.matchNames(i));
@@ -90,7 +100,7 @@ export function fetchToHand(p: Player, spec: TargetSpec, opts: FetchOpts = {}): 
   const found = findMatch(spec, pool, i => items.matchNames(i));
   if (!found) {
     const worn = !opts.worn ? findMatch(spec, items.wornBy(p.id).filter(ok), i => items.matchNames(i)) : undefined;
-    p.send('error', worn ? `You are wearing ${the(worn)}. (REMOVE it first.)` : opts.missing ?? 'You are not carrying anything like that.');
+    p.send('error', worn ? `You are wearing ${the(worn)}. (REMOVE ${it(worn)} first.)` : opts.missing ?? 'You are not carrying anything like that.');
     return null;
   }
   // A number asked for is the number taken out (GIVE 4 HERBS), as far as the stack goes.
@@ -175,7 +185,7 @@ function get(p: Player, arg: string): void {
   const fixed = findMatch(spec, visibleFixtures(p), i => items.matchNames(i));
   if (fixed) { p.send('error', `${cap(the(fixed))} is not something you can pick up.`); return; }
   const worn = findMatch(spec, items.wornBy(p.id), i => items.matchNames(i));
-  if (worn) { p.send('text', `You are wearing ${the(worn)}. (REMOVE it to take it in hand.)`); return; }
+  if (worn) { p.send('text', `You are wearing ${the(worn)}. (REMOVE ${it(worn)} to take ${it(worn)} in hand.)`); return; }
   const held = findMatch(spec, items.heldBy(p.id), i => items.matchNames(i));
   if (held) { p.send('text', `You already have ${the(held)} in your ${HAND_NAME[held.slot as HandSlot] ?? 'hand'}.`); return; }
   p.send('error', 'You see nothing like that here.');
@@ -190,11 +200,13 @@ function drop(p: Player, arg: string): void {
   // DROP LEFT, DROP RIGHT HAND, DROP BOTH: by the hand, for when the name of the thing is long or two things are alike.
   const hand = arg.trim().toLowerCase().replace(/^(?:my|the)\s+/, '').replace(/\s+hands?$/, '');
   const byHand = hand === 'left' || hand === 'right' ? held.filter(i => i.slot === `${hand}_hand`) : hand === 'both' ? held : null;
-  if (byHand && !byHand.length) { p.send('text', hand === 'both' ? 'Your hands are empty.' : `Your ${hand} hand is empty.`); return; }
+  if (byHand && !byHand.length) { p.send('text', hand === 'both' ? EMPTY_HANDS : `Your ${hand} hand is empty.`); return; }
   const hits = byHand ?? (spec.all ? findAll(spec, held, i => items.matchNames(i)) : [findMatch(spec, held, i => items.matchNames(i))].filter((i): i is items.Inst => !!i));
   if (!hits.length) {
+    // DROP ALL with nothing in hand names no thing at all: it is not a wish to drop the coat off one's back.
+    if (bareAll(spec)) { p.send('text', EMPTY_HANDS); return; }
     const elsewhere = findMatch(spec, [...items.wornBy(p.id), ...stowedItems(p)], i => items.matchNames(i));
-    p.send('error', elsewhere ? `You are not holding ${the(elsewhere)}. (Take it in hand first: ${elsewhere.ownerId === p.id ? 'REMOVE' : 'GET'} it.)` : 'You are not holding anything like that.');
+    p.send('error', elsewhere ? `You are not holding ${the(elsewhere)}. (Take ${it(elsewhere)} in hand first: ${elsewhere.ownerId === p.id ? 'REMOVE' : 'GET'} ${it(elsewhere)}.)` : 'You are not holding anything like that.');
     return;
   }
   for (const inst of hits) {
@@ -245,6 +257,7 @@ function put(p: Player, arg: string): void {
   const held = items.heldBy(p.id).filter(i => i !== cont);
   const hits = spec.all ? findAll(spec, held, i => items.matchNames(i)) : [findMatch(spec, held, i => items.matchNames(i))].filter((i): i is items.Inst => !!i);
   if (!hits.length) {
+    if (bareAll(spec)) { p.send('text', EMPTY_HANDS); return; }
     const elsewhere = findMatch(spec, [...items.wornBy(p.id), ...stowedItems(p), ...items.looseInRoom(p.roomId)], i => items.matchNames(i));
     p.send('error', elsewhere ? `You need ${the(elsewhere)} in your hand first.` : 'You are not holding anything like that.');
     return;
@@ -323,7 +336,7 @@ function otherHand(slot: HandSlot): HandSlot {
 }
 /** Why this thing can never be part of a bundle (null when it can). */
 function unbundleable(inst: items.Inst): string | null {
-  if (items.bundleCap(inst.def) <= 1) return `${cap(the(inst))} is not the kind of thing that ties up in a bundle. (Plain goods of a kind bundle together: firewood, coir, hides, leaves, shells and the like.)`;
+  if (items.bundleCap(inst.def) <= 1) return `${cap(the(inst))} ${items.many(inst) ? 'are' : 'is'} not the kind of thing that ties up in a bundle. (Plain goods of a kind bundle together: firewood, coir, hides, leaves, shells and the like.)`;
   if (!inst.state.tied && !items.isPlain(inst)) return `${cap(the(inst))} is a thing of its own, weighed and judged singly; it will not go in a bundle with others.`;
   return null;
 }
@@ -592,16 +605,20 @@ function wear(p: Player, arg: string): void {
 
 function remove(p: Player, arg: string): void {
   if (!arg.trim()) { p.send('text', 'Remove what?'); return; }
-  const inst = findMatch(parseTarget(arg), items.wornBy(p.id), i => items.matchNames(i));
+  const spec = parseTarget(arg);
+  // What comes off goes into a hand, and there are only two of those.
+  if (bareAll(spec)) { p.send('text', `One thing at a time: whatever you take off, you must hold. (You are wearing ${listJoin(items.wornBy(p.id).map(i => the(i))) || 'nothing'}.)`); return; }
+  const inst = findMatch(spec, items.wornBy(p.id), i => items.matchNames(i));
   if (!inst) { p.send('error', 'You are not wearing anything like that.'); return; }
   const hand = handFor(p, inst);
   if (!hand) { p.send('error', `You need a free hand to take off ${the(inst)}. (DROP or STOW something.)`); return; }
   items.moveItem(inst, { owner: p.id, slot: hand });
-  p.send('text', `You take off ${the(inst)} and hold it in your ${HAND_NAME[hand]}.`);
+  p.send('text', `You take off ${the(inst)} and hold ${it(inst)} in your ${HAND_NAME[hand]}.`);
   toRoom(p.roomId, 'text', `${p.name} takes off ${a(inst)}.`, p);
 }
 
 function wield(p: Player, arg: string): void {
+  if (bareAll(parseTarget(arg))) arg = '';
   const spec = parseTarget(arg || 'weapon');
   const isWeapon = (i: items.Inst) => !!i.def.weapon;
   const already = arg.trim() ? findMatch(spec, items.heldBy(p.id), i => items.matchNames(i)) : items.heldBy(p.id).find(isWeapon);
@@ -733,6 +750,14 @@ function give(p: Player, arg: string): void {
   }
   const [what, whom] = parts;
   const spec = parseTarget(what);
+  // GIVE ALL TO <someone>: what is in each hand, one after the other.
+  if (bareAll(spec)) {
+    const inHand = items.heldBy(p.id);
+    if (!inHand.length) { p.send('text', EMPTY_HANDS); return; }
+    if (!findNpc(p, whom) && !findPlayerHere(p, whom)) { p.send('error', 'You do not see them here.'); return; }
+    for (const each of inHand) handOver(p, each, spec, whom);
+    return;
+  }
   let inst = findMatch(spec, items.heldBy(p.id), i => items.matchNames(i));
   if (!inst) {
     const amount = /\d/.test(what) ? parseMoney(what) : null;
@@ -740,6 +765,10 @@ function give(p: Player, arg: string): void {
     inst = fetchToHand(p, spec, { whole: spec.all, bundle: !spec.hasQty, missing: 'You have nothing like that to give.' }) ?? undefined;
     if (!inst) return;
   }
+  handOver(p, inst, spec, whom);
+}
+
+function handOver(p: Player, inst: items.Inst, spec: TargetSpec, whom: string): void {
   let qty = spec.all ? inst.qty : spec.hasQty ? Math.min(spec.qty, inst.qty) : inst.state.tied ? inst.qty : 1;
   const npc = findNpc(p, whom);
   if (npc) {
@@ -816,8 +845,9 @@ export function acceptItemOffer(p: Player): void {
   }
   if (p.coins < o.price) { p.send('error', `You cannot afford ${money(o.price)}.`); seller.send('text', `${p.name} cannot afford it.`); return; }
   const hand = handFor(p, inst);
-  if (!hand) { p.send('error', FULL_HANDS); return; }
-  if (tooHeavy(p, inst, o.qty)) { p.send('error', 'That is more than you can carry.'); return; }
+  // No hand free, or too much to carry: the offer stands for its minute, so the buyer can make room and ACCEPT again.
+  if (!hand) { p.offer = o; p.send('error', FULL_HANDS); return; }
+  if (tooHeavy(p, inst, o.qty)) { p.offer = o; p.send('error', 'That is more than you can carry.'); return; }
   const name = a(inst, o.qty);
   ch.addCoins(p, -o.price);
   ch.addCoins(seller, o.price);

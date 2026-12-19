@@ -6,7 +6,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { toRoom, type Player } from '../state';
-import { cap, findAll, findMatch, fmtDuration, listJoin, money, parseMoney, parseTarget } from '../text';
+import { bareAll, cap, findAll, findMatch, fmtDuration, listJoin, money, parseMoney, parseTarget } from '../text';
 import type { NpcDef } from '../types';
 import * as voc from '../vocations';
 import { world } from '../world';
@@ -120,8 +120,10 @@ function sell(p: Player, arg: string): void {
   let named = parts ? parts[1] : '';
   if (!parts && matches.length) {
     const first = matches[0];
-    const mine = pickNpc(p, '', n => !!n.shop);
-    if (!mine || !npcs.dealsIn(mine, first)) {
+    // "Talking to" means just that: with no conversation in hand, the first stall in the street has no claim on the goods.
+    const mine = p.convo && p.convo.until > Date.now() ? npcs.npcsInRoom(p.roomId).find(n => n.id === p.convo?.npcId && !!n.shop) : undefined;
+    if (mine && npcs.dealsIn(mine, first)) named = mine.name;
+    else {
       const best = openTraders(p).filter(n => npcs.dealsIn(n, first))
         .map(n => ({ n, pay: npcs.offerPrice(p, n, first, first.qty) })).sort((x, y) => y.pay - x.pay)[0];
       if (best) named = best.n.name;
@@ -145,8 +147,19 @@ function sell(p: Player, arg: string): void {
 function value(p: Player, arg: string): void {
   if (!arg.trim()) { p.send('text', 'Value what? (VALUE <item you carry>)'); return; }
   const spec = parseTarget(arg);
+  // VALUE ALL: what is in each hand, one after the other.
+  if (bareAll(spec)) {
+    const inHand = items.heldBy(p.id);
+    if (!inHand.length) { p.send('text', 'Your hands are empty. (VALUE <thing> prices something in your pack as well.)'); return; }
+    for (const each of inHand) valueOne(p, each);
+    return;
+  }
   const inst = findHeld(p, spec) ?? findMatch(spec, stowedItems(p), i => items.matchNames(i)) ?? findMatch(spec, items.wornBy(p.id), i => items.matchNames(i));
   if (!inst) { p.send('error', 'You are not carrying anything like that.'); return; }
+  valueOne(p, inst);
+}
+
+function valueOne(p: Player, inst: items.Inst): void {
   const expert = pickNpc(p, '', n => !!n.services?.appraise);
   if (inst.state.known === false && expert) {
     const fee = Math.max(6, Math.round(items.valueOf(inst) * 0.02));
@@ -205,7 +218,7 @@ function travel(p: Player, arg: string): void {
   const booked = npcs.bookPassage(p, npc, arg);
   if (!booked) return;
   toRoom(p.roomId, 'text', `${p.name} takes passage with ${npc.name}.`, p);
-  relocate(p, booked.to, booked.msg);
+  relocate(p, booked.to, booked.msg, true);
   ch.savePlayer(p);
 }
 

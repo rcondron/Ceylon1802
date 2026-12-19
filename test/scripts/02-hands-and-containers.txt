@@ -76,3 +76,25 @@ look post
 !expect An old ship’s cannon sunk muzzle-down
 fish
 !expect You need a fishing line or rod in hand
+
+# ALL by itself means what is in the hands: it never reaches into the pack or takes the coat off one's back.
+stow all
+hands
+!expect Right hand: empty
+drop all
+!expect Your hands are empty.
+!absent jacket
+put all in sack
+!expect Your hands are empty.
+eat all
+!expect Your hands are empty.
+give all to gunner
+!expect Your hands are empty.
+remove all
+!expect One thing at a time: whatever you take off, you must hold.
+remove trousers
+!expect You take off the canvas trousers and hold them in your right hand.
+wear all
+!expect You put on the canvas trousers.
+look all
+!expect Ways on

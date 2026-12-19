@@ -1,0 +1,160 @@
+!seed 1802
+# Buying and selling: bundles and lots, a merchant's back room, the pawnbroker, a banker, a trading outpost.
+!spawn Bundler
+!hour 10
+!goto colombo_pettah
+
+# Loose things of one kind tie into a bundle; a bundle takes more, and gives some back.
+!give coconut 7
+bundle
+!expect You square up the coconuts and tie them round: a bundle of 7 coconuts.
+!expect Traders buy these by the bundle of 10.
+unbundle
+!expect You draw a coconut out of the bundle, leaving a bundle of 6 coconuts.
+unbundle 2
+!expect You draw 2 coconuts out of the bundle, leaving a bundle of 4 coconuts.
+hands
+!expect Right hand: a bundle of 4 coconuts.
+!expect Left hand: 3 coconuts.
+# Bundle in one hand, loose ones in the other: BUNDLE works them in.
+bundle
+!expect You work 3 more coconuts into the bundle and pull the tie tight: a bundle of 7 coconuts now.
+!give coconut 5
+bundle
+!expect a bundle of 10 coconuts now, with 2 still loose in your other hand.
+bundle
+!expect The bundle holds 10 already, and no more will tie into it.
+# Cheap common goods are bought only by the full tied lot, by whoever pays best.
+value bundle
+!expect Podi Menike would give you 4 challis for the lot.
+sell 3 coconuts
+!expect Coconuts I do not buy by the piece. Tie them in bundles of 10
+sell coconut
+!expect You sell a bundle of 10 coconuts to Podi Menike for 4 challis.
+sell coconut
+!expect Coconuts sell only in tied bundles of 10.
+bundle 10 coconut
+!expect You are holding only 2 coconuts.
+drop all
+# Two different things in the hands: say which.
+!give coir_fibre 30
+!give seashell 4
+bundle
+!expect You are holding two different things. Say which to tie up
+bundle coir
+!expect Tying a bundle takes both hands. (STOW or DROP the 4 seashells first.)
+drop seashells
+bundle
+!expect a bundle of 30 hanks of coir
+sell bundle
+!expect You sell a bundle of 30 hanks of coir
+drop all
+bundle
+!expect Your hands are empty. Hold what you mean to tie up
+
+# The back room: fifty purchases, and the merchant's friendship.
+!coins 300000
+talk outfitter
+backroom
+!expect The back is for people I know. Buy from me a while, and we shall see.
+!expect You have bought 0 of the 50 things it takes
+buy explorers pack
+!expect That is not a thing I keep on the counter.
+buy 10 candle
+drop all
+buy 10 candle
+drop all
+buy 10 candle
+drop all
+buy 10 candle
+drop all
+buy 9 candle
+drop all
+list back
+!expect You have bought 49 of the 50 things it takes
+buy candle
+drop all
+# Custom enough, but not yet a friend of the house.
+backroom
+!expect You buy, yes, and I thank you. But I do not know you.
+!expect You have bought 50 things here, which is custom enough
+!give coffee 6
+give coffee to outfitter
+!expect Mocha! From my own people’s country.
+!hour 9
+give coffee to outfitter
+!hour 9
+give coffee to outfitter
+!hour 9
+give coffee to outfitter
+!hour 9
+give coffee to outfitter
+!hour 9
+give coffee to outfitter
+backroom
+!expect Ismail Lebbe Marikar's back room
+!expect Explorer’s pack
+buy explorers pack
+!expect You buy an explorer’s pack from Ismail Lebbe Marikar for 12 rix-dollars and 6 fanams.
+# Rare things are few: one, and then none until he has another.
+buy explorers pack
+!expect I'm out of explorer’s packs for now.
+drop all
+
+# The pawnbroker: what he will not touch, a loan on a pledge, and a pledge left too long.
+!goto colombo_sea_street
+!hour 9
+!give cinnamon_quills 2
+pawn cinnamon
+!expect Not that. I will not have it in the house.
+drop all
+!give silver_ring
+pawn ring
+!expect Philip Candappa turns a silver ring over twice, writes out a ticket
+!expect REDEEM it here within 7 days
+pledges
+!expect A silver ring — with Philip Candappa
+redeem ring
+!expect silver ring
+!absent I am holding nothing of yours.
+pawn ring
+!hour 9
+!hour 9
+!hour 9
+!hour 9
+!hour 9
+!hour 9
+!hour 9
+!hour 9
+pledges
+!expect Your pledge of a silver ring with Philip Candappa ran past its day, and has been sold.
+redeem ring
+!expect I am holding nothing of yours.
+
+# A banker in another town; and a trading outpost on the road, which buys what the country brings in.
+!goto negombo_town_gate
+!hour 10
+talk widow
+!expect Aletta Toussaint says
+!coins 5000
+deposit 1000
+!expect Aletta Toussaint counts 6 rix-dollars, 11 fanams and 4 challis twice and enters it in the ledger.
+balance
+!expect on deposit
+withdraw 400
+!expect Aletta Toussaint counts out 2 rix-dollars, 9 fanams and 4 challis onto the table.
+!goto negombo_chilaw_road
+talk meera
+!expect Meera Saibo says
+!give deer_hide 3
+value hide
+!expect Meera Saibo would give you 4 fanams and 3 challis for the lot.
+sell all hide
+!expect You sell 3 deer hides to Meera Saibo for 4 fanams and 3 challis.
+!give fowl_feather 20
+sell feathers
+!expect Jungle-fowl feathers I do not buy by the piece. Tie them in bundles of 20
+bundle
+!expect A full lot of 20: the count traders buy by.
+sell bundle
+!expect You sell a bundle of 20 jungle-fowl feathers to Meera Saibo for 11 challis.

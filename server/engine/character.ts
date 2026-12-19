@@ -278,6 +278,15 @@ export function gainSkill(p: Player, skillId: Id, amount: number, difficulty?: n
   }
 }
 
+/** Set a skill's rank outright (a keeper's hand, or a test's): written down at once, as practice is. */
+export function setSkill(p: Player, skillId: Id, rank: number): void {
+  if (!world.skills.has(skillId)) return;
+  const s = { rank: clamp(Math.floor(rank), 0, MAX_SKILL), xp: 0 };
+  p.skills.set(skillId, s);
+  db.prepare('INSERT INTO character_skills (character_id, skill_id, rank, xp) VALUES (?, ?, ?, ?) ON CONFLICT(character_id, skill_id) DO UPDATE SET rank = excluded.rank, xp = excluded.xp')
+    .run(p.id, skillId, s.rank, s.xp);
+}
+
 export interface CheckResult { success: boolean; margin: number; chance: number }
 
 /** A skill test. `bonus` covers tools, circumstances and the like. Margin > 0 on success; larger is better. */

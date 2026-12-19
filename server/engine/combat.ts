@@ -601,7 +601,9 @@ function mobAttack(mob: Mob, p: Player): void {
   const attack = def.attacks?.length ? weightedPick(def.attacks, a => a.weight ?? 1) : undefined;
   const dmgRange = attack?.dmg ?? def.attack;
   const type = attack?.type ?? def.damageType ?? 'bite';
-  const verb = !attack ? `${VERBS[type][1]} you` : attack.name.includes(' ') ? `catches you with ${withArticle(attack.name)}` : `${thirdPerson(attack.name)} you`;
+  // A bird with no attack of its own named has a beak, not teeth.
+  const beak = !attack && type === 'bite' && (def.tags ?? []).includes('bird');
+  const verb = beak ? 'pecks you' : !attack ? `${VERBS[type][1]} you` : attack.name.includes(' ') ? `catches you with ${withArticle(attack.name)}` : `${thirdPerson(attack.name)} you`;
   const toHit = hitChance(mobAccuracy(def) - playerDefense(p));
   p.lastCombatAt = now;
   if (!p.target && !p.isDown && p.pose !== 'sleeping') {

@@ -275,8 +275,7 @@ function registerAdmin(): void {
     const target = m?.[3] ? findPlayerByName(m[3]) : p;
     if (!m || !target || !world.skills.has(m[1])) { p.send('system', '@SKILL <skill id> <rank> [player]'); return; }
     const rank = Math.min(ch.MAX_SKILL, parseInt(m[2], 10));
-    target.skills.set(m[1], { rank, xp: 0 });
-    ch.gainSkill(target, m[1], 1);
+    ch.setSkill(target, m[1], rank);
     audit('admin_skill', `${p.name} set ${m[1]}=${rank} for ${target.name}`, p.accountId);
     p.send('system', `${target.name}: ${m[1]} set to ${rank}.`);
   }, { ...A, usage: '@SKILL <skill id> <rank> [player] — set a skill rank.' });

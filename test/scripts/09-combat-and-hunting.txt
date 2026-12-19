@@ -1,0 +1,92 @@
+!seed 1802
+# A fighter of the eighth level in the overgrown gardens: bow, blade and gun; fleeing, skinning, and a companion's care.
+!spawn Mahesh farmers_child admin
+!seasoned 8
+!skill archery 40
+!skill hunting 30
+!skill stealth 30
+!skill firearms 40
+!goto colombo_wilds
+stow all
+
+# From hiding, with a bow: arrows come from the pack as they are wanted.
+!give hunting_bow
+!give reed_arrow 12
+stow arrows
+hide
+!expect You slip out of sight and keep very still.
+!wait 7
+aim hare
+!expect Unseen, you mark down the black-naped hare.
+!fight
+!expect Striking from hiding, you shoot the black-naped hare with your hunting bow
+!expect The black-naped hare collapses and lies still.
+!expect It leaves behind a dressed hare.
+drop both
+
+# The boar: weighed up, engaged, run from, and come back to.
+get kris from sack
+get shield from sack
+consider boar
+!expect The wild boar (level 5,
+!expect It is plainly hostile.
+stance aggressive
+!expect You lean into the attack, careless of your guard.
+attack boar
+!rounds 2
+!random 0.01
+flee
+!expect You break away and run for it!
+!random off
+!goto colombo_wilds
+@heal
+stance defensive
+!expect You draw in your guard and wait for openings.
+attack boar
+!fight
+!expect The wild boar collapses and lies still.
+# A carcass wants a knife in the hand.
+skin boar
+!expect You need a knife in hand to skin and butcher a carcass.
+stow left
+!give skinning_knife
+!random 0.01
+skin boar
+!expect You kneel and set to work on the wild boar with your skinning knife...
+!expect You make a clean job of it: a boar hide
+!random off
+!wait 6
+stance balanced
+drop both
+
+# A fowling piece: one shot to a loading, and a poor club when it is empty.
+!give fowling_piece
+!give paper_cartridge 6
+stow cartridge
+load
+!expect You bite the cartridge, prime the pan, pour the charge, and ram ball and wadding home...
+!expect Your fowling piece is loaded.
+load
+!expect Your fowling piece is already loaded and primed.
+@spawn jungle_fowl
+!random 0.3
+attack fowl
+!rounds 2
+!expect You shoot the jungle fowl with your fowling piece
+!random off
+!fight
+!give gun_kit
+clean gun
+!absent Not while you are fighting!
+
+# A companion binds a hurt friend's wounds.
+drop both
+get kris
+@spawn jackal 2
+attack jackal
+!fight
+!spawn Sunil deckhand
+!goto colombo_wilds
+tend mahesh
+!expect You clean and bind Mahesh's wounds
+!expect [Mahesh] Sunil finishes binding your wounds. You feel better.

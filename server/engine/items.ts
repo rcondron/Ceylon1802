@@ -496,6 +496,11 @@ export function nameOf(inst: Inst, opts: NameOpts = {}): string {
   return out;
 }
 
+/** A pair of boots or trousers is "them", and so are several of anything. */
+export function many(inst: Inst, qty = inst.qty): boolean {
+  return qty > 1 || /\bpair\b/.test(inst.def.article ?? '');
+}
+
 /** Names and keywords used to match player input against an instance. */
 export function matchNames(inst: Inst): string[] {
   const names = [bareName(inst), inst.def.name, ...(inst.def.keywords ?? [])];
