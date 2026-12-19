@@ -63,6 +63,13 @@ function cut(p: Player, arg: string): void {
     p.send('text', 'That stone has been cut already. (POLISH it to bring up its fire, or have it set in a piece of jewelry.)');
     return;
   }
+  const packed = items.carriedDeep(p.id).find(i => i.def.gem?.cutInto);
+  if (packed) {
+    p.send('text', voc.stationsHere(p.roomId).has('lapidary_wheel')
+      ? `You need the stone in your hand to put it to the wheel. (GET ${items.bareName(packed).toUpperCase()} out first.)`
+      : `A rough stone is cut at a lapidary wheel, with the stone in your hand. There is no wheel here.`);
+    return;
+  }
   p.send('text', 'There is nothing here to cut. (Rough gems are CUT at a lapidary wheel; cane, reeds and timber where they grow.)');
 }
 

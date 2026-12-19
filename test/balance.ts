@@ -56,17 +56,18 @@ function makeFighter(build: Build, level: number, arena: string): Fighter {
   return { t, kit, summary, reset };
 }
 
-interface Tally { wins: number; fled: number; lost: number; cost: number[]; secs: number[] }
+interface Tally { wins: number; fled: number; lost: number; cost: number[]; secs: number[]; est: number }
 
 function fight(f: Fighter, creature: CreatureDef, arena: string, count: number): Tally {
   const { t, kit } = f;
   const p = t.p;
-  const tally: Tally = { wins: 0, fled: 0, lost: 0, cost: [], secs: [] };
+  const tally: Tally = { wins: 0, fled: 0, lost: 0, cost: [], secs: [], est: NaN };
   for (const m of mobsInRoom(arena)) removeMob(m);
   const mobsHere: ReturnType<typeof mobsInRoom> = [];
   for (let i = 0; i < count; i++) { const m = combat.spawnMob(creature.id, arena); if (m) mobsHere.push(m); }
   if (!mobsHere.length) return tally;
   f.reset();
+  tally.est = combat.fightCost(p, mobsHere[0]) * count;
   for (const m of mobsHere) { m.targetId = p.id; m.threat.set(p.id, 0); m.nextAttackAt = Date.now() + 500 + Math.random() * 1500; }
   combat.engageMob(p, mobsHere[0]);
   let ms = 0;
@@ -138,16 +139,18 @@ function main(): void {
     const fighters = ORDER.map(b => makeFighter(b, level, arena));
     console.log(`\n══ Level ${level} ══`);
     for (const f of fighters) console.log(`   ${f.summary}`);
-    console.log(`\n   ${'creature'.padEnd(30)} ${'lvl'.padStart(3)}  ${ORDER.map(b => b.name.padEnd(16)).join(' ')}`);
-    console.log(`   ${''.padEnd(30)} ${''.padStart(3)}  ${ORDER.map(() => ' win  cost time ').join(' ')}`);
+    console.log(`\n   ${'creature'.padEnd(30)} ${'lvl'.padStart(3)}  ${ORDER.map(b => b.name.padEnd(16)).join(' ')}  CONSIDER`);
+    console.log(`   ${''.padEnd(30)} ${''.padStart(3)}  ${ORDER.map(() => ' win  cost time ').join(' ')}  (seasoned)`);
     for (const c of foes) {
-      const row = fighters.map(f => {
+      let says = NaN;
+      const row = fighters.map((f, i) => {
         const tallies: Tally[] = [];
-        for (let i = 0; i < rounds; i++) tallies.push(fight(f, c, arena, 1));
+        for (let k = 0; k < rounds; k++) tallies.push(fight(f, c, arena, 1));
+        if (i === 1) says = tallies[0].est;
         return cell(tallies);
       });
       const label = `${c.name}${c.behavior === 'boss' ? ' ★' : c.behavior === 'pack' ? ' (pack)' : ''}`;
-      console.log(`   ${label.slice(0, 30).padEnd(30)} ${String(c.level).padStart(3)}  ${row.join('  ')}`);
+      console.log(`   ${label.slice(0, 30).padEnd(30)} ${String(c.level).padStart(3)}  ${row.join('  ')}  ${`-${Math.round(says * 100)}%`.padStart(6)}`);
       if (c.behavior === 'pack') {
         const pair = fighters.map(f => {
           const tallies: Tally[] = [];
@@ -159,7 +162,7 @@ function main(): void {
     }
     for (const f of fighters) f.t.leave();
   }
-  console.log('\n(win: fights won · cost: health lost in the middle winning fight · time: its length · ★ a boss)');
+  console.log('\n(win: fights won · cost: health lost in the middle winning fight · time: its length · ★ a boss · CONSIDER: what the game tells a seasoned character the fight will cost)');
   process.exit(0);
 }
 

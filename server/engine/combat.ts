@@ -512,7 +512,8 @@ function killMob(mob: Mob, killer: Player): void {
   const def = mob.def;
   const roomId = mob.roomId;
   removeMob(mob);
-  toRoom(roomId, 'combat', `**${def.death ?? `${cap(mobName(mob))} collapses and lies still.`}**`);
+  const person = (def.tags ?? []).includes('human');
+  toRoom(roomId, 'combat', `**${def.death ?? (person ? `${cap(mobName(mob))} has had enough, breaks away beaten and is gone.` : `${cap(mobName(mob))} collapses and lies still.`)}**`);
 
   // Everyone who fought, plus their party members in the room, shares the credit.
   const credit = new Set<Player>();
@@ -552,8 +553,9 @@ function killMob(mob: Mob, killer: Player): void {
     const inst = items.place(items.createItem(d.item, d.qty, { nowhere: true }, items.freshState(idef)), { room: roomId });
     names.push(items.nameOf(inst, { qty: d.qty }));
   }
-  if (names.length) toRoom(roomId, 'loot', `It leaves behind ${listJoin(names)}.`);
-  if (!def.nocorpse && world.items.has('carcass')) {
+  if (names.length) toRoom(roomId, 'loot', person ? `Left behind: ${listJoin(names)}.` : `It leaves behind ${listJoin(names)}.`);
+  // People are beaten, not butchered: nobody leaves a carcass to be skinned.
+  if (!def.nocorpse && !person && world.items.has('carcass')) {
     items.createItem('carcass', 1, { room: roomId }, {
       creature: def.id, name: `${def.name} carcass`,
       desc: `The remains of ${withArticle(def.name, def.article)}.${def.skin?.length ? ' With a skinning knife, a hunter could make use of it (SKIN CARCASS).' : ''}`,

@@ -258,6 +258,12 @@ export function freeHand(pid: string): HandSlot | null {
   if (!l) return 'left_hand';
   return null;
 }
+/** What the armour on someone's back (and any shield on their arm) weighs: it drags at a swimmer and a diver. */
+export function armourWeight(pid: string): number {
+  let lb = 0;
+  for (const i of ownedBy(pid)) if (i.def.armor) lb += i.def.weight ?? 0;
+  return lb;
+}
 export function bothHandsFree(pid: string): boolean {
   return !inHand(pid, 'right_hand') && !inHand(pid, 'left_hand');
 }
@@ -620,8 +626,10 @@ function preferredContainers(pid: string, def: ItemDef): Inst[] {
 /**
  * Put newly obtained items into a character's possession: merge with stacks in hand,
  * else a free hand, else an open carried container, else the ground at their feet.
+ * With `stowFirst` (the produce of steady work: gathering, diving, skinning) an open
+ * container is tried before a hand, so the hands stay free for the next reach.
  */
-export function giveItem(who: Receiver, defId: Id, qty = 1, state: InstState = {}): GiveResult {
+export function giveItem(who: Receiver, defId: Id, qty = 1, state: InstState = {}, stowFirst = false): GiveResult {
   const def = world.items.get(defId);
   if (!def) throw new Error(`Unknown item "${defId}"`);
   const res: GiveResult = { hand: 0, stowed: 0, ground: 0 };
@@ -640,6 +648,20 @@ export function giveItem(who: Receiver, defId: Id, qty = 1, state: InstState = {
   while (left > 0) {
     const n = Math.min(left, maxStack);
     const tooHeavy = carriedWeight(who.id) + def.weight * n > who.carryCap + 1e-9;
+    if (!tooHeavy && stowFirst) {
+      const probe = createItem(defId, n, { nowhere: true }, { ...state });
+      let fitted = 0;
+      for (const c of preferredContainers(who.id, def)) {
+        const fits = fitCount(c, probe);
+        if (fits <= 0) continue;
+        const part = splitOff(probe, fits);
+        res.inst = place(part, { container: c.id });
+        res.stowed += fits; res.container = c; left -= fits; fitted += fits;
+        if (part === probe) break;
+      }
+      if (byId.has(probe.id) && probe.containerId == null && probe.ownerId == null && probe.roomId == null) destroyItem(probe);
+      if (fitted > 0) continue;
+    }
     const hand = def.hands === 2 ? (bothHandsFree(who.id) ? 'right_hand' as HandSlot : null) : freeHand(who.id);
     if (!tooHeavy && hand) {
       res.inst = createItem(defId, n, { owner: who.id, slot: hand }, { ...state });

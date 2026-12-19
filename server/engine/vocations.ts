@@ -69,8 +69,24 @@ function gathered(p: Player, item: Id, qty: number, tags: string[] | undefined, 
   };
 }
 
-function receive(p: Player, defId: Id, qty: number, state: items.InstState = {}): { name: string; note: string } {
-  const res = items.giveItem(ch.receiver(p), defId, qty, state);
+/** The "you tuck it away" note, made to agree when several different things were got at once. */
+function noteFor(note: string, kinds: number): string {
+  return kinds > 1 ? note.replace('You tuck it into', 'You tuck them into').replace('put it, so it falls', 'put them, so they fall') : note;
+}
+
+/** Work done with the bare hands needs one of them empty. */
+function handFree(p: Player, doing: string): boolean {
+  if (items.freeHand(p.id)) return true;
+  p.send('error', `Your hands are full: you need one free to ${doing}. (STOW or SHEATHE something, or DROP it.)`);
+  return false;
+}
+
+const BARE_HANDS: Record<string, string> = {
+  pick: 'pick anything', gather: 'gather anything', harvest: 'bring in a crop', dive: 'dive', climb: 'climb', pan: 'work the pan', cut: 'cut and bundle', dig: 'dig', tap: 'tap a tree', peel: 'peel bark', mine: 'work the rock', chop: 'fell timber',
+};
+
+function receive(p: Player, defId: Id, qty: number, state: items.InstState = {}, stowFirst = false): { name: string; note: string } {
+  const res = items.giveItem(ch.receiver(p), defId, qty, state, stowFirst);
   const name = res.inst ? items.nameOf(res.inst, { qty }) : (world.items.get(defId)?.name ?? defId);
   return { name, note: items.givePhrase(res) };
 }
@@ -373,10 +389,15 @@ export function gather(p: Player, verb: string, arg: string): boolean {
     return true;
   }
   if (nodeCharges(room.id, def) <= 0) { p.send('error', `${cap(def.name)} here ${hasHave(def.name)} been worked out for now. Give it time.`); return true; }
+  // Work without a tool is done with the hands, and one of them has to be empty.
+  if (!def.tool && !handFree(p, BARE_HANDS[def.verb] ?? 'do that')) return true;
+  // Armour drags a diver down: a little makes the dive harder, a great deal makes it the last one.
+  const drag = def.verb === 'dive' ? Math.round(items.armourWeight(p.id)) : 0;
+  if (drag >= 24) { p.send('error', 'You are wearing far too much to dive in: you would go down like an anchor and stay there. (REMOVE your armour first.)'); return true; }
   if (!needStamina(p, def.stamina)) return true;
   if (p.target) { p.send('error', 'Not while you are fighting!'); return true; }
 
-  p.send('text', WORK_LINES[def.verb] ?? 'You set to work.');
+  p.send('text', `${WORK_LINES[def.verb] ?? 'You set to work.'}${drag >= 6 ? ' Your armour drags at you all the way.' : ''}`);
   toRoom(p.roomId, 'text', `${p.name} is working at ${def.name}.`, p);
   work(p, def.time ?? 3, () => {
     if (p.roomId !== room.id) return;
@@ -384,7 +405,7 @@ export function gather(p: Player, verb: string, arg: string): boolean {
     const state = nodeState.get(`${room.id}:${def.id}`);
     if (!state || state.charges <= 0) { p.send('text', 'Someone has beaten you to the last of it.'); return; }
     // Like the other trades: work at your own level comes off about three times in four.
-    const res = ch.skillCheck(p, def.skill, def.difficulty, toolBonus(tool) + 10);
+    const res = ch.skillCheck(p, def.skill, def.difficulty, toolBonus(tool) + 10 - drag);
     if (def.hazard && chance(def.hazard.chance)) apply(def.hazard.do, { p });
     if (!res.success) {
       p.send('text', def.fail ?? 'You come away with nothing worth keeping this time.');
@@ -402,12 +423,12 @@ export function gather(p: Player, verb: string, arg: string): boolean {
       const idef = world.items.get(d.item);
       if (!idef) continue;
       const qty = Math.max(1, Math.round(d.qty * (bonus > 1 && chance(bonus - 1) ? 2 : 1) + (res.margin > 40 && (idef.stack ?? 1) > 1 ? 1 : 0)));
-      const r = receive(p, d.item, qty, items.freshState(idef, 35 + res.margin / 2));
+      const r = receive(p, d.item, qty, items.freshState(idef, 35 + res.margin / 2), true);
       got.push(r.name); note = r.note || note;
       credit.push(gathered(p, d.item, qty, idef.tags));
     }
     if (!got.length) { p.send('text', def.fail ?? 'Nothing worth keeping comes of it.'); ch.gainSkill(p, def.skill, 2, def.difficulty); return; }
-    p.send('loot', `${def.success ?? 'Your work pays off.'} You get ${listJoin(got)}.${note}${state.charges <= 0 ? ` That is the last of it here for now.` : ''}`);
+    p.send('loot', `${def.success ?? 'Your work pays off.'} You get ${listJoin(got)}.${noteFor(note, got.length)}${state.charges <= 0 ? ` That is the last of it here for now.` : ''}`);
     for (const pay of credit) pay();
     ch.gainSkill(p, def.skill, 6 + def.difficulty / 8, def.difficulty);
     ch.gainXp(p, def.xp, true);
@@ -430,6 +451,7 @@ export function forage(p: Player): void {
   if (!moveMod().canSee(p)) { p.send('error', 'It is too dark to tell a herb from a nettle.'); return; }
   const left = ch.cooldownLeft(p, `forage:${room.id}`);
   if (left > 0) { p.send('text', `You have picked this spot over. Try somewhere else, or come back in ${fmtDuration(left)}.`); return; }
+  if (!handFree(p, 'forage')) return;
   if (!needStamina(p, 4)) return;
   p.send('text', 'You search the ground and the undergrowth...');
   toRoom(p.roomId, 'text', `${p.name} pokes about in the undergrowth.`, p);
@@ -449,12 +471,12 @@ export function forage(p: Player): void {
     for (const d of drops) {
       const idef = world.items.get(d.item);
       if (!idef) continue;
-      const r = receive(p, d.item, d.qty, items.freshState(idef));
+      const r = receive(p, d.item, d.qty, items.freshState(idef), true);
       got.push(r.name); note = r.note || note;
       credit.push(gathered(p, d.item, d.qty, idef.tags));
     }
     if (!got.length) { p.send('text', 'You turn up nothing of use.'); return; }
-    p.send('loot', `You find ${listJoin(got)}.${note}`);
+    p.send('loot', `You find ${listJoin(got)}.${noteFor(note, got.length)}`);
     for (const pay of credit) pay();
     ch.gainSkill(p, 'foraging', 6, difficulty);
     ch.gainXp(p, 4, true);
@@ -732,11 +754,11 @@ export function skin(p: Player, arg: string): void {
       if (!idef) continue;
       const isHide = (idef.tags ?? []).includes('hide');
       if (!res.success && isHide) continue;
-      const r = receive(p, d.item, d.qty, items.freshState(idef, 40 + res.margin / 2));
+      const r = receive(p, d.item, d.qty, items.freshState(idef, 40 + res.margin / 2), true);
       got.push(r.name); note = r.note || note;
       credit.push(gathered(p, d.item, d.qty, idef.tags, false));
     }
-    p.send('loot', got.length ? `${res.success ? 'You make a clean job of it' : 'You make a ragged job of it and spoil the hide'}: ${listJoin(got)}.${note}` : 'Your knife slips and tears, and the hide comes away in rags, good for nothing.');
+    p.send('loot', got.length ? `${res.success ? 'You make a clean job of it' : 'You make a ragged job of it and spoil the hide'}: ${listJoin(got)}.${noteFor(note, got.length)}` : 'Your knife slips and tears, and the hide comes away in rags, good for nothing.');
     for (const pay of credit) pay();
     ch.gainSkill(p, 'hunting', 6 + def.level / 2, def.level * 2.2);
   });
@@ -792,7 +814,7 @@ export function washGravel(p: Player): void {
       credit.push(gathered(p, d.item, d.qty, idef.tags));
     }
     if (!got.length) { p.send('text', 'Nothing but quartz sand and river pebbles. You tip it out.'); return; }
-    p.send('loot', `Something glints among the dark pebbles left in the basket! You pick out ${listJoin(got)}.${note}${gems ? ' (APPRAISE it to judge its worth.)' : ''}`);
+    p.send('loot', `Something glints among the dark pebbles left in the basket! You pick out ${listJoin(got)}.${noteFor(note, got.length)}${gems ? ' (APPRAISE it to judge its worth.)' : ''}`);
     for (const pay of credit) pay();
     if (gems) { events.setRecord(p, 'gems_found', gems, '', 'sum'); ch.gainXp(p, 10 * gems, true); }
   });
@@ -1169,14 +1191,14 @@ export function harvestCrops(p: Player): boolean {
     const crop = world.crops.get(r.crop_id) as CropDef;
     const rain = (() => { const reg = world.regions.get(room.region); return reg && ['rain', 'storm'].includes(weatherNow(reg.climate)) ? 1 : 0; })();
     const qty = Math.max(1, Math.round(rand(crop.yield[0], crop.yield[1]) * (0.6 + (r.care + rain) * 0.12) * (1 + rank / 150)));
-    const res = receive(p, crop.produce, qty);
+    const res = receive(p, crop.produce, qty, {}, true);
     got.push(res.name); note = res.note || note;
     if (chance(0.5)) { const s = receive(p, crop.seed, 1); got.push(s.name); }
     db.prepare('DELETE FROM plots WHERE room_id = ? AND slot = ?').run(r.room_id, r.slot);
     credit.push(gathered(p, crop.produce, qty, world.items.get(crop.produce)?.tags));
     credit.push(() => { ch.gainSkill(p, 'farming', 12, (crop.rank ?? 0) + 10); ch.gainXp(p, crop.xp, true); });
   }
-  p.send('loot', `You bring in your crop: ${listJoin(got)}.${note}`);
+  p.send('loot', `You bring in your crop: ${listJoin(got)}.${noteFor(note, got.length)}`);
   toRoom(p.roomId, 'text', `${p.name} gathers in a harvest.`, p);
   for (const pay of credit) pay();
   return true;

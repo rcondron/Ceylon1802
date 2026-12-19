@@ -159,7 +159,13 @@ function travel(p: Player, ex: ExitDef, leaveMsg: string, arriveMsg: string, dir
   const cost = (TERRAIN_COST[dest.terrain] ?? 1) + (ex.stamina ?? 0) + (weight > limit ? 3 : 0) + (ch.hasStatus(p, 'drenched') ? 1 : 0);
   if (p.sp < cost) { p.send('error', 'You are too exhausted to go on. REST a while, or eat something.'); return false; }
   if (ex.check) {
-    const res = ch.skillCheck(p, ex.check.skill, ex.check.difficulty);
+    if (ex.check.skill === 'climbing' && !items.freeHand(p.id)) {
+      p.send('error', 'You cannot climb with both hands full. (STOW or SHEATHE something, or DROP it.)');
+      return false;
+    }
+    // Armour is a poor thing to swim in.
+    const drag = ex.check.skill === 'swimming' ? Math.round(items.armourWeight(p.id)) : 0;
+    const res = ch.skillCheck(p, ex.check.skill, ex.check.difficulty, -drag);
     ch.gainSkill(p, ex.check.skill, res.success ? 6 : 3, ex.check.difficulty);
     if (!res.success) {
       p.sp = Math.max(0, p.sp - cost);

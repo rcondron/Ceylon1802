@@ -93,7 +93,8 @@ export function fetchToHand(p: Player, spec: TargetSpec, opts: FetchOpts = {}): 
     p.send('error', worn ? `You are wearing ${the(worn)}. (REMOVE it first.)` : opts.missing ?? 'You are not carrying anything like that.');
     return null;
   }
-  const qty = opts.whole || (opts.bundle && found.state.tied) ? found.qty : 1;
+  // A number asked for is the number taken out (GIVE 4 HERBS), as far as the stack goes.
+  const qty = opts.whole || (opts.bundle && found.state.tied) ? found.qty : spec.hasQty && Number.isFinite(spec.qty) ? Math.max(1, Math.min(spec.qty, found.qty)) : 1;
   const hand = handFor(p, found);
   if (!hand) { p.send('error', found.def.hands === 2 ? `You need both hands free for ${the(found)}.` : FULL_HANDS); return null; }
   const source = found.containerId != null ? items.getItem(found.containerId) : undefined;

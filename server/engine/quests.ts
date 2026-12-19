@@ -230,8 +230,9 @@ export function completeQuest(p: Player, quest: QuestDef, choice?: Id): boolean 
   const grant = (id: Id, qty: number) => {
     const def = world.items.get(id);
     if (!def) return;
-    const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 60));
-    got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : res.stowed ? ' (stowed)' : ''));
+    // A reward is put away if there is anywhere to put it: hands are for what you are doing next.
+    const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 60), true);
+    got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + (res.ground ? ' (at your feet)' : res.stowed ? '' : ' (in hand)'));
   };
   for (const [id, qty] of r.items ?? []) grant(id, qty);
   if (choice && (r.choice ?? []).includes(choice)) grant(choice, 1);

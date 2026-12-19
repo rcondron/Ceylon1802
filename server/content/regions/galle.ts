@@ -33,6 +33,7 @@ const creatures: CreatureDef[] = [
   creature('galle_wrecker', 'wrecker', 11, 'aggressive', 'A lean, hard man in a wet waistcloth with a cutlass through his belt and a hooked boat-pole in his hands. He has the look of somebody who has decided that the sea owes him a living and is not particular how it pays.',
     {
       tags: ['human'], damageType: 'slash', coins: [10, 36], keywords: ['wrecker', 'man', 'smuggler'],
+      nocorpse: true, death: 'The wrecker has had enough: he lets his boat-pole fall, breaks for the dark and is gone.',
       attacks: [
         { name: 'cutlass', dmg: [8, 15], type: 'slash', msg: '{creature} chops at {target} with a cutlass' },
         { name: 'boat-pole', dmg: [6, 12], type: 'pierce', weight: 0.6, status: ['bleeding', 20, 0.25], msg: '{creature} hooks at {target} with an iron-shod boat-pole' },

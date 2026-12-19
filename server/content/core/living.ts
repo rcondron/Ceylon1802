@@ -350,7 +350,9 @@ HELP alone lists every topic. Good fortune go with you — ayubowan.`),
   GIVE <thing> TO <someone>. HANDS shows your hands; I (INVENTORY) shows everything.
   BUNDLE / UNBUNDLE — tie loose things of one kind into a bundle, and take them out again (HELP BUNDLES).
   Two-handed things — a musket, a felling axe, a teak log — need both hands free.
-  Weight matters: carry too much and you tire quickly. A better pack carries more.`),
+  Work needs hands too. A tool must be in your hand to be used; foraging, picking, diving and climbing need one hand empty. With a sword in one fist and a shield on the other arm you can do nothing but fight: STOW ALL or SHEATHE first.
+  What your work brings in (herbs, ore, hides, fish from a net) is tucked straight into an open pack if you wear one, and so are the rewards people give you; without a pack it comes into your hands, and what will not fit falls at your feet.
+  Weight matters: carry too much and you tire quickly. A better pack carries more. Armour is a poor thing to swim or dive in.`),
   help('bundles', 'Bundles and lots', ['bundle', 'unbundle', 'tie', 'untie', 'lot', 'lots', 'bundling'],
     `Loose things of one kind — coconuts, hanks of coir, hides, betel leaves, arrows — can be tied together into a **bundle**. A bundle is one thing: it is picked up, dropped, packed, given and sold whole, it never gets mixed up with loose ones, and it packs a quarter tighter in a bag than the same things loose.
   It is done with your hands:
