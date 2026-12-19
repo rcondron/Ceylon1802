@@ -1208,6 +1208,7 @@ export const rajarataQuests: QuestDef[] = [
     complete: 'Four. Lula, and that one is a walaya: look at the whiskers on him. Good. (He strings them through the gills on a strip of bark and sends a boy running to the camp.) There go the heroes’ dinners. Here is the Panikkan’s copper, and something of my own drying. If you ever want to learn where the big ones lie, come out with me at first light; I talk less in a canoe.',
     objectives: [
       { id: 'fish', type: 'catch', target: 'tag:fish', qty: 4, text: 'Catch four fish in the tank of Minneriya (FISH, from the bund or the plain)' },
+      { id: 'bring', type: 'have', target: 'tag:fish', qty: 4, text: 'Bring the four fish to the fisher on the bund' },
     ],
     rewards: { xp: 330, coins: 54, items: [['dried_fish', 2]], rep: [['kandy', 1]] },
   },

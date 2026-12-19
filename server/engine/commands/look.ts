@@ -6,7 +6,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, toRoom, type Mob, type Player } from '../state';
-import { cap, chance, findMatch, listJoin, matchesWords, money, parseTarget, pick, pluralize } from '../text';
+import { cap, chance, findMatch, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pick, pluralize } from '../text';
 import { SLOT_LABEL, WEAR_SLOTS, type RoomDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
@@ -336,7 +336,17 @@ export function lookAt(p: Player, raw: string): void {
   }
 
   const npc = findNpc(p, text);
-  if (npc) { p.send('text', describeNpc(p, npc.id)); return; }
+  if (npc) {
+    // A person answers to their keywords and to the beginning of any word ("rake" finds the raker,
+    // "kavadi" the kavadi-maker), but not ahead of a thing in reach that is called exactly what
+    // was typed (the rake in your hand, the kavadi on your shoulder), unless that is also the
+    // person's own name or appearance.
+    const words = parseTarget(text).words;
+    const thing = matchesWholeWords(words, [npc.name, npc.short]) ? undefined : findThing(p, text);
+    if (thing && matchesWholeWords(words, [thing.def.name])) { p.send('text', itemDetails(p, thing)); return; }
+    p.send('text', describeNpc(p, npc.id));
+    return;
+  }
   const other = findPlayerHere(p, text);
   if (other) {
     p.send('text', describePlayer(p, other));

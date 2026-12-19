@@ -123,8 +123,9 @@ export function startQuest(p: Player, questId: Id): boolean {
     for (const [id, qty] of quest.grant) {
       const def = world.items.get(id);
       if (!def) continue;
-      // Nobody is lent a second line or a second knife when they are carrying one already.
-      if ((def.stack ?? 1) <= 1 && def.tool?.length && items.countCarried(p.id, id) > 0) continue;
+      // Nobody is lent a second line or a second knife when they are carrying one already. (Several
+      // of a thing are materials for the work, not a tool on loan, and are always handed over.)
+      if (qty === 1 && (def.stack ?? 1) <= 1 && def.tool?.length && items.countCarried(p.id, id) > 0) continue;
       const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def, 50));
       const where = res.ground ? (res.hand + res.stowed ? ' (some at your feet)' : ' (at your feet)') : res.stowed ? (res.hand ? ' (the rest stowed)' : ' (stowed)') : '';
       got.push((res.inst ? items.nameOf(res.inst, { qty }) : def.name) + where);

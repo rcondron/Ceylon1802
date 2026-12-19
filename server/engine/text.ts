@@ -240,6 +240,29 @@ export function matchScore(words: string[], name: string): number {
   return 1;
 }
 
+/**
+ * Does every query word name a whole word of the candidate (allowing for plurals)? Stricter than
+ * matchesWords, which also takes the beginning of a word: used to choose between two different
+ * things that both answer to what was typed ("rake": the rake in hand, or the raker standing by).
+ */
+export function matchesWholeWords(words: string[], names: (string | undefined)[]): boolean {
+  if (words.length === 0) return false;
+  const hay = new Set<string>();
+  for (const n of names) {
+    if (!n) continue;
+    for (const w of n.toLowerCase().split(/[\s\-,.()]+/)) {
+      const flat = fold(w);
+      if (!flat) continue;
+      hay.add(flat);
+      hay.add(singular(flat));
+    }
+  }
+  return words.flatMap(w => w.split(/-+/)).every(word => {
+    const q = fold(word);
+    return !q || singulars(q).some(f => hay.has(f));
+  });
+}
+
 /** Pick from a list of candidates using a parsed target spec. */
 export function findMatch<T>(spec: TargetSpec, candidates: T[], names: (c: T) => (string | undefined)[]): T | undefined {
   const hits = candidates.filter(c => matchesWords(spec.words, names(c)));

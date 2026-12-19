@@ -187,7 +187,11 @@ function drop(p: Player, arg: string): void {
   const spec = parseTarget(arg);
   if (!arg.trim()) { p.send('text', 'Drop what? (You can only drop what is in your hands.)'); return; }
   const held = items.heldBy(p.id);
-  const hits = spec.all ? findAll(spec, held, i => items.matchNames(i)) : [findMatch(spec, held, i => items.matchNames(i))].filter((i): i is items.Inst => !!i);
+  // DROP LEFT, DROP RIGHT HAND, DROP BOTH: by the hand, for when the name of the thing is long or two things are alike.
+  const hand = arg.trim().toLowerCase().replace(/^(?:my|the)\s+/, '').replace(/\s+hands?$/, '');
+  const byHand = hand === 'left' || hand === 'right' ? held.filter(i => i.slot === `${hand}_hand`) : hand === 'both' ? held : null;
+  if (byHand && !byHand.length) { p.send('text', hand === 'both' ? 'Your hands are empty.' : `Your ${hand} hand is empty.`); return; }
+  const hits = byHand ?? (spec.all ? findAll(spec, held, i => items.matchNames(i)) : [findMatch(spec, held, i => items.matchNames(i))].filter((i): i is items.Inst => !!i));
   if (!hits.length) {
     const elsewhere = findMatch(spec, [...items.wornBy(p.id), ...stowedItems(p)], i => items.matchNames(i));
     p.send('error', elsewhere ? `You are not holding ${the(elsewhere)}. (Take it in hand first: ${elsewhere.ownerId === p.id ? 'REMOVE' : 'GET'} it.)` : 'You are not holding anything like that.');
@@ -195,7 +199,7 @@ function drop(p: Player, arg: string): void {
   }
   for (const inst of hits) {
     if (inst.def.bound) { p.send('error', `You cannot part with ${the(inst)}.`); continue; }
-    const qty = spec.hasQty && !spec.all ? Math.min(spec.qty, inst.qty) : inst.qty;
+    const qty = spec.hasQty && !spec.all && !byHand ? Math.min(spec.qty, inst.qty) : inst.qty;
     const name = a(inst, qty);
     const part = items.splitOff(inst, qty);
     items.place(part, { room: p.roomId });
@@ -1004,7 +1008,7 @@ register(['get', 'take', 'grab', 'pickup'], (p, arg) => {
   if (m) { remove(p, m[1]); return; }
   get(p, arg.replace(/^up\s+/i, ''));
 }, { cat: 'Hands & inventory', usage: 'GET <thing> — pick something up into a free hand. GET <thing> FROM <container>. GET 5 ARROWS, GET ALL.' });
-register(['drop'], (p, arg) => drop(p, arg), { cat: 'Hands & inventory', usage: 'DROP <thing> — put down something you are holding. DROP 3 COCONUTS, DROP ALL.' });
+register(['drop'], (p, arg) => drop(p, arg), { cat: 'Hands & inventory', usage: 'DROP <thing|LEFT|RIGHT|ALL> — put down something you are holding. DROP 3 COCONUTS, DROP LEFT, DROP ALL.' });
 register(['put', 'place'], (p, arg) => {
   if (/^(on|out)\s/i.test(arg)) { const w = arg.replace(/^on\s+/i, ''); if (/^out\s/i.test(arg)) light(p, arg.replace(/^out\s+/i, ''), false); else wear(p, w); return; }
   put(p, arg);

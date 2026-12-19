@@ -294,6 +294,9 @@ export function showPrompts(p: Player, npc: NpcDef): void {
   const lines: string[] = [];
   const offers = quests.availableFrom(p, npc.id);
   if (offers.length) lines.push(`**Work on offer:** ${offers.map(q => `${q.name} (level ${q.level})`).join(', ')} — ASK ABOUT WORK, or ACCEPT <name>.`);
+  // Someone with one piece of work, just spoken to: a plain ACCEPT means theirs, whoever else in the room has work.
+  if (offers.length === 1) p.session.offered = offers[0].id;
+  else if (offers.length > 1 && p.session.offered && !offers.some(q => q.id === p.session.offered)) delete p.session.offered;
   const inHand = quests.activeWith(p, npc.id).filter(q => !quests.isReady(p, q.id));
   for (const q of inHand) if (q.progress) lines.push(`*About ${q.name}:* "${q.progress}"`);
   const topics = visibleTopics(p, npc);

@@ -81,7 +81,7 @@ const creatures: CreatureDef[] = [
       attacks: [
         { name: 'staff', dmg: [19, 34], type: 'crush', msg: '{creature} whirls his iron-shod staff and brings it down on {target}' },
         { name: 'knife', dmg: [20, 35], type: 'slash', weight: 0.6, status: ['bleeding', 25, 0.3], msg: '{creature} draws a knife from under his white cloth and cuts at {target}' },
-        { name: 'dust', dmg: [16, 29], type: 'crush', weight: 0.35, status: ['stunned', 3, 0.2], msg: '{creature} flings a handful of road-dust in the eyes of {target} and follows it with his fist' },
+        { name: 'handful of dust', dmg: [16, 29], type: 'crush', weight: 0.35, status: ['stunned', 3, 0.2], msg: '{creature} flings a handful of road-dust in the eyes of {target} and follows it with his fist' },
       ],
       loot: [{ item: 'pilgrim_whites', chance: 0.5 }, { item: 'ruhuna_camphor', qty: [1, 3], chance: 0.5 }, { item: 'rice_ball', qty: [1, 3], chance: 0.4 }, { item: 'silver_ducatoon', chance: 0.25 }, { item: 'silver_ring', chance: 0.04 }, { item: 'bandage', chance: 0.3 }],
     }),
@@ -847,7 +847,7 @@ const rooms: RoomDef[] = [
     ],
     nodes: ['bee_rock', 'ruhuna_thorn_scrub', 'deadfall'],
     spawns: [
-      { creature: 'ruhuna_false_pilgrim', max: 2, respawn: 480 }, { creature: 'ruhuna_rock_leopard', max: 1, respawn: 600, chance: 0.8, if: { time: ['dusk', 'night'] } },
+      { creature: 'ruhuna_false_pilgrim', max: 2, respawn: 480 }, { creature: 'ruhuna_rock_leopard', max: 1, respawn: 900, if: { time: ['dusk', 'night'] } },
       { creature: 'russells_viper', max: 1, respawn: 600, chance: 0.4 },
     ],
     discover: ['The Seven Wells', 100],

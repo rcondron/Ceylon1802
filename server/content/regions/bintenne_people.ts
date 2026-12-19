@@ -966,6 +966,7 @@ export const bintenneQuests: QuestDef[] = [
     complete: 'Three; and still shining. Into the pot with them; no, give them here, you would only put them in whole. Sit. That is yours, with the gravy from the bottom; and this is for the line you wore out. The pilgrims will bless you, without knowing whom they are blessing; which the monks tell me is the best sort.',
     objectives: [
       { id: 'fish', type: 'catch', target: 'tag:fish', qty: 3, text: 'Catch three fish in the great river (FISH, at the ferry or the weir)' },
+      { id: 'bring', type: 'have', target: 'tag:fish', qty: 3, text: 'Bring the three fish to the rest-house' },
     ],
     rewards: { xp: 310, coins: 48, items: [['rice_and_curry', 1]], rep: [['kandy', 1]] },
   },

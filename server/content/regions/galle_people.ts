@@ -1149,6 +1149,7 @@ export const galleQuests: QuestDef[] = [
     complete: 'Three; and fresh. Good. Now watch: clean them, cut them so; pepper, salt, and the black sour rind, a great deal of it; no water, no oil; a slow fire and a closed pot. An hour. — There. That is ambul thiyal. A soldier can march a week on it. Take these for the road, tuan, and remember the pot must be clay.',
     objectives: [
       { id: 'fish', type: 'catch', target: 'tag:fish', qty: 3, text: 'Catch three fish' },
+      { id: 'bring', type: 'have', target: 'tag:fish', qty: 3, text: 'Bring three fish to the rest-house keeper' },
     ],
     rewards: { xp: 380, coins: 36, items: [['galle_ambul_thiyal', 4]], skillXp: [['cooking', 120], ['fishing', 80]] },
   },

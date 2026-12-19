@@ -66,7 +66,7 @@ const creatures: CreatureDef[] = [
       attacks: [
         { name: 'bite', dmg: [19, 34], type: 'bite', status: ['bleeding', 30, 0.5], msg: '{creature} rolls half over, and her jaws close on {target}' },
         { name: 'ram', dmg: [16, 28], type: 'crush', weight: 0.6, status: ['stunned', 3, 0.3], msg: '{creature} comes up from underneath and strikes {target} like a thrown log' },
-        { name: 'flank', dmg: [14, 24], type: 'slash', weight: 0.5, status: ['weakened', 20, 0.35], msg: '{creature} drags her whole length past {target}, and her hide takes the skin off like a rasp' },
+        { name: 'rasping flank', dmg: [14, 24], type: 'slash', weight: 0.5, status: ['weakened', 20, 0.35], msg: '{creature} drags her whole length past {target}, and her hide takes the skin off like a rasp' },
       ],
       loot: [{ item: 'north_widow_tooth' }, { item: 'shark_tooth', qty: [4, 8] }, { item: 'shark_skin', qty: 2 }, { item: 'great_pearl', chance: 0.5 }, { item: 'pearl', qty: [1, 3] }],
       nocorpse: true,

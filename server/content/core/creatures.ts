@@ -295,7 +295,7 @@ export const creatures: CreatureDef[] = [
       attacks: [
         { name: 'strike', dmg: [40, 66], type: 'venom', status: ['poison', 60, 0.6], msg: 'The White Cobra strikes — a blur as long as a boat — and its fangs go into {target}' },
         { name: 'coil', dmg: [36, 58], type: 'crush', status: ['stunned', 4, 0.3] },
-        { name: 'spit', dmg: [20, 34], type: 'venom', status: ['weakened', 25, 0.5], weight: 0.5, msg: 'The White Cobra rears back and spits a mist of venom into the eyes of {target}' },
+        { name: 'spray of venom', dmg: [20, 34], type: 'venom', status: ['weakened', 25, 0.5], weight: 0.5, msg: 'The White Cobra rears back and spits a mist of venom into the eyes of {target}' },
       ],
       loot: [{ item: 'snake_fang', qty: 2 }, { item: 'ancient_kahavanu', qty: [6, 12] }, { item: 'cut_padparadscha', chance: 0.5 }], skin: [{ item: 'python_skin', qty: 3 }],
     }),
