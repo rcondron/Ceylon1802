@@ -1,7 +1,7 @@
 import './env';
 
 import { setWorldFlag } from '../server/engine/cond';
-import { boot, BUILDS, ch, enter, engineErrors, fightOut, freezeClock, outfit, seedRandom, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
+import { boot, BUILDS, ch, enter, engineErrors, events, fightOut, freezeClock, outfit, seedRandom, setHour, spawn, tickAll, wait, withRandom, world, type Tester } from './harness';
 
 /**
  * A scripted player: the lines of a script are typed as commands by a character, and what the
@@ -28,6 +28,7 @@ import { boot, BUILDS, ch, enter, engineErrors, fightOut, freezeClock, outfit, s
  *   !random <0..1|off>           fix every dice roll (0 = low, 0.99 = high)
  *   !relog                       leave the game and come back in
  *   !worldflag <key> [value]     set a flag on the world itself (a finished project, the state of a feud)
+ *   !director                    let the world's built-in director take its turn now (markets, rumours, a bounty, a surprise)
  *   !expect <text>               the step just before must have shown this text (to anyone in the cast)
  *   !absent <text>               the step just before must not have shown this text
  *
@@ -154,6 +155,12 @@ export function runScript(text: string, log: (line: string) => void = () => { /*
           break;
         }
         case 'worldflag': setWorldFlag(rest[0], rest[1] === undefined ? 1 : Number.isNaN(Number(rest[1])) ? rest[1] : Number(rest[1])); break;
+        case 'director': {
+          act(() => events.proceduralBeat());
+          const turn = events.directorLog().slice(-1)[0];
+          show('  ', `(${turn?.summary ?? 'nothing done'})`);
+          break;
+        }
         default: log('  (unknown directive)');
       }
       others(marks);

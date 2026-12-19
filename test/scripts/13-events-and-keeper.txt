@@ -1,0 +1,115 @@
+!seed 1802
+# The evolving world: the calendar of events, a contest nobody wins, a contest somebody does, a raid, and the keeper's hand.
+!spawn Keeper deckhand admin
+!spawn Champion
+!seasoned 20
+!spawn Squire
+!green 2
+!as Squire
+events
+!expect Nothing out of the ordinary is afoot just now.
+!expect Coming up
+!expect The Fishermen’s Derby
+
+# The keeper opens the Derby; everybody hears the conch. A catch enters itself.
+!as Keeper
+@event start fishing_derby 2
+!expect Started The Fishermen’s Derby.
+!expect [Squire] The Fishermen’s Derby — The conch has blown at the fish markets
+!as Squire
+events
+!expect Happening now
+!give hand_line
+!give earthworms 5
+!skill fishing 40
+!random 0.5
+fish
+!expect A sharp tug on the line! (REEL!)
+reel
+!expect The Fishermen’s Derby: entered
+!random off
+scores
+!expect 1. Squire (you)
+!expect To take a prize you must reach at least 8 lb.
+# Too small a fish for the purse: it is held over, and taking part is still worth something.
+!as Keeper
+@event stop fishing_derby
+!expect No one reached the mark of 8 lb, so the purse is held over.
+!expect [Squire] The Fishermen’s Derby: thank you for taking part.
+!as Squire
+scores
+!expect No competition is running at the moment.
+records
+!expect Heaviest fish landed
+!expect 1. Squire (you)
+stow all
+
+# The Tourney: two duels won take the purse, the pistol and the title.
+!as Keeper
+!goto colombo_ground
+!as Champion
+!goto colombo_ground
+!as Squire
+!goto colombo_ground
+!as Keeper
+@event start tourney_of_honour 12
+!as Champion
+duel squire
+!as Squire
+accept
+!rounds 3
+!rounds 60
+!expect Champion wins the duel
+!as Champion
+scores
+!expect 1. Champion (you) — 1 duel won
+duel squire
+!as Squire
+accept
+!rounds 3
+!rounds 60
+!expect Champion wins the duel
+!as Keeper
+@event stop tourney_of_honour
+!expect Honour is satisfied. The Tourney is closed.
+!expect Champion
+!as Champion
+title
+!expect Duellist of Note
+inventory
+!expect duelling pistol
+records
+!expect Competitions won
+!expect 1. Champion (you)
+
+# A raid on the pearl coast: every rover driven off is counted to whoever did it.
+!as Keeper
+@event start north_rovers
+!expect Started Rovers under Horse Point.
+!as Champion
+!master 30
+!goto north_kudiramalai
+!expect sea rover
+attack rover
+!fight
+scores
+!expect 1. Champion (you) —
+!expect driven off
+!expect Scourge of the Rovers
+!as Keeper
+@event stop north_rovers
+!expect Ended Rovers under Horse Point.
+
+# The keeper's voice: a proclamation everybody hears, and a rumour that gets into the news.
+@announce The Governor will review the garrison at noon.
+!expect [Squire] Proclamation: The Governor will review the garrison at noon.
+@rumor A leopard has been seen on the Kandy road.
+!as Squire
+news
+!expect A leopard has been seen on the Kandy road.
+!expect The Tourney of Honour
+# What a keeper may do, a player may not.
+@event start poya
+!absent Started
+@announce I am the Governor.
+!absent Proclamation

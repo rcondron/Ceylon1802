@@ -4,8 +4,8 @@ import { DAYS_PER_MONTH, DAYS_PER_YEAR, gameMinutes, gameTime, gameTimeAt, MONTH
 import { config } from '../config';
 import * as items from './items';
 import { mobs, mobsInRoom, players, removeMob, toAll, type Player } from './state';
-import { cap, chance, clamp, fmtDuration, listJoin, money, pick, rand } from './text';
-import type { EventDef, Id, QuestDef } from './types';
+import { cap, chance, clamp, fmtDuration, listJoin, money, pick, pluralize, rand } from './text';
+import type { CreatureDef, EventDef, Id, QuestDef } from './types';
 import { revertOverride, saveOverride, world } from './world';
 
 /**
@@ -402,8 +402,8 @@ export function setMarket(regionId: Id, tag: string, factor: number): void {
 }
 export function marketText(regionId: Id): string {
   const r = marketState()[regionId] ?? {};
-  const high = Object.entries(r).filter(([, v]) => v > 1.1).map(([k]) => k);
-  const low = Object.entries(r).filter(([, v]) => v < 0.9).map(([k]) => k);
+  const high = Object.entries(r).filter(([, v]) => v > 1.1).map(([k]) => goods(k)[0]);
+  const low = Object.entries(r).filter(([, v]) => v < 0.9).map(([k]) => goods(k)[0]);
   if (!high.length && !low.length) return 'Prices here are steady.';
   return [high.length ? `Dear here just now: ${listJoin(high)}.` : '', low.length ? `Cheap here just now: ${listJoin(low)}.` : ''].filter(Boolean).join(' ');
 }
@@ -461,24 +461,31 @@ export function makeBounty(spec: { kind: 'hunt' | 'supply'; target: string; qty:
   const stamp = `${Math.floor(gameMinutes() / 60)}_${bountySeq++}`;
   if (spec.kind === 'hunt') {
     const c = world.creatures.get(spec.target);
-    if (!c || c.protected || c.behavior === 'boss') return null;
-    const name = (spec.title ?? `Wanted: ${cap(c.name)}s`).slice(0, 60);
+    // Not the protected, not a boss, and not a creature with a name of its own: there is only one Grey Boar.
+    if (!c || c.protected || c.behavior === 'boss' || c.article === '') return null;
+    const many = pluralize(c.name);
+    // Beasts are put down; robbers and deserters are beaten and driven off, which is what a fight with them comes to.
+    const person = !!c.tags?.includes('human');
+    const name = (spec.title ?? `Wanted: ${cap(many)}`).slice(0, 60);
     return {
       id: `bounty_${c.id}_${stamp}`, name, level: c.level, category: 'bounty',
-      desc: (spec.blurb ?? `The headmen will pay for ${qty} ${c.name}s put down.`).slice(0, 240),
+      desc: (spec.blurb ?? (person ? `The magistrates will pay for ${qty} ${many} beaten and driven off the roads.` : `The headmen will pay for ${qty} ${many} put down.`)).slice(0, 240),
       offer: '', complete: 'The bounty is paid without quibble.',
-      objectives: [{ id: 'hunt', type: 'kill', target: c.id, qty, text: `Put down ${qty} ${c.name}s` }],
+      objectives: [{ id: 'hunt', type: 'kill', target: c.id, qty, text: person ? `Drive off ${qty} ${many}` : `Put down ${qty} ${many}` }],
       rewards: { xp: Math.round(c.xp * qty * 0.6), coins: Math.round((12 + c.level * 6) * qty) },
     };
   }
   const item = world.items.get(spec.target);
-  if (!item || item.bound || item.unique || item.fixed || item.value <= 0 || item.value > 400) return null;
-  const name = (spec.title ?? `Wanted: ${item.plural ?? item.name}`).slice(0, 60);
+  if (!item || item.bound || item.unique || item.fixed || item.value <= 0 || item.value > 400 || item.tags?.includes('contraband')) return null;
+  const many = items.refLabel(item.id, 2);
+  const name = (spec.title ?? `Wanted: ${cap(many)}`).slice(0, 60);
+  // The garrison's commissary buys what can be eaten; anything else is wanted by the merchants.
+  const buyer = item.type === 'food' ? 'The commissariat is short of' : 'The merchants of the Pettah are short of';
   return {
     id: `bounty_${item.id}_${stamp}`, name, level: Math.max(1, item.level ?? 1), category: 'bounty',
-    desc: (spec.blurb ?? `The commissariat is short of ${item.plural ?? item.name}: ${qty} wanted, good prices paid.`).slice(0, 240),
-    offer: '', complete: 'The goods are counted and the money paid over.',
-    objectives: [{ id: 'supply', type: 'have', target: item.id, qty, text: `Bring ${qty} × ${item.name}` }],
+    desc: (spec.blurb ?? `${buyer} ${many}: ${qty} wanted, and good prices paid.`).slice(0, 240),
+    offer: '', complete: 'A runner from the buyers finds you out, counts the goods and pays over the money.',
+    objectives: [{ id: 'supply', type: 'have', target: item.id, qty, text: `Get together ${qty} ${many}` }],
     rewards: { xp: 30 + qty * 12, coins: Math.round(item.value * qty * 1.8) + 24 },
   };
 }
@@ -489,15 +496,27 @@ function onlineLevels(): number[] {
   return [...players.values()].map(p => p.level);
 }
 
+/** Creatures to be met with in the ordinary way: somewhere they turn up whatever the hour, the weather or the state of a quest. */
 function spawnedCreatureIds(): Id[] {
   const ids = new Set<Id>();
-  for (const r of world.rooms.values()) for (const s of r.spawns ?? []) ids.add(s.creature);
+  for (const r of world.rooms.values()) for (const s of r.spawns ?? []) if (!s.if) ids.add(s.creature);
   return [...ids];
+}
+
+/** A market tag as people speak of it, and whether it takes a plural verb. */
+const GOODS: Record<string, [string, boolean]> = { gem: ['gems', true], hide: ['hides', true], pearl: ['pearls', true], herb: ['herbs', true] };
+function goods(tag: string): [string, boolean] {
+  return GOODS[tag] ?? [tag, false];
+}
+
+/** A region's name as it falls in the middle of a sentence: "the Kelani Valley", "Rajarata". */
+function inSentence(regionName: string): string {
+  return regionName.split(',')[0].replace(/^The\b/, 'the');
 }
 
 const RUMOR_TEMPLATES = [
   'They say the {good} merchants of {town} are {mood} this week.',
-  'A fisherman swears he saw lights moving on the water off {town} at the dark of the moon.',
+  'A fisherman swears he saw lights moving on the water at the dark of the moon.',
   'The elephants are restless in the low country. The old people say rain is coming.',
   'A pedlar from the hills says the King\'s men are counting muskets again.',
   'Someone has been digging by night near the old ruins. Treasure-hunters, or worse.',
@@ -516,15 +535,17 @@ export function proceduralBeat(): void {
   const tag = pick(MARKET_TAGS);
   const up = chance(0.5);
   const applied: string[] = [];
+  const [good, plural] = goods(tag);
+  const where = inSentence(region.name);
   setMarket(region.id, tag, up ? 1 + rand(15, 45) / 100 : 1 - rand(15, 35) / 100);
-  addRumor(up ? `${cap(tag)} is fetching high prices in ${region.name} — the buyers cannot get enough.`
-    : `The ${region.name} market is glutted with ${tag}; it is going for a song.`, 'market');
-  applied.push(`market: ${tag} ${up ? 'dear' : 'cheap'} in ${region.name}`);
+  addRumor(up ? `${cap(good)} ${plural ? 'are' : 'is'} fetching high prices in ${where} — the buyers cannot get enough.`
+    : `The markets of ${where} are glutted with ${good}; ${plural ? 'they are' : 'it is'} going for a song.`, 'market');
+  applied.push(`market: ${good} ${up ? 'dear' : 'cheap'} in ${where}`);
 
   if (chance(0.6)) {
     const deeds = ch.recentDeeds(5).filter(d => d.kind !== 'event');
     if (deeds.length && chance(0.5)) addRumor(`People are talking: ${pick(deeds).text}`, 'deeds');
-    else addRumor(pick(RUMOR_TEMPLATES).replace('{town}', region.name).replace('{good}', tag).replace('{mood}', pick(['grumbling', 'prospering', 'feuding', 'hoarding'])), 'world');
+    else addRumor(pick(RUMOR_TEMPLATES).replace('{town}', where).replace('{good}', tag).replace('{mood}', pick(['grumbling', 'prospering', 'feuding', 'hoarding'])), 'world');
     applied.push('a new rumour');
   }
 
@@ -533,7 +554,9 @@ export function proceduralBeat(): void {
     const avg = levels.length ? levels.reduce((a, b) => a + b, 0) / levels.length : 3;
     let quest: QuestDef | null = null;
     if (chance(0.6)) {
-      const pool = spawnedCreatureIds().map(id => world.creatures.get(id)).filter((c): c is NonNullable<typeof c> => !!c && !c.protected && c.behavior !== 'boss' && Math.abs(c.level - avg) <= 5);
+      // The headmen pay for what troubles people: beasts that attack, robbers, vermin. Nobody posts a reward for herons.
+      const nuisance = (c: CreatureDef) => ['territorial', 'aggressive', 'pack'].includes(c.behavior) || !!c.tags?.includes('vermin');
+      const pool = spawnedCreatureIds().map(id => world.creatures.get(id)).filter((c): c is CreatureDef => !!c && !c.protected && c.article !== '' && nuisance(c) && Math.abs(c.level - avg) <= 5);
       if (pool.length) quest = makeBounty({ kind: 'hunt', target: pick(pool).id, qty: rand(4, 8) });
     } else {
       const pool = [...world.items.values()].filter(i => ['material', 'food'].includes(i.type) && i.value > 0 && i.value <= 60 && !i.bound && (i.stack ?? 1) > 1);
@@ -552,6 +575,11 @@ export function proceduralBeat(): void {
   const log = getWorldState<{ at: number; applied: string[]; summary: string }[]>('director_log', []);
   log.push({ at: Date.now(), applied, summary: `Built-in director — ${applied.join('; ')}.` });
   setWorldState('director_log', log.slice(-30));
+}
+
+/** What the director has lately done, oldest first: the keeper's page shows it. */
+export function directorLog(): { at: number; applied: string[]; summary: string }[] {
+  return getWorldState<{ at: number; applied: string[]; summary: string }[]>('director_log', []);
 }
 
 let lastBeat = 0;

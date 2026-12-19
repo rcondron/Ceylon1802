@@ -1,5 +1,5 @@
 import * as ch from './character';
-import { check } from './cond';
+import { check, fillText, resolveText } from './cond';
 import * as items from './items';
 import { npcLocation } from './npcs';
 import type { Player, QuestState } from './state';
@@ -228,7 +228,10 @@ function announceReady(p: Player, quest: QuestDef): void {
 function maybeAutoComplete(p: Player, quest: QuestDef): boolean {
   if (quest.turnIn || quest.giver) return false;
   if (!isReady(p, quest.id)) return false;
-  completeQuest(p, quest);
+  // With nobody to say how it ended, the ending is told plainly.
+  const ending = fillText(resolveText(quest.complete, { p }), { p });
+  if (!completeQuest(p, quest)) return false;
+  if (ending) p.send('quest', `*${ending}*`);
   return true;
 }
 
