@@ -377,7 +377,7 @@ const rooms: RoomDef[] = [
       wall: 'The fort’s seaward face, stained with damp. The embrasure above you has no gun in it, and the grass on the rampart is uncut.',
     },
     onEnter: [
-      { if: { all: [{ questActive: 'negombo_night_boats' }, { time: ['night', 'dusk'] }, { notFlag: 'negombo_saw_boats' }] }, once: true,
+      { if: { all: [{ objectiveOpen: ['negombo_night_boats', 'watch'] }, { time: ['night', 'dusk'] }] },
         do: [{ msg: 'You settle into the shadow of the fort wall and wait. The tide turns. And then, with no more sound than a fish makes, three canoes come down the channel on the ebb — no sails, no lights, paddles muffled — each riding low under long bundles wrapped in matting. As the last one passes, the wind brings you the smell of it: cinnamon. A man steps out of the dark at the bridge-foot to see them through. He has seen you too.',
           setFlag: 'negombo_saw_boats', questProgress: ['negombo_night_boats', 'watch'] }] },
     ],

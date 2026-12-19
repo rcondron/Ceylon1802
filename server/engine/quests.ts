@@ -33,6 +33,25 @@ export function objectiveStatus(p: Player, quest: QuestDef, obj: ObjectiveDef): 
   return { have, need, done: have >= need };
 }
 
+/** Is this objective the one to work on now: its quest in hand, its `after` step complete, itself unfinished? */
+export function objectiveOpen(p: Player, questId: Id, objectiveId: string): boolean {
+  const quest = world.quests.get(questId);
+  const state = p.quests.get(questId);
+  if (!quest || !state || state.status !== 'active') return false;
+  const o = quest.objectives.find(x => x.id === objectiveId);
+  return !!o && unlocked(p, quest, o) && !objectiveStatus(p, quest, o).done;
+}
+
+/** Has this objective been completed, in a quest still in hand or already finished? */
+export function objectiveDone(p: Player, questId: Id, objectiveId: string): boolean {
+  const quest = world.quests.get(questId);
+  const state = p.quests.get(questId);
+  if (!quest || !state) return false;
+  if (state.status !== 'active') return isDone(p, questId);
+  const o = quest.objectives.find(x => x.id === objectiveId);
+  return !!o && objectiveStatus(p, quest, o).done;
+}
+
 export function isReady(p: Player, questId: Id): boolean {
   const quest = world.quests.get(questId);
   const state = p.quests.get(questId);
@@ -100,6 +119,8 @@ export function startQuest(p: Player, questId: Id): boolean {
 export function abandonQuest(p: Player, questId: Id): boolean {
   const state = p.quests.get(questId);
   if (!state || state.status !== 'active') return false;
+  // The main story of a country leaves marks that cannot be unmade, so it cannot be dropped half-way and begun again.
+  if (world.quests.get(questId)?.category === 'main') return false;
   if (state.times > 0) { state.status = 'done'; } else { p.quests.delete(questId); }
   ch.saveQuest(p, questId);
   return true;

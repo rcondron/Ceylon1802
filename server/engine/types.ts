@@ -97,6 +97,10 @@ export interface Cond {
   questNone?: Id;
   /** Quest is active and all objectives are complete. */
   questReady?: Id;
+  /** The quest is in hand and this objective is the open one: unlocked and not yet complete. [quest, objective] */
+  objectiveOpen?: [Id, string];
+  /** The quest is in hand (or finished) and this objective of it is complete. [quest, objective] */
+  objectiveDone?: [Id, string];
   /** Has at least qty (default 1) of the item anywhere on their person. */
   hasItem?: string | [string, number];
   lacksItem?: string;
@@ -299,7 +303,8 @@ export interface FeatureDef {
   if?: Cond;
   actions?: ActionDef[];
   /** Sequence puzzle: perform `verb` on the listed arguments in order. */
-  sequence?: { verb: string; steps: string[]; progress?: string; fail: string; solved: Effect[]; flag: string };
+  /** An ordered puzzle. `decoys` are further things that can be worked the same way and are always wrong. */
+  sequence?: { verb: string; steps: string[]; decoys?: string[]; progress?: string; fail: string; solved: Effect[]; flag: string };
   /** Riddle/answer puzzle: ANSWER <text>. */
   answer?: { accept: string[]; wrong: string; solved: Effect[]; flag: string };
   /** Text readable with READ. */
@@ -311,8 +316,8 @@ export interface RoomDef {
   region: Id;
   title: string;
   desc: string;
-  /** Replaces desc at night (outdoor rooms). */
-  descNight?: string;
+  /** Replaces desc at night (outdoor rooms). Variants let a festival night look different. */
+  descNight?: Text;
   terrain: Terrain;
   flags?: RoomFlag[];
   exits?: Partial<Record<Dir, Id | ExitDef>>;
@@ -565,8 +570,8 @@ export interface ScheduleEntry {
   to: number;
   /** Room id, or "" to be away/asleep (not present anywhere). */
   room: Id;
-  /** Shown in the room listing: "is hammering at the anvil". */
-  doing?: string;
+  /** Shown in the room listing: "is hammering at the anvil". May vary with the world or the onlooker. */
+  doing?: Text;
   /**
    * `leave` is shown where the NPC was as they set off for this entry's room; `arrive` is shown in this
    * entry's room as they get there. For an absence (room ""), `arrive` is shown when they come back.
@@ -586,8 +591,8 @@ export interface NpcDef {
   desc: string;
   /** Home room. */
   room: Id;
-  /** What they are seen doing by default. */
-  doing?: string;
+  /** What they are seen doing by default. May vary with the world or the onlooker. */
+  doing?: Text;
   schedule?: ScheduleEntry[];
   faction?: Id;
   greeting: Text;

@@ -4,7 +4,7 @@ import { topic } from '../kit';
 /** The people of Negombo, the lagoon and the cinnamon country, and the work they have for a stranger. */
 
 /** The moment in "Night Boats" when the player has heard everyone and must choose. */
-const deciding: Cond = { all: [{ questActive: 'negombo_night_boats' }, { flag: 'negombo_heard_peelers' }, { notFlag: 'negombo_decided' }] };
+const deciding: Cond = { all: [{ objectiveOpen: ['negombo_night_boats', 'decide'] }, { notFlag: 'negombo_decided' }] };
 
 export const negomboPeople: NpcDef[] = [
   // ─────────────────────────────── The canal ───────────────────────────────

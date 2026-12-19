@@ -105,7 +105,7 @@ export function showRoom(p: Player, full = false): void {
   const night = t.timeOfDay === 'night' && isOutdoors(room);
   const seenBefore = (p.data.seen ?? []).includes(room.id);
   const lines: string[] = [`**${room.title}**`];
-  if (full || !p.data.brief || !seenBefore) lines.push(night && room.descNight ? room.descNight : room.desc);
+  if (full || !p.data.brief || !seenBefore) lines.push((night && resolveText(room.descNight, { p })) || room.desc);
   if (full && isOutdoors(room)) {
     const region = world.regions.get(room.region);
     if (region) lines.push(`*${weatherText(weatherNow(region.climate), t)}*`);
@@ -132,7 +132,7 @@ export function showRoom(p: Player, full = false): void {
   const loose = [...carcasses, ...items.looseInRoom(room.id)];
   if (loose.length) lines.push(`Lying here: ${listJoin(loose.slice(0, 14).map(i => items.nameOf(i, { notes: true })))}${loose.length > 14 ? ', and more besides' : ''}.`);
   for (const npc of npcs.npcsInRoom(room.id)) {
-    const doing = npcs.npcActivity(npc);
+    const doing = npcs.npcActivity(npc, p);
     const work = quests.readyFor(p, npc.id).length ? ' **[?]**' : quests.availableFrom(p, npc.id).length ? ' **[!]**' : '';
     lines.push(`${cap(npcs.npcLabel(p, npc))} ${doing ?? 'is here'}.${work}`);
   }
@@ -220,7 +220,7 @@ function describeNpc(p: Player, npcId: string): string {
   if (!npc) return '';
   const mem = ch.npcMemory(p, npc.id);
   const lines = [`**${cap(npcs.npcLabel(p, npc))}**`, npc.desc];
-  const doing = npcs.npcActivity(npc);
+  const doing = npcs.npcActivity(npc, p);
   if (doing) lines.push(`${mem.met ? npc.name : cap(npcs.npcLabel(p, npc).replace(/^an? /, 'the '))} ${doing}.`);
   const hints: string[] = [];
   if (npc.shop) hints.push(npcs.shopOpen(npc) ? 'keeps a shop (LIST to see the wares)' : 'keeps a shop, shut just now');

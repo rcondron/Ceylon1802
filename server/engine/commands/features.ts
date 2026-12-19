@@ -87,8 +87,9 @@ export function tryFeatureAction(p: Player, verb: string, arg: string, namedOnly
     const seq = f.sequence;
     if (!seq || seq.verb !== verb) continue;
     // Only the words that name a step matter ("press the sun carving" → "sun").
-    const stepWords = words.filter(w => seq.steps.some(s => matchesWords([w], [s])));
-    const step = stepWords.length ? seq.steps.find(s => matchesWords(stepWords, [s])) : undefined;
+    const choices = [...seq.steps, ...(seq.decoys ?? [])];
+    const stepWords = words.filter(w => choices.some(s => matchesWords([w], [s])));
+    const step = stepWords.length ? choices.find(s => matchesWords(stepWords, [s])) : undefined;
     if (!step) continue;
     if (dark) { p.send('error', TOO_DARK); return true; }
     if (ch.getFlag(p, seq.flag)) { p.send('text', 'You have already solved this. Nothing more happens.'); return true; }

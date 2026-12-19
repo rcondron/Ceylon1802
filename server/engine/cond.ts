@@ -82,6 +82,8 @@ export function check(cond: Cond | undefined, ctx: Ctx): boolean {
   if (cond.questNotDone !== undefined && questsMod().isDone(p, cond.questNotDone)) return false;
   if (cond.questNone !== undefined && p.quests.has(cond.questNone) && p.quests.get(cond.questNone)?.status !== 'abandoned') return false;
   if (cond.questReady !== undefined && !questsMod().isReady(p, cond.questReady)) return false;
+  if (cond.objectiveOpen && !questsMod().objectiveOpen(p, cond.objectiveOpen[0], cond.objectiveOpen[1])) return false;
+  if (cond.objectiveDone && !questsMod().objectiveDone(p, cond.objectiveDone[0], cond.objectiveDone[1])) return false;
   if (cond.hasItem !== undefined) {
     const [ref, qty] = Array.isArray(cond.hasItem) ? cond.hasItem : [cond.hasItem, 1];
     if (items.countCarried(p.id, ref) < qty) return false;

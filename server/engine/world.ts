@@ -201,11 +201,11 @@ export function validateWorld(w: World): WorldReport {
           needItem(`${where}.${k}`, val); break;
         case 'startQuest': case 'questActive': case 'questDone': case 'questNotDone': case 'questNone': case 'questReady':
           need(`${where}.${k}`, w.quests, val, 'quest'); break;
-        case 'questProgress': {
+        case 'questProgress': case 'objectiveOpen': case 'objectiveDone': {
           const [qid, oid] = val as [string, string];
           const q = w.quests.get(qid);
-          if (!q) err(`${where}.questProgress`, `unknown quest "${qid}"`);
-          else if (!q.objectives.some(ob => ob.id === oid)) err(`${where}.questProgress`, `quest "${qid}" has no objective "${oid}"`);
+          if (!q) err(`${where}.${k}`, `unknown quest "${qid}"`);
+          else if (!q.objectives.some(ob => ob.id === oid)) err(`${where}.${k}`, `quest "${qid}" has no objective "${oid}"`);
           break;
         }
         case 'teleport': need(`${where}.teleport`, w.rooms, val, 'room'); break;

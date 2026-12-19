@@ -449,7 +449,7 @@ const rooms: RoomDef[] = [
       fire: 'Wide, careless, and fed with carved timber. Round it are mutton-bones, a broken bottle and a pack of greasy cards.',
     },
     onEnter: [
-      { if: { all: [{ questActive: 'kelani_areca' }, { flag: 'kelani_heard_warden' }, { notFlag: 'kelani_found_tally' }] },
+      { if: { objectiveOpen: ['kelani_areca', 'tally'] },
         do: [{ msg: 'The sacks under the lean-to are stencilled C. L. — Cassim Lebbe. You turn one over, and something falls out of its folds: a knotted cord with a strip of palm-leaf tied to it. A carriers’ tally. Whoever robbed them did not think it worth burning. (READ it.)',
           giveItem: 'kelani_areca_tally', setFlag: 'kelani_found_tally', questProgress: ['kelani_areca', 'tally'] }] },
     ],

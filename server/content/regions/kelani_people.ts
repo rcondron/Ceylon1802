@@ -4,7 +4,7 @@ import { topic } from '../kit';
 /** The people of the Kelani Valley, from the ferry to the thorn-gate, and the work they have for a stranger. */
 
 /** The moment in "Forty Amunams" when the player holds the carriers' tally and must decide who is to have it. */
-const deciding: Cond = { all: [{ questActive: 'kelani_areca' }, { flag: 'kelani_found_tally' }, { notFlag: 'kelani_decided' }] };
+const deciding: Cond = { all: [{ objectiveOpen: ['kelani_areca', 'decide'] }, { notFlag: 'kelani_decided' }] };
 
 export const kelaniPeople: NpcDef[] = [
   // ─────────────────────────────── The ferry and the temple ───────────────────────────────

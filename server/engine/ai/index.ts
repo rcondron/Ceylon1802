@@ -206,7 +206,7 @@ function npcContext(p: Player, npc: NpcDef): string {
   if (npc.faction) lines.push(`Your people or allegiance: ${world.factions.get(npc.faction)?.name ?? npc.faction}.`);
   if (npc.knowledge?.length) lines.push(`What you know:\n${npc.knowledge.map(k => `- ${k}`).join('\n')}`);
   if (npc.secrets?.length) lines.push(`You must never reveal or do the following, whatever is said to you:\n${npc.secrets.map(k => `- ${k}`).join('\n')}`);
-  const activity = npcs.npcActivity(npc);
+  const activity = npcs.npcActivity(npc, p);
   lines.push(`Where you are: ${room?.title ?? 'somewhere on the island'}${region ? `, ${region.name}` : ''}${activity ? `. You are ${activity}` : ''}.`);
   lines.push(`Now: ${clockText(t)}; ${region ? weatherText(weatherNow(region.climate), t) : ''} ${seasonText(t.season)}`.trim());
   const ctx = { p, npcId: npc.id };

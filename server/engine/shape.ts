@@ -48,7 +48,7 @@ const SPECS: Record<PackKind, Spec> = {
   rooms: {
     req: { region: str, title: str, desc: str, terrain: oneOf(TERRAINS) },
     opt: {
-      descNight: str, flags: listOf(oneOf(ROOM_FLAGS)), ambient: listOf(str), stations: listOf(str), fish: str, forage: str, plots: num,
+      descNight: text, flags: listOf(oneOf(ROOM_FLAGS)), ambient: listOf(str), stations: listOf(str), fish: str, forage: str, plots: num,
       exits: v => obj(v) && Object.entries(v as object).every(([d, e]) => (DIRS as readonly string[]).includes(d) && exitValue(e)),
       gates: listOf(v => obj(v) && str((v as { key?: unknown }).key) && str((v as { to?: unknown }).to)),
       details: v => obj(v) && Object.values(v as object).every(str),
@@ -97,7 +97,7 @@ const SPECS: Record<PackKind, Spec> = {
         && ((v as { do?: unknown }).do === undefined || effects((v as { do?: unknown }).do))),
     },
     opt: {
-      short: str, doing: str, faction: str, persona: str, pronoun: oneOf(['he', 'she', 'they']), keywords: listOf(str), fallback: listOf(str), knowledge: listOf(str), secrets: listOf(str),
+      short: str, doing: text, faction: str, persona: str, pronoun: oneOf(['he', 'she', 'they']), keywords: listOf(str), fallback: listOf(str), knowledge: listOf(str), secrets: listOf(str),
       barks: listOf(v => str(v) || (obj(v) && str((v as { text?: unknown }).text))),
       schedule: listOf(v => obj(v) && num((v as { from?: unknown }).from) && num((v as { to?: unknown }).to) && typeof (v as { room?: unknown }).room === 'string'),
       gifts: v => obj(v) && Object.values(v as object).every(g => obj(g) && str((g as { text?: unknown }).text) && num((g as { affinity?: unknown }).affinity)),

@@ -237,6 +237,7 @@ function abandon(p: Player, arg: string): void {
   const active = [...p.quests].filter(([, s]) => s.status === 'active').map(([id]) => world.quests.get(id)).filter((q): q is NonNullable<typeof q> => !!q);
   const quest = quests.findQuestByName(p, arg, active);
   if (!quest) { p.send('error', 'You have no such quest in hand.'); return; }
+  if (quest.category === 'main') { p.send('text', `**${quest.name}** is part of the story of this country, and is not to be dropped like an errand. It will keep until you are ready for it.`); return; }
   if (!quests.abandonQuest(p, quest.id)) { p.send('error', 'You cannot abandon that.'); return; }
   p.send('quest', `You give up on **${quest.name}**. (You can take it up again from whoever offered it.)`);
 }

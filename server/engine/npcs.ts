@@ -6,7 +6,7 @@ import * as items from './items';
 import * as quests from './quests';
 import { occupiedRooms, playersInRoom, toRoom, type Player } from './state';
 import { cap, chance, clamp, listJoin, money, pick, rand } from './text';
-import type { Id, ItemDef, NpcDef, QuestDef, ShopEntry, TopicDef } from './types';
+import type { Id, ItemDef, NpcDef, QuestDef, ShopEntry, Text, TopicDef } from './types';
 import { world } from './world';
 
 /**
@@ -21,13 +21,13 @@ const aiMod = () => require('./ai') as typeof import('./ai');
 // ─────────────────────────────── Presence and schedules ───────────────────────────────
 
 const location = new Map<Id, Id>();
-const doing = new Map<Id, string | undefined>();
+const doing = new Map<Id, Text | undefined>();
 const byRoom = new Map<Id, Set<Id>>();
 type Shift = NonNullable<NpcDef['schedule']>[number];
 /** The schedule entry each NPC is currently following (none = at their usual post). */
 const shift = new Map<Id, Shift | undefined>();
 
-function scheduledSpot(npc: NpcDef, hour: number): { room: Id; doing?: string; entry?: Shift } {
+function scheduledSpot(npc: NpcDef, hour: number): { room: Id; doing?: Text; entry?: Shift } {
   for (const s of npc.schedule ?? []) {
     const within = s.from <= s.to ? hour >= s.from && hour < s.to : hour >= s.from || hour < s.to;
     if (within) return { room: s.room, doing: s.doing ?? (s.room === npc.room ? npc.doing : undefined), entry: s };
@@ -35,7 +35,7 @@ function scheduledSpot(npc: NpcDef, hour: number): { room: Id; doing?: string; e
   return { room: npc.room, doing: npc.doing };
 }
 
-function setLocation(npc: NpcDef, room: Id, activity?: string): void {
+function setLocation(npc: NpcDef, room: Id, activity?: Text): void {
   const prev = location.get(npc.id);
   if (prev) byRoom.get(prev)?.delete(npc.id);
   location.set(npc.id, room);
@@ -68,8 +68,9 @@ export function npcsInRoom(roomId: Id): NpcDef[] {
 export function npcLocation(npcId: Id): Id | undefined {
   return location.get(npcId) || undefined;
 }
-export function npcActivity(npc: NpcDef): string | undefined {
-  return doing.get(npc.id);
+/** What the NPC is seen doing just now, as this onlooker sees it. */
+export function npcActivity(npc: NpcDef, p: Player): string | undefined {
+  return resolveText(doing.get(npc.id), { p, npcId: npc.id }) || undefined;
 }
 
 /** How a player sees an NPC: by name once introduced, otherwise by description. */

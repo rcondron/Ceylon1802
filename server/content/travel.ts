@@ -25,4 +25,14 @@ export const links: Link[] = [
     },
     backExit: { msg: 'You follow the river road west, past the first garden walls and the toll-bar, into the noise and dust of Grandpass.' },
   },
+  // ── Colombo ⇄ Galle and the southern coast: the Galle road, south from Colpetty ──
+  {
+    from: 'colombo_colpetty', dir: 'south', to: 'galle_kalutara',
+    exit: {
+      if: { any: [{ hasItem: 'travel_pass' }, { minLevel: 8 }] },
+      blocked: 'A carter resting his bullocks under a tree watches you set off south, and calls you back. “The Galle road? Seventy miles, four rivers, and gentlemen at the ferries who are not gentlemen. You have not the look of it yet. Go when you have.” (Level 8, or a travel pass.)',
+      msg: 'You take the Galle road south. It runs for mile upon mile under an unbroken roof of coconut palms, the surf never out of hearing on your right hand; you ferry two rivers, sleep at a wayside shed, and on the second day come down to a third and greater river, with a small white fort on a hill above it.',
+    },
+    backExit: { msg: 'You cross the Kalu Ganga by the ferry and take the road north, two days under the palms with the sea on your left, until the gardens of Colpetty close in and the flagstaff of Colombo shows over the trees.' },
+  },
 ];
