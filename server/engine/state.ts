@@ -201,6 +201,8 @@ export interface Mob {
   lastPlayerAt: number;
   /** Status-like damage over time: [damage per tick, ticks left]. */
   bleed: [number, number] | null;
+  /** It tried to run and found no way out: it will not try again. */
+  cornered?: boolean;
 }
 
 export interface Party {

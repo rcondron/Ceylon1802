@@ -420,7 +420,10 @@ function woundMob(p: Player, mob: Mob, dmg: number, type: DamageType, crit: bool
   if (type === 'crush' && crit && mob.def.behavior !== 'boss') mob.stunnedUntil = now + 2500;
   if (mob.hp <= 0) { killMob(mob, p); return; }
   rallyPack(mob, p);
-  if (mob.def.flee && mob.hp / mob.maxHp <= mob.def.flee && chance(0.5)) mobFlee(mob);
+  // A badly hurt creature makes up its mind once: it runs for it, or it stands and fights the thing out.
+  if (mob.def.flee && !mob.cornered && mob.hp / mob.maxHp <= mob.def.flee) {
+    if (chance(0.3)) mobFlee(mob); else mob.cornered = true;
+  }
   else if (mob.def.behavior === 'skittish' && chance(0.6)) mobFlee(mob);
 }
 
@@ -486,13 +489,24 @@ function rallyPack(mob: Mob, p: Player): void {
 function mobFlee(mob: Mob, startled = false): void {
   const room = world.rooms.get(mob.roomId);
   if (!room) return;
-  const ways = Object.keys(room.exits ?? {}).map(dir => ({ dir, to: world.rooms.get(exitOf(room, dir)?.to ?? '') }))
+  // Never by a hidden or guarded way: a fleeing beast must not give away a secret door, nor run into a lair.
+  const ways = Object.keys(room.exits ?? {}).map(dir => ({ dir, exit: exitOf(room, dir) }))
+    .filter(w => !!w.exit && !w.exit.hidden && !w.exit.if)
+    .map(w => ({ dir: w.dir, to: world.rooms.get(w.exit?.to ?? '') }))
     .filter((w): w is { dir: string; to: RoomDef } => !!w.to && w.to.region === room.region && !(w.to.flags ?? []).some(f => f === 'safe' || f === 'indoors' || f === 'sacred'));
+  if (!ways.length && !startled) {
+    // Nowhere to run: a cornered creature turns at bay and fights it out.
+    if (!mob.cornered) {
+      mob.cornered = true;
+      toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} looks about for a way out, finds none, and turns at bay.`);
+    }
+    return;
+  }
   for (const pl of playersInRoom(mob.roomId)) {
     if (pl.target?.kind === 'mob' && pl.target.uid === mob.uid) stopFighting(pl);
   }
   if (!ways.length) {
-    toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} ${startled ? 'startles and is gone into cover' : 'breaks away and vanishes'}.`);
+    toRoom(mob.roomId, 'combat', `${cap(mobName(mob))} startles and is gone into cover.`);
     removeMob(mob);
     return;
   }

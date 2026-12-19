@@ -853,11 +853,17 @@ function use(p: Player, arg: string): void {
   const parts = splitOn(arg, ['on', 'with', 'at', 'in']);
   if (parts && tryFeatureAction(p, 'use', arg)) return;
   const spec = parseTarget(parts ? parts[0] : arg);
-  const any = findMatch(spec, [...items.heldBy(p.id), ...stowedItems(p), ...items.wornBy(p.id)], i => items.matchNames(i));
+  const pool = [...items.heldBy(p.id), ...stowedItems(p), ...items.wornBy(p.id)];
+  let any = findMatch(spec, pool, i => items.matchNames(i));
   if (!any) {
     if (tryFeatureAction(p, 'use', arg)) return;
     p.send('error', 'You have nothing like that.');
     return;
+  }
+  // "use oyster", with an oyster knife in hand and oysters in the pack: prefer the thing that can actually be used.
+  if (spec.ordinal <= 1 && !any.def.use && !any.def.consume && !any.def.light && !any.def.read) {
+    const others = findAll(spec, pool, i => items.matchNames(i));
+    any = others.find(i => !!i.def.use) ?? others.find(i => !!i.def.consume || !!i.def.light || !!i.def.read) ?? any;
   }
   if (any.def.use) {
     const inst = fetchToHand(p, spec, { filter: i => !!i.def.use });
@@ -865,7 +871,7 @@ function use(p: Player, arg: string): void {
     const u = inst.def.use as NonNullable<typeof inst.def.use>;
     if (u.if && !check(u.if, { p })) { p.send('text', u.else ?? 'Nothing comes of it.'); return; }
     if (u.consume) items.setQty(inst, inst.qty - 1);
-    apply(u.do, { p });
+    apply(u.do, { p, stow: true });
     quests.questEvent(p, 'use', inst.defId, 1, { tags: inst.def.tags });
     return;
   }

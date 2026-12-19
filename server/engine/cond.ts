@@ -16,6 +16,8 @@ export interface Ctx {
   p: Player;
   /** NPC being spoken to, if any (for affinity). */
   npcId?: Id;
+  /** What is given goes into the pack before the hands: the product of work done with a tool in hand. */
+  stow?: boolean;
 }
 
 // ── World flags (shared by everyone; optional expiry) ──
@@ -163,7 +165,7 @@ function applyOne(e: Effect, ctx: Ctx): void {
     const [id, qty] = pair(e.giveItem);
     const def = world.items.get(id);
     if (def) {
-      const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def));
+      const res = items.giveItem(ch.receiver(p), id, qty, items.freshState(def), ctx.stow);
       const name = res.inst ? items.nameOf(res.inst, { qty }) : def.name;
       p.send('loot', `You receive ${name}.${items.givePhrase(res)}`);
       questsMod().questEvent(p, 'have', id, 0);

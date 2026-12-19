@@ -33,7 +33,7 @@ function mobLines(p: Player, here: Mob[]): string[] {
     const foe = m.targetId ? players.get(m.targetId) : undefined;
     const fight = foe && foe.roomId === m.roomId ? `, fighting ${foe === p ? 'YOU' : foe.name}` : '';
     if (g.length === 1) out.push(`${cap(combat.mobName(m, 'a'))} is here${fight}.`);
-    else out.push(`${cap(NUMBER_WORDS[g.length] ?? String(g.length))} ${m.def.name}s are here${fight}.`);
+    else out.push(`${cap(NUMBER_WORDS[g.length] ?? String(g.length))} ${pluralize(m.def.name)} are here${fight}.`);
   }
   return out;
 }

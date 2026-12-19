@@ -57,6 +57,16 @@ export const links: Link[] = [
     },
     backExit: { msg: 'You go down to the stream. A watcher lifts the thorn hurdle without a word, and you wade across into the King of England’s half of the water and up the bank on the other side.' },
   },
+  // ── Negombo ⇄ the dry north: the Chilaw road, over the Deduru ferry to Puttalam ──
+  {
+    from: 'negombo_chilaw_road', dir: 'north', to: 'north_puttalam_road',
+    exit: {
+      if: { any: [{ hasItem: 'travel_pass' }, { minLevel: 11 }] },
+      blocked: 'A salt-carter coming south pulls up his bullocks to look at you. “Puttalam? On foot, and alone? Four days of sand, friend, with a well every second day, and after that the country where the bears are. You have the look of the wet coast on you still. Go when the sun has had more of you.” (Level 11, or a travel pass.)',
+      msg: 'You take the Chilaw road north. For two days it runs through coconut gardens that grow thinner and poorer, past Chilaw and its lagoon; then a wide brown river, and a ferry of two canoes lashed together. On the far bank the coconuts stop as though somebody had drawn a line, and the first palmyra stands up out of the thorn, black and rattling.',
+    },
+    backExit: { msg: 'You cross the river by the canoe ferry, and the country changes back as you watch: the thorn gives way to coconuts, the sand to gardens, and for two days you walk south under shade, with the sea coming and going on your right hand.' },
+  },
 ];
 
 /**

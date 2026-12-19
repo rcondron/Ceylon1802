@@ -222,8 +222,13 @@ export function matchesWords(words: string[], names: (string | undefined)[]): bo
 export function matchScore(words: string[], name: string): number {
   const q = fold(words.join(' '));
   const n = fold(name);
-  if (n === q) return 3;
-  if (n.endsWith(' ' + q) || n.startsWith(q + ' ')) return 2;
+  // "oysters" asks for the same thing as "oyster".
+  const qs = q.replace(/\S+$/, w => singular(w));
+  const ns = n.replace(/\S+$/, w => singular(w));
+  if (n === q || ns === qs) return 4;
+  // The head noun counts for more than a describing word: an "oyster" is a pearl oyster before it is an oyster knife.
+  if (n.endsWith(' ' + q) || ns.endsWith(' ' + qs)) return 3;
+  if (n.startsWith(q + ' ') || n.startsWith(qs + ' ')) return 2;
   return 1;
 }
 
