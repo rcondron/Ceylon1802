@@ -2,6 +2,7 @@ import { beat, boot, BUILDS, ch, combat, items, outfit, spawn, world, type Build
 import { mobsInRoom, removeMob } from '../server/engine/state';
 import type { CreatureDef } from '../server/engine/types';
 import { creature } from '../server/content/core/creatures';
+import { pluralize } from '../server/engine/text';
 
 /**
  * A balance report, played out with the real combat engine.
@@ -157,7 +158,7 @@ function main(): void {
           for (let i = 0; i < rounds; i++) tallies.push(fight(f, c, arena, 2));
           return cell(tallies);
         });
-        console.log(`   ${`  two ${c.name}s at once`.slice(0, 30).padEnd(30)} ${String(c.level).padStart(3)}  ${pair.join('  ')}`);
+        console.log(`   ${`  two ${pluralize(c.name)} at once`.slice(0, 30).padEnd(30)} ${String(c.level).padStart(3)}  ${pair.join('  ')}`);
       }
     }
     for (const f of fighters) f.t.leave();

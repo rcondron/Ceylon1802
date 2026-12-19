@@ -586,6 +586,14 @@ function killMob(mob: Mob, killer: Player): void {
 
 // ─────────────────────────────── Creature attacks ───────────────────────────────
 
+/** A creature's hit line as its victim reads it: "{target}" is "you", "{target}’s guard" and "the guard of {target}" are "your guard". */
+export function attackLine(msg: string, creature: string): string {
+  return msg.replace('{creature}', creature)
+    .replace(/\{target\}[’']s/g, 'your')
+    .replace(/\bthe (\w+) of \{target\}/g, 'your $1')
+    .replace(/\{target\}/g, 'you');
+}
+
 function mobAttack(mob: Mob, p: Player): void {
   const def = mob.def;
   const now = Date.now();
@@ -615,7 +623,7 @@ function mobAttack(mob: Mob, p: Player): void {
   dmg = Math.max(1, Math.round(dmg * (1 - armourTurns(armorSoak(p), def.level)) * (1 - armorResist(p, type))));
   const how = severity(dmg, ch.maxHp(p));
   const line = attack?.msg
-    ? attack.msg.replace('{creature}', cap(mobName(mob))).replace('{target}', 'you')
+    ? attackLine(attack.msg, cap(mobName(mob)))
     : `${cap(mobName(mob))} ${verb}`;
   p.send('combat', `${line} — ${how}. (${dmg})`);
   ch.gainSkill(p, defSkill, 2, def.level * 2.5);

@@ -132,7 +132,7 @@ const SPECS: Record<PackKind, Spec> = {
   },
   quests: {
     req: {
-      name: str, level: num, desc: str, offer: str, complete: str,
+      name: str, level: num, desc: str, offer: str, complete: text,
       category: oneOf(['main', 'side', 'vocation', 'daily', 'tribe', 'event', 'bounty']),
       objectives: v => Array.isArray(v) && v.length > 0 && v.every(o => obj(o) && str((o as { id?: unknown }).id)
         && oneOf(OBJECTIVES)((o as { type?: unknown }).type) && str((o as { target?: unknown }).target) && str((o as { text?: unknown }).text)

@@ -1019,6 +1019,8 @@ register(['bundle', 'tie', 'bind'], (p, arg) => bundle(p, arg), { cat: 'Hands & 
 register(['unbundle', 'untie', 'unbind'], (p, arg) => unbundle(p, arg), { cat: 'Hands & inventory', usage: 'UNBUNDLE [number|ALL] — draw one thing (or several) out of a bundle into your free hand, or untie it altogether.' });
 register(['swap', 'switch'], p => swap(p), { cat: 'Hands & inventory', usage: 'SWAP — change what you hold from one hand to the other.' });
 register(['hands', 'held', 'holding'], p => p.send('inventory', handsText(p)), { cat: 'Hands & inventory', usage: 'HANDS — what is in each hand.', free: true });
+// HOLD <thing> is what people say when they mean GET: it used to be read as an abbreviation of HOLDING, and showed the hands instead.
+register(['hold'], (p, arg) => { if (arg.trim()) get(p, arg); else p.send('inventory', handsText(p)); }, { cat: 'Hands & inventory', usage: 'HOLD <thing> — take something into a free hand, from the ground or from your pack. HOLD alone shows your hands.' });
 register(['inventory', 'i', 'inv', 'equipment', 'eq'], p => p.send('inventory', inventoryText(p), inventoryData(p)), { cat: 'Hands & inventory', usage: 'INVENTORY — everything you hold, wear and carry.', free: true });
 register(['wear', 'don'], (p, arg) => wear(p, arg), { cat: 'Hands & inventory', usage: 'WEAR <thing> — put on clothing, armour, a pack or a belt pouch.' });
 register(['remove', 'doff', 'unwear'], (p, arg) => remove(p, arg), { cat: 'Hands & inventory', usage: 'REMOVE <thing> — take off something you are wearing (needs a free hand).' });

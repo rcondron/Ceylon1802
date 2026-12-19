@@ -280,10 +280,10 @@ export const creatures: CreatureDef[] = [
     }),
   creature('masked_captain', 'the Demon King', 42, 'boss', 'A giant of a man in a towering mask of eighteen faces, cloaked in bearskin, with a cavalry sabre in one fist and a burning brand in the other. His voice booms from behind the wood. It has a Rotterdam accent.',
     {
-      article: '', tags: human, damageType: 'slash', tough: 2.8, worth: 5, armor: 16, coins: [900, 1600], keywords: ['demon', 'king', 'captain'],
+      article: '', tags: human, damageType: 'slash', tough: 2.5, worth: 5, armor: 13, coins: [900, 1600], keywords: ['demon', 'king', 'captain'],
       attacks: [
-        { name: 'sabre cut', dmg: [36, 60], type: 'slash', status: ['bleeding', 30, 0.45] },
-        { name: 'firebrand', dmg: [30, 50], type: 'fire', status: ['burning', 20, 0.5], msg: 'The Demon King thrusts his blazing brand into {target}' },
+        { name: 'sabre cut', dmg: [33, 55], type: 'slash', status: ['bleeding', 30, 0.4] },
+        { name: 'firebrand', dmg: [29, 48], type: 'fire', status: ['burning', 20, 0.4], msg: 'The Demon King thrusts his blazing brand into {target}' },
         { name: 'roar', dmg: [14, 24], type: 'crush', status: ['weakened', 20, 0.4], weight: 0.5, msg: 'The Demon King bellows through the mask, and the cavern throws it back a hundredfold at {target}' },
       ],
       loot: [{ item: 'devil_mask' }, { item: 'kings_cordial', qty: 3 }, { item: 'gold_bar', qty: [1, 2] }], nocorpse: true,
@@ -291,10 +291,10 @@ export const creatures: CreatureDef[] = [
     }),
   creature('white_naga', 'the White Cobra', 45, 'boss', 'A cobra as thick as a palm trunk and white as salt, coiled on a heap of old gold. Its hood, spread, would shade a table. The stories say the dead kings set nagas to guard what they buried. The stories did not mention the size.',
     {
-      article: '', tags: [...beast, 'snake'], damageType: 'venom', tough: 3.2, worth: 6, armor: 10, keywords: ['cobra', 'naga', 'snake'],
+      article: '', tags: [...beast, 'snake'], damageType: 'venom', tough: 2.3, worth: 6, armor: 10, keywords: ['cobra', 'naga', 'snake'],
       attacks: [
-        { name: 'strike', dmg: [40, 66], type: 'venom', status: ['poison', 60, 0.6], msg: 'The White Cobra strikes — a blur as long as a boat — and its fangs go into {target}' },
-        { name: 'coil', dmg: [36, 58], type: 'crush', status: ['stunned', 4, 0.3] },
+        { name: 'strike', dmg: [34, 56], type: 'venom', status: ['poison', 30, 0.4], msg: 'The White Cobra strikes — a blur as long as a boat — and its fangs go into {target}' },
+        { name: 'coil', dmg: [33, 54], type: 'crush', status: ['stunned', 3, 0.25] },
         { name: 'spray of venom', dmg: [20, 34], type: 'venom', status: ['weakened', 25, 0.5], weight: 0.5, msg: 'The White Cobra rears back and spits a mist of venom into the eyes of {target}' },
       ],
       loot: [{ item: 'snake_fang', qty: 2 }, { item: 'ancient_kahavanu', qty: [6, 12] }, { item: 'cut_padparadscha', chance: 0.5 }], skin: [{ item: 'python_skin', qty: 3 }],

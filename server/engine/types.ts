@@ -656,7 +656,7 @@ export interface CreatureAttack {
   weight?: number;
   /** [statusId, seconds, chance]. */
   status?: [string, number, number];
-  /** Custom hit line: "{creature} sinks its fangs into {target}". */
+  /** Custom hit line: "{creature} sinks its fangs into {target}". The victim reads {target} as "you", and "{target}’s guard" or "the guard of {target}" as "your guard". */
   msg?: string;
 }
 
@@ -759,8 +759,8 @@ export interface QuestDef {
   offer: string;
   /** Reminder while in progress. */
   progress?: string;
-  /** Spoken on completion. */
-  complete: string;
+  /** Spoken on completion. Variants let a quest with several endings be finished in the right voice. */
+  complete: Text;
   if?: Cond;
   /** Things handed over the first time the quest is accepted: tools lent, a letter to carry. */
   grant?: [Id, number][];

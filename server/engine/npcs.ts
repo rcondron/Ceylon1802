@@ -213,12 +213,12 @@ function turnInQuests(p: Player, npc: NpcDef): boolean {
     any = true;
     if (quest.rewards.choice?.length) {
       p.pendingChoice = { questId: quest.id, npcId: npc.id };
-      say(p, npc, quest.complete);
+      say(p, npc, resolveText(quest.complete, { p, npcId: npc.id }));
       const opts = quest.rewards.choice.map((id, i) => `${i + 1}. ${world.items.get(id)?.name ?? id}`).join('   ');
       p.send('quest', `Choose your reward for **${quest.name}**: ${opts}\n(CHOOSE <number>)`);
       return true;
     }
-    say(p, npc, quest.complete);
+    say(p, npc, resolveText(quest.complete, { p, npcId: npc.id }));
     quests.completeQuest(p, quest);
     const mem = ch.npcMemory(p, npc.id);
     mem.affinity = clamp(mem.affinity + 5, -100, 100);
