@@ -454,6 +454,34 @@ export function validateWorld(w: World): WorldReport {
   }
   for (const f of w.factions.values()) for (const [r] of f.rivals ?? []) need(`faction ${f.id}.rivals`, w.factions, r, 'faction');
 
+  // Names tell things apart. A player types a name: it must mean one thing.
+  const sameName = (s: string) => s.toLowerCase().replace(/['’‘`]/g, '');
+  const itemNames = new Map<string, Id>();
+  for (const i of w.items.values()) {
+    const other = itemNames.get(sameName(i.name));
+    if (other) err(`item ${i.id}`, `has the same name as item ${other} ("${i.name}"): give one of them a name of its own, or make them one item`);
+    else itemNames.set(sameName(i.name), i.id);
+  }
+  // Two ways of making the same thing may share its name (the maker's rank and bench decide between them); two different things may not.
+  const madeUnder = new Map<string, Id>();
+  for (const r of w.recipes.values()) {
+    const out = w.items.get(r.output);
+    for (const n of new Set([sameName(r.name), ...(out ? [sameName(out.name)] : [])])) {
+      const other = madeUnder.get(n);
+      if (other && other !== r.output) err(`recipe ${r.id}`, `MAKE ${n.toUpperCase()} could mean ${other} or ${r.output}: rename the recipe`);
+      else madeUnder.set(n, r.output);
+    }
+  }
+  // A detail is reached by its exact word; a feature that goes by the same word would always answer first.
+  for (const r of w.rooms.values()) {
+    for (const key of Object.keys(r.details ?? {})) {
+      for (const k of key.split('|')) {
+        const f = (r.features ?? []).find(x => !x.hidden && !x.if && [x.name, ...(x.keywords ?? [])].some(n => sameName(n) === sameName(k)));
+        if (f) err(`room ${r.id}.details`, `"${k}" is also what the feature "${f.name}" answers to: fold the detail into the feature, or give it another word`);
+      }
+    }
+  }
+
   // Reachability from the start room (exits, gates, transport, teleports).
   const links = new Map<Id, Set<Id>>();
   const link = (a: Id, b: Id) => { if (!links.has(a)) links.set(a, new Set()); links.get(a)!.add(b); };

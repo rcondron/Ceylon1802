@@ -64,7 +64,7 @@ const items: ItemDef[] = [
   // Things carried for other people
   item('negombo_medicine_basket', 'covered basket of physic', 'misc', 1.5, 0, 'A small covered basket packed by Father Caetano: a bottle of fever draught wrapped in cloth, a twist of sugar, a clean bandage and a wax candle.', { bound: true, keywords: ['basket', 'physic', 'medicine'] }),
   item('negombo_cellar_key', 'rusted magazine key', 'key', 0.3, 0, 'A heavy iron key, brown with rust, with the letters VOC cut into the bow. A tag of rotten leather still hangs from it.', { bound: true, keywords: ['key'] }),
-  item('negombo_commendation', 'Commandant’s letter', 'book', 0.05, 0, 'A half-sheet of official paper, folded and sealed with the wafer of the Negombo garrison.', { bound: true, keywords: ['letter', 'commendation'],
+  item('negombo_commendation', 'letter of commendation', 'book', 0.05, 0, 'A half-sheet of official paper, folded and sealed with the wafer of the Negombo garrison.', { bound: true, keywords: ['letter', 'commendation', 'commandant’s letter'],
     read: 'Negombo Fort. — The bearer has rendered a material service to Government in the matter of the Cinnamon Investment, and is to be shown civility by all officers, headmen and renters of this District. — J. Peverell, Lieut., Commanding.' }),
   // Things found only here
   item('negombo_deacons_bell', 'sexton’s handbell', 'treasure', 2, 260, 'A brass handbell, green and pitted, its wooden handle long since digested. Round the lip runs a worn inscription: S. SEBASTIAÕ ORA PRO NOBIS. It is the bell the Deacon swallowed with the sexton of the old canal chapel, and it still rings — flat, but it rings.', { unique: true, keywords: ['bell', 'handbell'] }),
