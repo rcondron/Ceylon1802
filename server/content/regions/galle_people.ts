@@ -428,6 +428,15 @@ export const gallePeople: NpcDef[] = [
       sells: ['coir_rope', 'canvas', 'lantern', 'lamp_oil', 'tinderbox', 'grappling_hook', 'oilskin_cape', 'sea_boots', 'canvas_sack', 'dried_fish', 'rice', 'arrack', 'sailing_directions', 'paper_cartridge',
         'naval_hanger', 'iron_cutlass', 'galle_boarding_axe', { item: 'flintlock_pistol', stock: 2, restock: 3600 }, { item: 'spyglass', stock: 1, restock: 7200 }],
       buys: ['all', 'contraband'], buyRate: 0.42,
+      backroom: {
+        intro: 'My dear friend — I think I may say friend; my ledger says so, and my ledger is never sentimental. Will you step through? The Company left this town in rather a hurry, and a number of its officers left their baggage with my father against bills which were, alas, never honoured. One does not put such things in the window.',
+        sells: [{ item: 'plumed_burgonet', stock: 1, restock: 43200 }, { item: 'steel_tassets', stock: 1, restock: 43200 }, { item: 'jackboots', stock: 1, restock: 14400 },
+          { item: 'duelling_pistol', stock: 1, restock: 21600 }, { item: 'sea_rod', stock: 1, restock: 14400 }, { item: 'explorers_pack', stock: 1, restock: 21600 }],
+      },
+    },
+    gifts: {
+      coffee: { affinity: 3, text: 'Coffee! How very civilised. One had begun to fear the English had abolished it. You will take a cup with me; I insist.' },
+      old_arrack: { affinity: 4, text: 'The old Kalutara. My dear fellow. I shall not ask what you gave for it, because then I should be obliged to tell you what it is worth.' },
     },
     services: { inn: { cost: 20 } },
     persona: 'A sleek, courteous, utterly unsentimental Dutch Burgher ship-chandler of Galle, formerly of the Dutch Political Council. Treats governments as weather and everything as trade. Never raises his voice. Secretly finances the wreckers of Rumassala and receives their goods.',
@@ -511,7 +520,16 @@ export const gallePeople: NpcDef[] = [
       'folds a paper of stones into a square with four quick creases.',
     ],
     react: { returning: 'Peace. Have you brought me something to look at?' },
-    shop: { sells: ['jewelers_tools', 'silver_bar', 'copper_ingot', 'brass_ingot', 'thread', 'carved_comb', 'silver_ring', 'silver_bangle', 'chank_bangle', 'nacre_pendant', 'cut_garnet', { item: 'matara_diamond', stock: 2, restock: 3600 }, { item: 'gold_bar', stock: 1, restock: 7200 }], buys: ['gem', 'jewelry', 'treasure'], buyRate: 0.55 },
+    shop: { sells: ['jewelers_tools', 'silver_bar', 'copper_ingot', 'brass_ingot', 'thread', 'carved_comb', 'silver_ring', 'silver_bangle', 'chank_bangle', 'nacre_pendant', 'cut_garnet', { item: 'matara_diamond', stock: 2, restock: 3600 }, { item: 'gold_bar', stock: 1, restock: 7200 }], buys: ['gem', 'jewelry', 'treasure'], buyRate: 0.55,
+      backroom: {
+        intro: 'Peace be on you. You have dealt with me fairly, many times, and I have watched how you look at a stone: not at its size. Come up the stair. What lies on the white cloth up there I show to four families in Galle, and now to you.',
+        sells: [{ item: 'great_pearl', stock: 1, restock: 43200 }, { item: 'cut_ruby', stock: 1, restock: 14400 }, { item: 'cut_padparadscha', stock: 1, restock: 21600 },
+          { item: 'gold_necklace', stock: 1, restock: 14400 }, { item: 'pearl_necklace', stock: 1, restock: 10800 }, { item: 'gold_earrings', stock: 1, restock: 10800 }],
+      } },
+    gifts: {
+      'tag:cut_gem': { affinity: 4, text: '(He sets it on the back of his hand and breathes on it.) A stone given, not sold. That is a different kind of stone, whatever its water. I shall remember who brought it.' },
+      coffee: { affinity: 2, text: 'You are kind. Sit; the boy will bring cups, and we shall talk of anything but prices.' },
+    },
     services: { train: { skills: ['jewelry', 'appraisal'], max: 45, cost: 6 }, appraise: true, bank: true },
     persona: 'A gentle, scrupulous Ceylon Moor gem-dealer and shroff in Pedlar Street, Galle. Soft-spoken, humorous, proud of his honesty and his eye. Explains stones lovingly. Takes no interest on money he keeps.',
     knowledge: [
@@ -669,7 +687,11 @@ export const gallePeople: NpcDef[] = [
       'loosens the earth round a root with her stick, patiently, as if drawing a tooth.',
     ],
     react: { returning: 'Back again, child. Sick, lost or curious?' },
-    shop: { sells: ['wild_herbs', 'gotukola', 'kohomba_leaf', 'iramusu_root', 'venivel_vine', 'aralu_nut', 'herbal_tonic', 'healing_salve', 'snakebite_poultice', 'fever_draught', 'mortar_and_pestle', 'herb_satchel', 'herbal_ola'], buys: ['medicine', 'material'], buyRate: 0.4 },
+    gifts: {
+      'tag:herb': { affinity: 2, text: 'Picked with the root on, and before the sun was high. Somebody has taught you. Give it here.' },
+      honey_comb: { affinity: 3, text: 'Wild honey! Half my medicines are only honey and patience. Bless you, child.' },
+    },
+    shop: { sells: ['wild_herbs', 'gotukola', 'kohomba_leaf', 'iramusu_root', 'venivel_vine', 'aralu_nut', 'herbal_tonic', 'healing_salve', 'snakebite_poultice', 'fever_draught', 'mortar_and_pestle', 'herb_satchel', 'herbal_ola'], buys: ['medicine', 'material'], buyRate: 0.4, backroom: { intro: 'You have taken my bitter leaves without making a face, child, and come back for more. Then you may have what I do not sell over the mat: these take a year to make, and I will not waste them on people who only want to feel better by evening.', sells: [{ item: 'sandalwood_paste', stock: 6, restock: 1800 }, { item: 'strength_arishta', stock: 2, restock: 3600 }, { item: 'scholars_ghee', stock: 2, restock: 3600 }, { item: 'snake_stone', stock: 2, restock: 7200 }] } },
     services: { train: { skills: ['alchemy', 'foraging'], max: 45, cost: 5 } },
     persona: 'A brisk, warm, unsentimental village herb-woman (veda-amma) who gathers on Rumassala hill. Calls everyone "child". Mixes folklore with hard practical sense. Knows the people of Talpe intimately and saw the wreckers’ false light.',
     knowledge: [
@@ -791,7 +813,11 @@ export const gallePeople: NpcDef[] = [
       'holds a finished stone up between finger and thumb and turns it once in the light, expressionless.',
     ],
     react: { returning: 'Sit. Out of the light.' },
-    shop: { sells: ['dop_stick', 'gem_basket', 'jewelers_loupe', 'rough_zircon', 'rough_garnet', 'rough_tourmaline', 'matara_diamond', 'cut_garnet', 'gem_pouch'], buys: ['gem'], buyRate: 0.55 },
+    gifts: {
+      'tag:rough_gem': { affinity: 2, text: '(He holds it to the light and turns it.) There is a stone in this, if one goes in from the side. I thank you; I shall enjoy finding out.' },
+      coffee: { affinity: 2, text: 'Coffee. Good. A cutter’s hand should be steady, but his head should be awake.' },
+    },
+    shop: { sells: ['dop_stick', 'gem_basket', 'jewelers_loupe', 'rough_zircon', 'rough_garnet', 'rough_tourmaline', 'matara_diamond', 'cut_garnet', 'gem_pouch'], buys: ['gem'], buyRate: 0.55, backroom: { intro: 'You have bought enough rough from me to have spoiled a good deal of it, and learned. Sit. These are off my own wheel: not great stones, but honestly cut, and I do not show them to the Fort ladies, who look only at the size.', sells: [{ item: 'moonstone_cabochon', stock: 3, restock: 3600 }, { item: 'cut_amethyst', stock: 3, restock: 3600 }, { item: 'cut_topaz', stock: 2, restock: 7200 }, { item: 'cut_aquamarine', stock: 2, restock: 7200 }, { item: 'cut_spinel', stock: 1, restock: 10800 }] } },
     services: { train: { skills: ['lapidary', 'appraisal'], max: 50, cost: 6 }, appraise: true },
     persona: 'A stooped, half-blind master gem-cutter of Matara. Terse, exact, absorbed in his wheel. Explains cutting as making doors for light. Scrupulously honest about what a stone is. Dry humour about his ruined eyesight.',
     knowledge: [
@@ -831,6 +857,15 @@ export const gallePeople: NpcDef[] = [
       sells: ['kastane', 'naval_hanger', 'piha_kaetta', 'lascarin_pike', 'ankus', 'steel_cap', 'studded_jerkin', 'hide_shield', 'hide_greaves', 'hobnailed_boots', 'leather_gauntlets', 'iron_ingot', 'smiths_hammer',
         { item: 'dutch_rapier', stock: 1, restock: 3600 }, { item: 'war_mace', stock: 1, restock: 3600 }, { item: 'officers_sabre', stock: 1, restock: 7200 }],
       buys: ['weapon', 'armor'], buyRate: 0.38,
+      backroom: {
+        intro: 'Wait. Not those; those are for anybody with silver. You have carried my steel long enough to know what it is. Come behind the forge. These I made for myself, to see whether I could, and I sell them only where I shall hear how they did.',
+        sells: [{ item: 'gilt_kastane', stock: 1, restock: 21600 }, { item: 'watered_talwar', stock: 1, restock: 43200 }, { item: 'lascarin_cuirass', stock: 1, restock: 21600 },
+          { item: 'brass_bossed_shield', stock: 1, restock: 21600 }, { item: 'brass_war_cap', stock: 1, restock: 14400 }],
+      },
+    },
+    gifts: {
+      steel_ingot: { affinity: 4, text: '(He rings it against the anvil and listens.) Good steel. Somebody knew what he was doing. You bring a smith steel as another man brings flowers; well, I am not too proud.' },
+      arrack: { affinity: 2, text: 'For after the fire is banked. Yes. Thank you.' },
     },
     services: { train: { skills: ['smithing', 'blades'], max: 45, cost: 6 } },
     persona: 'A huge, gentle, unhurried master sword-cutler of Matara who makes the lion-hilted kastane of the low-country chiefs. Speaks softly and thoughtfully about metal and about when a blade is really needed. Nostalgic for the Matara elephant hunt.',
@@ -874,6 +909,96 @@ export const gallePeople: NpcDef[] = [
       'Ambergris is occasionally cast up on the last rock of Dondra Head.',
     ],
     secrets: ['Family tradition says the last priest hid the god’s jewel under the threshold of the stone doorway on the day the Portuguese came.'],
+  },
+  // ─────────────────────────────── The Old Gate, and the road east ───────────────────────────────
+  {
+    id: 'galle_pawnbroker', name: 'Baba Oemar', short: 'an old Malay in a batik head-cloth, cross-legged under the arch', pronoun: 'he',
+    keywords: ['pawnbroker', 'broker', 'oemar', 'baba', 'malay', 'sergeant', 'moneylender'],
+    desc: 'A lean old Malay of seventy with a straight back, a white moustache, and a batik head-cloth folded in the fashion of the Dutch Company’s Malay regiment, in which he was a sergeant for thirty years. He sits cross-legged on a mat in a recess under the arch of the Old Gate, beside an ironbound sea-chest with a padlock the size of a fist. A kris with a worn ivory hilt is pushed through his sash, and every sailor who comes ashore at Galle passes within a yard of him, twice.',
+    room: 'galle_fort_gate', doing: 'sits beside an ironbound chest, watching everyone who goes through the gate', faction: 'merchants',
+    schedule: [
+      { from: 6, to: 20, room: 'galle_fort_gate' },
+      { from: 20, to: 6, room: '', leave: 'Baba Oemar snaps the great padlock shut, lifts one end of his chest as if it weighed nothing, and drags it in through a low door under the arch.', arrive: 'A low door under the arch opens; an ironbound chest is dragged out, and Baba Oemar sits down beside it as a sentry takes his post.' },
+    ],
+    greeting: [
+      { text: 'Sit. A man who stands is in a hurry, and I do not lend to men in a hurry. — So. What have you brought, and how long are you ashore?' },
+    ],
+    topics: [
+      topic('pawn|pledge|loan|lend|ticket|terms', 'Thirty years I stood sentry on this gate for the Company, and watched every sailor go out with his pay and come back without it. So when they pensioned me I sat down on the same spot. A man puts his sextant, his ear-ring, his good coat in my chest; I give him three parts in ten of its worth; he goes and is a fool in the punch-houses. Seven days. He comes with what I gave and a quarter more, and takes his thing to sea. If his ship sails first, I sell it to the next ship. (PAWN, REDEEM, PLEDGES.)'),
+      topic('sailors|ships|sea|punch-houses', 'A sailor is the best customer in the world. He always needs money the first day, he always has it the last day, and he is never here on the eighth. And he does not lie about what a thing is worth, because he has no idea.'),
+      topic('regiment|company|soldier|sergeant|malay|java', 'The Company brought my grandfather from Java in chains, a prince’s brother, and made his son a soldier and his grandson a sergeant; and then one morning the Company was gone and the English were in the guardroom, very polite. They offered me a place in their Malay regiment. I said I had served one master who vanished. I would not risk another.'),
+      topic('kris|knife|blade|hilt', 'It was my grandfather’s. Nine waves in the blade. It has not been drawn in anger since Batavia, and it will not be pledged, sold, or looked at too closely. Everything else under this arch has a price.'),
+      topic('buy|sell|chest|unredeemed|bargains', 'What the ships left behind. Good things, some of them; a sailor buys well when he is sober. (LIST.) And I buy outright, if you want no ticket: anything a man might honestly own.'),
+      topic('gate|arch|cipher|arms|stone', 'Look up as you go out. The Company’s cipher on this side, with the cock and the lions; the English king’s arms on the other. They did not even turn the stone round. — I prefer this side. The cock at least looks as if he knows something.'),
+      topic('name|yourself|family', 'Oemar. Baba Oemar, they say here; Sergeant Oemar, once. In Java the name would be longer, and there is nobody now alive who could tell you the rest of it.'),
+    ],
+    fallback: ['It has not come through this gate. So I have not seen it.', 'Ask the Master Attendant. He has a book for everything; I have only eyes.'],
+    barks: [
+      'follows a party of sailors through the gate with his eyes, counting them, from long habit.',
+      'opens the great padlock, puts something small into the chest, and closes it again without hurry.',
+      'folds his head-cloth afresh, exactly, with the care of a man going on parade.',
+    ],
+    gifts: {
+      cheroot: { affinity: 3, text: 'Ah. (He rolls it by his ear, as a soldier does.) A sentry’s comfort. Sit; we shall smoke, and you shall tell me about the ships.' },
+      coffee: { affinity: 2, text: 'Coffee of Java it is not. But it is coffee. I thank you.' },
+    },
+    react: { weapon: 'A good piece. Keep your hand from it under this arch; mine is quicker than it looks.', returning: 'Sit. Ashore again? Or have you not sailed?', friend: 'Sit, sit — here, in the shade, where I can hear you. It is a long time since anyone came through this gate that I was glad to see.' },
+    shop: {
+      sells: ['sea_boots', 'oilskin_cape', 'shark_tooth_necklace', { item: 'spyglass', stock: 1, restock: 10800, price: 650 }, { item: 'brass_compass', stock: 1, restock: 7200, price: 400 },
+        { item: 'naval_hanger', stock: 1, restock: 7200, price: 480 }, { item: 'sea_chest', stock: 1, restock: 7200, price: 210 }, { item: 'sailing_directions', stock: 1, restock: 10800, price: 120 },
+        { item: 'silver_ring', stock: 1, restock: 7200, price: 640 }, { item: 'flintlock_pistol', stock: 1, restock: 14400, price: 980 }],
+      buys: ['all'], buyRate: 0.4, hours: [6, 20],
+    },
+    services: { pawn: {} },
+    persona: 'A laconic, upright, watchful old Malay ex-sergeant of the Dutch Company’s regiment who lends to sailors under the Old Gate of Galle. Soldierly economy of speech, dry humour, deep pride of descent from a Javanese exile. Judges men by how they sit and whether they are in a hurry. Will never part with his grandfather’s kris.',
+    knowledge: [
+      'He lends on pledges (PAWN, REDEEM, PLEDGES): three-tenths advanced, seven days, a quarter more to redeem, then the pledge is sold.',
+      'He sells what sailors never redeemed (LIST) and buys anything honest outright.',
+      'The Old Gate of Galle carries the Dutch Company’s cipher on the inner face and the British royal arms on the outer.',
+      'The Dutch brought Javanese and Malay exiles and soldiers to Ceylon; the British have raised a Malay regiment of their own.',
+    ],
+  },
+  {
+    id: 'galle_road_trader', name: 'Lokuhamy', short: 'a one-armed old elephant-catcher on the step of a wayside rest-shed', pronoun: 'he',
+    keywords: ['trader', 'lokuhamy', 'elephant-catcher', 'panikkiya', 'catcher', 'old man', 'outpost', 'post', 'ambalama'],
+    desc: 'A big, slow old man with a white beard and one arm; the other ends above the elbow in a knot of scar. He was a panikkiya, a nooser of wild elephants for the Dutch hunt, until a cow elephant settled the account, and now he keeps the ambalama where the coast road turns east into the dry country: a tiled rest-shed with a well, where stacked hides, deer-horn, peacock feathers and bags of salt show what the road is for.',
+    room: 'galle_dondra_road', doing: 'is turning a deer-hide over with his one hand to look at the flesh side', faction: 'merchants',
+    greeting: [
+      { text: 'Going east? Then sit first and drink; after this well there is not another you would thank me for until Tangalle. And if you are coming back from the east, show me what you shot.' },
+    ],
+    topics: [
+      topic('buy|sell|trade|hides|horn|loot', 'Everything the dry country has comes past this step: buffalo and deer hide, horn, peacock feather, bear’s grease, wax, dried venison, and now and then a tusk, about which I ask no questions and nor does the Collector. I buy it here so that you need not carry it to Matara, and I pay very nearly what Matara pays. Powder, shot, salt and rope I sell. (LIST, SELL.)'),
+      topic('east|ruhuna|dry country|tangalle|hambantota|kataragama', 'Past the Nilwala the rain stops as if somebody had drawn a line. Thorn, tank and salt-pan; elephants like cattle; a village every half day, if you are lucky. Tangalle has a fort the size of a hat. Beyond it Hambantota and the salt; and beyond that the pilgrim road to Kataragama, which a man walks for his sins, and usually adds to them.'),
+      topic('elephants|elephant|noosing|panikkiya|kraal|hunt', 'You go in on foot, behind a tame decoy, with a rope of deer-hide as thick as your wrist, and you put the noose on a hind leg while the beast is thinking about the decoy. That is the whole art. I did it two hundred times for the Company’s hunts at Matara. The two hundred and first time, she was not thinking about the decoy.'),
+      topic('arm|scar|hurt|cow', 'She knelt on it. I do not blame her; I had noosed her calf the year before, and they do not forget. I lay there, and she looked at me for as long as it takes to say a gatha, and then she went away. I have thought about that look for eighteen years.'),
+      topic('danger|leopard|bear|buffalo|water', 'Bear is the worst: he does not know what he wants. Buffalo next, the lone bulls. A leopard will not trouble a grown man who is awake. Elephant, give the road to. And carry water. More men have died of the east for want of a gourd than were ever killed by teeth.'),
+      topic('bundle|bundles|lots|count', 'Feathers by the twenty, tied. Vine and shells the same. I have one hand, child; I am not going to count loose feathers with it. (HELP BUNDLES.)'),
+      topic('name|yourself|family', 'Lokuhamy. Panikki-rala, they said once. Now it is only “the old man at the ambalama”, which is long, but accurate.'),
+    ],
+    fallback: ['I do not know. It is not a thing with a hide on it.', 'Ask at Matara. They have opinions there; here we have only weather.'],
+    barks: [
+      'draws a bucket from the well one-handed, with a turn of the rope round his foot.',
+      'sorts deer-horn into two heaps by some rule of his own.',
+      'looks east along the road for a long time, shading his eyes with his one hand.',
+    ],
+    gifts: {
+      arrack: { affinity: 3, text: 'Ah. For the arm that is not there; it aches before rain, the liar. Sit down, child.' },
+      betel_quid: { affinity: 2, text: 'You were properly brought up. Sit; the well is yours.' },
+    },
+    react: { returning: 'Back with your skin on. Good. What did the east give you?', friend: 'Here is my hunter. Sit; I kept you the cool side of the step.' },
+    shop: {
+      sells: ['sea_salt', 'rice', 'dried_fish', 'dried_venison', 'water_gourd', 'coir_rope', 'torch', 'tinderbox', 'bandage', 'snakebite_poultice', 'canvas_sack', 'lead_balls', 'paper_cartridge',
+        'iron_arrow', { item: 'gunpowder', stock: 4, restock: 1800 }, { item: 'snare', stock: 4, restock: 1200 }, { item: 'boar_spear', stock: 1, restock: 7200 }],
+      buys: ['material', 'gem', 'treasure', 'jewelry', 'trophy', 'meat'], buyRate: 0.5, wants: { hide: 1.2, horn: 1.15, feather: 1.1 },
+    },
+    services: { train: { skills: ['hunting'], max: 45, cost: 5 } },
+    persona: 'A big, slow, gentle old Sinhalese elephant-nooser who lost an arm to a cow elephant and now keeps a wayside rest-shed and trading post on the road into the dry south-east. Unhurried, fatherly (calls people "child"), full of hunter’s lore and unsentimental respect for animals. Still thinks about the elephant that spared him.',
+    knowledge: [
+      'He buys hides, horn, feathers, wax, dried meat, stones and curios at close to Matara prices, and sells powder, shot, salt and rope.',
+      'East of the Nilwala lies the dry country of Ruhuna: Tangalle, the Hambantota salt-pans and the pilgrim road to Kataragama.',
+      'Panikkiyas noosed wild elephants on foot for the Dutch Company’s hunts near Matara.',
+      'Cheap small goods are bought only in tied bundles of a set count (BUNDLE).',
+    ],
   },
 ];
 

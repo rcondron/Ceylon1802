@@ -329,6 +329,8 @@ export function validateWorld(w: World): WorldReport {
     if (n.faction) need(`${where}.faction`, w.factions, n.faction, 'faction');
     for (const s of n.schedule ?? []) if (s.room !== '') need(`${where}.schedule`, w.rooms, s.room, 'room');
     for (const s of n.shop?.sells ?? []) needItem(`${where}.shop`, typeof s === 'string' ? s : s.item);
+    for (const s of n.shop?.backroom?.sells ?? []) needItem(`${where}.shop.backroom`, typeof s === 'string' ? s : s.item);
+    if (n.shop?.backroom && !n.shop.backroom.sells.length) err(where, 'a back room with nothing in it');
     for (const s of n.services?.train?.skills ?? []) need(`${where}.train`, w.skills, s, 'skill');
     for (const t of n.services?.transport ?? []) need(`${where}.transport`, w.rooms, t.to, 'room');
     for (const r of n.services?.recipes ?? []) need(`${where}.recipes`, w.recipes, r.recipe, 'recipe');

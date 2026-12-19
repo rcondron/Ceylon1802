@@ -5,7 +5,7 @@ import * as events from './events';
 import * as items from './items';
 import * as quests from './quests';
 import { occupiedRooms, playersInRoom, toRoom, type Player } from './state';
-import { cap, chance, clamp, listJoin, money, pick, pluralize, rand } from './text';
+import { cap, chance, clamp, fold, listJoin, matchScore, matchesWords, money, pick, pluralize, rand } from './text';
 import type { Id, ItemDef, NpcDef, QuestDef, ShopEntry, Text, TopicDef } from './types';
 import { world } from './world';
 
@@ -170,7 +170,7 @@ export function onPlayerEnter(p: Player): void {
 
 // ─────────────────────────────── Conversation ───────────────────────────────
 
-function say(p: Player, npc: NpcDef, text: string, data?: unknown): void {
+export function say(p: Player, npc: NpcDef, text: string, data?: unknown): void {
   p.send('npc', `**${npc.name}** says, "${text}"`, data);
 }
 
@@ -194,6 +194,7 @@ function serviceHints(npc: NpcDef): string[] {
   if (s?.heal) out.push('HEAL to be tended');
   if (s?.inn) out.push('RENT a bed');
   if (s?.bank) out.push('DEPOSIT, WITHDRAW, BALANCE and VAULT');
+  if (s?.pawn) out.push('PAWN a thing for ready money, REDEEM it later');
   if (s?.appraise) out.push('APPRAISE an item');
   if (s?.transport?.length) out.push('TRAVEL to see where they can take you');
   if (s?.game) out.push('PLAY for a game');
@@ -430,8 +431,9 @@ export function giveToNpc(p: Player, npc: NpcDef, inst: items.Inst, qty: number)
       return true;
     }
   }
-  const gifts = npc.gifts ?? {};
-  const key = Object.keys(gifts).find(k => items.matchesRef(inst, k));
+  // What this person particularly cares for comes first; failing that, the small courtesies of the island are welcome anywhere.
+  const gifts = { ...COMMON_GIFTS, ...npc.gifts };
+  const key = Object.keys(npc.gifts ?? {}).find(k => items.matchesRef(inst, k)) ?? Object.keys(COMMON_GIFTS).find(k => items.matchesRef(inst, k));
   if (!key) {
     p.send('npc', `**${npc.name}** shakes ${pronouns(npc).their} head. "Keep it. I've no use for that."`);
     return false;
@@ -453,8 +455,18 @@ export function giveToNpc(p: Player, npc: NpcDef, inst: items.Inst, qty: number)
   }
   ch.saveNpcMemory(p, npc.id);
   apply(g.do, ctx);
+  showThrough(p, npc);
   return true;
 }
+
+/** Offered to anyone at all, these are taken kindly: a little liking, once a day, where nothing better is known of a person's tastes. */
+const COMMON_GIFTS: NonNullable<NpcDef['gifts']> = {
+  betel_quid: { affinity: 1, text: 'A chew of betel. That is kindly thought of; thank you.' },
+  cheroot: { affinity: 1, text: 'A cheroot! Thank you. I shall keep it for the evening.' },
+  jaggery: { affinity: 1, text: 'Jaggery. You are kind; that will sweeten the day.' },
+  king_coconut: { affinity: 1, text: 'A king coconut, and I was dry. Thank you.' },
+  coffee: { affinity: 1, text: 'Coffee. Now that is a civil thing to bring a person.' },
+};
 
 // ─────────────────────────────── Shops ───────────────────────────────
 
@@ -466,9 +478,13 @@ function shopEntries(p: Player, npc: NpcDef): ShopEntry[] {
   return (npc.shop?.sells ?? []).map(s => (typeof s === 'string' ? { item: s } : s)).filter(s => check(s.if, ctx) && world.items.has(s.item));
 }
 
-function stockOf(npc: NpcDef, e: ShopEntry): number {
+function stockKey(npc: NpcDef, e: ShopEntry, back = false): string {
+  return `${npc.id}:${back ? 'back:' : ''}${e.item}`;
+}
+
+function stockOf(npc: NpcDef, e: ShopEntry, back = false): number {
   if (e.stock === undefined) return Infinity;
-  const key = `${npc.id}:${e.item}`;
+  const key = stockKey(npc, e, back);
   const now = Date.now();
   let s = stock.get(key);
   if (!s) { s = { qty: e.stock, at: now }; stock.set(key, s); }
@@ -478,11 +494,92 @@ function stockOf(npc: NpcDef, e: ShopEntry): number {
   return s.qty;
 }
 
+// ── Back rooms ──
+
+/** Things a customer must have bought, and how well they must be liked, before a trader shows them the back room. */
+export const BACKROOM_BOUGHT = 50;
+export const BACKROOM_AFFINITY = 20;
+
+function backEntries(p: Player, npc: NpcDef): ShopEntry[] {
+  const ctx = { p, npcId: npc.id };
+  return (npc.shop?.backroom?.sells ?? []).map(s => (typeof s === 'string' ? { item: s } : s)).filter(s => check(s.if, ctx) && world.items.has(s.item));
+}
+
+export interface BackroomState { need: number; bought: number; liked: boolean; open: boolean }
+
+/** Where this character stands with a trader's back room (null: the shop has none). */
+export function backroomState(p: Player, npc: NpcDef): BackroomState | null {
+  const b = npc.shop?.backroom;
+  if (!b) return null;
+  const mem = ch.npcMemory(p, npc.id);
+  const need = b.bought ?? BACKROOM_BOUGHT;
+  const bought = mem.bought ?? 0;
+  const liked = mem.affinity >= (b.affinity ?? BACKROOM_AFFINITY);
+  // Once shown through, a customer keeps the run of it — until the trader has cause to dislike them.
+  return { need, bought, liked, open: (bought >= need && liked) || (!!mem.backroom && mem.affinity >= 0) };
+}
+
+function backroomProgress(npc: NpcDef, st: BackroomState): string {
+  const pr = pronouns(npc);
+  const custom = st.bought >= st.need ? `You have bought ${st.bought} things here, which is custom enough` : `You have bought ${st.bought} of the ${st.need} things it takes`;
+  const liking = st.liked ? `${pr.they} like${pr.s} you well enough` : `${pr.they} ${pr.do} not know you well enough yet (talk with ${pr.them}, be civil, bring a gift ${pr.they} would care for, do ${pr.them} a service)`;
+  return `${custom}, and ${liking}.`;
+}
+
+/** The first time a customer qualifies, the trader says so. */
+function showThrough(p: Player, npc: NpcDef): void {
+  const st = backroomState(p, npc);
+  const mem = ch.npcMemory(p, npc.id);
+  if (!st || mem.backroom || !(st.bought >= st.need && st.liked)) return;
+  mem.backroom = true;
+  ch.saveNpcMemory(p, npc.id);
+  say(p, npc, fillText(npc.shop?.backroom?.intro ?? 'You have been a good customer, and I think by now a friend. Come through to the back. What I keep there I do not show to the street.', { p, npcId: npc.id }));
+  p.send('quest', `**${npc.name}'s back room is open to you.** (BACKROOM lists what is kept there; BUY works on it as on anything else.)`);
+}
+
+export function listBackroom(p: Player, npc: NpcDef): void {
+  if (!shopOpen(npc)) { say(p, npc, 'We are shut. Come back in trading hours.'); return; }
+  if (!npc.shop?.backroom) { say(p, npc, 'A back room? What you see is what I have.'); return; }
+  showThrough(p, npc);
+  const st = backroomState(p, npc) as BackroomState;
+  if (!st.open) {
+    const mem = ch.npcMemory(p, npc.id);
+    say(p, npc, mem.backroom ? 'The back? No. You and I are not on those terms any more.'
+      : st.bought < st.need && !st.liked ? 'The back is for people I know. Buy from me a while, and we shall see.'
+        : st.bought < st.need ? 'You I like. But the back is for my regular customers, and you are not one yet.'
+          : 'You buy, yes, and I thank you. But I do not know you. The back is for friends of the house.');
+    p.send('text', `*(${backroomProgress(npc, st)})*`);
+    return;
+  }
+  const entries = backEntries(p, npc);
+  const lines = entries.map(e => {
+    const def = world.items.get(e.item) as ItemDef;
+    const left = stockOf(npc, e, true);
+    const tail = left === Infinity ? '' : left <= 0 ? ' — *gone for now*' : ` — ${left} left`;
+    return `  ${cap(def.name)}${wornNote(def)} — ${money(askingPrice(p, npc, def, e))}${tail}`;
+  });
+  p.send('text', `**${npc.name}'s back room**\n${lines.length ? lines.join('\n') : '  Nothing put by just now.'}\n(BUY <item>. You have ${money(p.coins)}.)`,
+    { shop: npc.name, goods: entries.map(e => (world.items.get(e.item) as ItemDef).name) });
+}
+
 /** Does this NPC do business with this character at all? Says why not when they will not. */
 export function willServe(p: Player, npc: NpcDef): boolean {
-  if (!npc.serve || check(npc.serve.if, { p, npcId: npc.id })) return true;
-  say(p, npc, npc.serve.else);
+  if (serves(p, npc)) return true;
+  say(p, npc, (npc.serve as { else: string }).else);
   return false;
+}
+/** The same question, asked silently. */
+export function serves(p: Player, npc: NpcDef): boolean {
+  return !npc.serve || check(npc.serve.if, { p, npcId: npc.id });
+}
+
+/** Does this trader sell something answering to these words — on the counter or in the back? */
+export function sellsNamed(p: Player, npc: NpcDef, query: string): boolean {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return [...shopEntries(p, npc), ...backEntries(p, npc)].some(e => {
+    const def = world.items.get(e.item) as ItemDef;
+    return matchesWords(words, [def.name, def.plural, ...(def.keywords ?? [])]);
+  });
 }
 
 export function shopOpen(npc: NpcDef): boolean {
@@ -555,6 +652,18 @@ function wornNote(def: ItemDef): string {
   return bits.length ? ` *(${bits.join(', ')})*` : '';
 }
 
+/** What a trader buys, in the words a trader would use. */
+const BUY_WORDS: Record<string, string> = {
+  material: 'raw stuff of every kind', gem: 'stones', treasure: 'curiosities', jewelry: 'jewellery', trophy: 'trophies', meat: 'meat', hide: 'hides', horn: 'horn',
+  feather: 'feathers', herb: 'herbs', rough_gem: 'rough stones', cut_gem: 'cut stones', curio: 'curios', coin: 'old coin', pearl: 'pearls', shell: 'shells', spice: 'spices',
+  timber: 'timber', fine_wood: 'fine woods', fibre: 'fibre', precious: 'gold and silver', fish: 'fish', food: 'food', fruit: 'fruit', weapon: 'weapons', armor: 'armour',
+  clothing: 'clothes', container: 'bags and boxes', tool: 'tools', light: 'lamps', drink: 'drink', medicine: 'medicines', bait: 'bait', seed: 'seed', book: 'books',
+  ammo: 'shot and arrows', misc: 'odds and ends', contraband: 'goods no questions are asked about',
+};
+function buyWord(b: string): string {
+  return BUY_WORDS[b] ?? b.replace(/_/g, ' ');
+}
+
 export function listShop(p: Player, npc: NpcDef): void {
   if (!shopOpen(npc)) { say(p, npc, 'We are shut. Come back in trading hours.'); return; }
   const entries = shopEntries(p, npc);
@@ -564,22 +673,37 @@ export function listShop(p: Player, npc: NpcDef): void {
     const tail = left === Infinity ? '' : left <= 0 ? ' — *sold out*' : ` — ${left} left`;
     return `  ${cap(def.name)}${wornNote(def)} — ${money(askingPrice(p, npc, def, e))}${tail}`;
   });
-  const buys = npc.shop?.buys?.length ? `\nBuys: ${npc.shop.buys.includes('all') ? 'most things' : listJoin(npc.shop.buys.map(b => b.replace(/_/g, ' ')))}.` : '';
-  p.send('text', `**${npc.name}'s goods**\n${lines.length ? lines.join('\n') : '  Nothing for sale just now.'}${buys}\n(BUY <item>, SELL <item>, HAGGLE to try for a better price. You have ${money(p.coins)}.)`,
+  const buys = npc.shop?.buys?.length ? `\nBuys: ${npc.shop.buys.includes('all') ? 'most things' : listJoin(npc.shop.buys.map(buyWord))}.` : '';
+  showThrough(p, npc);
+  const st = backroomState(p, npc);
+  const back = !st ? '' : st.open ? `\n**The back room is open to you.** (BACKROOM shows what is kept there.)`
+    : `\n*There is a back room here, for customers the house knows and trusts. ${backroomProgress(npc, st)}*`;
+  p.send('text', `**${npc.name}'s goods**\n${lines.length ? lines.join('\n') : '  Nothing for sale just now.'}${buys}${back}\n(BUY <item>, SELL <item>, HAGGLE to try for a better price. You have ${money(p.coins)}.)`,
     { shop: npc.name, goods: entries.map(e => (world.items.get(e.item) as ItemDef).name) });
 }
 
 export function buy(p: Player, npc: NpcDef, query: string, qty: number): void {
   if (!shopOpen(npc)) { say(p, npc, 'We are shut. Come back in trading hours.'); return; }
-  const entries = shopEntries(p, npc);
+  showThrough(p, npc);
+  const st = backroomState(p, npc);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const scored = entries.map(e => ({ e, def: world.items.get(e.item) as ItemDef }))
-    .filter(x => words.every(w => [x.def.name, ...(x.def.keywords ?? [])].some(n => n.toLowerCase().split(/[\s-]+/).some(part => part.startsWith(w)))));
-  const exact = scored.find(x => x.def.name.toLowerCase() === query.toLowerCase());
+  const named = (def: ItemDef) => matchesWords(words, [def.name, def.plural, ...(def.keywords ?? [])]);
+  const offers = [...shopEntries(p, npc).map(e => ({ e, back: false })), ...backEntries(p, npc).map(e => ({ e, back: true }))]
+    .map(x => ({ ...x, def: world.items.get(x.e.item) as ItemDef })).filter(x => named(x.def));
+  const scored = offers.filter(x => !x.back || st?.open);
+  const exact = scored.find(x => fold(x.def.name) === fold(query.trim())) ?? scored.find(x => matchScore(words, x.def.name) > 1);
   const hit = exact ?? scored[0];
-  if (!hit) { say(p, npc, "I don't sell that. LIST will show you what I have."); return; }
-  const { e, def } = hit;
-  const left = stockOf(npc, e);
+  if (!hit) {
+    if (offers.length && st) {
+      say(p, npc, 'That is not a thing I keep on the counter.');
+      p.send('text', `*(It is kept in the back room. ${backroomProgress(npc, st)})*`);
+      return;
+    }
+    say(p, npc, "I don't sell that. LIST will show you what I have.");
+    return;
+  }
+  const { e, def, back } = hit;
+  const left = stockOf(npc, e, back);
   if (left <= 0) { say(p, npc, `I'm out of ${def.plural ?? def.name + 's'} for now. Come back later.`); return; }
   const n = Math.min(qty, left, 100);
   const each = askingPrice(p, npc, def, e);
@@ -587,13 +711,21 @@ export function buy(p: Player, npc: NpcDef, query: string, qty: number): void {
   if (p.coins < total) { say(p, npc, `That comes to ${money(total)}, and you have ${money(p.coins)}.`); return; }
   if (items.carriedWeight(p.id) + def.weight * n > ch.carryCap(p)) { p.send('error', 'You could not carry that much.'); return; }
   ch.addCoins(p, -total);
-  if (e.stock !== undefined) { const s = stock.get(`${npc.id}:${e.item}`); if (s) s.qty -= n; }
+  if (e.stock !== undefined) { const s = stock.get(stockKey(npc, e, back)); if (s) s.qty -= n; }
   const res = items.giveItem(ch.receiver(p), def.id, n, items.freshState(def, 50));
   const name = res.inst ? items.nameOf(res.inst, { qty: n }) : def.name;
   p.send('loot', `You buy ${name} from ${npc.name} for ${money(total)}.${items.givePhrase(res)}`);
   toRoom(p.roomId, 'text', `${p.name} buys something from ${npc.name}.`, p);
   ch.gainSkill(p, 'bartering', 1 + Math.min(4, Math.floor(total / 60)), 10);
   quests.questEvent(p, 'have', def.id, 0, { tags: def.tags });
+  // Custom is remembered: it is half of what opens a back room, and a steady customer is a little better liked.
+  const mem = ch.npcMemory(p, npc.id);
+  const before = mem.bought ?? 0;
+  mem.bought = before + n;
+  const warmth = Math.floor(Math.min(mem.bought, 100) / 10) - Math.floor(Math.min(before, 100) / 10);
+  if (warmth > 0) mem.affinity = clamp(mem.affinity + warmth, -100, 100);
+  ch.saveNpcMemory(p, npc.id);
+  showThrough(p, npc);
   ch.savePlayer(p);
 }
 

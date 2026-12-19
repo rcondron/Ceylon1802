@@ -473,6 +473,11 @@ export const colomboPeople: NpcDef[] = [
         { item: 'fine_cartridge', stock: 12, restock: 300 }, { item: 'flintlock_pistol', stock: 1, restock: 3600 },
         { item: 'fowling_piece', stock: 1, restock: 3600 }, { item: 'gun_lock', stock: 2, restock: 1800 }, { item: 'gun_barrel', stock: 2, restock: 1800 }],
       buys: ['firearm', 'cartridge'], buyRate: 0.45, hours: [6, 19],
+      backroom: {
+        intro: 'Ja. You have bought enough powder of me to be trusted with something that deserves it. Close the door. — Behind the rack; mind the step. These I do not show to officers. Officers borrow.',
+        sells: [{ item: 'brown_bess', stock: 2, restock: 7200 }, { item: 'bondikula', stock: 1, restock: 10800 }, { item: 'duelling_pistol', stock: 1, restock: 14400 },
+          { item: 'baker_rifle', stock: 1, restock: 43200 }, { item: 'fine_cartridge', stock: 30, restock: 240 }],
+      },
     },
     services: {
       train: { skills: ['gunsmithing'], max: 25, cost: 6 },
@@ -535,6 +540,12 @@ export const colomboPeople: NpcDef[] = [
         { item: 'crowbar', stock: 1, restock: 1800 }, { item: 'talipot_shade', stock: 3, restock: 900 }, { item: 'brass_compass', stock: 1, restock: 7200 },
         { item: 'small_strongbox', stock: 1, restock: 7200 }],
       buys: ['all'], buyRate: 0.35, hours: [5, 20],
+      backroom: {
+        intro: 'My friend — my own cousin, I may say — you have bought half my shop. It is time you saw the other half. Boy! The key to the back. What I keep in there I do not put on the pavement for the flies and the Fiscal to look at.',
+        sells: [{ item: 'explorers_pack', stock: 1, restock: 14400 }, { item: 'steel_mammoty', stock: 2, restock: 7200 }, { item: 'steel_pickaxe', stock: 1, restock: 7200 },
+          { item: 'fine_gem_basket', stock: 1, restock: 7200 }, { item: 'fine_cast_net', stock: 1, restock: 7200 }, { item: 'mountain_boots', stock: 1, restock: 21600 },
+          { item: 'kings_cordial', stock: 2, restock: 7200 }],
+      },
     },
     services: { train: { skills: ['bartering', 'camping'], max: 20, cost: 4 } },
     persona: 'A genial, shrewd, talkative Ceylon Moor shopkeeper who loves a bargain as an art form. Warm, flattering, funny; invokes cousins constantly; exclaims “Aiyo”, “Ya Allah”, “Salaam”. Generous with advice to newcomers because a customer who survives comes back.',
@@ -641,6 +652,10 @@ export const colomboPeople: NpcDef[] = [
       sells: ['arrack', 'toddy', 'coffee', 'lime_juice', 'bread_loaf', 'fish_curry', 'rice_and_curry', 'salt_pork',
         { item: 'lamprais', stock: 3, restock: 1200 }, { item: 'madeira', stock: 2, restock: 3600 }, { item: 'cheroot', stock: 10, restock: 300 }],
       buys: ['fish', 'liquor'], buyRate: 0.5, wants: { fish: 1.2 },
+      backroom: {
+        intro: 'You have eaten at my table often enough to be told what is in the cupboard. Sit down — not there, that is the Captain’s chair. What I keep for the house I do not chalk on the board.',
+        sells: [{ item: 'crab_curry', stock: 4, restock: 1800 }, { item: 'old_arrack', stock: 3, restock: 3600 }, { item: 'madeira', stock: 4, restock: 3600, price: 170 }],
+      },
     },
     services: {
       inn: { cost: 12 },

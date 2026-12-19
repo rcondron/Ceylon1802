@@ -133,6 +133,7 @@ export const gear: ItemDef[] = [
 
   // ───────────── Fixed storage and furniture ─────────────
   fixture('bank_strongbox', 'strongbox', 'Your own iron-bound strongbox in the vault, numbered and sealed.', { c: { capacity: 150 }, keywords: ['vault', 'box'] }),
+  fixture('pawn_shelf', 'pledge shelf', 'A numbered shelf behind a pawnbroker’s grating, where things wait to be redeemed.', { c: { capacity: 2000 }, keywords: ['shelf', 'pledges'] }),
   fixture('tent_chest', 'kit chest', 'A canvas-covered travelling chest that stays with the tent.', { c: { capacity: 40 }, keywords: ['chest', 'kit'] }),
   fixture('carcass', 'carcass', 'The body of a slain animal.', { decay: 600, keywords: ['body', 'corpse'] }),
   fixture('teak_chest', 'teak chest', 'A heavy chest of dark teak with iron corners and a hasp.', { c: { capacity: 100, lockable: true }, keywords: ['chest'] }),

@@ -190,15 +190,28 @@ function singular(w: string): string {
   return w;
 }
 
+/** Lower-cased, with apostrophes of every kind dropped: "Explorer’s" and "explorer's" both become "explorers". */
+export function fold(s: string): string {
+  return s.toLowerCase().replace(/['’‘`]/g, '');
+}
+
 /** Does every query word match the start of some word in the candidate's names/keywords? */
 export function matchesWords(words: string[], names: (string | undefined)[]): boolean {
   if (words.length === 0) return true;
   const hay: string[] = [];
   for (const n of names) {
     if (!n) continue;
-    for (const w of n.toLowerCase().split(/[\s\-,.'()]+/)) if (w) hay.push(w);
+    for (const w of n.toLowerCase().split(/[\s\-,.()]+/)) {
+      if (!w) continue;
+      const flat = fold(w);
+      if (flat) hay.push(flat);
+      // "d'Oyly" answers to "oyly" as well as to "doyly".
+      if (flat !== w) for (const part of w.split(/['’‘`]+/)) if (part) hay.push(part);
+    }
   }
-  return words.every(q => {
+  return words.every(word => {
+    const q = fold(word);
+    if (!q) return true;
     const qs = singular(q);
     return hay.some(h => h.startsWith(q) || h.startsWith(qs) || singular(h) === qs);
   });
@@ -206,8 +219,8 @@ export function matchesWords(words: string[], names: (string | undefined)[]): bo
 
 /** Score for ranking matches: exact full-name matches first. */
 export function matchScore(words: string[], name: string): number {
-  const q = words.join(' ');
-  const n = name.toLowerCase();
+  const q = fold(words.join(' '));
+  const n = fold(name);
   if (n === q) return 3;
   if (n.endsWith(' ' + q) || n.startsWith(q + ' ')) return 2;
   return 1;

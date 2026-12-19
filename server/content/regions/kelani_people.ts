@@ -498,6 +498,15 @@ export const kelaniPeople: NpcDef[] = [
         'bandage', 'snakebite_poultice', 'leech_paste', 'areca_nut', 'betel_leaf', 'chunam',
         { item: 'bee_smoker', stock: 2, restock: 1800 }, { item: 'snare', stock: 3, restock: 1200 }],
       buys: ['all'], buyRate: 0.4,
+      backroom: {
+        intro: 'Come in out of the bazaar a moment. — You understand, areca is not all that comes down from the thorn-gate in my sacks. The King’s smiths make things the fort would rather were not sold on this side, and a man who knows the weight of a sack learns not to ask what else is in it. For a friend, I open the sacks.',
+        sells: [{ item: 'kandyan_bow', stock: 1, restock: 10800 }, { item: 'angam_bracers', stock: 1, restock: 10800 }, { item: 'lacquered_shield', stock: 1, restock: 14400 },
+          { item: 'keteriya', stock: 1, restock: 21600 }, { item: 'patisthana', stock: 1, restock: 21600 }, { item: 'kandyan_brigandine', stock: 1, restock: 43200 }],
+      },
+    },
+    gifts: {
+      coffee: { affinity: 3, text: 'Coffee! From the coast of my forefathers. You have just made a friend in Hanwella, and they are not plentiful here.' },
+      betel_quid: { affinity: 2, text: 'You know how business is opened on this river. Good. Sit; chew; then we shall talk.' },
     },
     services: {
       appraise: true, train: { skills: ['bartering'], max: 30, cost: 5 },
@@ -536,10 +545,18 @@ export const kelaniPeople: NpcDef[] = [
       '“Blow, boy! — Not like a flute. Like a buffalo.”',
       'turns a new sickle to the light and tests the edge on the hair of his forearm.',
     ],
+    gifts: {
+      toddy: { affinity: 2, text: 'Toddy. Good. The fire dries a man out from the inside.' },
+      steel_ingot: { affinity: 4, text: '(He rings it against the anvil and listens.) Who made this? …It is honest steel. I shall make something of it worth the gift.' },
+    },
     shop: {
       sells: ['pickaxe', 'mammoty', 'sickle', 'hatchet', 'kaththa', 'smiths_hammer', 'smiths_tongs', 'crowbar', 'iron_nails', 'iron_fittings', 'iron_ingot', 'charcoal', 'fish_hooks', 'javelin', 'iron_arrow',
         { item: 'boar_spear', stock: 1, restock: 3600 }],
       buys: ['all'], buyRate: 0.35,
+      backroom: {
+        intro: 'You have worn out enough of my iron to be shown the steel. I do not make it for the bazaar: the bazaar wants a mammoty for the price of a meal. Look, and do not haggle.',
+        sells: [{ item: 'steel_ingot', stock: 3, restock: 3600 }, { item: 'knuckle_wraps', stock: 2, restock: 3600 }, { item: 'ironwood_cudgel', stock: 1, restock: 7200 }],
+      },
     },
     services: { train: { skills: ['smithing'], max: 30, cost: 4 } },
     persona: 'A lean, dry-humoured Sinhalese blacksmith of the Navandanna craft caste working in the Hanwella bazaar. Speaks plainly, in terms of heat, iron and patience. Proud of his craft and wry about its low standing.',
@@ -642,7 +659,18 @@ export const kelaniPeople: NpcDef[] = [
       'picks something out with two fingers, holds it to the sun, and flicks it away.',
       '“Ahh… no. Quartz. Quartz is God’s little joke.”',
     ],
-    shop: { sells: ['gem_basket', 'mammoty', 'gem_pouch'], buys: ['gem'], buyRate: 0.5 },
+    shop: {
+      sells: ['gem_basket', 'mammoty', 'gem_pouch', 'torch', 'coir_rope', 'rice', 'jaggery', 'betel_quid', 'water_gourd'], buys: ['gem'], buyRate: 0.5,
+      backroom: {
+        intro: 'You have stood in this water with me long enough. Come up to the hut. I do not sell everything the river gives me; some I keep, for the day a man comes who will not cheat the stone. Perhaps that is you.',
+        sells: [{ item: 'fine_gem_basket', stock: 1, restock: 7200 }, { item: 'miners_bar', stock: 1, restock: 14400 }, { item: 'steel_pickaxe', stock: 1, restock: 7200 },
+          { item: 'cats_eye_cabochon', stock: 1, restock: 21600 }, { item: 'star_sapphire', stock: 1, restock: 21600 }],
+      },
+    },
+    gifts: {
+      'tag:rough_gem': { affinity: 3, text: '(He holds it up to the sky and turns it.) You give a stone to a gemmer. Either you are a fool or you understand us. I think you understand us.' },
+      arrack: { affinity: 2, text: 'For the cold of the water. Yes. My knees thank you before I do.' },
+    },
     services: { appraise: true, train: { skills: ['mining', 'appraisal'], max: 30, cost: 4 } },
     persona: 'A lively, superstitious old gem-washer who has worked the Kelani gravels for fifty years. Teasing, generous with knowledge, full of gemmers’ omens. Carries one secret stone he will never show.',
     knowledge: [
@@ -732,6 +760,95 @@ export const kelaniPeople: NpcDef[] = [
       'The King is Sri Vikrama Rajasinha; the First Adigar, Pilima Talawe, corresponds with the British governor.',
     ],
     secrets: ['He believes the First Adigar wants a British invasion in order to seize the throne himself.'],
+  },
+  // ─────────────────────────────── Money at Hanwella, and barter at the thorn-gate ───────────────────────────────
+  {
+    id: 'kelani_pawnbroker', name: 'Xavier Candappa', short: 'a plump young Chetty in a white jacket too clean for the bazaar', pronoun: 'he',
+    keywords: ['pawnbroker', 'broker', 'candappa', 'xavier', 'chetty', 'banker', 'moneylender', 'nephew'],
+    desc: 'A plump, anxious young man of twenty-two in the white jacket and gold ear-studs of the Colombo Chetties, both of them too clean for an up-river bazaar. He sits on a mat behind a teak money-box, with a scale, a touchstone and a ledger arranged exactly square in front of him, in a lean-to stall with a brand-new signboard. He has plainly been sent here to learn the business, and has plainly not yet had a customer today.',
+    room: 'kelani_hanwella_bazaar', doing: 'sits behind a teak money-box in a lean-to stall, squaring up a ledger that is already square', faction: 'merchants',
+    schedule: [
+      { from: 6, to: 19, room: 'kelani_hanwella_bazaar' },
+      { from: 19, to: 6, room: '', leave: 'Xavier Candappa locks his money-box, chains it to the post, tests the chain twice, and goes off to his lodging looking over his shoulder.', arrive: 'Xavier Candappa unchains his money-box, dusts his signboard with his sleeve, and sits down behind it hopefully.' },
+    ],
+    greeting: [
+      { text: 'A customer! — That is to say: good day. Candappa, of Candappa of Sea Street; you will know my uncle. No? Everybody knows my uncle. I lend on pledges, I keep money, I give bills on Colombo. Please, please: put something on the mat.' },
+    ],
+    topics: [
+      topic('pawn|pledge|loan|lend|ticket|terms', 'My uncle’s terms exactly; he made me say them a hundred times before he let me on the boat. Three parts in ten of the value, advanced on the spot. Seven days. The advance and a quarter again to redeem. On the eighth day the pledge is sold — though between ourselves nobody up here has ever let it come to the eighth day. They are all too frightened of what my uncle would say. (PAWN, REDEEM, PLEDGES.)'),
+      topic('bank|deposit|money|bills|ledger|silver', 'The areca men do not like to carry silver down a river with rapids in it, and who can blame them? So they leave it with me, and I give them a line in the book, and at Colombo my uncle’s neighbour Muttiah Chetty pays it out. Or the other way about. It is the same money everywhere; that is the beauty of a ledger. (DEPOSIT, WITHDRAW, BALANCE, VAULT.)'),
+      topic('uncle|philip|sea street|colombo|well', 'Philip Candappa, behind the grating in Sea Street. He has not smiled at a customer in forty years, and they queue in the road. I smile at everybody, and look at me. He says a pawnbroker should be like a well: deep, cold, and no questions. I am trying to be a well.'),
+      topic('hanwella|bazaar|here|river|frogs', 'It is very… green. There is a fort with a handful of soldiers in it, and a river with a crocodile in it, and at night there is nothing whatever except frogs. But the areca comes through here, every nut of it, and where a crop comes through, money comes through. My uncle saw that from Sea Street with his eyes shut.'),
+      topic('kandyans|frontier|kandy|thorn-gate|interest', 'They come down to the thorn-gate with wax and areca, and they do not understand interest at all; they think it is a kind of insult. I lent to one against a silver betel-box, and he came back in seven days to the hour with the money folded in a leaf, and would not take the box until I had eaten rice with him. I do not know how to enter that in the book.'),
+      topic('sell|buy|unredeemed|bargains', 'I have not very much, yet. A few things my uncle sent up to dress the stall, and one or two the fort has left with me. But I buy outright, anything honest, and I am told I pay too much. (LIST.)'),
+      topic('name|yourself|family|mother', 'Xavier. For the saint who came to this island, or is said to have. My mother had hopes for me.'),
+    ],
+    fallback: ['I — do not know. I shall write and ask my uncle.', 'That is not in the ledger. I am fairly sure it is not in the ledger.'],
+    barks: [
+      'moves his touchstone a quarter of an inch to the left, considers, and moves it back.',
+      'waves hopefully at a passing areca trader, who does not see him.',
+      'writes the date at the head of a fresh page in a beautiful hand, and then has nothing to put under it.',
+    ],
+    gifts: {
+      coffee: { affinity: 3, text: 'Coffee! Oh, you cannot know. They drink a sort of boiled coriander here. Thank you; thank you. I shall write to my uncle that I have a client of taste.' },
+      jaggery: { affinity: 2, text: 'For me? How very kind. Nobody has given me anything since I got off the boat, except advice.' },
+    },
+    react: { weapon: 'Oh — please. My uncle has a grating. I have only a mat.', returning: 'You came back! I mean: good day. How may the house serve you?', friend: 'My best client! My only — my best client. Sit down, sit down; I have kept the dry corner of the mat for you.' },
+    shop: {
+      sells: ['gem_pouch', 'lantern', 'ledger_book', { item: 'silver_ring', stock: 1, restock: 7200, price: 660 }, { item: 'kastane', stock: 1, restock: 10800, price: 650 },
+        { item: 'brass_compass', stock: 1, restock: 10800, price: 420 }, { item: 'hide_shield', stock: 1, restock: 7200, price: 250 }],
+      buys: ['all'], buyRate: 0.42, hours: [6, 19],
+    },
+    services: { bank: true, pawn: {}, appraise: true },
+    persona: 'An eager, anxious, well-brought-up young Colombo Chetty sent up-river by a formidable uncle to learn pawnbroking. Over-talkative, over-polite, homesick for the Pettah, frightened of frogs and crocodiles, and too soft-hearted for the trade. Quotes his uncle constantly. Honest to a fault and desperate for custom.',
+    knowledge: [
+      'He lends on pledges (PAWN, REDEEM, PLEDGES) on his uncle’s terms: three-tenths advanced, seven days, a quarter more to redeem.',
+      'He keeps money on deposit and it can be drawn at Colombo from Muttiah Chetty (DEPOSIT, WITHDRAW, BALANCE, VAULT).',
+      'His uncle Philip Candappa is the pawnbroker of Sea Street in Colombo.',
+      'All the areca of the Three and Four Korales passes down the river through Hanwella.',
+    ],
+  },
+  {
+    id: 'kelani_barter_woman', name: 'Ran Menika', short: 'a straight-backed Kandyan woman in a white cloth, among salt-bags and beeswax', pronoun: 'she',
+    keywords: ['barter', 'trader', 'ran', 'menika', 'woman', 'widow', 'shed', 'outpost', 'post'],
+    desc: 'A straight-backed Kandyan woman of forty-five in the white cloth and short jacket of the hill villages, with a bunch of keys at her waist and not one ornament. She keeps the barter-shed beside the thorn-gate: an open-sided roof of talipot leaf under which the low country and the King’s country exchange what each lacks. On her right hand are salt-bags, bolts of cloth and dried fish; on her left, cakes of beeswax, bundled hides, areca in sacks and jaggery in leaf. She stands exactly between them.',
+    room: 'kelani_frontier', doing: 'is weighing a cake of beeswax against a bag of salt on a hand-balance, and trusting neither', faction: 'kandy',
+    greeting: [
+      { text: 'You may trade here; that is what the gate is for. You may not go further without the warden’s word, and you may not ask me what lies up the road. Now: what have you brought?' },
+    ],
+    topics: [
+      topic('barter|trade|buy|sell|shed|loot', 'Salt comes up; wax goes down. Cloth comes up; areca goes down. Dried fish comes up, the gods know why they want it, and hides and horn go down. I take the low-country coin since the English came, though I do not think much of it: a hide you can at least wear. Whatever the forest gave you I will look at, and I pay more than the bazaar at Hanwella, because I am nearer the forest. (LIST, SELL.)'),
+      topic('salt|sea|siege', 'The King has mountains, rivers, elephants and the Tooth of the Buddha. He has no sea. Every grain of salt in the hill country has passed a gate like this one, and the people on your side know it, and so does the King. Remember that when they tell you who is besieging whom.'),
+      topic('king|kandy|maha nuwara|court|up the road', 'I said you may not ask. — He is the King. He is young, they say, and there are older men about him. That is all I know, and more than I should say at a gate.'),
+      topic('warden|gate|kadawata|thorns', 'The thorn-gate was here before my grandmother. It is not there to stop an army; an army would walk round it. It is there so that everyone who passes is seen to pass. The warden sees them. I see what they carry.'),
+      topic('forest|hunters|hides|silent men', 'The men who bring me the best hides do not come by the road. They come out of the trees at evening, put down what they have, take salt and arrow-iron, and go. Some of them I have never heard speak. I do not cheat them. I should not like to find out what they do about it.'),
+      topic('bundle|bundles|lots|count', 'Areca I take by the tied twenty, and betel the same, and vine by the twenty lengths. Loose, I do not look at it. A thing that is not counted is a quarrel waiting. (HELP BUNDLES.)'),
+      topic('husband|widow|yourself|name|accounts', 'Ran Menika. My husband kept this shed, and died of the fever in the year of the great flood. The disava’s people came down to put a man in his place, found the accounts in better order than they had ever been, and went away again.'),
+    ],
+    fallback: ['That is not a thing that is traded here.', 'Ask on your own side of the gate. On this side we do not guess aloud.'],
+    barks: [
+      'turns a deer-hide to the light and runs a thumb along the flesh side, looking for knife-cuts.',
+      'pours salt back into a bag in a thin stream, watching the balance and not the salt.',
+      'counts cakes of wax under her breath, in a language of the hills.',
+    ],
+    gifts: {
+      sea_salt: { affinity: 2, text: 'Salt, as a gift. (Something that is nearly a smile.) On this side of the gate that is how one says a great deal. I thank you.' },
+      silk_cloth: { affinity: 6, text: '(She feels it between finger and thumb for a long moment.) This is not for me. This will go up the road, to someone who will ask where it came from. I shall tell her.' },
+    },
+    react: { weapon: 'Carry it as you like. The warden’s men have counted it already.', returning: 'You again. Good; you weigh fair. What is it today?', friend: 'Sit under the roof. You, I do not make stand in the sun.' },
+    shop: {
+      sells: ['sea_salt', 'rice', 'jaggery', 'dried_fish', 'betel_quid', 'cotton_sarong', 'water_gourd', 'coir_rope', 'torch', 'tinderbox', 'beeswax', 'bandage', 'leech_paste',
+        'reed_arrow', 'iron_arrow', { item: 'snare', stock: 4, restock: 1200 }, { item: 'honey_comb', stock: 3, restock: 1800 }],
+      buys: ['material', 'gem', 'treasure', 'jewelry', 'trophy', 'meat'], buyRate: 0.5, wants: { hide: 1.2, horn: 1.15, rough_gem: 1.1 },
+    },
+    persona: 'A grave, exact, guarded Kandyan widow who keeps the barter-shed at the frontier thorn-gate. Speaks in short measured statements, never volunteers anything about the King’s country, and distrusts coin. Scrupulously fair in weighing; proud that the disava’s people could find no fault in her accounts. Thaws slowly toward those who trade honestly.',
+    knowledge: [
+      'At the frontier gates salt, cloth and dried fish go up to the Kandyan kingdom; wax, areca, hides and horn come down.',
+      'The Kandyan kingdom has no coast and depends on the low country for all its salt.',
+      'She buys forest produce, hides, horn and stones at better than bazaar prices and sells road supplies.',
+      'Cheap small goods are bought only in tied bundles of a set count (BUNDLE).',
+    ],
+    secrets: ['Will say nothing of roads, strongholds or people beyond the gate.'],
   },
 ];
 

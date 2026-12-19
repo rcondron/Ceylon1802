@@ -103,10 +103,16 @@ const SPECS: Record<PackKind, Spec> = {
       gifts: v => obj(v) && Object.values(v as object).every(g => obj(g) && str((g as { text?: unknown }).text) && num((g as { affinity?: unknown }).affinity)),
       react: obj,
       serve: v => obj(v) && obj((v as { if?: unknown }).if) && str((v as { else?: unknown }).else),
-      shop: v => obj(v) && listOf(s => str(s) || (obj(s) && str((s as { item?: unknown }).item)))((v as { sells?: unknown }).sells),
+      shop: v => {
+        const entries = listOf(s => str(s) || (obj(s) && str((s as { item?: unknown }).item)));
+        if (!obj(v) || !entries((v as { sells?: unknown }).sells)) return false;
+        const back = (v as { backroom?: unknown }).backroom;
+        return back === undefined || (obj(back) && entries((back as { sells?: unknown }).sells));
+      },
       services: v => {
         if (!obj(v)) return false;
-        const s = v as { train?: unknown; transport?: unknown; recipes?: unknown; heal?: unknown; inn?: unknown; stake?: unknown };
+        const s = v as { train?: unknown; transport?: unknown; recipes?: unknown; heal?: unknown; inn?: unknown; stake?: unknown; pawn?: unknown };
+        if (s.pawn !== undefined && !obj(s.pawn)) return false;
         return (s.train === undefined || (obj(s.train) && listOf(str)((s.train as { skills?: unknown }).skills) && num((s.train as { max?: unknown }).max) && num((s.train as { cost?: unknown }).cost)))
           && (s.transport === undefined || listOf(t => obj(t) && str((t as { to?: unknown }).to) && str((t as { label?: unknown }).label) && num((t as { cost?: unknown }).cost))(s.transport))
           && (s.recipes === undefined || listOf(r => obj(r) && str((r as { recipe?: unknown }).recipe) && num((r as { cost?: unknown }).cost))(s.recipes))

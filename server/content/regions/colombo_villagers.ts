@@ -51,6 +51,10 @@ export const colomboVillagers: NpcDef[] = [
       sells: ['hand_line', 'bamboo_rod', 'fishing_line', 'fish_hooks', 'earthworms', 'rice_dough', 'prawn_bait', 'cut_bait', 'fish_creel', 'fishing_spear',
         { item: 'live_minnow', stock: 6, restock: 600 }, { item: 'cast_net', stock: 1, restock: 3600 }, { item: 'kitul_rod', stock: 1, restock: 3600 }],
       buys: ['fish', 'shellfish'], buyRate: 0.4,
+      backroom: {
+        intro: 'Sit, sit. A man who has bought his hooks from me all this while should fish with better than the rubbish I sell to strangers. These I tie myself, in the evenings, for the people of the village.',
+        sells: [{ item: 'feather_lure', stock: 6, restock: 1200 }, { item: 'squid_strip', stock: 12, restock: 600 }, { item: 'kitul_rod', stock: 1, restock: 7200, price: 270 }],
+      },
     },
     services: { train: { skills: ['fishing'], max: 25, cost: 3 } },
     persona: 'A very old, taciturn, wry Catholic fisherman of Mutwal. Speaks in short sentences with long pauses; never wastes a word; teaches by understatement. Quietly lonely for his sons in Negombo. Reveres the sea and his dead father.',
@@ -520,6 +524,11 @@ export const colomboVillagers: NpcDef[] = [
       sells: ['snare', 'hunting_bow', 'reed_arrow', 'pellet_bow', 'clay_pellet', 'skinning_knife', 'javelin', 'throwing_stick', 'quiver', 'dried_venison',
         { item: 'iron_arrow', stock: 24, restock: 600 }, { item: 'wire_snare', stock: 2, restock: 1800 }, { item: 'boar_spear', stock: 1, restock: 3600 }, { item: 'hunters_hide', stock: 1, restock: 3600 }],
       buys: ['hide', 'meat', 'trophy', 'feather', 'horn'], buyRate: 0.4,
+      backroom: {
+        intro: '(He looks at you for some time; then he gets up, which he does not do for customers, and unhooks a bundle from the rafters.) These are not for the town. A man who has walked with me may see them.',
+        sells: [{ item: 'bear_fat', stock: 3, restock: 3600 }, { item: 'kitul_heartwood', stock: 3, restock: 1800 }, { item: 'tusk_necklace', stock: 1, restock: 7200 },
+          { item: 'croc_tooth_necklace', stock: 1, restock: 10800 }, { item: 'bear_claw_necklace', stock: 1, restock: 14400 }],
+      },
     },
     services: { train: { skills: ['hunting', 'archery', 'throwing', 'stealth'], max: 20, cost: 4 } },
     persona: 'A quiet, patient, wryly humorous Sinhalese hunter and garden-watcher who dislikes noise and wasted words. Speaks softly in short sentences; notices everything; treats animals with respect and the Vedda with deference.',
@@ -584,6 +593,11 @@ export const colomboVillagers: NpcDef[] = [
         { item: 'grappling_hook', stock: 1, restock: 3600 }, { item: 'bullseye_lantern', stock: 1, restock: 3600 }, { item: 'blunderbuss', stock: 1, restock: 7200 },
         { item: 'spyglass', stock: 1, restock: 7200 }, { item: 'skeleton_key', stock: 1, restock: 7200, if: { flag: 'colombo_smugglers_friend' } }],
       buys: ['all', 'contraband'], buyRate: 0.35, wants: { contraband: 2.2 },
+      backroom: {
+        intro: 'Right. You’ve spent enough in this cove to hang beside me, so you may as well see what for. Mind your head; the back of the cave goes further than it looks. Touch nothing with a crest on it till we’ve agreed a price.',
+        sells: [{ item: 'gilt_kastane', stock: 1, restock: 21600 }, { item: 'dutch_breastplate', stock: 1, restock: 43200 }, { item: 'old_mail_shirt', stock: 1, restock: 14400 },
+          { item: 'portuguese_cruzado', stock: 2, restock: 10800 }, { item: 'ancient_kahavanu', stock: 1, restock: 21600 }, { item: 'duelling_pistol', stock: 1, restock: 21600 }],
+      },
     },
     services: {
       train: { skills: ['stealth', 'lockpicking'], max: 25, cost: 6 },

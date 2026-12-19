@@ -34,6 +34,9 @@ export interface NpcMemory {
   /** Haggling: day of last attempt and the discount won (fraction). */
   haggleDay?: number;
   discount?: number;
+  /** Things bought from this trader, ever; and whether their back room has been opened to this character. */
+  bought?: number;
+  backroom?: boolean;
   /** Recent free-form exchanges (for AI continuity). */
   chat?: { q: string; a: string }[];
 }

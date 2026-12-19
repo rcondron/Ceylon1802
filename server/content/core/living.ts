@@ -405,7 +405,7 @@ HELP alone lists every topic. Good fortune go with you — ayubowan.`),
   People remember you. Treat them well, do them a service, GIVE them something they like, and they warm to you — and tell you things they would not tell a stranger. Cheat or insult them and they remember that too.
   People keep their own hours: a shopkeeper goes home at dusk; a fisherman is at sea before dawn; a watchman works at night. If someone is not where you expect, try another time of day.
   SAY <words> speaks aloud to everyone present. WHISPER <name> <words> is private.`),
-  help('money', 'Money, shops and trade', ['money', 'coins', 'shop', 'buy', 'sell', 'trade', 'bank', 'haggle', 'price', 'market', 'fanam', 'challis', 'rix-dollar'],
+  help('money', 'Money, shops and trade', ['money', 'coins', 'shop', 'shops', 'buy', 'sell', 'trade', 'bank', 'banks', 'haggle', 'price', 'market', 'fanam', 'challis', 'rix-dollar', 'backroom', 'back room', 'pawn', 'pawnbroker', 'redeem', 'pledge', 'pledges', 'outpost', 'merchant', 'merchants'],
     `The island's money: 12 copper **challis** make a silver **fanam**; 12 fanams make a **rix-dollar**. PURSE shows what you carry.
   LIST — what a shopkeeper sells. BUY <thing>, SELL <thing> (SELL ALL FISH and the like work too). VALUE <thing> — what they would give.
   HAGGLE — try for a better price; your Bartering skill and your standing with the seller decide.
@@ -413,7 +413,10 @@ HELP alone lists every topic. Good fortune go with you — ayubowan.`),
   Shops buy only what they deal in, and pay less as you flood them. Prices differ from region to region — pepper is cheap in the hills and dear at the port — and change with events. MARKET shows what is dear and cheap where you stand.
   Some goods are **contraband**: cinnamon above all, a Crown monopoly. Honest merchants will not touch it. Others will.
   OFFER <thing> TO <player> FOR <price> — sell to another player. TRADE begins a full exchange.
-  A **bank** (DEPOSIT, WITHDRAW, BALANCE) keeps your coin safe if you fall; what you carry in your purse is at risk.`),
+  **Back rooms.** Some traders — not all — keep their rare and costly things off the counter, for customers they know. Buy **fifty things** from such a trader and get on good terms with them (talk to them, do them a service, GIVE them something they like: a quid of betel or a cup of coffee is welcome almost anywhere), and they will show you through. BACKROOM lists what is kept there; LIST tells you how far you have to go. Only a few back rooms hold the truly hard-to-find things, and their stock is small and slow to come again.
+  **Pawnbrokers** lend ready money on a thing you are holding. PAWN <thing> gets you three parts in ten of its worth, and a ticket. REDEEM <thing> within seven days, for the loan and a quarter more, gets it back; after that the broker sells it. PLEDGES shows your tickets. A pawnbroker will also buy almost anything honest outright, and sells what was never redeemed.
+  **Trading posts** stand where the roads leave the settled country: a caravan halt, a barter-shed at a frontier gate, a wayside rest-shed. They buy what the jungle, the pits and the sea give you — hides, horn, feathers, wax, rough stones, curios — and pay better for it than a town bazaar does.
+  A **bank** (DEPOSIT, WITHDRAW, BALANCE) keeps your coin safe if you fall; what you carry in your purse is at risk. Every town of any size has a money-house, and your credit at one is good at all of them. A bank also keeps a strongbox for your things (HELP CONTAINERS).`),
   help('quests', 'Quests and bounties', ['quest', 'journal', 'task', 'bounty', 'work', 'job'],
     `People all over the island have work for you. TALK to them; if they have something, they will say so, and ACCEPT takes it on (DECLINE to refuse).
   QUESTS — your journal: what you have agreed to do, and how far along you are. QUEST <name> shows one in detail.

@@ -523,8 +523,24 @@ export interface ShopEntry {
   if?: Cond;
 }
 
+/**
+ * What a trader keeps out of sight for customers who have earned it: the rare, the dear and the hard to find.
+ * The room is shown to a character who has bought enough from this trader AND is liked well enough by them.
+ */
+export interface BackroomDef {
+  sells: (Id | ShopEntry)[];
+  /** Things the customer must have bought from this trader first (default 50). */
+  bought?: number;
+  /** How well the trader must have come to like them (default 20). */
+  affinity?: number;
+  /** What the trader says the first time, showing them through. */
+  intro?: string;
+}
+
 export interface ShopDef {
   sells: (Id | ShopEntry)[];
+  /** A back room, in some shops only. */
+  backroom?: BackroomDef;
   /** Item types or tags the shop buys, or "all". */
   buys?: string[];
   /** Fraction of base value paid to the player (default 0.4). */
@@ -556,6 +572,11 @@ export interface NpcServices {
   heal?: { cost: number };
   inn?: { cost: number };
   bank?: boolean;
+  /**
+   * A pawnbroker: lends `rate` of a thing's worth (default 0.3) against the thing itself, which is held for
+   * `days` game days (default 7) and redeemed for the loan plus `interest` (default 0.25). Unredeemed pledges are sold.
+   */
+  pawn?: { rate?: number; days?: number; interest?: number };
   appraise?: boolean;
   transport?: TransportDef[];
   /** Traditional game played here: "pancha", "olinda", "riddles". */

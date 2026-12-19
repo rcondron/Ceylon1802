@@ -55,6 +55,10 @@ export interface InstState {
   cap?: number;
   /** Tied up as a bundle: the whole quantity moves, sells and packs as one lot, and never mixes with loose ones. */
   tied?: boolean;
+  /** A pledge held by a pawnbroker: who holds it, what was lent on it, and the game day it falls forfeit. */
+  pawnAt?: string;
+  pawnLoan?: number;
+  pawnDue?: number;
   [k: string]: unknown;
 }
 
@@ -823,8 +827,8 @@ function noDecay(inst: Inst): void {
 }
 
 /** A character's bank strongbox (created on first use). */
-export function vaultOf(pid: string, defId = 'bank_strongbox'): Inst {
-  const key = `vault:${pid}`;
+export function vaultOf(pid: string, defId = 'bank_strongbox', kind = 'vault'): Inst {
+  const key = `${kind}:${pid}`;
   let inst = byFixture.get(key);
   if (!inst) {
     inst = createItem(defId, 1, { nowhere: true }, { open: true, owner: pid }, key);
@@ -835,8 +839,10 @@ export function vaultOf(pid: string, defId = 'bank_strongbox'): Inst {
 /** Remove every instance carried by or stored for a character (used when a character is deleted). */
 export function destroyAllOwnedBy(pid: string): void {
   for (const i of [...ownedBy(pid)]) destroyItem(i);
-  const vault = byFixture.get(`vault:${pid}`);
-  if (vault) destroyItem(vault);
+  for (const kind of ['vault', 'pawn']) {
+    const store = byFixture.get(`${kind}:${pid}`);
+    if (store) destroyItem(store);
+  }
 }
 
 export function slotCapacity(slot: WearSlot): number {

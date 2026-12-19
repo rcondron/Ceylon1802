@@ -230,16 +230,20 @@ function describeNpc(p: Player, npcId: string): string {
   if (npc.services?.heal) hints.push('tends the hurt (HEAL)');
   if (npc.services?.inn) hints.push('lets beds (RENT)');
   if (npc.services?.bank) hints.push('keeps money and strongboxes (BANK)');
+  if (npc.services?.pawn) hints.push('lends money on pledges (PAWN)');
+  if (npc.shop?.backroom) hints.push('keeps a back room for customers who have earned it (BACKROOM)');
   if (npc.services?.transport?.length) hints.push('carries passengers (TRAVEL)');
   if (npc.services?.game) hints.push('is always ready for a game (PLAY)');
   if (hints.length) lines.push(`This one ${listJoin(hints)}.`);
   const pr = npcs.pronouns(npc);
-  if (mem.met) {
+  if (mem.met || mem.affinity || mem.bought) {
     const a = mem.affinity;
     const they = cap(pr.they);
-    lines.push(a >= 60 ? `${they} count${pr.s} you a friend.` : a >= 30 ? `${they} seem${pr.s} to like you.` : a <= -30 ? `${they} ${pr.do} not care for you at all.`
-      : a <= -10 ? `${they} ${pr.are} cool towards you.` : `${they} know${pr.s} you by sight.`);
+    lines.push(a >= 60 ? `${they} count${pr.s} you a friend.` : a >= 30 ? `${they} seem${pr.s} to like you.` : a >= 20 ? `${they} ${pr.are} on easy terms with you.`
+      : a <= -30 ? `${they} ${pr.do} not care for you at all.` : a <= -10 ? `${they} ${pr.are} cool towards you.` : `${they} know${pr.s} you by sight.`);
   }
+  const back = npcs.backroomState(p, npc);
+  if (back && (back.open || back.bought > 0)) lines.push(back.open ? `${cap(pr.their)} back room is open to you.` : `You have bought ${back.bought} of the ${back.need} things that make a regular customer here.`);
   lines.push(`(TALK to ${pr.them} to start a conversation.)`);
   return lines.join('\n');
 }

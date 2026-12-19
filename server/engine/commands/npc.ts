@@ -1,11 +1,12 @@
 import * as ch from '../character';
+import { gameTime } from '../clock';
 import * as events from '../events';
 import * as games from '../games';
 import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { toRoom, type Player } from '../state';
-import { findAll, findMatch, fmtDuration, listJoin, money, parseMoney, parseTarget } from '../text';
+import { cap, findAll, findMatch, fmtDuration, listJoin, money, parseMoney, parseTarget } from '../text';
 import type { NpcDef } from '../types';
 import * as voc from '../vocations';
 import { world } from '../world';
@@ -71,29 +72,63 @@ function shopkeeper(p: Player, name: string): NpcDef | null {
 }
 
 function list(p: Player, arg: string): void {
+  // LIST BACK ROOM, LIST BACK: what is kept behind the shop.
+  const back = arg.trim().match(/^(?:the\s+)?back(?:\s*room)?\b\s*(.*)$/i);
+  if (back) { backroom(p, back[1]); return; }
   const npc = shopkeeper(p, arg.replace(/^(from|of|at)\s+/i, ''));
   if (npc) npcs.listShop(p, npc);
+}
+
+function backroom(p: Player, arg: string): void {
+  const name = arg.trim().replace(/^(from|of|at)\s+/i, '');
+  const npc = name ? pickNpc(p, name, n => !!n.shop) : pickNpc(p, '', n => !!n.shop?.backroom) ?? pickNpc(p, '', n => !!n.shop);
+  if (!npc || !npc.shop) { p.send('error', name ? 'They are not a trader.' : NO_SHOP); return; }
+  if (npcs.willServe(p, npc)) npcs.listBackroom(p, npc);
+}
+
+/** Traders in the room who are open and will deal with this character. */
+function openTraders(p: Player): NpcDef[] {
+  return npcs.npcsInRoom(p.roomId).filter(n => n.shop && npcs.shopOpen(n) && npcs.serves(p, n));
 }
 
 function buy(p: Player, arg: string): void {
   if (!arg.trim()) { p.send('text', 'Buy what? (LIST shows what is for sale here.)'); return; }
   const parts = splitOn(arg, ['from']);
-  const npc = shopkeeper(p, parts ? parts[1] : '');
-  if (!npc) return;
   const spec = parseTarget(parts ? parts[0] : arg);
   if (spec.all || !spec.words.length) { p.send('error', 'Say what you want, and how many: BUY 3 ARROWS.'); return; }
+  // With nobody named, the trader you are talking to — or failing that, whoever here sells such a thing.
+  let named = parts ? parts[1] : '';
+  if (!parts) {
+    const mine = pickNpc(p, '', n => !!n.shop);
+    const query = spec.words.join(' ');
+    const seller = mine && npcs.sellsNamed(p, mine, query) ? mine : openTraders(p).find(n => npcs.sellsNamed(p, n, query));
+    if (seller) named = seller.name;
+  }
+  const npc = shopkeeper(p, named);
+  if (!npc) return;
   npcs.buy(p, npc, spec.words.join(' '), spec.hasQty ? spec.qty : 1);
 }
 
 function sell(p: Player, arg: string): void {
   if (!arg.trim()) { p.send('text', 'Sell what? (SELL <item>, SELL 3 <item>, SELL ALL <item>. VALUE <item> asks what it would fetch.)'); return; }
   const parts = splitOn(arg, ['to']);
-  const npc = shopkeeper(p, parts ? parts[1] : '');
-  if (!npc) return;
   const spec = parseTarget(parts ? parts[0] : arg);
   if (!spec.words.length) { p.send('error', 'Sell all of what? Name the goods.'); return; }
   const pool = [...items.heldBy(p.id), ...stowedItems(p)];
   const matches = findAll(spec, pool, i => items.matchNames(i));
+  // With nobody named, the trader you are talking to if they deal in such things — or whoever here pays best for them.
+  let named = parts ? parts[1] : '';
+  if (!parts && matches.length) {
+    const first = matches[0];
+    const mine = pickNpc(p, '', n => !!n.shop);
+    if (!mine || !npcs.dealsIn(mine, first)) {
+      const best = openTraders(p).filter(n => npcs.dealsIn(n, first))
+        .map(n => ({ n, pay: npcs.offerPrice(p, n, first, first.qty) })).sort((x, y) => y.pay - x.pay)[0];
+      if (best) named = best.n.name;
+    }
+  }
+  const npc = shopkeeper(p, named);
+  if (!npc) return;
   if (!matches.length) { p.send('error', 'You have nothing like that in your hands or your open packs.'); return; }
   // Goods that sell only by the lot: a counted, tied bundle is offered before loose ones.
   const ready = (i: items.Inst) => Number(!!i.def.lot && !!i.state.tied && i.qty === i.def.lot);
@@ -237,6 +272,118 @@ function withdraw(p: Player, arg: string): void {
   ch.savePlayer(p);
 }
 
+// ─────────────────────────────── Pawnbrokers ───────────────────────────────
+
+const PAWN = { rate: 0.3, days: 7, interest: 0.25 };
+const MAX_PLEDGES = 8;
+
+function pawnbroker(p: Player): NpcDef | null {
+  return service(p, '', n => !!n.services?.pawn, 'There is no pawnbroker here. (They keep barred windows in the bazaars of the towns.)');
+}
+/** Where a character's pledges wait, whichever broker took them. */
+function pawnShelf(p: Player): items.Inst {
+  return items.vaultOf(p.id, 'pawn_shelf', 'pawn');
+}
+function pawnTerms(npc: NpcDef | undefined): typeof PAWN {
+  return { ...PAWN, ...npc?.services?.pawn };
+}
+function redeemCost(inst: items.Inst): number {
+  const loan = inst.state.pawnLoan ?? 0;
+  return loan + Math.ceil(loan * pawnTerms(world.npcs.get(inst.state.pawnAt ?? '')).interest);
+}
+/** Pledges past their day are sold, and the broker keeps what they fetch. */
+function forfeitPledges(p: Player): void {
+  const today = gameTime().dayIndex;
+  for (const i of items.contentsOf(pawnShelf(p)).filter(x => (x.state.pawnDue ?? Infinity) < today)) {
+    const who = world.npcs.get(i.state.pawnAt ?? '')?.name ?? 'the pawnbroker';
+    p.send('text', `*Your pledge of ${items.nameOf(i)} with ${who} ran past its day, and has been sold.*`);
+    items.destroyItem(i);
+  }
+}
+
+function pledges(p: Player): void {
+  forfeitPledges(p);
+  const all = items.contentsOf(pawnShelf(p));
+  if (!all.length) { p.send('text', 'You have nothing in pawn. (PAWN <thing in hand> at a pawnbroker’s raises ready money on it.)'); return; }
+  const today = gameTime().dayIndex;
+  const lines = all.map(i => {
+    const left = (i.state.pawnDue ?? today) - today;
+    const who = world.npcs.get(i.state.pawnAt ?? '')?.name ?? 'a pawnbroker';
+    return `  ${cap(items.nameOf(i))} — with ${who} — ${money(redeemCost(i))} to redeem — ${left <= 0 ? '**falls forfeit tonight**' : `${left} day${left === 1 ? '' : 's'} left`}`;
+  });
+  p.send('text', `**Your pledges**\n${lines.join('\n')}\n(REDEEM <thing>, at the broker who holds it.)`);
+}
+
+function pawn(p: Player, arg: string): void {
+  const npc = pawnbroker(p);
+  if (!npc) return;
+  forfeitPledges(p);
+  if (!arg.trim()) {
+    const t = pawnTerms(npc);
+    npcs.say(p, npc, `I lend three parts in ten of what a thing is worth, and hold it ${t.days} days. Redeem it in that time for the loan and a quarter again; after that it is mine to sell.`);
+    p.send('text', '(PAWN <thing you are holding> · REDEEM <thing> · PLEDGES)');
+    return;
+  }
+  const spec = parseTarget(arg);
+  const inst = findHeld(p, spec);
+  if (!inst) { p.send('error', 'Lay it on the counter: hold what you mean to pledge in your hand.'); return; }
+  const def = inst.def;
+  if (def.bound || def.nosell || def.fixed) { npcs.say(p, npc, 'That I cannot lend on.'); return; }
+  if (def.container && items.contentsOf(inst).length) { npcs.say(p, npc, 'Empty it first. I lend on the bag, not on what is in it.'); return; }
+  if ((def.tags ?? []).includes('contraband') && !(npc.shop?.buys ?? []).includes('contraband')) { npcs.say(p, npc, 'Not that. I will not have it in the house.'); return; }
+  const t = pawnTerms(npc);
+  const qty = spec.all ? inst.qty : Math.min(spec.hasQty ? spec.qty : inst.qty, inst.qty);
+  const loan = Math.floor((items.valueOf(inst) * qty / inst.qty) * t.rate);
+  if (loan < 6) { npcs.say(p, npc, 'I do not lend on rubbish. Bring me something worth the ink on the ticket.'); return; }
+  if (items.contentsOf(pawnShelf(p)).filter(i => i.state.pawnAt === npc.id).length >= MAX_PLEDGES) {
+    npcs.say(p, npc, `I am holding ${MAX_PLEDGES} things of yours already. Redeem one first.`);
+    return;
+  }
+  const part = items.splitOff(inst, qty);
+  const name = items.nameOf(part);
+  if (part.state.lit) part.state.lit = false;
+  part.state.pawnAt = npc.id;
+  part.state.pawnLoan = loan;
+  part.state.pawnDue = gameTime().dayIndex + t.days;
+  items.saveState(part);
+  items.moveItem(part, { container: pawnShelf(p).id });
+  ch.addCoins(p, loan);
+  p.send('loot', `${npc.name} turns ${name} over twice, writes out a ticket, and counts ${money(loan)} onto the counter.`);
+  p.send('text', `*(REDEEM it here within ${t.days} days for ${money(redeemCost(part))}. PLEDGES lists what is held for you.)*`);
+  toRoom(p.roomId, 'text', `${p.name} pledges something with ${npc.name}.`, p);
+  ch.savePlayer(p);
+}
+
+function redeem(p: Player, arg: string): void {
+  const npc = pawnbroker(p);
+  if (!npc) return;
+  forfeitPledges(p);
+  const mine = items.contentsOf(pawnShelf(p)).filter(i => i.state.pawnAt === npc.id);
+  if (!mine.length) { npcs.say(p, npc, 'I am holding nothing of yours.'); return; }
+  const text = arg.trim();
+  if (!text && mine.length > 1) { pledges(p); return; }
+  const spec = parseTarget(text || 'all');
+  const names = (i: items.Inst) => items.matchNames(i);
+  const list = !text || (spec.all && !spec.words.length) ? mine : spec.all ? findAll(spec, mine, names) : [findMatch(spec, mine, names)].filter((i): i is items.Inst => !!i);
+  if (!list.length) { p.send('error', 'Nothing of that kind is held for you here. (PLEDGES lists what is.)'); return; }
+  const pr = npcs.pronouns(npc);
+  for (const inst of list) {
+    const cost = redeemCost(inst);
+    if (p.coins < cost) { npcs.say(p, npc, `${cap(items.nameOf(inst, { article: 'the' }))} comes out for ${money(cost)}, and you have ${money(p.coins)}.`); break; }
+    const hand = items.freeHand(p.id);
+    if (!hand || (inst.def.hands === 2 && !items.bothHandsFree(p.id))) { p.send('error', 'You need a free hand to take it. (STOW or DROP something first.)'); break; }
+    if (items.carriedWeight(p.id) + items.weightOf(inst) > ch.carryCap(p) * 1.25) { p.send('error', 'That is more than you could carry with everything else.'); break; }
+    ch.addCoins(p, -cost);
+    delete inst.state.pawnAt; delete inst.state.pawnLoan; delete inst.state.pawnDue;
+    items.saveState(inst);
+    const name = items.nameOf(inst);
+    items.place(inst, { owner: p.id, slot: hand });
+    p.send('loot', `You pay ${npc.name} ${money(cost)}; ${pr.they} tear${pr.s} up the ticket and hand${pr.s} back ${name}.`);
+    quests.questEvent(p, 'have', inst.defId, 0, { tags: inst.def.tags });
+  }
+  ch.savePlayer(p);
+}
+
 // ─────────────────────────────── Work and the journal ───────────────────────────────
 
 function journal(p: Player, arg: string): void {
@@ -278,6 +425,10 @@ register(['topics'], p => {
   else npcs.showPrompts(p, npc);
 }, { cat: 'People', usage: 'TOPICS — what the person you are talking to can tell you about.' });
 register(['list', 'wares', 'shop', 'browse'], (p, arg) => list(p, arg), { cat: 'Trade', usage: 'LIST — see what a trader here is selling.' });
+register(['backroom', 'back'], (p, arg) => backroom(p, arg.replace(/^room\b\s*/i, '')), { cat: 'Trade', usage: 'BACKROOM — what a trader keeps in the back for customers who have earned it: fifty things bought there, and the trader’s liking.' });
+register(['pawn', 'pledge'], (p, arg) => pawn(p, arg), { cat: 'Trade', usage: 'PAWN <thing in hand> — raise ready money on it at a pawnbroker’s, to REDEEM within seven days.' });
+register(['redeem'], (p, arg) => redeem(p, arg), { cat: 'Trade', usage: 'REDEEM [thing|ALL] — buy back a pledge from the pawnbroker who holds it.' });
+register(['pledges', 'tickets', 'pawned'], p => pledges(p), { cat: 'Trade', usage: 'PLEDGES — what you have in pawn, where, and how long it has left.', free: true });
 register(['buy', 'purchase'], (p, arg) => buy(p, arg), { cat: 'Trade', usage: 'BUY [number] <item>.' });
 register(['sell'], (p, arg) => sell(p, arg), { cat: 'Trade', usage: 'SELL [number|ALL] <item> — from your hands or open packs.' });
 register(['value', 'appraise', 'price', 'assay'], (p, arg) => value(p, arg), { cat: 'Trade', usage: 'VALUE <item> — judge what something is worth, and what a trader here would pay.' });

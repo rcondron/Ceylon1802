@@ -103,6 +103,11 @@ export const colomboFolk: NpcDef[] = [
       sells: ['pepper', 'cardamom', 'ginger', 'turmeric', 'chillies', 'tamarind', 'sea_salt', 'jaggery', 'coconut_oil', 'rice', 'red_onions', 'lime',
         'areca_nut', 'betel_leaf', 'chunam', 'betel_quid', 'tobacco_leaf', 'citronella_oil', { item: 'sandalwood_chip', stock: 3, restock: 1800 }, { item: 'ginger_warmer', stock: 4, restock: 900 }],
       buys: ['spice', 'betel', 'incense'], buyRate: 0.5, wants: { spice: 1.2 }, hours: [5, 20],
+      backroom: {
+        intro: 'Peace be upon you. You have bought from me as a neighbour buys, and so I shall show you what a neighbour is shown. These do not go on the open trays: the sun spoils them, and so do questions.',
+        sells: [{ item: 'sandalwood_paste', stock: 6, restock: 1800 }, { item: 'strength_arishta', stock: 2, restock: 3600 }, { item: 'ironwood_decoction', stock: 2, restock: 3600 },
+          { item: 'scholars_ghee', stock: 2, restock: 3600 }],
+      },
     },
     persona: 'A grave, courteous, devout Ceylon Moor spice merchant. Formal, slightly proverbial speech; opens with “Peace be upon you”. Scrupulously honest, proud of his scales, and absolutely unwilling to touch cinnamon. Worried for a nephew whose areca was seized by Kandyan officials.',
     knowledge: [
@@ -250,6 +255,11 @@ export const colomboFolk: NpcDef[] = [
         { item: 'rough_garnet', stock: 3, restock: 900 }, { item: 'rough_amethyst', stock: 2, restock: 1800 }, { item: 'jewelers_loupe', stock: 1, restock: 3600 },
         { item: 'blowpipe', stock: 1, restock: 3600 }, { item: 'silver_chain', stock: 2, restock: 1800 }, { item: 'silver_bar', stock: 2, restock: 1800 }],
       buys: ['gem', 'jewelry', 'precious', 'pearl', 'coral'], buyRate: 0.5, wants: { rough_gem: 1.2 }, hours: [6, 20],
+      backroom: {
+        intro: 'Come round the bench. No — round; not across the charcoal. The brass and the silver are for the street. The gold I keep in the inner room, with my wife’s mother sitting on the box. She will move for you now, I think.',
+        sells: [{ item: 'gold_ring', stock: 2, restock: 7200 }, { item: 'gold_earrings', stock: 1, restock: 7200 }, { item: 'gold_bangle', stock: 1, restock: 10800 },
+          { item: 'pearl_necklace', stock: 1, restock: 10800 }, { item: 'cut_padparadscha', stock: 1, restock: 21600 }, { item: 'navaratna_ring', stock: 1, restock: 86400 }],
+      },
     },
     services: { train: { skills: ['lapidary', 'jewelry'], max: 25, cost: 5 } },
     persona: 'A gentle, exacting, humorous old Tamil goldsmith and gem-cutter with failing eyesight. Speaks slowly and precisely, loves teaching, and treats every stone as a small mystery. Unsentimental about cheats; reverent about the lore of the nine gems.',
@@ -304,6 +314,10 @@ export const colomboFolk: NpcDef[] = [
       sells: ['smiths_hammer', 'smiths_tongs', 'hatchet', 'mammoty', 'sickle', 'pickaxe', 'crowbar', 'iron_nails', 'iron_fittings', 'iron_ingot', 'charcoal', 'small_knife',
         { item: 'kaththa', stock: 2, restock: 1200 }, { item: 'felling_axe', stock: 2, restock: 1200 }, { item: 'iron_cutlass', stock: 1, restock: 3600 }, { item: 'steel_cap', stock: 1, restock: 3600 }],
       buys: ['metal', 'ore', 'ironware', 'weapon', 'fuel'], buyRate: 0.4, hours: [5, 20],
+      backroom: {
+        intro: 'You’ve bought enough of my iron to know it from the bazaar’s. Come round behind the bellows. That’s blister steel, three times folded: I don’t sell it to men who’d make nails of it.',
+        sells: [{ item: 'steel_ingot', stock: 3, restock: 3600 }, { item: 'knuckle_wraps', stock: 2, restock: 3600 }, { item: 'ironwood_cudgel', stock: 1, restock: 7200 }],
+      },
     },
     services: {
       train: { skills: ['smithing', 'clubs', 'mining'], max: 20, cost: 4 },
@@ -355,6 +369,11 @@ export const colomboFolk: NpcDef[] = [
       sells: ['hand_saw', 'carpenters_mallet', 'chisel_set', 'masons_trowel', 'plank', 'rough_timber', 'iron_nails', 'lime_mortar', 'bamboo_pole', 'walking_stick', 'bamboo_staff', 'wooden_crate',
         { item: 'wicker_shield', stock: 2, restock: 1200 }, { item: 'bow_stave', stock: 2, restock: 1800 }],
       buys: ['timber', 'plank', 'fine_wood', 'bamboo', 'cane'], buyRate: 0.45, wants: { fine_wood: 1.3 }, hours: [5, 19],
+      backroom: {
+        intro: 'You’ve an eye for grain by now; I’ve watched you look at the planks before you looked at the price. Come to the back of the shed. That is ebony, and that streaky one is calamander, and you do not saw either without asking me first.',
+        sells: [{ item: 'kitul_heartwood', stock: 4, restock: 1800 }, { item: 'teak_log', stock: 2, restock: 3600 }, { item: 'ebony_billet', stock: 2, restock: 7200 },
+          { item: 'calamander_billet', stock: 1, restock: 14400 }],
+      },
     },
     services: { train: { skills: ['carpentry', 'construction', 'woodcutting'], max: 20, cost: 4 } },
     persona: 'A dry, careful, quietly funny Sinhalese master carpenter with a missing thumb-joint. Measures every statement; fond of the solid Dutch way of building; teases his neighbour the blacksmith.',
@@ -405,6 +424,11 @@ export const colomboFolk: NpcDef[] = [
         { item: 'padded_jacket', stock: 2, restock: 1200 }, { item: 'oilskin_cape', stock: 2, restock: 1200 }, { item: 'silk_sash', stock: 2, restock: 1800 },
         { item: 'silk_cloth', stock: 2, restock: 3600 }, { item: 'silk_sarong', stock: 1, restock: 3600 }, { item: 'woollen_cloak', stock: 1, restock: 3600 }],
       buys: ['cloth', 'clothing', 'fibre'], buyRate: 0.4, hours: [5, 20],
+      backroom: {
+        intro: 'Child, you have kept this needle busy the whole season. Come behind the curtain. What hangs out there is for people who want a shirt; what hangs in here is for people I should like to see well dressed.',
+        sells: [{ item: 'tricorne_hat', stock: 2, restock: 3600 }, { item: 'kandyan_jacket', stock: 1, restock: 7200 }, { item: 'hardened_vest', stock: 1, restock: 7200 },
+          { item: 'dumbara_mat', stock: 2, restock: 7200 }],
+      },
     },
     services: {
       train: { skills: ['tailoring'], max: 25, cost: 4 },
@@ -459,6 +483,10 @@ export const colomboFolk: NpcDef[] = [
         { item: 'leather_boots', stock: 2, restock: 1200 }, { item: 'sword_scabbard', stock: 2, restock: 1200 }, { item: 'leather_jerkin', stock: 1, restock: 1800 },
         { item: 'leech_gaiters', stock: 2, restock: 1800 }, { item: 'leather_knapsack', stock: 1, restock: 3600 }],
       buys: ['hide', 'leather', 'trophy', 'horn'], buyRate: 0.45, wants: { hide: 1.25 }, hours: [5, 19],
+      backroom: {
+        intro: 'You come back, and you pay, and you do not tell me my trade. Good. Then look at this: calf, bark-tanned a full year in my own pit. I do not put it out at the front. People finger it.',
+        sells: [{ item: 'fine_leather', stock: 2, restock: 7200 }, { item: 'brown_leather_boots', stock: 1, restock: 7200 }, { item: 'brown_leather_pants', stock: 1, restock: 7200 }],
+      },
     },
     services: { train: { skills: ['leatherworking'], max: 25, cost: 4 } },
     persona: 'A patient, dignified, laconic Tamil tanner and bootmaker who works apart from the town because of the smell of his trade. Speaks plainly, with dry understatement; neither servile nor resentful; quietly proud that his leather is the best in Colombo.',
@@ -569,5 +597,54 @@ export const colomboFolk: NpcDef[] = [
       'Footpads work the back lanes in pairs after the gate bell.',
     ],
     secrets: ['Only reveals the godown tunnel to someone investigating the missing cinnamon or who has earned his trust; only gives his medal to a true friend.'],
+  },
+  // ─────────────────────────────── Sea Street ───────────────────────────────
+  {
+    id: 'colombo_pawnbroker', name: 'Philip Candappa', short: 'a spare, grey Colombo Chetty in a white jacket, behind an iron grating', pronoun: 'he',
+    keywords: ['pawnbroker', 'broker', 'candappa', 'philip', 'chetty', 'moneylender', 'grating'],
+    desc: 'A spare, grey man of sixty in the white jacket, comb and gold ear-studs of the Colombo Chetties, who sits behind an iron grating let into the front of a narrow house in Sea Street. Behind him, on numbered shelves that go up into the dark, is a quarter of the town’s property: brass lamps, wedding jackets, a fiddle, a sextant, a great many umbrellas. He has a touchstone, a pair of scales no bigger than a hand, and the expression of a man who has heard every story there is and lent on most of them.',
+    room: 'colombo_sea_street', doing: 'is weighing a pair of gold ear-studs against a row of tiny brass weights', faction: 'merchants',
+    schedule: [
+      { from: 7, to: 19, room: 'colombo_sea_street' },
+      { from: 19, to: 7, room: '', leave: 'Philip Candappa lets down the shutter over his grating and turns three keys in it, one after another.', arrive: 'Three keys turn, one after another; a shutter goes up, and Philip Candappa is behind his grating as if he had never left it.' },
+    ],
+    greeting: [
+      { text: 'Good day. You have something to show me, or something to fetch out? Put it on the ledge, under the bars. I do not bite, and I do not flatter.' },
+    ],
+    topics: [
+      topic('pawn|pledge|loan|lend|ticket|terms', 'It is simple, and it is the same for the Governor’s cook as for you. You put a thing on the ledge. I lend you three parts in ten of what it is worth, and you take a ticket. Come back inside seven days with the loan and a quarter again, and the thing is yours as if it had never left you. Come on the eighth day and it is mine, and I sell it. I do not send reminders. (PAWN a thing you are holding; REDEEM it; PLEDGES shows your tickets.)'),
+      topic('shelves|unredeemed|bargains|sell|buy', 'What nobody came back for, I sell, and cheaper than the shops, because I gave less for it than they did. Some of it is good. All of it has a story, and none of the stories are mine to tell. (LIST.) And I buy outright, if you would rather not see a thing again: anything honest. Not cinnamon. Never cinnamon.'),
+      topic('stories|story|customers|town|secrets', 'A sailor pawns his sextant the day he lands and redeems it the day he sails, drunk both times. A lady in the Fort pawns the same necklace every March, and nobody in her house knows it has ever left her neck. A carpenter pawned his best plane to bury his wife; that one I keep past its day. Do not tell Sea Street.'),
+      topic('chetty|chetties|sea street|people|cousins', 'We came from the Coromandel coast with the Portuguese; some say before them. We took their religion and kept our own arithmetic. In Sea Street every third door is a cousin of mine and every second one is a rival, and they are frequently the same door.'),
+      topic('shroff|muttiah|bank|money-house|deposit', 'Muttiah Chetty, round the corner, keeps money. I keep things. A man with money goes to him; a man without it comes to me; and between us we see the whole town at one time or another. If you have coin you will not need this week, take it to him. It is safer in his book than in your purse.'),
+      topic('stolen|thief|thieves|fiscal|honest', 'I ask one question: is it yours? And I watch the face while it is answered. I have been wrong twice in thirty years, and the Fiscal’s peons came both times, so now I am not wrong.'),
+      topic('nephew|xavier|hanwella|up-river', 'My sister’s boy. I have sent him up the river to Hanwella with a money-box and a signboard, to find out whether he is a pawnbroker or only a nice young man. He writes to me every week. He is still, at present, a nice young man.'),
+      topic('name|yourself|family|house', 'Candappa. Philip, for the saint; my grandfather was Kandappa, for a different one. The house has lent on this street for ninety years, under three flags. Flags do not signify. People always want money on a Monday.'),
+    ],
+    fallback: ['That is not on my shelves, and so I know nothing about it.', 'I lend on things, not on opinions. Ask in the bazaar; opinions are cheap there.'],
+    barks: [
+      'draws a ring across his touchstone, looks at the streak, and says nothing whatever.',
+      'takes down a numbered bundle, checks the ticket against a ledger, and puts it back.',
+      'counts a column of copper into stacks of twelve without looking at it.',
+    ],
+    gifts: {
+      coffee: { affinity: 3, text: 'Coffee. Now that is a pledge I shall not be giving back. Thank you.' },
+      old_arrack: { affinity: 4, text: '(He reads the mark on the jar twice.) This is better than anything on my shelves, and I have a bishop’s cellaret on my shelves. You are very good.' },
+    },
+    react: { weapon: 'On the ledge, if you are pledging it. Otherwise in its sheath. The grating is there for both our sakes.', returning: 'Come to redeem, or to add to the collection?', friend: 'Ah. For you I open the little door. Sit; the boy will bring coffee.' },
+    shop: {
+      sells: ['gem_pouch', 'lantern', { item: 'brass_compass', stock: 1, restock: 7200, price: 400 }, { item: 'spyglass', stock: 1, restock: 10800, price: 650 },
+        { item: 'silver_ring', stock: 1, restock: 5400, price: 640 }, { item: 'silver_bangle', stock: 1, restock: 7200, price: 660 }, { item: 'naval_hanger', stock: 1, restock: 7200, price: 480 },
+        { item: 'jewelers_loupe', stock: 1, restock: 10800, price: 330 }, { item: 'flintlock_pistol', stock: 1, restock: 14400, price: 980 }, { item: 'sea_chest', stock: 1, restock: 7200, price: 210 }],
+      buys: ['all'], buyRate: 0.4, hours: [7, 19],
+    },
+    services: { pawn: {}, appraise: true },
+    persona: 'A dry, exact, unshockable Colombo Chetty pawnbroker of sixty. Speaks in short, level sentences with a buried sense of humour; never flatters, never hurries, never repeats gossip by name. Proud of ninety years of the family house in Sea Street. Privately kind: keeps one or two pledges past their day for people in real trouble and would deny it.',
+    knowledge: [
+      'PAWN <thing in hand> raises three-tenths of its value; REDEEM within seven days costs the loan and a quarter more; after that the pledge is sold. PLEDGES lists tickets.',
+      'He sells unredeemed pledges cheaply (LIST) and buys anything honest outright; he will not touch cinnamon.',
+      'Muttiah Chetty the shroff, nearby, keeps money on deposit; Candappa’s nephew Xavier keeps a stall at Hanwella up the Kelani.',
+    ],
+    secrets: ['Never names a customer or says what a named person has pawned.'],
   },
 ];
