@@ -417,18 +417,6 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .drawer h3, .drawer h4 { font-family: var(--ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); }
 .drawer h3 { margin: 0.8rem 0 0.5rem; }
 .drawer h4 { margin: 0.9rem 0 0.35rem; font-size: 0.62rem; }
-.compass { display: grid; grid-template-columns: repeat(3, 3.3rem); gap: 0.35rem; justify-content: center; }
-.compass button, .compass-more button {
-  min-height: 2.9rem; font-family: var(--ui); font-size: 0.85rem; font-weight: 700;
-  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
-}
-.compass button:not(:disabled):hover, .compass-more button:hover { border-color: var(--brass); }
-.compass button:disabled { opacity: 0.3; cursor: default; }
-.compass button.gate, .compass-more button.gate { border-style: dashed; }
-.compass .compass-look { font-size: 1.05rem; font-weight: 400; }
-.compass-more { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin-top: 0.45rem; }
-.compass-more:empty { display: none; }
-.compass-more button { padding: 0 0.8em; font-weight: 600; text-transform: capitalize; }
 .drawer-acts { display: flex; flex-direction: column; min-height: 0; flex: 1; margin-top: 0.4rem; border-top: 1px solid var(--line); }
 .drawer-acts input { min-height: 42px; font-size: max(16px, 0.9rem); }
 .act-list { overflow-y: auto; min-height: 0; flex: 1; margin-top: 0.2rem; padding-bottom: 1rem; }
@@ -453,10 +441,16 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .mapview section { border-top: 1px solid var(--line); margin-top: 0.7rem; }
 .mapview section:first-of-type { border-top: 0; margin-top: 0; }
 
-#island { display: block; width: min(15rem, 86%); margin: 0 auto; border: 1px solid var(--line); border-radius: 0.4rem; background: #cbb98f; }
-.island-dot { fill: #7a1f1f; stroke: #f6ecd4; stroke-width: 2.5; }
+#island { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.4rem; background: #cbb98f; }
+.island-dot { fill: #7a1f1f; stroke: #f6ecd4; stroke-width: 3; }
 .island-dot.here { fill: #a3261f; }
-.island-ring { fill: none; stroke: #a3261f; stroke-width: 4; stroke-dasharray: 10 7; }
+.island-ring { fill: none; stroke: #a3261f; stroke-width: 5; stroke-dasharray: 12 8; }
+#chart { display: block; width: 100%; aspect-ratio: 22 / 15; border: 1px solid var(--line); border-radius: 0.4rem; background: color-mix(in srgb, var(--brass) 6%, var(--panel-2)); }
+.chart-link { stroke: var(--dim); stroke-width: 2.5; opacity: 0.6; }
+.chart-stub { stroke: var(--dim); stroke-width: 2; stroke-dasharray: 5 5; opacity: 0.7; }
+.chart-room { fill: var(--panel); stroke: var(--dim); stroke-width: 1.6; }
+.chart-room.here { fill: color-mix(in srgb, var(--brass) 35%, var(--panel)); stroke: var(--red); stroke-width: 2.6; }
+.chart-int { fill: var(--brass); stroke: var(--dim); stroke-width: 1; }
 .map-where { font-family: var(--ui); font-size: 0.78rem; color: var(--dim); text-align: center; margin-top: 0.4rem; line-height: 1.45; }
 
 .plan { margin: 0 0 0.8rem; }

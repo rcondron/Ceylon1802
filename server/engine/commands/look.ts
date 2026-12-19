@@ -1,4 +1,5 @@
 import * as ch from '../character';
+import { chartFor } from '../chart';
 import { clockText, dateText, gameTime, moonText, seasonText, weatherNow, weatherText } from '../clock';
 import * as combat from '../combat';
 import { check, resolveText } from '../cond';
@@ -76,7 +77,7 @@ export function roomData(p: Player, room: RoomDef): unknown {
       id: room.id, title: room.title, region: region?.name ?? '',
       exits: visibleExits(p, room).map(w => ({ dir: w.dir, label: w.label, gate: w.gate })),
       safe: (room.flags ?? []).includes('safe'),
-      map: { region: room.region, regionName: region?.name ?? '', seen },
+      map: { region: room.region, regionName: region?.name ?? '', seen, chart: chartFor(p, room) },
     },
   };
 }

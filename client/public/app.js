@@ -807,7 +807,6 @@
       $('chips').hidden = true;
     }
     state.exits = room.exits;
-    renderCompass();
     updateMapPane(room);
   }
 
@@ -896,26 +895,6 @@
   $('scrim').addEventListener('click', () => { closeDrawer(); if (!matchMedia('(min-width: 62rem)').matches) closeMap(); });
   drawer.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closeDrawer(true); } });
 
-  /** The map's compass lights the ways that lead somewhere from here; ways that are not compass points get buttons of their own. */
-  function renderCompass() {
-    const exits = state.exits ?? [];
-    const byDir = new Map(exits.map(e => [e.dir, e]));
-    for (const [gridId, moreId] of [['map-compass', 'map-compass-more']]) {
-      for (const button of $(gridId).querySelectorAll('[data-dir]')) {
-        const exit = byDir.get(button.dataset.dir);
-        button.disabled = !exit;
-        button.classList.toggle('gate', !!exit?.gate);
-        button.title = exit ? exit.label : `No way ${button.dataset.dir}`;
-      }
-      const compassDirs = new Set([...$(gridId).querySelectorAll('[data-dir]')].map(b => b.dataset.dir));
-      $(moreId).replaceChildren(...exits.filter(e => !compassDirs.has(e.dir)).map(exit => {
-        const button = el('button', exit.gate ? 'gate' : '', exit.label);
-        button.type = 'button';
-        button.dataset.dir = exit.dir;
-        return button;
-      }));
-    }
-  }
   drawer.addEventListener('click', ev => {
     const button = ev.target instanceof Element ? ev.target.closest('button') : null;
     if (!button || button.disabled) return;
@@ -989,12 +968,12 @@
       const here = id === map.region;
       const g = SVG('g');
       const dot = SVG('circle');
-      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', here ? 13 : 10);
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', here ? 17 : 13);
       dot.setAttribute('class', `island-dot${here ? ' here' : ''}`);
       dot.setAttribute('fill-opacity', String(total ? 0.2 + 0.8 * (seen / total) : 0.2));
       if (here) {
         const ring = SVG('circle');
-        ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('r', 24);
+        ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('r', 30);
         ring.setAttribute('class', 'island-ring');
         g.append(ring);
       }
@@ -1002,6 +981,41 @@
       tip.textContent = `${label} — ${seen} of ${total} places seen`;
       g.append(dot, tip);
       marks.append(g);
+    }
+  }
+
+  // The chart of the ground underfoot: boxes for the rooms walked, lines for the ways
+  // between them, dotted hints where a way has not been tried, a dot for a door gone
+  // through. The box you stand in is always at the centre.
+  const CX = 76, CY = 60, BW = 46, BH = 30, VW = 440, VH = 300;
+  function renderChart(chart) {
+    const svg = $('chart');
+    svg.replaceChildren();
+    if (!chart || !chart.rooms?.length) { $('h-chart').textContent = 'Hereabouts'; return; }
+    $('h-chart').textContent = chart.name;
+    const here = chart.rooms.find(r => r.here) ?? chart.rooms[0];
+    svg.setAttribute('viewBox', `${here.x * CX - VW / 2} ${here.y * CY - VH / 2} ${VW} ${VH}`);
+    const put = (node, attrs) => { for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v); return node; };
+    for (const [x1, y1, x2, y2] of chart.links ?? []) {
+      svg.append(put(SVG('line'), { x1: x1 * CX, y1: y1 * CY, x2: x2 * CX, y2: y2 * CY, class: 'chart-link' }));
+    }
+    for (const [x, y, dx, dy] of chart.stubs ?? []) {
+      svg.append(put(SVG('line'), {
+        x1: x * CX + dx * (BW / 2 - 4), y1: y * CY + dy * (BH / 2 - 3),
+        x2: x * CX + dx * CX * 0.52, y2: y * CY + dy * CY * 0.52, class: 'chart-stub',
+      }));
+    }
+    for (const r of chart.rooms) {
+      const g = SVG('g');
+      g.append(put(SVG('rect'), {
+        x: r.x * CX - BW / 2, y: r.y * CY - BH / 2, width: BW, height: BH, rx: 6,
+        class: `chart-room${r.here ? ' here' : ''}`,
+      }));
+      if (r.int) g.append(put(SVG('circle'), { cx: r.x * CX, cy: r.y * CY, r: 4.5, class: 'chart-int' }));
+      const tip = SVG('title');
+      tip.textContent = r.title + (r.here ? ' — you are here' : '');
+      g.append(tip);
+      svg.append(g);
     }
   }
 
@@ -1013,6 +1027,7 @@
       updateIsland(r.map);
       const [seen, total] = r.map.seen?.[r.map.region] ?? [0, 0];
       $('map-where').textContent = `${r.title}, in ${r.map.regionName} — ${seen} of ${total} places seen.`;
+      renderChart(r.map.chart);
     }
     // The surveyor's plan of this ground, where one has been drawn.
     const img = $('plan-img');
@@ -1047,7 +1062,7 @@
   $('btn-map').addEventListener('click', () => (mapview.classList.contains('open') ? closeMap(true) : openMap()));
   $('btn-map-close').addEventListener('click', () => closeMap(true));
   mapview.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closeMap(true); } });
-  // The map's compass walks too; the pane stays open so the plans change underfoot.
+  // Buttons in the pane walk too; the pane stays open so the chart grows underfoot.
   mapview.addEventListener('click', ev => {
     const button = ev.target instanceof Element ? ev.target.closest('button') : null;
     if (!button || button.disabled) return;
