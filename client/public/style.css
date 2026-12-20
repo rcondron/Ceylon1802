@@ -367,6 +367,13 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .m-room { margin-top: 1.1em; padding-top: 0.9em; border-top: 1px solid var(--line); }
 .m-room:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .m-room .title { display: block; font-size: 1.22em; font-weight: 400; font-variant: small-caps; letter-spacing: 0.04em; color: var(--brass); margin-bottom: 0.15em; }
+/* The strands of a room, each in its own colour. */
+.m-room .ln-desc { color: var(--text); }
+.m-room .ln-items { color: var(--brass); }
+.m-room .ln-items b { color: var(--brass); }
+.m-room .ln-act { color: var(--sea); font-style: italic; }
+.m-room .ln-ways { color: var(--jade); }
+.m-room .ln-ways b { color: var(--jade); }
 .m-combat { color: color-mix(in srgb, var(--red) 62%, var(--text)); }
 .m-system { color: var(--brass); font-style: italic; }
 .m-system i { color: inherit; }

@@ -610,8 +610,23 @@
         node.append(el('span', 'title', m[1]));
         text = text.slice(m[0].length);
       }
+      // Each line of the room wears its own colour: the description, the things
+      // standing about, the actions on offer (italic), and the ways on in green.
+      const lines = text.split('\n');
+      lines.forEach((line, i) => {
+        if (!line.trim()) return;
+        let cls = 'ln';
+        if (/^\*\*Ways on:\*\*/.test(line)) cls += ' ln-ways';
+        else if (/^(Of note here:|Standing here:)/.test(line)) cls += ' ln-items';
+        else if (/^\(.*\)$/.test(line) || /\([A-Z][A-Z0-9 <>:,.''-]*\)[.!]?\s*$/.test(line)) cls += ' ln-act';
+        else if (i === 0) cls += ' ln-desc';
+        const d = el('div', cls);
+        inline(line, d);
+        node.append(d);
+      });
+    } else {
+      format(text, node);
     }
-    format(text, node);
     log.append(node);
     while (log.childElementCount > MAX_LINES) log.firstElementChild.remove();
     if (state.stick) log.scrollTop = log.scrollHeight;

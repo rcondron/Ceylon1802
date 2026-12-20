@@ -9,7 +9,7 @@ import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, toRoom, type Mob, type Player } from '../state';
 import { bareAll, cap, chance, findMatch, fold, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pick, pluralize } from '../text';
-import { SLOT_LABEL, WEAR_SLOTS, type RoomDef, type WearSlot } from '../types';
+import { SLOT_LABEL, WEAR_SLOTS, type ExitDef, type RoomDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
 import { featureNames, featureText, findFeature, foundFlag, visibleFeatures } from './features';
@@ -495,12 +495,52 @@ export function read(p: Player, arg: string): void {
   p.send('text', inst || feat ? 'There is nothing written on that.' : 'You see nothing like that to read.');
 }
 
+// ─────────────────────────────── Peering ───────────────────────────────
+
+/** A look before a step: PEER EAST, PEER CUSTOMS HOUSE — what lies that way, if anything can be seen. */
+export function peer(p: Player, arg: string): void {
+  const room = world.rooms.get(p.roomId);
+  if (!room) return;
+  if (!canSee(p)) { p.send('error', 'It is too dark here to peer anywhere.'); return; }
+  const text = arg.trim().toLowerCase().replace(/^(at|into|in|through|to)\s+/, '');
+  if (!text) { p.send('text', 'Peer which way? (PEER <direction or place>.)'); return; }
+
+  // Which way is meant: a point of the compass, or a named way.
+  let ex: ExitDef | undefined;
+  let saidWay = '';
+  const dir = DIR_ALIASES[text];
+  if (dir) { ex = exitOf(room, dir); saidWay = dir; }
+  if (!ex) {
+    const way = findEntryWay(p, room, text);
+    if (way) {
+      ex = way.gate ?? (way.dir ? exitOf(room, way.dir) : undefined);
+      saidWay = `into ${way.label}`;
+    }
+  }
+  if (!ex || (ex.hidden && ex.if && !check(ex.if, { p }))) { p.send('text', 'You see no way to peer there.'); return; }
+
+  // A way can be shut against prying eyes.
+  if (ex.if && !check(ex.if, { p })) { p.send('text', `You peer ${saidWay} and see: nothing — the way is shut!`); return; }
+  const dest = world.rooms.get(ex.to);
+  if (!dest) { p.send('text', 'You see no way to peer there.'); return; }
+
+  // Darkness swallows the view: a dark room, a mine, a cave with no light burning.
+  const t = gameTime();
+  const dark = (dest.flags ?? []).includes('dark') || dest.terrain === 'mine' || dest.terrain === 'cave';
+  if (dark) { p.send('text', `You peer ${saidWay} and see: nothing — it is too dark within!`); return; }
+
+  const night = t.timeOfDay === 'night' && isOutdoors(dest);
+  const desc = (night && resolveText(dest.descNight, { p })) || dest.desc;
+  p.send('text', `You peer ${saidWay} and see: **${dest.title}**\n${desc}`);
+}
+
 // ─────────────────────────────── Commands ───────────────────────────────
 
 register(['look', 'l'], (p, arg) => lookAt(p, arg), { cat: 'Looking', usage: 'LOOK — see where you are. LOOK <thing|person|direction>, LOOK IN <container>.', down: false, busy: true });
 register(['examine', 'x', 'exa', 'inspect'], (p, arg) => { if (!arg.trim()) p.send('text', 'Examine what?'); else lookAt(p, arg); }, { cat: 'Looking', usage: 'EXAMINE <thing> — look closely at something.', busy: true });
 register(['search'], p => search(p), { cat: 'Looking', usage: 'SEARCH — look for hidden things where you stand.' });
 register(['read'], (p, arg) => read(p, arg), { cat: 'Looking', usage: 'READ <thing> — read a notice, book, letter or inscription.' });
+register(['peer'], (p, arg) => peer(p, arg), { cat: 'Looking', usage: 'PEER <direction or place> — see what lies that way before you walk.', busy: true });
 
 register(['exits', 'ex'], p => {
   const room = world.rooms.get(p.roomId);
