@@ -615,9 +615,20 @@
       const lines = text.split('\n');
       lines.forEach((line, i) => {
         if (!line.trim()) return;
+        // The ways line: plain text, with only the ways themselves picked out in green.
+        const ways = /^\*\*Ways on:\*\* (.*?)\.(?: \*\*Also:\*\* (.*?)\.)?$/.exec(line);
+        if (ways) {
+          const d = el('div', 'ln ln-ways');
+          const list = (names) => names.split(', ').forEach((n, j) => { if (j) d.append(', '); d.append(el('span', 'way', n)); });
+          d.append(el('b', '', 'Ways on:'), ' ');
+          if (ways[1] === 'none') d.append('none'); else list(ways[1]);
+          d.append('.');
+          if (ways[2]) { d.append(' ', el('b', '', 'Also:'), ' '); list(ways[2]); d.append('.'); }
+          node.append(d);
+          return;
+        }
         let cls = 'ln';
-        if (/^\*\*Ways on:\*\*/.test(line)) cls += ' ln-ways';
-        else if (/^(Of note here:|Standing here:)/.test(line)) cls += ' ln-items';
+        if (/^(Of note here:|Standing here:)/.test(line)) cls += ' ln-items';
         else if (/^\(.*\)$/.test(line) || /\([A-Z][A-Z0-9 <>:,.''-]*\)[.!]?\s*$/.test(line)) cls += ' ln-act';
         else if (i === 0) cls += ' ln-desc';
         const d = el('div', cls);

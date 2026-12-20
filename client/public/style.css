@@ -372,8 +372,7 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .m-room .ln-items { color: var(--brass); }
 .m-room .ln-items b { color: var(--brass); }
 .m-room .ln-act { color: var(--sea); font-style: italic; }
-.m-room .ln-ways { color: var(--jade); }
-.m-room .ln-ways b { color: var(--jade); }
+.m-room .ln-ways .way { color: var(--jade); }
 .m-combat { color: color-mix(in srgb, var(--red) 62%, var(--text)); }
 .m-system { color: var(--brass); font-style: italic; }
 .m-system i { color: inherit; }
