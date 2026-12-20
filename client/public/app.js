@@ -1101,18 +1101,28 @@
       $('map-where').textContent = `${r.title}, in ${r.map.regionName} — ${seen} of ${total} places seen.`;
       renderChart(r.map.chart);
     }
-    // The surveyor's plan of this ground, where one has been drawn.
+    // The painted map of this very room; the drawn surveyor's plan stands in where a painting is missing.
     const img = $('plan-img');
     if (img.dataset.room !== r.id) {
       img.dataset.room = r.id;
+      img.dataset.stage = 'art';
       img.hidden = true;
       $('plan-note').hidden = true;
       img.alt = `A surveyor's plan of ${r.title}`;
-      img.src = `plans/${encodeURIComponent(r.id)}.svg`;
+      img.src = `art/rooms/${encodeURIComponent(r.id)}.webp`;
     }
   }
   $('plan-img').addEventListener('load', () => { $('plan-img').hidden = false; $('plan-note').hidden = true; });
-  $('plan-img').addEventListener('error', () => { $('plan-img').hidden = true; $('plan-note').hidden = false; });
+  $('plan-img').addEventListener('error', () => {
+    const img = $('plan-img');
+    if (img.dataset.stage === 'art') {
+      img.dataset.stage = 'plan';
+      img.src = `plans/${encodeURIComponent(img.dataset.room)}.svg`;
+      return;
+    }
+    img.hidden = true;
+    $('plan-note').hidden = false;
+  });
 
   function openMap() {
     mapview.classList.add('open');
