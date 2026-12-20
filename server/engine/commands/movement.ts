@@ -8,7 +8,7 @@ import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, setPlayerRoom, toRoom, type Player } from '../state';
 import { cap, chance, clamp } from '../text';
-import { DIRS, type Dir, type ExitDef, type GateDef, type RoomDef } from '../types';
+import { DIRS, type Dir, type ExitDef, type GateDef, type Id, type RoomDef } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
 import { showRoom } from './look';
@@ -34,6 +34,11 @@ const TERRAIN_COST: Record<string, number> = {
 };
 
 // ─────────────────────────────── Senses ───────────────────────────────
+
+/** Under a roof or underground: a building, cave or mine, or anywhere flagged indoors. */
+export function underCover(room: RoomDef): boolean {
+  return (room.flags ?? []).includes('indoors') || ['building', 'cave', 'mine'].includes(room.terrain);
+}
 
 export function isOutdoors(room: RoomDef): boolean {
   return !(room.flags ?? []).includes('indoors') && !['building', 'cave', 'mine', 'underwater'].includes(room.terrain);
@@ -234,30 +239,107 @@ export function go(p: Player, arg: string): void {
   const word = arg.trim().toLowerCase();
   if (!word) { p.send('text', 'Go where? (A direction, or a place you can see: GO <place>.)'); return; }
   const dir = DIR_ALIASES[word];
-  if (dir) { move(p, dir); return; }
+  // A direction the room actually has wins; "go out" where there is no out exit
+  // can still mean the doorway to the street, so it falls through to the named ways.
+  if (dir && exitOf(room, dir)) { move(p, dir); return; }
   const gate = findGate(room, word);
-  if (!gate) {
-    // "enter tent", "enter shop": fall back to the plain "in" exit if there is one.
-    if (exitOf(room, 'in') && /tent|house|shop|building|door|inside/.test(word)) { move(p, 'in'); return; }
-    p.send('text', 'You see no such way to go here.');
+  if (gate) {
+    const label = gate.label ?? `the ${gate.key}`;
+    travel(p, gate, `${p.name} goes through ${label}.`, `${p.name} arrives.`, null);
     return;
   }
-  const label = gate.label ?? `the ${gate.key}`;
-  travel(p, gate, `${p.name} goes through ${label}.`, `${p.name} arrives.`, null);
+  const way = findEntryWay(p, room, word);
+  if (way) {
+    if (way.gate) {
+      travel(p, way.gate, `${p.name} goes through ${way.label}.`, `${p.name} arrives.`, null);
+    } else if (way.dir) {
+      move(p, way.dir);
+    }
+    return;
+  }
+  // "enter tent", "enter shop": fall back to the plain "in" exit if there is one.
+  if (exitOf(room, 'in') && /tent|house|shop|building|door|inside/.test(word)) { move(p, 'in'); return; }
+  if (dir) { move(p, dir); return; } // a true direction with no way: the usual refusal
+  p.send('text', 'You see no such way to go here.');
 }
 
-/** Exits a player can currently see, as [label, destination title]. */
-export function visibleExits(p: Player, room: RoomDef): { dir: string; label: string; to: string; gate: boolean }[] {
-  const out: { dir: string; label: string; to: string; gate: boolean }[] = [];
+export interface EntryWay {
+  /** How it is listed: the title of the place it leads to, or a gate's label. */
+  label: string;
+  /** What to type after GO. */
+  go: string;
+  dir?: Dir;
+  gate?: GateDef;
+  toId: Id;
+}
+
+/** The named ways of a room: every doorway, passage and threshold a player can see, in the order they are listed. */
+export function entryWays(p: Player, room: RoomDef): EntryWay[] {
+  const list: EntryWay[] = [];
   for (const d of DIRS) {
     const ex = exitOf(room, d);
     if (!ex) continue;
     if (ex.hidden && ex.if && !check(ex.if, { p })) continue;
-    out.push({ dir: d, label: d, to: world.rooms.get(ex.to)?.title ?? '?', gate: false });
+    const dest = world.rooms.get(ex.to);
+    if (!dest) continue;
+    if (d === 'in' || d === 'out' || underCover(dest) !== underCover(room)) {
+      list.push({ label: dest.title, go: dest.title.replace(/^the\s+/i, '').toUpperCase(), dir: d, toId: ex.to });
+    }
   }
   for (const g of room.gates ?? []) {
     if (g.hidden && g.if && !check(g.if, { p })) continue;
-    out.push({ dir: g.key, label: g.label ?? g.key, to: world.rooms.get(g.to)?.title ?? '?', gate: true });
+    list.push({ label: g.label ?? `the ${g.key}`, go: g.key.toUpperCase(), gate: g, toId: g.to });
+  }
+  return list;
+}
+
+const fold = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+
+/** What a typed place-name means here: "customs house", "door 2", "cave", "the armoury". */
+export function findEntryWay(p: Player, room: RoomDef, raw: string): EntryWay | null {
+  const ways = entryWays(p, room);
+  if (!ways.length) return null;
+  const word = fold(raw).replace(/^(?:the|a|an|into|to|through) /, '');
+  if (!word) return null;
+  // "GO DOOR 2": the second way listed.
+  const byNumber = /^(?:door|way|entry|entrance) ?(\d+)$/.exec(word);
+  if (byNumber) return ways[Number(byNumber[1]) - 1] ?? null;
+  // By name: every typed word begins some word of the way's name.
+  const typed = word.split(' ');
+  const match = ways.find(w => {
+    const names = fold(w.label).split(' ').filter(n => n !== 'the');
+    return typed.every(t => names.some(n => n.startsWith(t)));
+  });
+  if (match) return match;
+  // By kind: "cave", "passage", "shop", "house", "outside".
+  for (const w of ways) {
+    const dest = world.rooms.get(w.toId);
+    if (!dest) continue;
+    if (/^(cave|cavern|mouth|grotto)$/.test(word) && dest.terrain === 'cave') return w;
+    if (/^(mine|pit|workings|diggings)$/.test(word) && dest.terrain === 'mine') return w;
+    if (/^(passage|tunnel)$/.test(word) && (dest.terrain === 'cave' || dest.terrain === 'mine')) return w;
+    if (/^(shop|store|stores)$/.test(word) && /shop|store|chandler|merchant|emporium|bazaar/i.test(dest.title)) return w;
+    if (/^(house|hut|building|door|doorway|inside|indoors)$/.test(word) && underCover(dest) && !underCover(room)) return w;
+    if (/^(out|outside|outdoors|street|open)$/.test(word) && underCover(room) && !underCover(dest)) return w;
+  }
+  return null;
+}
+
+/** Exits a player can currently see, as [label, destination title]. */
+export function visibleExits(p: Player, room: RoomDef): { dir: string; label: string; to: string; gate: boolean; entry: boolean }[] {
+  const out: { dir: string; label: string; to: string; gate: boolean; entry: boolean }[] = [];
+  for (const d of DIRS) {
+    const ex = exitOf(room, d);
+    if (!ex) continue;
+    if (ex.hidden && ex.if && !check(ex.if, { p })) continue;
+    const dest = world.rooms.get(ex.to);
+    // A doorway, a cave mouth, a way inside or out: named after where it leads, not a point of the compass.
+    const entry = !!dest && (d === 'in' || d === 'out' || underCover(dest) !== underCover(room));
+    out.push({ dir: d, label: entry && dest ? dest.title : d, to: dest?.title ?? '?', gate: false, entry });
+  }
+  for (const g of room.gates ?? []) {
+    if (g.hidden && g.if && !check(g.if, { p })) continue;
+    out.push({ dir: g.key, label: g.label ?? g.key, to: world.rooms.get(g.to)?.title ?? '?', gate: true, entry: true });
   }
   return out;
 }

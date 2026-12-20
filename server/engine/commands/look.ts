@@ -13,7 +13,7 @@ import { SLOT_LABEL, WEAR_SLOTS, type RoomDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
 import { featureNames, featureText, findFeature, foundFlag, visibleFeatures } from './features';
-import { canSee, DIR_ALIASES, isOutdoors, visibleExits } from './movement';
+import { canSee, DIR_ALIASES, findEntryWay, isOutdoors, underCover, visibleExits } from './movement';
 import { register } from './registry';
 import { attrCheck, conditionOf, findNpc, findPlayerHere, splitOn, stowedItems, visibleFixtures } from './util';
 
@@ -55,10 +55,11 @@ function playerLine(o: Player): string {
 
 function exitsLine(p: Player, room: RoomDef): string {
   const ways = visibleExits(p, room);
-  if (!ways.length) return 'There is no obvious way out.';
-  const dirs = ways.filter(w => !w.gate).map(w => w.label);
-  const gates = ways.filter(w => w.gate).map(w => `${w.label} (GO ${w.dir.toUpperCase()})`);
-  return `**Ways on:** ${[...dirs, ...gates].join(', ')}.`;
+  const dirs = ways.filter(w => !w.gate && !w.entry).map(w => w.label);
+  const entries = ways.filter(w => w.gate || w.entry).map(w => cap(w.label));
+  let line = `**Ways on:** ${dirs.length ? dirs.join(', ') : 'none'}.`;
+  if (entries.length) line += ` **Also:** ${entries.join(', ')}.`;
+  return line;
 }
 
 export function roomData(p: Player, room: RoomDef): unknown {
@@ -76,7 +77,7 @@ export function roomData(p: Player, room: RoomDef): unknown {
   return {
     room: {
       id: room.id, title: room.title, region: region?.name ?? '',
-      exits: visibleExits(p, room).map(w => ({ dir: w.dir, label: w.label, gate: w.gate })),
+      exits: visibleExits(p, room).map(w => ({ dir: w.dir, label: w.label, gate: w.gate, entry: w.entry })),
       safe: (room.flags ?? []).includes('safe'),
       art: artFor(room),
       map: { region: room.region, regionName: region?.name ?? '', seen, chart: chartFor(p, room) },
@@ -109,7 +110,7 @@ export function showRoom(p: Player, full = false): void {
     const lines = ['**Darkness**', 'It is pitch dark. You can make out nothing but vague shapes — you need a light. (A torch or lamp: LIGHT it, and hold it or set it down beside you.)'];
     if (here.length) lines.push('Something moves in the blackness nearby.');
     if (others.length) lines.push(`You can hear ${listJoin(others.map(o => o.name))} close by.`);
-    const dirs = visibleExits(p, room).filter(w => !w.gate).map(w => w.label);
+    const dirs = visibleExits(p, room).filter(w => !w.gate && !w.entry).map(w => w.label);
     if (dirs.length) lines.push(`You could feel your way: ${dirs.join(', ')}.`);
     p.send('room', lines.join('\n'), roomData(p, room));
     return;
@@ -420,6 +421,14 @@ export function lookAt(p: Player, raw: string): void {
   for (const [key, desc] of Object.entries(room.details ?? {})) {
     if (matchesWords(spec.words, key.split('|'))) { p.send('text', desc); return; }
   }
+  const way = findEntryWay(p, room, lower);
+  if (way) {
+    const dest = world.rooms.get(way.toId);
+    const inward = dest ? underCover(dest) && !underCover(room) : false;
+    const there = dest ? [...playersInRoom(dest.id).filter(o => !o.hidden).map(o => o.name), ...mobsInRoom(dest.id).map(m => combat.mobName(m, 'a'))] : [];
+    p.send('text', `**${cap(way.label)}** — ${inward ? 'a way leads inside' : dest && underCover(room) ? 'the way out' : 'a way leads through'}. GO ${way.go} to take it.${there.length ? ` You can make out ${listJoin(there.slice(0, 6))} within.` : ''}`);
+    return;
+  }
   const tent = voc.structuresIn(room.id).find(s => (s.kind === 'tent' && matchesWords(spec.words, ['tent', 'shelter'])) || (s.kind === 'fire' && matchesWords(spec.words, ['fire', 'campfire'])));
   if (tent) { p.send('text', tent.kind === 'tent' ? `A tent, pitched by ${tent.owner_name}. Its flap is tied shut against the weather.` : 'A campfire, burning steadily. You could cook over it.'); return; }
   p.send('text', 'You see nothing like that here.');
@@ -498,7 +507,7 @@ register(['exits', 'ex'], p => {
   if (!room) return;
   if (!canSee(p)) { p.send('text', 'You cannot see the ways out in this darkness.'); return; }
   const ways = visibleExits(p, room);
-  p.send('text', ways.length ? `**Ways on from here**\n${ways.map(w => `  ${cap(w.label)} — ${w.to}${w.gate ? ` (GO ${w.dir.toUpperCase()})` : ''}`).join('\n')}` : 'There is no obvious way out.');
+  p.send('text', ways.length ? `**Ways on from here**\n${ways.map(w => `  ${cap(w.label)} — ${w.entry || w.gate ? `GO ${(w.gate ? w.dir : w.label.replace(/^the\s+/i, '')).toUpperCase()}` : w.to}`).join('\n')}` : 'There is no obvious way out.');
 }, { cat: 'Looking', usage: 'EXITS — list the ways out and where they lead.', busy: true });
 
 register(['scan'], p => {

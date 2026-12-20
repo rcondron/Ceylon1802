@@ -2,7 +2,15 @@
 # A newcomer steps ashore at Colombo and looks about.
 look
 !expect The Landing Wharf
-!expect **Ways on:** north, south, east, west.
+!expect **Ways on:** north, south, west.
+!expect **Also:** The Customs House.
+# The customs house is a doorway, not a point of the compass: look at it, then step in by name.
+look customs house
+!expect GO CUSTOMS HOUSE
+go customs house
+!expect The Customs House
+go door 1
+!expect The Landing Wharf
 inventory
 !expect Right hand: nothing
 hands
