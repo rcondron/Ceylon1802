@@ -507,3 +507,16 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* A map held up to the light: full screen, dragged about by hand. */
+#island, #chart, #plan-img { cursor: zoom-in; }
+.map-zoom { position: fixed; inset: 0; z-index: 80; background: rgb(12 10 7 / 0.92); }
+.zoom-body { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.zoom-body.dragging { cursor: grabbing; }
+.zoom-inner { position: absolute; left: 0; top: 0; will-change: transform; }
+.zoom-inner img, .zoom-inner svg { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.zoom-close {
+  position: absolute; top: max(0.7rem, env(safe-area-inset-top)); right: 0.9rem; z-index: 81;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text); font-size: 1.1rem; line-height: 1;
+}

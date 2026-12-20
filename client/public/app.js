@@ -1124,6 +1124,48 @@
   $('btn-map-close').addEventListener('click', () => closeMap(true));
   mapview.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); closeMap(true); } });
   // Buttons in the pane walk too; the pane stays open so the chart grows underfoot.
+  // ── A map held up close: tap the island, the chart or the plan to fill the screen and drag it about.
+  const zoomWrap = $('map-zoom');
+  const zoomBody = $('map-zoom-body');
+  let zoomInner = null, zoomPos = { x: 0, y: 0 }, zoomDrag = null;
+  function zoomApply() { if (zoomInner) zoomInner.style.transform = `translate(${zoomPos.x}px, ${zoomPos.y}px)`; }
+  function openZoom(node, width) {
+    node.removeAttribute?.('id');
+    for (const n of node.querySelectorAll?.('[id]') ?? []) n.removeAttribute('id');
+    zoomInner = el('div', 'zoom-inner');
+    zoomInner.style.width = `${Math.round(width)}px`;
+    zoomInner.append(node);
+    zoomBody.replaceChildren(zoomInner);
+    zoomWrap.hidden = false;
+    requestAnimationFrame(() => {
+      const r = zoomInner.getBoundingClientRect();
+      zoomPos = { x: (window.innerWidth - r.width) / 2, y: r.height > window.innerHeight ? Math.min(24, (window.innerHeight - r.height) / 4) : (window.innerHeight - r.height) / 2 };
+      zoomApply();
+    });
+  }
+  function closeZoom() { zoomWrap.hidden = true; zoomBody.replaceChildren(); zoomInner = null; }
+  $('map-zoom-close').addEventListener('click', closeZoom);
+  document.addEventListener('keydown', ev => { if (!zoomWrap.hidden && ev.key === 'Escape') closeZoom(); });
+  zoomBody.addEventListener('pointerdown', ev => {
+    zoomDrag = { x: ev.clientX - zoomPos.x, y: ev.clientY - zoomPos.y };
+    zoomBody.setPointerCapture(ev.pointerId);
+    zoomBody.classList.add('dragging');
+  });
+  zoomBody.addEventListener('pointermove', ev => {
+    if (!zoomDrag) return;
+    zoomPos = { x: ev.clientX - zoomDrag.x, y: ev.clientY - zoomDrag.y };
+    zoomApply();
+  });
+  for (const evName of ['pointerup', 'pointercancel']) zoomBody.addEventListener(evName, () => { zoomDrag = null; zoomBody.classList.remove('dragging'); });
+  $('island').addEventListener('click', () => openZoom($('island').cloneNode(true), Math.max(window.innerWidth * 1.8, 1500)));
+  $('chart').addEventListener('click', () => openZoom($('chart').cloneNode(true), Math.max(window.innerWidth * 1.6, 1100)));
+  $('plan-img').addEventListener('click', () => {
+    const img = el('img');
+    img.src = $('plan-img').src;
+    img.alt = '';
+    openZoom(img, Math.max(window.innerWidth * 1.6, 1000));
+  });
+
   mapview.addEventListener('click', ev => {
     const button = ev.target instanceof Element ? ev.target.closest('button') : null;
     if (!button || button.disabled) return;
