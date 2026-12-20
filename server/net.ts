@@ -42,7 +42,8 @@ const LINGER_MS = 20_000;
 /** The library of commands, for the page's drawer of quick actions: everything but the keepers' own and plain walking. */
 let library: { name: string; cat: string; usage: string; arg: boolean }[] | null = null;
 function commandLibrary(): typeof library {
-  library ??= allCommands()
+  if (library) return library; // built once; appending again would double the gestures
+  const commands = allCommands()
     .filter(c => !c.opts.admin && c.opts.cat && c.opts.cat !== 'Keepers' && c.opts.usage)
     .map(c => {
       const usage = c.opts.usage as string;
@@ -51,7 +52,7 @@ function commandLibrary(): typeof library {
       return { name: c.name, cat: c.opts.cat as string, usage, arg: !bare && /</.test(usage) };
     });
   const gestures = socialNames().map(n => ({ name: n, cat: 'Gestures', usage: `${n.toUpperCase()} [someone or something] — a gesture; name someone to direct it.`, arg: false }));
-  library = [...library, ...gestures].sort((a, b) => a.name.localeCompare(b.name));
+  library = [...commands, ...gestures].sort((a, b) => a.name.localeCompare(b.name));
   return library;
 }
 

@@ -729,16 +729,13 @@
     }
     if (msg.type === 'vitals') { if (data) showVitals(data); return; }
     if (data?.names) { learnNames(data.names); return; }
-    if (data?.commands) { state.library = data.commands; renderActions(); return; }
-    let node = null;
-    if (typeof msg.content === 'string' && msg.content) node = addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
-    if (msg.type === 'room' && node && data?.room?.art && /^[a-z0-9_]+$/.test(data.room.art)) {
-      const img = el('img', 'room-art');
-      img.src = `art/${data.room.art}.webp`;
-      img.alt = '';
-      img.loading = 'lazy';
-      node.append(img);
+    if (data?.commands) {
+      const seen = new Set();
+      state.library = data.commands.filter(c => !seen.has(c.name) && seen.add(c.name));
+      renderActions();
+      return;
     }
+    if (typeof msg.content === 'string' && msg.content) addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
     if (data?.room) showRoom(data.room);
     if (data?.topics) showChips(`Ask ${data.npc} about`, data.topics.map(t => ({ label: t, cmd: `ask about ${t}` })));
     if (data?.help) showChips('Help on', data.help.map(h => ({ label: h.title, cmd: `help ${h.id}` })));

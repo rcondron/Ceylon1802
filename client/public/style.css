@@ -500,13 +500,3 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
-
-/* The painted view of a room, shown under its description when a player looks. */
-.room-art {
-  display: block;
-  width: min(100%, 26rem);
-  height: auto;
-  margin: 0.6rem 0 0.2rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
