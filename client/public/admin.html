@@ -241,17 +241,22 @@
       <section id="tab-ai" class="panel" hidden>
         <div class="card">
           <h2>AI for people and the evolving world</h2>
-          <p class="form-hint">Optional. With a key from Anthropic (Claude) or OpenAI, the people of the island can answer things nobody wrote a reply for, in character and within what they know, and the director can shape events around what players are doing. Without a key the game is complete: every person has written dialogue and the built-in director runs the world.</p>
+          <p class="form-hint">Optional. With a key from Anthropic (Claude) or any OpenAI-compatible service such as Mordiem, the people of the island can answer things nobody wrote a reply for, in character and within what they know, and the director can shape events around what players are doing. Without a key the game is complete: every person has written dialogue and the built-in director runs the world.</p>
           <p id="ai-status" class="status-line"></p>
           <form id="form-ai" novalidate>
             <label for="ai-provider">Provider</label>
             <select id="ai-provider">
               <option value="none">None — written dialogue and the built-in director only</option>
               <option value="anthropic">Anthropic — Claude</option>
-              <option value="openai">OpenAI</option>
+              <option value="openai">OpenAI-compatible — OpenAI, Mordiem, and the like</option>
             </select>
 
             <div id="ai-fields">
+              <div id="ai-endpoint-wrap">
+                <label for="ai-endpoint">API endpoint</label>
+                <input id="ai-endpoint" type="url" spellcheck="false" autocomplete="off" placeholder="https://api.mordiem.com/v1 — leave empty for OpenAI itself">
+                <p class="form-hint">Any OpenAI-compatible service. The key and model below belong to this endpoint.</p>
+              </div>
               <label for="ai-key">API key</label>
               <input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key to set or replace it">
               <p class="form-hint" id="ai-key-hint"></p>

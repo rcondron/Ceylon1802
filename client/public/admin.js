@@ -561,6 +561,8 @@
     $('ai-key-hint').textContent = !s.hasKey ? 'No key is stored. The key is kept on the server and is never shown again, here or anywhere.'
       : s.keySource === 'environment' ? `Using the key from the server's environment (ending ${s.keyHint}). A key saved here takes its place.`
         : `A key is stored (ending ${s.keyHint}). It is never shown in full. Paste a new one to replace it.`;
+    $('ai-endpoint').value = s.baseUrl ?? '';
+    $('ai-endpoint-wrap').hidden = s.provider !== 'openai';
     $('ai-model').value = s.model ?? '';
     $('ai-npc').checked = s.npcChat;
     $('ai-director').checked = s.director;
@@ -576,7 +578,10 @@
     if (data) showAi(data.settings);
   }
 
-  $('ai-provider').addEventListener('change', () => { $('ai-fields').hidden = $('ai-provider').value === 'none'; });
+  $('ai-provider').addEventListener('change', () => {
+    $('ai-fields').hidden = $('ai-provider').value === 'none';
+    $('ai-endpoint-wrap').hidden = $('ai-provider').value !== 'openai';
+  });
 
   $('form-ai').addEventListener('submit', async ev => {
     ev.preventDefault();
@@ -588,6 +593,7 @@
       if (key) body.apiKey = key;
       if ($('ai-clear').checked) body.clearKey = true;
       body.model = $('ai-model').value.trim();
+      if (body.provider === 'openai') body.baseUrl = $('ai-endpoint').value.trim();
       body.npcChat = $('ai-npc').checked;
       body.director = $('ai-director').checked;
       if ($('ai-daily').value) body.dailyCap = Number($('ai-daily').value);

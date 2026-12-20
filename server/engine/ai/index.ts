@@ -25,6 +25,8 @@ export type ProviderSetting = Provider | 'none';
 export interface AiSettingsView {
   provider: ProviderSetting;
   model: string;
+  /** OpenAI-compatible endpoint; empty for the provider's own. */
+  baseUrl: string;
   hasKey: boolean;
   /** Last four characters only. */
   keyHint: string;
@@ -53,6 +55,11 @@ function keyFor(p: Provider): { key: string; source: 'admin' | 'environment' | '
   if (stored) return { key: stored, source: 'admin' };
   const env = p === 'anthropic' ? config.anthropicKey : config.openaiKey;
   return env ? { key: env, source: 'environment' } : { key: '', source: 'none' };
+}
+
+/** The endpoint for OpenAI-compatible services (Mordiem and the like); empty means OpenAI itself. */
+function baseUrlFor(p: Provider): string {
+  return p === 'openai' ? (getSetting('ai_base_url_openai') ?? '') : '';
 }
 
 function modelFor(p: Provider): string {
@@ -90,15 +97,15 @@ export function aiSettings(): AiSettingsView {
     dailyCap: numSetting('ai_daily_cap', 400), playerHourlyCap: numSetting('ai_player_hourly', 20),
     usedToday: u.calls, tokensToday: { input: u.input, output: u.output },
   };
-  if (prov === 'none') return { ...base, model: '', hasKey: false, keyHint: '', keySource: 'none', ready: false, problem: 'No AI provider selected.' };
+  if (prov === 'none') return { ...base, model: '', baseUrl: '', hasKey: false, keyHint: '', keySource: 'none', ready: false, problem: 'No AI provider selected.' };
   const { key, source } = keyFor(prov);
   const model = modelFor(prov);
   const problem = !key ? 'No API key set.' : !model ? 'No model chosen yet — pick one from the list.' : undefined;
-  return { ...base, model, hasKey: !!key, keyHint: key ? `…${key.slice(-4)}` : '', keySource: source, ready: !problem, problem };
+  return { ...base, model, baseUrl: baseUrlFor(prov), hasKey: !!key, keyHint: key ? `…${key.slice(-4)}` : '', keySource: source, ready: !problem, problem };
 }
 
 export interface AiSettingsPatch {
-  provider?: string; apiKey?: string; clearKey?: boolean; model?: string;
+  provider?: string; apiKey?: string; clearKey?: boolean; model?: string; baseUrl?: string;
   npcChat?: boolean; director?: boolean; dailyCap?: number; playerHourlyCap?: number;
 }
 
@@ -113,8 +120,13 @@ export function updateAiSettings(patch: AiSettingsPatch): string | null {
     if (patch.clearKey) deleteSetting(`ai_key_${prov}`);
     if (patch.apiKey !== undefined && patch.apiKey.trim()) {
       const key = patch.apiKey.trim();
-      if (key.length < 20 || key.length > 400 || /\s/.test(key)) return 'That does not look like an API key.';
+      if (key.length < 8 || key.length > 400 || /\s/.test(key)) return 'That does not look like an API key.';
       setSetting(`ai_key_${prov}`, key);
+    }
+    if (patch.baseUrl !== undefined && prov === 'openai') {
+      const url = patch.baseUrl.trim().replace(/\/+$/, '');
+      if (url && !/^https:\/\/[^\s]{4,240}$/.test(url)) return 'The API endpoint must be an https:// address.';
+      if (url) setSetting('ai_base_url_openai', url); else deleteSetting('ai_base_url_openai');
     }
     if (patch.model !== undefined) {
       const model = patch.model.trim();
@@ -129,14 +141,14 @@ export function updateAiSettings(patch: AiSettingsPatch): string | null {
   return null;
 }
 
-function ready(): { provider: Provider; key: string; model: string } | null {
+function ready(): { provider: Provider; key: string; model: string; baseUrl: string } | null {
   const prov = provider();
   if (prov === 'none') return null;
   const { key } = keyFor(prov);
   const model = modelFor(prov);
   if (!key || !model) return null;
   if (usage().calls >= numSetting('ai_daily_cap', 400)) return null;
-  return { provider: prov, key, model };
+  return { provider: prov, key, model, baseUrl: baseUrlFor(prov) };
 }
 
 export async function availableModels(): Promise<{ models: string[]; error?: string }> {
@@ -144,7 +156,7 @@ export async function availableModels(): Promise<{ models: string[]; error?: str
   if (prov === 'none') return { models: [], error: 'Choose a provider first.' };
   const { key } = keyFor(prov);
   if (!key) return { models: [], error: 'Set an API key first.' };
-  return listModels(prov, key);
+  return listModels(prov, key, baseUrlFor(prov));
 }
 
 /** Make one small call to prove the key and model work. */
@@ -156,7 +168,7 @@ export async function testAi(): Promise<{ ok: boolean; message: string }> {
   if (!key) return { ok: false, message: 'No API key set.' };
   if (!model) return { ok: false, message: 'No model chosen yet.' };
   const res = await complete({
-    provider: prov, apiKey: key, model, effort: 'low', maxTokens: 2000, timeoutMs: 30000,
+    provider: prov, apiKey: key, baseUrl: baseUrlFor(prov), model, effort: 'low', maxTokens: 2000, timeoutMs: 30000,
     system: 'You are a connection test for a game server. Follow the instruction exactly.',
     messages: [{ role: 'user', content: 'Reply with the single word: ready' }],
   });
@@ -277,7 +289,7 @@ export async function npcReply(p: Player, npc: NpcDef, text: string): Promise<st
   npcInFlight++;
   try {
     const res = await complete({
-      provider: cfg.provider, apiKey: cfg.key, model: cfg.model, effort: 'low', maxTokens: 8000, timeoutMs: 30000,
+      provider: cfg.provider, apiKey: cfg.key, baseUrl: cfg.baseUrl, model: cfg.model, effort: 'low', maxTokens: 8000, timeoutMs: 30000,
       system: NPC_SYSTEM, context: npcContext(p, npc), messages,
     });
     record('npc', res);
@@ -406,7 +418,7 @@ export async function directorBeat(): Promise<boolean> {
   directorBusy = true;
   try {
     const res = await complete({
-      provider: cfg.provider, apiKey: cfg.key, model: cfg.model, effort: 'medium', maxTokens: 16000, timeoutMs: 120000,
+      provider: cfg.provider, apiKey: cfg.key, baseUrl: cfg.baseUrl, model: cfg.model, effort: 'medium', maxTokens: 16000, timeoutMs: 120000,
       system: DIRECTOR_SYSTEM, messages: [{ role: 'user', content: directorBrief() }],
       schema: DIRECTOR_SCHEMA, schemaName: 'world_beat',
     });

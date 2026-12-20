@@ -587,6 +587,7 @@ adminRouter.put('/ai', h((req, res) => {
   if (typeof b.apiKey === 'string') patch.apiKey = b.apiKey;
   if (b.clearKey === true) patch.clearKey = true;
   if (typeof b.model === 'string') patch.model = b.model;
+  if (typeof b.baseUrl === 'string') patch.baseUrl = b.baseUrl;
   if (typeof b.npcChat === 'boolean') patch.npcChat = b.npcChat;
   if (typeof b.director === 'boolean') patch.director = b.director;
   if (typeof b.dailyCap === 'number') patch.dailyCap = b.dailyCap;
