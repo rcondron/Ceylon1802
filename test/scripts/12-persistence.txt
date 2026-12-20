@@ -4,7 +4,7 @@
 !coins 800
 talk clerk
 accept
-east
+go customs
 talk searcher
 !goto colombo_pettah
 !hour 10

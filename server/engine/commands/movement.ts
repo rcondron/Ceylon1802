@@ -40,6 +40,19 @@ export function underCover(room: RoomDef): boolean {
   return (room.flags ?? []).includes('indoors') || ['building', 'cave', 'mine'].includes(room.terrain);
 }
 
+/**
+ * A way that must be taken by name, never by a bare compass direction: a door,
+ * a gate, a cave mouth — any crossing between open ground and a roof or the
+ * underground — and the first step onto a path or road that leads into
+ * another part of the island.
+ */
+export function isNamedWay(src: RoomDef, d: Dir, dest: RoomDef): boolean {
+  if (d === 'in' || d === 'out') return true;
+  if (underCover(dest) !== underCover(src)) return true;
+  if (dest.region !== src.region && dest.terrain === 'road' && src.terrain !== 'road') return true;
+  return false;
+}
+
 export function isOutdoors(room: RoomDef): boolean {
   return !(room.flags ?? []).includes('indoors') && !['building', 'cave', 'mine', 'underwater'].includes(room.terrain);
 }
@@ -213,12 +226,19 @@ function travel(p: Player, ex: ExitDef, leaveMsg: string, arriveMsg: string, dir
   return true;
 }
 
-export function move(p: Player, dir: Dir): boolean {
+export function move(p: Player, dir: Dir, byName = false): boolean {
   const room = world.rooms.get(p.roomId);
   if (!room) return false;
   const ex = exitOf(room, dir);
   if (!ex) {
     p.send('text', 'You cannot go that way.');
+    return false;
+  }
+  // Doors, gates and the mouths of paths are taken by name, not by the compass.
+  const dest = world.rooms.get(ex.to);
+  if (!byName && dir !== 'in' && dir !== 'out' && dest && isNamedWay(room, dir, dest)) {
+    const goWord = dest.title.replace(/^the\s+/i, '').toUpperCase();
+    p.send('text', `That way goes through ${dest.title}. (GO ${goWord} to take it.)`);
     return false;
   }
   const way = dir === 'up' ? 'upward' : dir === 'down' ? 'downward' : dir === 'in' ? 'inside' : dir === 'out' ? 'outside' : `${dir}`;
@@ -253,7 +273,7 @@ export function go(p: Player, arg: string): void {
     if (way.gate) {
       travel(p, way.gate, `${p.name} goes through ${way.label}.`, `${p.name} arrives.`, null);
     } else if (way.dir) {
-      move(p, way.dir);
+      move(p, way.dir, true);
     }
     return;
   }
@@ -282,7 +302,7 @@ export function entryWays(p: Player, room: RoomDef): EntryWay[] {
     if (ex.hidden && ex.if && !check(ex.if, { p })) continue;
     const dest = world.rooms.get(ex.to);
     if (!dest) continue;
-    if (d === 'in' || d === 'out' || underCover(dest) !== underCover(room)) {
+    if (isNamedWay(room, d, dest)) {
       list.push({ label: dest.title, go: dest.title.replace(/^the\s+/i, '').toUpperCase(), dir: d, toId: ex.to });
     }
   }
@@ -315,6 +335,8 @@ export function findEntryWay(p: Player, room: RoomDef, raw: string): EntryWay | 
   for (const w of ways) {
     const dest = world.rooms.get(w.toId);
     if (!dest) continue;
+    if (/^(path|trail|road|track|way)$/.test(word) && dest.terrain === 'road') return w;
+    if (/^(gate|gateway|arch|archway)$/.test(word) && /gate|arch/i.test(dest.title)) return w;
     if (/^(cave|cavern|mouth|grotto)$/.test(word) && dest.terrain === 'cave') return w;
     if (/^(mine|pit|workings|diggings)$/.test(word) && dest.terrain === 'mine') return w;
     if (/^(passage|tunnel)$/.test(word) && (dest.terrain === 'cave' || dest.terrain === 'mine')) return w;
@@ -333,8 +355,8 @@ export function visibleExits(p: Player, room: RoomDef): { dir: string; label: st
     if (!ex) continue;
     if (ex.hidden && ex.if && !check(ex.if, { p })) continue;
     const dest = world.rooms.get(ex.to);
-    // A doorway, a cave mouth, a way inside or out: named after where it leads, not a point of the compass.
-    const entry = !!dest && (d === 'in' || d === 'out' || underCover(dest) !== underCover(room));
+    // A doorway, a cave mouth, a path's mouth, a way inside or out: named after where it leads.
+    const entry = !!dest && isNamedWay(room, d, dest);
     out.push({ dir: d, label: entry && dest ? dest.title : d, to: dest?.title ?? '?', gate: false, entry });
   }
   for (const g of room.gates ?? []) {

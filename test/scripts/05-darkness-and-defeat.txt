@@ -3,7 +3,7 @@
 !goto colombo_godowns
 get torch
 !expect You pick up 2 torches.
-down
+go cellar
 !expect Darkness
 !expect It is pitch dark.
 !expect Something moves in the blackness nearby.
@@ -12,13 +12,13 @@ search nest
 # No tinderbox, and no fire down here.
 light torch
 !expect You have nothing to light it with.
-up
+go godowns
 # One torch of the two is lit at the watchman's brazier, and drawn into the other hand.
 light torch
 !expect You hold it to the fire. The torch catches and burns up
 hands
 !expect Left hand: a torch (lit).
-down
+go cellar
 !expect The Cinnamon Godown Cellar
 !expect great rat-nest
 look in chest

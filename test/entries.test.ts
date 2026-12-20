@@ -28,6 +28,19 @@ test('doorways are named ways, not directions', () => {
   const at = t.run('look customs house');
   assert.match(at, /GO CUSTOMS HOUSE/);
 
+  // A bare compass direction will not carry a player through a door.
+  t.goto('colombo_wharf');
+  const refused = t.run('east');
+  assert.match(refused, /That way goes through The Customs House\. \(GO CUSTOMS HOUSE to take it\.\)/);
+  assert.strictEqual(t.room, 'colombo_wharf');
+
+  // The mouth of a path into another land is taken by name too.
+  t.goto('uva_buttala');
+  assert.match(t.run('south'), /That way goes through The Buttala Track\./);
+  assert.strictEqual(t.room, 'uva_buttala');
+  t.cmd('go path');
+  assert.strictEqual(t.room, 'ruhuna_buttala_track');
+
   // A cave mouth answers to "go cave".
   t.goto('bintenne_rock_shelter');
   const out = t.run('look');

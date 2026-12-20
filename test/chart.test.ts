@@ -45,11 +45,11 @@ test('the chart starts small and grows as the player walks', () => {
 
 test('a door gone through becomes a dot inside the box', () => {
   t.cmd('south'); // back to the wharf
-  t.cmd('east'); // into the customs house
+  t.cmd('go customs'); // into the customs house, by its door
   const inside = chartFor(t.p, world.rooms.get(t.room) as NonNullable<ReturnType<typeof world.rooms.get>>);
   assert.ok(inside);
   assert.notEqual(inside.zone, 'colombo', 'indoors is its own ground');
-  t.cmd('west'); // back out
+  t.cmd('go wharf'); // back out, by name
   const outside = chartFor(t.p, world.rooms.get('colombo_wharf') as NonNullable<ReturnType<typeof world.rooms.get>>);
   assert.ok(outside);
   const wharfBox = outside.rooms.find(r => r.here);

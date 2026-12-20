@@ -3,12 +3,12 @@
 talk clerk
 accept come ashore
 !expect New quest: Come Ashore
-east
+go customs
 !expect The Customs House
 talk searcher
 !expect Josiah Tench says
 !expect You now know a red-faced Englishman in a snuff-coloured coat as Josiah Tench.
-west
+go wharf
 south
 !expect The Water Gate
 south
@@ -43,7 +43,7 @@ purse
 !expect 12 challis make a fanam; 12 fanams make a rix-dollar.
 
 # The errand ends with the landlady, and the reward is a level.
-north
+go blue anchor
 !expect The Blue Anchor Punch-House
 talk landlady
 !expect Anna de Waas says
