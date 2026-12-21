@@ -336,7 +336,7 @@ function otherHand(slot: HandSlot): HandSlot {
 }
 /** Why this thing can never be part of a bundle (null when it can). */
 function unbundleable(inst: items.Inst): string | null {
-  if (items.bundleCap(inst.def) <= 1) return `${cap(the(inst))} ${items.many(inst) ? 'are' : 'is'} not the kind of thing that ties up in a bundle. (Plain goods of a kind bundle together: firewood, coir, hides, leaves, shells and the like.)`;
+  if (items.bundleCap(inst.def) <= 1) return `${cap(the(inst))} ${items.many(inst) ? 'are' : 'is'} not the kind of thing that ties up in a bundle. (What fills both arms, a container, or a thing bound to you will not tie into a bundle.)`;
   if (!inst.state.tied && !items.isPlain(inst)) return `${cap(the(inst))} is a thing of its own, weighed and judged singly; it will not go in a bundle with others.`;
   return null;
 }
@@ -419,8 +419,10 @@ function bundle(p: Player, arg: string): void {
     const size = Math.min(total, goal);
     const over = total - size;
     if (n !== null && total < n) { p.send('error', `You are holding only ${total} ${kindName(def, total)}.`); return; }
-    if (over > (def.stack ?? 1)) { p.send('error', `That is more ${plural} than you can manage at once: put one handful down, and BUNDLE ${goal} from the other.`); return; }
-    const [b, o] = loose;
+    if (over > Math.max(def.stack ?? 1, 1)) { p.send('error', `That is more ${plural} than you can manage at once: put one handful down, and BUNDLE ${goal} from the other.`); return; }
+    // The tied bundle settles in the hand the player favours.
+    const fav = p.handed === 'left' ? 'left_hand' : 'right_hand';
+    const [b, o] = loose[0].slot === fav ? loose : [loose[1], loose[0]];
     items.setQty(b, size);
     items.tie(b);
     items.setQty(o, over);

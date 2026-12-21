@@ -324,11 +324,12 @@ export function isPlain(inst: Inst): boolean {
 // ── Bundles ──
 
 /** The most things one tied bundle will hold together. */
-export const BUNDLE_MAX = 30;
-/** How many of this kind can be tied into one bundle (1 = it cannot be bundled at all). */
+export const BUNDLE_MAX = 72;
+/** How many of this kind can be tied into one bundle (1 = it cannot be bundled at all).
+ * Anything of a kind that sits in one hand bundles with its exact likes, up to BUNDLE_MAX. */
 export function bundleCap(def: ItemDef): number {
   if (def.container || def.fixed || def.bound || def.hands === 2) return 1;
-  return Math.min(BUNDLE_MAX, def.stack ?? 1);
+  return BUNDLE_MAX;
 }
 /** A tied bundle of two or more. */
 export function isBundle(inst: Inst): boolean {

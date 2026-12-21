@@ -53,7 +53,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_customs', region: 'colombo', title: 'The Customs House', terrain: 'building', flags: ['safe', 'indoors'], xy: [1, 0],
-    desc: 'A long, cool Dutch hall with a floor of worn red tiles and a roof you could lose a ship’s mast in. Clerks perch on high stools along one wall, scratching in ledgers the size of doors. Bales, casks and sea-chests wait in ranks to be opened, weighed, sniffed and taxed. The wharf is back out to the west.',
+    desc: 'A long, cool Dutch hall with a floor of worn red tiles and a roof you could lose a ship’s mast in. Clerks perch on high stools along one wall, scratching in ledgers the size of doors. Bales, casks and sea-chests wait in ranks to be opened, weighed, sniffed and taxed. In a corner stands a crate of unclaimed baggage, chalked with the names of ships that never called for it. The wharf is back out to the west.',
     exits: { west: 'colombo_wharf' },
     details: {
       ledgers: 'Column after column of copperplate: ship, master, whence, cargo, duty. Somebody has drawn a small elephant in one margin.',
@@ -90,7 +90,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_godowns', region: 'colombo', title: 'The Old Dutch Godowns', terrain: 'town', xy: [0, 1],
-    desc: 'A narrow lane between two rows of warehouses, their walls a yard thick and their doors studded with iron. The Company stored a century of cinnamon here, and the smell has soaked into the stones. Now half of them stand empty, and the rats have noticed: they run along the gutters in broad daylight. A trapdoor and a ramp lead down into the cellar of the nearest godown; a watchman’s brazier smoulders at the head of it. The wharf lies south; the lane runs on north-east toward the fishing village of Mutwal.',
+    desc: 'A narrow lane between two rows of warehouses, their walls a yard thick and their doors studded with iron. The Company stored a century of cinnamon here, and the smell has soaked into the stones. Now half of them stand empty, and the rats have noticed: they run along the gutters in broad daylight. A trapdoor and a ramp lead down into the cellar of the nearest godown; a watchman’s brazier smoulders at the head of it. Beside it a stove-in barrel serves the watchman for table and cupboard both. The wharf lies south; the lane runs on north-east toward the fishing village of Mutwal.',
     descNight: 'The warehouse lane is a slot of darkness that rustles. Small eyes catch what light there is — most of it from the watchman’s brazier, glowing red at the head of the cellar ramp. The wharf lies south and the lane runs on north-east.',
     exits: { south: 'colombo_wharf', northeast: 'colombo_mutwal', down: 'colombo_cellar' },
     details: {
@@ -107,7 +107,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_cellar', region: 'colombo', title: 'The Cinnamon Godown Cellar', terrain: 'building', flags: ['indoors', 'dark'], xy: [0, 1],
-    desc: 'A long vault of brick arches, dry as a tomb and breathing a ghost of spice. Rotten gunny sacks lie in drifts along the walls, and everywhere among them things scuttle and squeak. The floor is flagged with great squares of stone. A ramp climbs back up to the lane.',
+    desc: 'A long vault of brick arches, dry as a tomb and breathing a ghost of spice. Rotten gunny sacks lie in drifts along the walls, and everywhere among them things scuttle and squeak. The floor is flagged with great squares of stone. Against one pillar stands a gnawed tea-chest, its lid hanging by a hinge. A ramp climbs back up to the lane.',
     exits: {
       up: 'colombo_godowns',
       west: { to: 'colombo_tunnel', if: { flag: 'colombo_tunnel_found' }, hidden: true, msg: 'You lower yourself through the hole and drop into a passage that smells of the sea.' },
@@ -205,7 +205,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_king_street', region: 'colombo', title: 'King Street', terrain: 'town', flags: ['safe'], xy: [0, -2],
-    desc: 'The principal street of the fort, straight as a ruled line and roofed with the branches of old suriya trees whose yellow flowers litter the roadway. Low Dutch houses stand along it behind deep verandahs, where gentlemen in shirtsleeves take the air and stare at the passers-by. The Governor’s house — still called by everyone the King’s House — closes the view to the west. The military hospital lies east, the Water Gate north, and the parade ground south.',
+    desc: 'The principal street of the fort, straight as a ruled line and roofed with the branches of old suriya trees whose yellow flowers litter the roadway. Low Dutch houses stand along it behind deep verandahs, where gentlemen in shirtsleeves take the air and stare at the passers-by. Midway down the street a stone-kerbed well serves the houses, its coping grooved by a century of ropes. The Governor’s house — still called by everyone the King’s House — closes the view to the west. The military hospital lies east, the Water Gate north, and the parade ground south.',
     exits: { north: 'colombo_water_gate', west: 'colombo_kings_house', east: 'colombo_hospital', south: 'colombo_parade' },
     details: {
       trees: 'Suriya, the tulip tree. The Dutch planted them along every street they built in the East, and they have outlasted the Dutch.',
@@ -226,7 +226,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_hospital', region: 'colombo', title: 'The Military Hospital', terrain: 'building', flags: ['safe', 'indoors'], xy: [1, -2],
-    desc: 'The old Dutch hospital: a long ward under an immense tiled roof, open on both sides to verandahs and the sea wind. Rows of cane cots stand under mosquito curtains. It smells of vinegar, bark and lamp-oil. At the far end an apothecary’s counter is fenced off with a brass rail, and behind it rise shelves of blue-and-white jars with Latin on them. King Street is to the west.',
+    desc: 'The old Dutch hospital: a long ward under an immense tiled roof, open on both sides to verandahs and the sea wind. Rows of cane cots stand under mosquito curtains. It smells of vinegar, bark and lamp-oil. At the far end an apothecary’s counter is fenced off with a brass rail, and behind it rise shelves of blue-and-white jars with Latin on them. A dispensary brazier glows there under a simmering pan of bark-water. King Street is to the west.',
     exits: { west: 'colombo_king_street' },
     details: {
       jars: 'CORT. PERUV. — TINCT. OPII — PULV. RHEI. And a large one, unlabelled, of arrack.',
@@ -256,7 +256,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_armoury', region: 'colombo', title: 'The Garrison Armoury', terrain: 'building', flags: ['safe', 'indoors'], xy: [-1, -3],
-    desc: 'A bomb-proof casemate under the rampart, lit by one barred window and smelling of sweet oil and brick-dust. Muskets stand in racks along the walls by the hundred, each with its bayonet beside it. A workbench under the window is covered in locks, springs and screws laid out as neatly as a surgeon’s instruments. The parade ground is to the east.',
+    desc: 'A bomb-proof casemate under the rampart, lit by one barred window and smelling of sweet oil and brick-dust. Muskets stand in racks along the walls by the hundred, each with its bayonet beside it. Apart from the rest stands a rack of condemned arms, chalked for the founder’s furnace. A workbench under the window is covered in locks, springs and screws laid out as neatly as a surgeon’s instruments. The parade ground is to the east.',
     exits: { east: 'colombo_parade' },
     details: {
       muskets: 'India-pattern Brown Bess, mostly, with a few long Dutch pieces nobody has got round to condemning.',
@@ -299,7 +299,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_tavern', region: 'colombo', title: 'The Blue Anchor Punch-House', terrain: 'building', flags: ['safe', 'indoors', 'inn'], xy: [2, -2],
-    desc: 'A big, low, smoky room that was a Dutch merchant’s hall before it came down in the world. The floor is sanded, the tables are scarred with initials in five languages, and a blue-painted anchor hangs over a counter where a brass-bound punch bowl the size of a font does steady business. Sailors, clerks, soldiers and men of no stated profession drink side by side. Stairs go up to the lodging rooms. In one corner a game of cowries is in progress on a mat. The door to Main Street is south.',
+    desc: 'A big, low, smoky room that was a Dutch merchant’s hall before it came down in the world. The floor is sanded, the tables are scarred with initials in five languages, and a blue-painted anchor hangs over a counter where a brass-bound punch bowl the size of a font does steady business. Behind the counter a kitchen hearth keeps a blackened kettle at the boil. Sailors, clerks, soldiers and men of no stated profession drink side by side. Stairs go up to the lodging rooms. In one corner a game of cowries is in progress on a mat. The door to Main Street is south.',
     exits: { south: 'colombo_pettah' },
     details: {
       bowl: 'Arrack, lime, jaggery, nutmeg and water: the five ingredients that give punch its name — panch, five.',
@@ -365,7 +365,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_yard', region: 'colombo', title: 'The Artisans’ Yard', terrain: 'town', flags: ['safe'], xy: [3, -4],
-    desc: 'A big dusty yard shaded by a jak tree, walled round with open-fronted workshops. In one a smith’s forge roars and a hammer rings; in the next, a carpenter planes a plank of jak in long yellow curls; in a third a tailor sits among bolts of cloth beside a pit loom. Finished goods hang from every post: mammoties, cutlasses, cart-wheels, coats. The bazaar is north, the back lanes west, and a road climbs east to the church on Wolvendaal hill.',
+    desc: 'A big dusty yard shaded by a jak tree, walled round with open-fronted workshops. In one a smith’s forge roars and a hammer rings; in the next, a carpenter planes a plank of jak into long yellow curls at his heavy bench; in a third a tailor sits among bolts of cloth beside a pit loom. Finished goods hang from every post: mammoties, cutlasses, cart-wheels, coats. The bazaar is north, the back lanes west, and a road climbs east to the church on Wolvendaal hill.',
     exits: { north: 'colombo_bazaar', west: 'colombo_lanes', east: 'colombo_wolvendaal' },
     details: {
       tree: 'A jak tree a century old. The carpenters look at it the way a cat looks at a canary.',
@@ -408,7 +408,7 @@ const rooms: RoomDef[] = [
   // ─────────────────────────────── North: Mutwal and Grandpass ───────────────────────────────
   {
     id: 'colombo_mutwal', region: 'colombo', title: 'Mutwal Fishing Village', terrain: 'village', fish: 'harbour', xy: [1, 2],
-    desc: 'A village of cadjan huts under coconut palms at the mouth of the Kelani river, where the fishing canoes are drawn up in a row on the sand like the teeth of a comb. Nets hang drying on poles — brown clouds of mesh — and under them women sort the morning’s catch into baskets. A little whitewashed chapel with a wooden cross stands among the palms: these are Catholic people, converted by the Portuguese and stubborn about it ever since. Husk pits stink quietly behind the huts. The warehouse lane runs south-west, Sea Street south, the Grandpass road east, and a path leads north to the rocks of the point.',
+    desc: 'A village of cadjan huts under coconut palms at the mouth of the Kelani river, where the fishing canoes are drawn up in a row on the sand like the teeth of a comb. Nets hang drying on poles — brown clouds of mesh — and under them women sort the morning’s catch into baskets. A little whitewashed chapel with a wooden cross stands among the palms: these are Catholic people, converted by the Portuguese and stubborn about it ever since. Husk pits stink quietly behind the huts. A village cooking fire burns in a ring of blackened stones, shared by every pot in the row. The warehouse lane runs south-west, Sea Street south, the Grandpass road east, and a path leads north to the rocks of the point.',
     descNight: 'The village sleeps early; the canoes will launch before dawn. A lamp burns before the chapel, and the surf is loud. The lane runs south-west, Sea Street south, the Grandpass road east; a path leads north to the point.',
     exits: { southwest: 'colombo_godowns', south: 'colombo_sea_street', east: 'colombo_grandpass', north: 'colombo_point' },
     details: {
@@ -446,7 +446,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_paddy', region: 'colombo', title: 'Paddy Fields at Dematagoda', terrain: 'field', flags: ['farmland'], plots: 8, xy: [3, 1],
-    desc: 'A level sea of rice, cut into squares by low mud walls along which white egrets walk like deacons. A watch-hut on stilts stands in the middle, where at night someone sits rattling a clapper to frighten off the pigs. Along the near edge is a strip of higher ground laid out in garden plots, some planted, some lying fallow. A farmer’s house, mud-walled and thatched, stands under an areca palm. The road is north; a path leads east to a bo-tree and a small temple.',
+    desc: 'A level sea of rice, cut into squares by low mud walls along which white egrets walk like deacons. A watch-hut on stilts stands in the middle, where at night someone sits rattling a clapper to frighten off the pigs. Along the near edge is a strip of higher ground laid out in garden plots, some planted, some lying fallow. A field well with a counterweighted sweep stands among them. A farmer’s house, mud-walled and thatched, stands under an areca palm. The road is north; a path leads east to a bo-tree and a small temple.',
     exits: { north: 'colombo_grandpass', east: 'colombo_shrine' },
     details: {
       egrets: 'They follow the buffalo and eat what the hooves stir up.',
@@ -497,7 +497,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_colpetty', region: 'colombo', title: 'The Colpetty Road', terrain: 'road', xy: [0, -5],
-    desc: 'The coast road, deep in white sand and roofed with coconut palms that lean every way but upright. Each garden is fenced with a hedge of sweet-smelling lantana, and from each comes the creak of a well-sweep. High overhead, ropes are slung from crown to crown: the toddy tappers’ highway, along which they walk from tree to tree all morning without ever coming down. A still-shed thatched with cadjan stands back from the road, breathing a smell of warm arrack. The Galle Face is north; the road runs on south.',
+    desc: 'The coast road, deep in white sand and roofed with coconut palms that lean every way but upright. Each garden is fenced with a hedge of sweet-smelling lantana, and from each comes the creak of a well-sweep. High overhead, ropes are slung from crown to crown: the toddy tappers’ highway, along which they walk from tree to tree all morning without ever coming down. A still-shed thatched with cadjan stands back from the road, breathing a smell of warm arrack. Inside it a low fire burns day and night under the copper still. The Galle Face is north; the road runs on south.',
     exits: { north: 'colombo_galle_face' },
     details: {
       ropes: 'Two ropes of coir, one for the feet and one for the hands, forty feet up. The tappers carry a pot, a knife and a mallet, and sing as they go.',

@@ -98,18 +98,22 @@ export function showRoom(p: Player, full = false): void {
   lines.push(...voc.projectLines(p, room));
   lines.push(...voc.structureLines(p, room.id));
 
-  // Everything on the ground or standing about, in one compact line.
-  const stuff = [...visibleFixtures(p), ...items.looseInRoom(room.id)];
-  if (stuff.length) lines.push(`Items: ${stuff.slice(0, 14).map(i => items.nameOf(i, { notes: true })).join(', ')}${stuff.length > 14 ? ', and more besides' : ''}.`);
+  // What a dead creature leaves cannot be pocketed, but it must not go unseen.
+  const carcasses = visibleFixtures(p).filter(f => f.state.creature);
+  if (carcasses.length) lines.push(`Lying here: ${listJoin(carcasses.map(f => items.nameOf(f, { notes: true })))}.`);
+  // Only what a player could pick up, each thing named singly; a tied bundle is one thing.
+  const named: string[] = [];
+  for (const i of items.looseInRoom(room.id)) {
+    if (i.state.tied || i.qty === 1) named.push(items.nameOf(i, { notes: true }));
+    else for (let k = 0; k < i.qty && named.length <= 14; k++) named.push(items.nameOf(i, { qty: 1, notes: true }));
+  }
+  if (named.length) lines.push(`Items: ${named.slice(0, 14).join(', ')}${named.length > 14 ? ', and more besides' : ''}.`);
   lines.push(exitsLine(p, room));
 
   // Everyone present, in one line; what they are doing waits for a closer LOOK.
   const folk: string[] = [];
   for (const o of others) folk.push(playerListing(o));
-  for (const npc of npcs.npcsInRoom(room.id)) {
-    const work = quests.readyFor(p, npc.id).length ? ' **[?]**' : quests.availableFrom(p, npc.id).length ? ' **[!]**' : '';
-    folk.push(`${cap(npcs.npcLabel(p, npc))}${work}`);
-  }
+  for (const npc of npcs.npcsInRoom(room.id)) folk.push(cap(npcs.npcLabel(p, npc)));
   for (const m of here) {
     const foe = m.targetId ? players.get(m.targetId) : undefined;
     const fight = foe && foe.roomId === m.roomId ? ` (fighting ${foe === p ? 'YOU' : foe.name})` : '';

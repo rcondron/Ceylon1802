@@ -23,7 +23,7 @@ bundle
 bundle
 !expect a bundle of 10 coconuts now, with 2 still loose in your other hand.
 bundle
-!expect The bundle holds 10 already, and no more will tie into it.
+!expect The bundle is a full lot of 10 already
 # Cheap common goods are bought only by the full tied lot, by whoever pays best.
 value bundle
 !expect Podi Menike would give you 4 challis for the lot.

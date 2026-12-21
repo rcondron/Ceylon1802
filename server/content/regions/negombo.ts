@@ -202,7 +202,7 @@ const rooms: RoomDef[] = [
   // ─────────────────────────────── The town ───────────────────────────────
   {
     id: 'negombo_boatyard', region: 'negombo', title: 'The Boat-Builders’ Yard', terrain: 'beach', flags: ['safe'], stations: ['workbench'], xy: [-1, 3],
-    desc: 'A stretch of beach under tamarind trees, deep in wood-chips, where the outrigger canoes of the whole coast are born. A hull lies on the stocks: one great log hollowed to the thickness of a hand, with washstrakes sewn onto it — sewn, with coir cord through bored holes, for there is not a nail in an oruwa. Adzes ring. A pot of fish-oil and resin smokes over a fire. The lagoon shore runs south to the prawn kraals, the fish-beach lies north, and the town is east.',
+    desc: 'A stretch of beach under tamarind trees, deep in wood-chips, where the outrigger canoes of the whole coast are born. A hull lies on the stocks: one great log hollowed to the thickness of a hand, with washstrakes sewn onto it — sewn, with coir cord through bored holes, for there is not a nail in an oruwa. Adzes ring. A bin of offcuts stands by the stocks, picked over for kindling. A pot of fish-oil and resin smokes over a fire. The lagoon shore runs south to the prawn kraals, the fish-beach lies north, and the town is east.',
     descNight: 'The yard is deserted, the unfinished hull a long pale shape on its stocks. The embers under the resin-pot glow when the wind touches them. The shore runs south and north; the town lies east.',
     exits: { south: 'negombo_prawn_kraals', east: 'negombo_town_gate', north: 'negombo_fish_beach' },
     details: {
@@ -235,7 +235,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_market', region: 'negombo', title: 'Negombo Bazaar', terrain: 'town', flags: ['safe', 'market'], xy: [0, 4],
-    desc: 'The town’s one broad street, roofed along both sides with verandas and choked down the middle with baskets. Everything here either came out of the water this morning or is meant to go into it: fish in heaps, nets in bales, hooks, floats, tar, coir cord by the fathom. Between the fish-stalls a Moorish trader keeps a deep, dim shop that sells everything else. The fort gate stands at the north end of the street; the fish-beach is west, a tavern’s sign swings to the east, and the canal head is back south.',
+    desc: 'The town’s one broad street, roofed along both sides with verandas and choked down the middle with baskets. Everything here either came out of the water this morning or is meant to go into it: fish in heaps, nets in bales, hooks, floats, tar, coir cord by the fathom. Between the fish-stalls a Moorish trader keeps a deep, dim shop that sells everything else. At the fish-stalls’ end an offal tub buzzes with flies, emptied to the crows at dusk. The fort gate stands at the north end of the street; the fish-beach is west, a tavern’s sign swings to the east, and the canal head is back south.',
     descNight: 'The bazaar is shuttered, the baskets stacked, and the cats in possession. A lamp shows at the tavern to the east and another at the fort gate to the north. The beach is west; the canal head is south.',
     exits: { south: 'negombo_town_gate', west: 'negombo_fish_beach', east: 'negombo_tavern', north: 'negombo_fort' },
     details: {
@@ -438,7 +438,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_peelers_village', region: 'negombo', title: 'The Peelers’ Village', terrain: 'village', flags: ['safe', 'farmland'], plots: 4, stations: ['workbench', 'fire'], xy: [3, 3],
-    desc: 'A village of the Salagama people, the cinnamon peelers: mud-walled houses under jak and breadfruit trees, each with a peeling-shed open on one side. In the sheds whole families sit cross-legged over the day’s cut — scraping the outer skin from the bark with a small blade, fitting the curls one inside another into quills as long as an arm, laying them on string hammocks to dry. A few vegetable plots are hoed out behind the houses. The gardens are back to the west.',
+    desc: 'A village of the Salagama people, the cinnamon peelers: mud-walled houses under jak and breadfruit trees, each with a peeling-shed open on one side. In the sheds whole families sit cross-legged over the day’s cut — scraping the outer skin from the bark with a small blade, fitting the curls one inside another into quills as long as an arm, laying them on string hammocks to dry. A basket of bark scrapings waits at every shed door, kept for the oil-boilers. A few vegetable plots are hoed out behind the houses. The gardens are back to the west.',
     descNight: 'The peeling-sheds are empty, the quills taken in out of the dew. Lamps show in the houses, and somewhere a woman is singing a child to sleep. The gardens lie west.',
     exits: { west: 'negombo_kadirana' },
     details: {
