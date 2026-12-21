@@ -694,7 +694,6 @@
     state.retry = 0;
     state.roomId = null;
     log.replaceChildren();
-    $('chips').hidden = true;
     state.exits = [];
     show('game');
     connect();
@@ -788,10 +787,11 @@
       renderActions();
       return;
     }
-    if (typeof msg.content === 'string' && msg.content) addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
+    let node = null;
+    if (typeof msg.content === 'string' && msg.content) node = addLine(typeof msg.type === 'string' ? msg.type : 'text', msg.content);
     if (data?.room) showRoom(data.room);
-    if (data?.topics) showChips(`Ask ${data.npc} about`, data.topics.map(t => ({ label: t, cmd: `ask about ${t}` })));
-    if (data?.help) showChips('Help on', data.help.map(h => ({ label: h.title, cmd: `help ${h.id}` })));
+    if (data?.topics) linkCommands(node, data.topics.map(t => ({ label: t, cmd: `ask ${data.npc} about ${t}` })));
+    if (data?.help) linkCommands(node, data.help.map(h => ({ label: h.title, cmd: `help ${h.id}` })));
     if (data?.bye) farewell(data.bye);
   }
 
@@ -916,28 +916,19 @@
     $('room-title').textContent = room.title;
     $('room-region').textContent = room.region + (room.safe ? ' · safe ground' : '');
     document.title = `${room.title} — Ceylon 1802`;
-    if (room.id !== state.roomId) {
-      state.roomId = room.id;
-      $('chips').hidden = true;
-    }
+    if (room.id !== state.roomId) state.roomId = room.id;
     state.exits = room.exits;
     updateMapPane(room);
   }
 
-  /** A row of one-tap suggestions above the command line: things to ask the person you are talking to, help topics. */
-  function showChips(heading, choices) {
-    const chips = $('chips');
-    chips.replaceChildren();
-    if (!choices.length) { chips.hidden = true; return; }
-    chips.append(el('span', 'chips-who', heading));
-    for (const choice of choices) {
-      const button = el('button', '', choice.label);
-      button.type = 'button';
-      button.dataset.cmd = choice.cmd;
-      chips.append(button);
+  /** Bold words in a line that stand for commands — topics to ask about, help pages. They keep
+   *  their plain look, but a tap types the command. Nothing ever pops up above the text box. */
+  function linkCommands(node, choices) {
+    if (!node) return;
+    for (const b of node.querySelectorAll('b')) {
+      const choice = choices.find(c => c.label === b.textContent);
+      if (choice) b.dataset.cmd = choice.cmd;
     }
-    chips.hidden = false;
-    chips.scrollLeft = 0;
   }
 
   // ─────────────────────────────── Typing and tapping ───────────────────────────────
@@ -973,7 +964,7 @@
 
   // Any button carrying data-cmd types that command for you.
   $('view-game').addEventListener('click', ev => {
-    const button = ev.target instanceof Element ? ev.target.closest('button[data-cmd]') : null;
+    const button = ev.target instanceof Element ? ev.target.closest('[data-cmd]') : null;
     if (!button) return;
     send(button.dataset.cmd);
   });

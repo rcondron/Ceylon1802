@@ -359,7 +359,7 @@ export function converse(p: Player, npc: NpcDef, text: string): void {
     if (firstTime) { heard.push(key); if (heard.length > 60) heard.shift(); }
     apply(topic.do, ctx);
     quests.questEvent(p, 'talk', npc.id, 1, { topic: key });
-    if (topic.leads?.length) p.send('text', `(You might also ask about: ${topic.leads.map(l => `**${l}**`).join(', ')}.)`);
+    if (topic.leads?.length) p.send('text', `(You might also ask about: ${topic.leads.map(l => `**${l}**`).join(', ')}.)`, topicData(p, npc));
     if (firstTime && mem.affinity < 20 && chance(0.5)) mem.affinity += 1;
     ch.saveNpcMemory(p, npc.id);
     return;
