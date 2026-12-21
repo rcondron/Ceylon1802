@@ -62,7 +62,7 @@ function namesList(): { players: string[]; npcs: string[] } {
   const npcNames = new Set<string>();
   for (const n of world.npcs.values()) {
     npcNames.add(n.name);
-    if (n.short) npcNames.add(n.short);
+    if (n.short) { npcNames.add(n.short); npcNames.add(npcs.shortLabel(n.short)); }
   }
   return { players: chars, npcs: [...npcNames] };
 }

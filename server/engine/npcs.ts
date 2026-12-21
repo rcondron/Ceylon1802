@@ -73,10 +73,19 @@ export function npcActivity(npc: NpcDef, p: Player): string | undefined {
   return resolveText(doing.get(npc.id), { p, npcId: npc.id }) || undefined;
 }
 
-/** How a player sees an NPC: by name once introduced, otherwise by description. */
+/** The head of a description, shorn of dress and trappings: "a stout gentleman
+ * in a Dutch coat with a tortoiseshell comb" becomes "a stout gentleman". */
+export function shortLabel(text: string): string {
+  const cut = text.search(/ (in|with|who|whose|from|burnt|holding|carrying|hung|wrapped|among|on|under|as) /);
+  let head = cut > 2 ? text.slice(0, cut) : text;
+  const tail = head.search(/,? [\w\u2019-]+ (to|at) the | the colour of /);
+  if (tail > 2) head = head.slice(0, tail);
+  return head.replace(/[,;\s]+$/, '');
+}
+/** How a player sees an NPC: by name once introduced, otherwise by a short description. */
 export function npcLabel(p: Player, npc: NpcDef): string {
   if (!npc.short) return npc.name;
-  return ch.npcMemory(p, npc.id).met ? npc.name : npc.short;
+  return ch.npcMemory(p, npc.id).met ? npc.name : shortLabel(npc.short);
 }
 export function npcNames(npc: NpcDef): string[] {
   return [npc.name, npc.short ?? '', ...(npc.keywords ?? [])];

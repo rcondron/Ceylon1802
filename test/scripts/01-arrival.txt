@@ -30,7 +30,7 @@ help start
 
 # People are known by their looks until they have been spoken to.
 look clerk
-!expect A thin young clerk with ink on his cuffs
+!expect A thin young clerk
 talk clerk
 !expect Pieter Jansz says
 !expect You now know a thin young clerk with ink on his cuffs as Pieter Jansz.
