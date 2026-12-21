@@ -619,11 +619,17 @@
         const ways = /^\*\*Ways on:\*\* (.*?)\.(?: \*\*Also:\*\* (.*?)\.)?$/.exec(line);
         if (ways) {
           const d = el('div', 'ln ln-ways');
-          const list = (names) => names.split(', ').forEach((n, j) => { if (j) d.append(', '); d.append(el('span', 'way', n)); });
+          // Each way is tappable: a direction walks it, a named way is taken with GO.
+          const list = (names, go) => names.split(', ').forEach((n, j) => {
+            if (j) d.append(', ');
+            const w = el('span', 'way', n);
+            w.addEventListener('click', () => send(go ? `go ${n}` : n));
+            d.append(w);
+          });
           d.append(el('b', '', 'Ways on:'), ' ');
-          if (ways[1] === 'none') d.append('none'); else list(ways[1]);
+          if (ways[1] === 'none') d.append('none'); else list(ways[1], false);
           d.append('.');
-          if (ways[2]) { d.append(' ', el('b', '', 'Also:'), ' '); list(ways[2]); d.append('.'); }
+          if (ways[2]) { d.append(' ', el('b', '', 'Also:'), ' '); list(ways[2], true); d.append('.'); }
           node.append(d);
           return;
         }
