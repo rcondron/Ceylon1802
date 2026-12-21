@@ -280,7 +280,7 @@ export const ratnapuraPeople: NpcDef[] = [
         { text: 'Lay it on your palm and hold it to the light; I do not buy what I have not seen. For ordinary stones I say my figure once. For extraordinary ones I am sometimes silent for a while first. (SELL)' },
       ]),
       topic('paper|papers|fold', 'The fold is the dealer’s whole shop. Five creases, so; it opens with the thumb and cannot spill. Inside is a second paper, blue, because a white stone looks its best on blue and a blue one on white. A man who cannot fold a paper has no business holding what goes in it.'),
-      topic('hand|cloth|bargaining|fingers', 'When two of us bargain before others, we clasp hands under a cloth. Each finger is a number; a joint is a half. I may take a man’s whole wrist, and he mine, and a thousand rix-dollars pass, and the fellow sitting next to us sees two old men holding hands. It is very restful. You people shout.'),
+      topic('hand|cloth|bargaining|fingers', 'When two of us bargain before others, we clasp hands under a cloth. Each finger is a number; a joint is a half. I may take a man’s whole wrist, and he mine, and a thousand duits pass, and the fellow sitting next to us sees two old men holding hands. It is very restful. You people shout.'),
       topic('king|officer|mohottala|law', 'The Mohottala is an honest man, which in an officer is a great inconvenience to everybody. He takes the great stones for the King, and the King takes a great deal else, and what is left we buy at a fair price. I do not complain. A market with a tiger in it keeps away the jackals.'),
       topic('river|boats|coast|beruwala', 'My father’s house is at Beruwala, on the coast, where the first of us landed from Arabia; the cutters there are our cousins. The stones go down the Black River in the areca boats, two days, and nobody opens a sack of areca.'),
       topic('mecca|hajj|pilgrimage', 'I went in my fortieth year: by dhow from Galle to Jeddah, forty days. I carried a blue stone of this valley sewn in my belt and sold it in the Holy City to an Egyptian, and it paid for everything. So you see a sapphire of Ratnapura has stood before the House of God, in a manner of speaking. In my belt.'),
@@ -310,7 +310,7 @@ export const ratnapuraPeople: NpcDef[] = [
   },
   {
     id: 'ratnapura_storekeeper', name: 'Ran Etana', short: 'a brisk, loud woman', pronoun: 'she', keywords: ['storekeeper', 'shopkeeper', 'ran', 'etana', 'woman'],
-    desc: 'A brisk, loud, good-humoured woman who keeps the one shop in the bazaar that sells things you can see: iron, rope, baskets, lamps, rice, salt. Every pit in the valley is in her debt and she knows to a challi how much.',
+    desc: 'A brisk, loud, good-humoured woman who keeps the one shop in the bazaar that sells things you can see: iron, rope, baskets, lamps, rice, salt. Every pit in the valley is in her debt and she knows to a duit how much.',
     room: 'ratnapura_bazaar', doing: 'is knocking the rust off a stack of mammoty blades and calling prices to nobody in particular', faction: 'merchants',
     schedule: [
       { from: 6, to: 20, room: 'ratnapura_bazaar' },
@@ -388,7 +388,7 @@ export const ratnapuraPeople: NpcDef[] = [
       { from: 7, to: 19, room: 'ratnapura_cutters_lane' },
       { from: 19, to: 7, room: '', leave: 'The goldsmith sweeps the dust of his day’s work into a paper, for the gold in it, and covers his charcoal.', arrive: 'The goldsmith uncovers his charcoal pot, blows it red, and lays out his tools in a row by size.' },
     ],
-    greeting: [{ text: 'Sit, and do not breathe hard: there is half a fanam of gold-dust on this tray and I should like it to stay there. You want something made, or something mended, or to learn which end of the blow-pipe is which?' }],
+    greeting: [{ text: 'Sit, and do not breathe hard: there is half a duit of gold-dust on this tray and I should like it to stay there. You want something made, or something mended, or to learn which end of the blow-pipe is which?' }],
     topics: [
       topic('gold|silver|metal|copper', 'Gold is the obedient metal: it goes where the hammer asks and stays there. Silver sulks and must be coaxed with the flame. Copper is honest and cheap and turns your neck green. I work all three, and I buy old pieces to melt. (LIST; TRAIN JEWELRY)'),
       topic('navaratna|nine|planets', 'Nine stones for nine planets, set in one ring: ruby in the middle for the sun, and round it pearl, coral, emerald, topaz, diamond, sapphire, zircon and cat’s-eye. A man who wears it has the whole sky on his side. It is the hardest thing a goldsmith makes, because all nine must touch the skin.'),
@@ -525,8 +525,8 @@ export const ratnapuraPeople: NpcDef[] = [
       topic('madama|rest-house|hall|mats', 'It was built for merit by a lady of the Disawa’s house, my mother’s grandmother. Nobody may be refused a place on the floor. The mat and the rice I charge for, because merit does not buy firewood. (RENT a place for the night.)'),
       topic('food|rice|curd|cooking', 'Red rice, three curries, and curd of buffalo milk with treacle from Kuruwita: there is nothing better between here and Kandy, and I have fed people who had eaten at the King’s gate. I will teach the pot to anyone with patience. (LIST; TRAIN COOKING)'),
       topic('pilgrims|mountain|peak|season', 'They come in bands, a whole village together, with a leader who knows the verses. Go to the devale first for the thread; then east by the cutters’ lane to Gilimale, where the guides are; then it is forest, and the cold stream, and the chains. Take warm cloth. People do not believe it can be cold in Ceylon until they are sitting on that rock at three in the morning.'),
-      topic('gems|dealers|bazaar|stones', 'Go at first light and keep your hands behind you. Buy nothing the first day. If a man in the road offers you a sapphire for a rix-dollar, it is glass, and he made it himself from a Dutch bottle. The Hadjiar is dear and honest. The rest are cheaper.'),
-      topic('olinda|game|seeds|board', 'Olinda: seven holes a side, and the red seeds go round. The women of this valley play it at New Year and I play it all the year. Sit, if you have a few challis you can spare. I should warn you that I have not lost since the last Disawa died. (PLAY OLINDA)'),
+      topic('gems|dealers|bazaar|stones', 'Go at first light and keep your hands behind you. Buy nothing the first day. If a man in the road offers you a sapphire for a duit, it is glass, and he made it himself from a Dutch bottle. The Hadjiar is dear and honest. The rest are cheaper.'),
+      topic('olinda|game|seeds|board', 'Olinda: seven holes a side, and the red seeds go round. The women of this valley play it at New Year and I play it all the year. Sit, if you have a few duits you can spare. I should warn you that I have not lost since the last Disawa died. (PLAY OLINDA)'),
       topic('river|landing|boats|kalutara', 'South, at the bend. The padda-boats go down to Kalutara in two days when the river is right; ask for Sedris, the tandale. Do not go down in the flood with anybody else.'),
       topic('news|gossip|talk', [
         { if: { flag: 'ratnapura_to_king' }, text: 'The stone has gone to Kandy with a guard of spears, and the Mohottala is walking about like a man who has had a son. The diggers say the washer was a fool. The washer’s wife says nothing, and smiles.' },
@@ -553,7 +553,7 @@ export const ratnapuraPeople: NpcDef[] = [
     topics: [
       topic('river|kalu|black river|rapids', 'The Kalu Ganga. Black because of what she carries off the hills. Seven rapids between here and the tide, and I know each stone in them by the name my father gave it. Going down, you steer and pray. Coming up, you pole, ten days, and at the rapids you get out and drag her with a rope like a bullock.'),
       topic('boat|padda|boats|pole', 'Flat as a tray and forty feet long. She draws a hand’s depth empty and a cubit loaded. The house amidships is for the cargo; the crew sleep where the cargo lets them.'),
-      topic('kalutara|coast|sea|passage', 'Kalutara, at the river’s mouth: the arrack landing, under the little fort. From there it is the high road, north to Colombo or south to Galle. I will take you down for forty challis and you will not need to lift a hand, unless we stick. (TRAVEL)'),
+      topic('kalutara|coast|sea|passage', 'Kalutara, at the river’s mouth: the arrack landing, under the little fort. From there it is the high road, north to Colombo or south to Galle. I will take you down for forty duits and you will not need to lift a hand, unless we stick. (TRAVEL)'),
       topic('areca|nuts|cargo|bundle', [
         { if: { questActive: 'ratnapura_areca' }, text: 'Twenty, tied in a bundle. Not nineteen and a promise. The gardens at Pelmadulla are heavy with them; you want a climbing-loop.' },
         { text: 'Areca is what this river is for. The Moors on the coast send it to India by the shipload, and I carry it down by the sack. I buy it myself when I am a sack short: by the bundle of twenty, tied; I do not count loose nuts on a moving boat.' },
@@ -569,7 +569,7 @@ export const ratnapuraPeople: NpcDef[] = [
     services: {
       train: { skills: ['fishing', 'navigation'], max: 45, cost: 5 },
       transport: [
-        { to: 'galle_kalutara_ghat', label: 'Kalutara, down the Black River', cost: 40, msg: 'You pay your forty challis and find a place on the areca sacks. The tandale leans on his pole; the boat swings out, the current takes her, and Ratnapura is gone round the bend. For two days the forest slides by on both hands, close enough to touch. You shoot seven rapids, sitting very still. You sleep under the mat roof to the sound of water. On the second evening the river widens, slows and begins to smell of salt, and a small white fort stands on a hill above a landing stacked with casks.' },
+        { to: 'galle_kalutara_ghat', label: 'Kalutara, down the Black River', cost: 40, msg: 'You pay your forty duits and find a place on the areca sacks. The tandale leans on his pole; the boat swings out, the current takes her, and Ratnapura is gone round the bend. For two days the forest slides by on both hands, close enough to touch. You shoot seven rapids, sitting very still. You sleep under the mat roof to the sound of water. On the second evening the river widens, slows and begins to smell of salt, and a small white fort stands on a hill above a landing stacked with casks.' },
       ],
     },
     persona: 'A calm, powerful, laconic low-country Sinhalese boat-master (tandale) on the Kalu Ganga. Speaks of the river as a woman with moods. Dry humour, total competence, homesick for Kalutara.',

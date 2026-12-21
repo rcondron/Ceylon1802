@@ -28,7 +28,7 @@ export const kelaniPeople: NpcDef[] = [
       topic('fish|fishing|giant|old man', 'There is a catfish in the deep pool under the temple bank that we call the Old Man. My grandfather hooked him and lost a canoe. I have seen his back twice: it is as wide as this deck. If you fish this river, fish it with something you can afford to lose.'),
       topic('crocodile|crocodiles|bathing', 'They keep to the slack water, and they are lazier than people think. But you see those stakes at the bathing-places? Nobody drove those in for ornament. Wash inside the fence.'),
       topic('kandy|king|frontier|war', 'I will tell you how I know there is trouble coming. The areca boats are coming down half empty; the English officers are going up with brass tubes for looking through; and the monks have stopped travelling. When monks stay at home, buy rice.'),
-      topic('boat|passage|padda', 'My cousin’s padda-boat goes up to Hanwella landing with salt and cloth whenever she is full. Twelve challis, and you may sleep on the cloth. Say when. (TRAVEL)'),
+      topic('boat|passage|padda', 'My cousin’s padda-boat goes up to Hanwella landing with salt and cloth whenever she is full. Twelve duits, and you may sleep on the cloth. Say when. (TRAVEL)'),
       topic('name|yourself|family', 'Baba Appu, son of Podi Appu, son of a man who is said to have ferried a Dutch governor and tipped him in. By accident. We have always said by accident.'),
     ],
     fallback: ['That is on the far bank of what I know.', 'Ask at the rest-house in Kaduwela. Everything that is known on this river is known there by supper.'],
@@ -41,7 +41,7 @@ export const kelaniPeople: NpcDef[] = [
     react: { returning: 'Back to the water. Everybody comes back to the water.', friend: 'Make room there! This one crosses free.' },
     services: {
       transport: [
-        { to: 'kelani_hanwella_bazaar', label: 'Hanwella landing, by padda-boat', cost: 12, msg: 'You pay twelve challis and settle among bales of blue cloth under the boat’s thatched roof. Four men pole her up against the stream, chanting, bank sliding past at the pace of a walking ox: gardens, a white temple, forest, a clearing, forest. Toward evening a bluff with a flag on it comes round a bend, and she noses in to the log landing below Hanwella fort.' },
+        { to: 'kelani_hanwella_bazaar', label: 'Hanwella landing, by padda-boat', cost: 12, msg: 'You pay twelve duits and settle among bales of blue cloth under the boat’s thatched roof. Four men pole her up against the stream, chanting, bank sliding past at the pace of a walking ox: gardens, a white temple, forest, a clearing, forest. Toward evening a bluff with a flag on it comes round a bend, and she noses in to the log landing below Hanwella fort.' },
       ],
     },
     persona: 'A placid, humorous low-country ferryman who has seen everyone cross his river. Speaks in short, dry observations and river proverbs. Quietly kind to pilgrims and the poor. Reads the political weather from what cargo comes down the river.',
@@ -160,7 +160,7 @@ export const kelaniPeople: NpcDef[] = [
       { text: 'Feet at the trough, pack by the post, and sit where you can find room. Rice is coming. You may tell me your business while you eat, or not; I shall know it by tomorrow either way.' },
     ],
     topics: [
-      topic('rest-house|lodging|bed|mat', 'A mat on the veranda, a net against the mosquitoes, water to wash, and nobody goes through your pack while I am awake, which is always. Ten challis. The Dutch built the place for their own officers and charged a rix-dollar; I charge what a carter can pay and fill it every night. (RENT)', { leads: ['ambalama'] }),
+      topic('rest-house|lodging|bed|mat', 'A mat on the veranda, a net against the mosquitoes, water to wash, and nobody goes through your pack while I am awake, which is always. Ten duits. The Dutch built the place for their own officers and charged a duit; I charge what a carter can pay and fill it every night. (RENT)', { leads: ['ambalama'] }),
       topic('ambalama|pillars|hall', 'Those four pillars held up a pilgrims’ hall once, where anybody slept for nothing: that is what an ambalama is, a roof given away. It fell in before I was born. Half the people who come to my veranda cannot pay, and I turn nobody off in the rain, and so I am ruined every monsoon. If the hall were raised again they would have their roof and I my floor. There is the stone, and the pillars. It wants timber, tiles, lime, and hands. (PROJECTS)'),
       topic('food|rice|curry|polos', 'Rice, and what goes on rice. Today it is polos: young jak cooked dark till it eats like meat. Fish when the boats bring it; venison when a hunter comes through who owes me. I do not serve beef, I do not serve arrack before sunset, and I do not serve people who whistle at my girls. (LIST)'),
       topic('doctor|vaccinator|lourensz|burgher', 'The young Burgher with the leather case? He sits on my veranda from morning till night waiting for people to come and be scratched, and nobody comes, and he will not eat properly. He means well. Nobody in this valley has ever been cured by a man who meant well; they go to the goddess. I have told him so. Perhaps you can tell him better.'),
@@ -269,14 +269,14 @@ export const kelaniPeople: NpcDef[] = [
       { text: 'Mind the bark, it is slippery. You want timber, or you want to learn timber, or you have lost your way to the rest-house. Which?' },
     ],
     topics: [
-      topic('rafts|timber|logs|trade', 'It is cut in the King’s forests when the Disawa allows, hauled to the water by elephants, and sent down loose on the flood. Here we catch it, sort it by its brands and lash it into rafts; and then we ride it to Colombo, eight days, sleeping on it. The merchant gets a hundred rix-dollars a raft. We get our rice, and the ride.', { leads: ['woods', 'pirates'] }),
+      topic('rafts|timber|logs|trade', 'It is cut in the King’s forests when the Disawa allows, hauled to the water by elephants, and sent down loose on the flood. Here we catch it, sort it by its brands and lash it into rafts; and then we ride it to Colombo, eight days, sleeping on it. The merchant gets a hundred duits a raft. We get our rice, and the ride.', { leads: ['woods', 'pirates'] }),
       topic('woods|halmilla|jak|nadun|kinds', 'Halmilla for casks and boats: it is the only wood arrack will lie quiet in. Jak for furniture, yellow as butter when it is cut and brown as a nut in a year. Nadun for house-timber. Ebony and calamander you will not find on my rafts; those are the Crown’s, and a man can be flogged for a walking-stick. For learning, any straight pole will do. There is a stand behind the saw-pit. (CHOP)'),
       topic('pirates|robbers|thieves|stolen', 'River people from above the rapids. They oil their bodies so you cannot grip them, come down at night on a couple of plantain-stems, cut a raft loose and ride her into a backwater to hack off the brands. They had one of mine eight nights ago, forty halmilla logs. They have been back since, to look at the rest. They come at dusk.'),
       topic('crocodile|shin|scar', 'That? I was washing off the bark-sap, there, by the third raft. He took the leg and I took his eye, with my thumb, and after a little we agreed to differ. He still lives in this pool. He looks at me with the other one.'),
       topic('felling|axe|lessons', 'Cut low, cut on the side you want it to fall, and then stand where it is not going. That is all there is; the rest is arms. I can teach you the axe and the saw-pit, and a little joinery, such as a raftsman needs. (TRAIN)'),
       topic('flood|season|great felling', 'When the river rises we must have every log on the bank and branded, or the flood takes it for itself. I put up a purse then for the best axe in the valley. You will hear of it when it comes: the whole river rings.'),
       topic('pole|raft pole', 'A raftsman’s pole: spike to push with, hook to pull with, and ten feet of bamboo to keep whatever it is at a distance. I make them for my own men. I will sell you one. (LIST)'),
-      topic('raft|passage|downriver|ferry', 'I have a raft going down to the ferry at Kelaniya most days. Four challis, and you may help pole, or not. (TRAVEL)'),
+      topic('raft|passage|downriver|ferry', 'I have a raft going down to the ferry at Kelaniya most days. Four duits, and you may help pole, or not. (TRAVEL)'),
       topic('name|yourself', 'Sardiel. Baas, they call me, because the Dutch foremen were called so, and I shout as loud as they did. I was born on a raft. My mother always said so, and she was there.'),
     ],
     fallback: ['I do not know that. I know wood and water.', 'Ask at Hanwella. They know everything at Hanwella; ask them why they do not catch my pirates.'],
@@ -289,7 +289,7 @@ export const kelaniPeople: NpcDef[] = [
     services: {
       train: { skills: ['woodcutting', 'carpentry'], max: 35, cost: 4 },
       transport: [
-        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by timber raft', cost: 4, msg: 'You pay four challis and step out onto a hundred feet of floating forest. The raft swings into the stream as slowly as a turning season. Two men at the sweeps, a pot of rice on a clay hearth amidships, the banks going by like a painted screen, and some hours later the white dome of Kelaniya rises over the palms, and they pole you in to the ferry stage.' },
+        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by timber raft', cost: 4, msg: 'You pay four duits and step out onto a hundred feet of floating forest. The raft swings into the stream as slowly as a turning season. Two men at the sweeps, a pot of rice on a clay hearth amidships, the banks going by like a painted screen, and some hours later the white dome of Kelaniya rises over the palms, and they pole you in to the ferry stage.' },
       ],
     },
     persona: 'A gigantic, slow-spoken Sinhalese raft-master on the Kelani. Laconic, proud of his craft, grimly humorous about danger. Hates the river pirates who steal branded logs. Bears an old grudge with a one-eyed crocodile.',
@@ -316,7 +316,7 @@ export const kelaniPeople: NpcDef[] = [
       topic('danger|roof|water|accidents', 'Water, mostly. We go down till the pit makes water, and then a little farther because the vein is fattest just where you ought to stop. I have lost two men in four years. That is thought very good.'),
       topic('adit|bats|dutch|nitre', 'The old tunnel? A Dutch surveyor drove it sixty yards looking for silver, found none, and went home with fever. The bats have it now. The floor is a yard deep in their dirt, and the walls are white with a salt that burns on the tongue: saltpetre. The armourer at Hanwella sends a boy with a mammoty now and then. It is the only thing in that hole worth carrying out.'),
       topic('iron|outcrop', 'There is iron-stone in the bank behind the spoil heaps, rusty and heavy. It is no use to me; the smith’s people come for it.'),
-      topic('name|yourself|rent', 'Simon Fernando, of Moratuwa: we are carpenters there, and I am the first of us to go down a hole for a living instead of up a roof. I pay the Government forty rix-dollars a year for the right to dig, and it thinks it has cheated me.'),
+      topic('name|yourself|rent', 'Simon Fernando, of Moratuwa: we are carpenters there, and I am the first of us to go down a hole for a living instead of up a roof. I pay the Government forty duits a year for the right to dig, and it thinks it has cheated me.'),
     ],
     fallback: ['I deal in what is under the ground. Ask someone who lives on top of it.', 'Hm. Not my vein.'],
     barks: [
@@ -436,7 +436,7 @@ export const kelaniPeople: NpcDef[] = [
       topic('door|word|treasury|riddle', 'I have stood before it. It asks where the Lion first fed. Now, a scholar would look for that in a chronicle. But Rajasinha was not a scholar; he was a boy who won a battle. Go and ask the cultivators of the river plain what their ploughs turn up, and read the stone they have put at the corner of their bund. I have told you nothing. One does not give away the keys of one’s former employers.'),
       topic('deserters|kessler|band', 'Wolves, living in a king’s house. The Ensign cannot go for them without leaving his fort to the fever, and the King’s people will not cross the gate. So the carriers are robbed between two governments, each very sorry. I have offered what I can. It needs someone who belongs to neither side and is afraid of neither.'),
       topic('areca|trade|moors|carriers', 'Areca is the money of this frontier. The Moors buy it in the King’s country, the King takes his tenth at the gate, my carriers bring it down, and Colombo ships it to the Coast. When that chain breaks at any link, every link accuses the next. Cassim Lebbe accuses the King. He is a clever man. Clever men are not always curious.'),
-      topic('service|tax|rajakariya|reform', 'The Governor has abolished the people’s service and put a tax in its place, out of the goodness of his heart. A man who owed his village headman twelve days’ work on the road now owes a clerk at Colombo three rix-dollars he has never seen. The roads, you will notice, are not being mended. I have written to say so. I write a beautiful hand; it is much admired, and filed.'),
+      topic('service|tax|rajakariya|reform', 'The Governor has abolished the people’s service and put a tax in its place, out of the goodness of his heart. A man who owed his village headman twelve days’ work on the road now owes a clerk at Colombo three duits he has never seen. The roads, you will notice, are not being mended. I have written to say so. I write a beautiful hand; it is much admired, and filed.'),
       topic('comb|dress|coat', 'The comb? It is how a gentleman of the low country is known. The coat is Dutch, the buttons Portuguese, the cloth our own. I am a history of the island, to be read from the top.'),
       topic('name|family|yourself', 'Don Abraham Jayatilleke, Mudaliyar of the Hewagam Korale, as my father was, and his. There has been a Jayatilleke on this veranda since before there was a fort on that hill.'),
     ],
@@ -481,7 +481,7 @@ export const kelaniPeople: NpcDef[] = [
         { text: 'When the Government makes good my loss, I shall not forget who helped me to prove it. Find me proof, my friend. Any proof.' },
       ], { if: { any: [{ questActive: 'kelani_areca' }, { questDone: 'kelani_areca' }] } }),
       topic('moors|puttalam|people', 'We are everywhere on this island where there is something to carry from one place to another. The Sinhalese grow, the Europeans govern, and we, we move things. Nobody loves a people that moves things. Everybody needs one.'),
-      topic('boat|passage|downriver|colombo', 'My boat goes down to the Kelaniya ferry when she is loaded. Eight challis, and you sit on the sacks. Tell me when. (TRAVEL)'),
+      topic('boat|passage|downriver|colombo', 'My boat goes down to the Kelaniya ferry when she is loaded. Eight duits, and you sit on the sacks. Tell me when. (TRAVEL)'),
       topic('prices|news|market', 'Areca dear, cloth dear, rice steady, fear very cheap. If you have gems from the rapids, the old man up there will tell you what they are and I will tell you what they are worth, and those are two different things.'),
       topic('name|yourself|family', 'Cassim Lebbe, son of Ahamadu Lebbe, of this bazaar since my grandfather came up the river with one bale of cloth and no shoes.'),
     ],
@@ -511,7 +511,7 @@ export const kelaniPeople: NpcDef[] = [
     services: {
       appraise: true, train: { skills: ['bartering'], max: 30, cost: 5 },
       transport: [
-        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by areca boat', cost: 8, msg: 'You pay eight challis and climb onto a hill of gunny sacks under the boat’s thatch. Downstream is easy: the polers only steer. Forest, clearings, the Timber Reach with its sleeping rafts, the rest-house at Kaduwela and a smell of curry across the water, and by the afternoon the white temple of Kelaniya is in sight, and she ties up at the ferry.' },
+        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by areca boat', cost: 8, msg: 'You pay eight duits and climb onto a hill of gunny sacks under the boat’s thatch. Downstream is easy: the polers only steer. Forest, clearings, the Timber Reach with its sleeping rafts, the rest-house at Kaduwela and a smell of curry across the water, and by the afternoon the white temple of Kelaniya is in sight, and she ties up at the ferry.' },
       ],
     },
     persona: 'A sharp, voluble Ceylon Moor merchant of the Hanwella bazaar who buys areca in Kandyan country. Calculating, quick-tempered, charming when it pays. Genuinely wronged by robbers, and entirely willing to turn the wrong into a larger claim against Kandy.',

@@ -794,7 +794,7 @@ export const pack: ContentPack = {
         { rank: 3, coins: 110, xp: 200 },
       ],
       participation: { xp: 50 },
-      gossip: ['A boat-owner from Kilakarai bought one share of one boat last fishery for forty rix-dollars, and in it was a pearl he would not sell to the Nabob.', 'There are more people on the beach at Silavatturai today than in Colombo, and not a well among them that is fit to drink.', 'The sea-binders have been fasting since yesterday. If a diver is taken, the whole fleet comes in and the Government loses a day; so the Government pays them too.'],
+      gossip: ['A boat-owner from Kilakarai bought one share of one boat last fishery for forty duits, and in it was a pearl he would not sell to the Nabob.', 'There are more people on the beach at Silavatturai today than in Colombo, and not a well among them that is fit to drink.', 'The sea-binders have been fasting since yesterday. If a diver is taken, the whole fleet comes in and the Government loses a day; so the Government pays them too.'],
     },
     {
       id: 'north_talawila_feast', name: 'The Feast of Saint Anne at Talawila', kind: 'festival', region: 'north',

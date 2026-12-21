@@ -238,16 +238,30 @@ function relativeLevel(p: Player, level: number): string {
   return 'about your match';
 }
 
+/** A ten-cell gauge: "███████░░░ 34/48". */
+function gauge(cur: number, max: number): string {
+  const cells = max > 0 ? Math.round(Math.max(0, Math.min(1, cur / max)) * 10) : 0;
+  return `${'█'.repeat(cells)}${'░'.repeat(10 - cells)} ${Math.max(0, Math.round(cur))}/${Math.round(max)}`;
+}
+
 export function describePlayer(p: Player, o: Player): string {
   const self = p === o;
   const lines = [`**${o.name}${o.title ? `, ${o.title}` : ''}**`];
   const bg = ch.listBackgrounds().find(b => b.id === o.background);
-  lines.push(self ? `You are a ${bg?.name.toLowerCase() ?? 'traveller'} of level ${o.level}.` : `${o.name} has the look of a ${bg?.name.toLowerCase() ?? 'traveller'} — ${relativeLevel(p, o.level)}.`);
+  lines.push(self ? `You are a ${bg?.name.toLowerCase() ?? 'traveller'} of level ${o.level}.` : `${o.name} has the look of a ${bg?.name.toLowerCase() ?? 'traveller'}, ${relativeLevel(p, o.level)}.`);
   lines.push(`${self ? 'You are' : 'They are'} ${conditionOf((o.hp / ch.maxHp(o)) * 100)}${o.pose !== 'standing' ? ` and ${o.pose}` : ''}.`);
   const r = items.inHand(o.id, 'right_hand');
   const l = items.inHand(o.id, 'left_hand');
-  if (r || l) lines.push(`${self ? 'You hold' : 'They hold'} ${[r ? `${items.nameOf(r, { notes: true })} in the right hand` : '', l ? `${items.nameOf(l, { notes: true })} in the left` : ''].filter(Boolean).join(' and ')}.`);
-  else lines.push(`${self ? 'Your' : 'Their'} hands are empty.`);
+  if (self) {
+    lines.push(`Health  ${gauge(o.hp, ch.maxHp(o))}`);
+    lines.push(`Stamina ${gauge(o.sp, ch.maxSp(o))}`);
+    lines.push(`Focus   ${gauge(o.fp, ch.maxFp(o))}`);
+    lines.push(`Level ${o.level}  ${gauge(o.xp, ch.xpToNext(o.level))} experience`);
+    lines.push(`Duits: ${Math.max(0, Math.floor(o.coins))}`);
+    lines.push(`Right hand: ${r ? items.nameOf(r, { notes: true }) : 'nothing'}`);
+    lines.push(`Left hand: ${l ? items.nameOf(l, { notes: true }) : 'nothing'}`);
+  } else if (r || l) lines.push(`They hold ${[r ? `${items.nameOf(r, { notes: true })} in the right hand` : '', l ? `${items.nameOf(l, { notes: true })} in the left` : ''].filter(Boolean).join(' and ')}.`);
+  else lines.push('Their hands are empty.');
   const worn = items.wornBy(o.id);
   if (worn.length) {
     const bySlot: string[] = [];
@@ -322,7 +336,7 @@ export function lookAt(p: Player, raw: string): void {
   const lower = text.toLowerCase();
   const inside = lower.match(/^(?:in|inside|into|on)\s+(.+)$/);
   if (inside) { lookIn(p, inside[1]); return; }
-  if (['me', 'self', 'myself'].includes(lower)) { p.send('text', describePlayer(p, p)); return; }
+  if (['me', 'self', 'myself'].includes(lower)) { p.send('player', describePlayer(p, p)); return; }
   const room = world.rooms.get(p.roomId);
   if (!room) return;
   if (!canSee(p)) { p.send('error', 'It is too dark to make anything out.'); return; }
@@ -364,7 +378,7 @@ export function lookAt(p: Player, raw: string): void {
   }
   const other = findPlayerHere(p, text);
   if (other) {
-    p.send('text', describePlayer(p, other));
+    p.send('player', describePlayer(p, other));
     other.send('text', `${p.name} looks you over.`);
     return;
   }
@@ -381,6 +395,8 @@ export function lookAt(p: Player, raw: string): void {
     if (feat.sequence) hints.push(feat.sequence.verb.toUpperCase());
     if (feat.answer) hints.push('ANSWER');
     p.send('text', `**${cap(feat.name)}**\n${featureText(p, feat)}${hints.length ? `\n(You might: ${[...new Set(hints)].join(', ')}.)` : ''}`);
+    // A looking-glass gives back the looker.
+    if (/mirror|looking-glass|looking glass/i.test(`${feat.name} ${(feat.keywords ?? []).join(' ')}`)) p.send('player', describePlayer(p, p));
     return;
   }
   for (const [key, desc] of Object.entries(room.details ?? {})) {

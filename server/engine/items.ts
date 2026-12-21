@@ -517,7 +517,7 @@ export function describe(inst: Inst): string {
   return inst.state.desc ?? inst.def.desc;
 }
 
-/** Current worth in challis of a whole instance (quality, size and gems included). */
+/** Current worth in duits of a whole instance (quality, size and gems included). */
 export function valueOf(inst: Inst): number {
   let v = inst.def.value;
   if (inst.def.quality && inst.state.q !== undefined) v *= qualityFactor(inst.state.q);

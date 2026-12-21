@@ -171,7 +171,7 @@ export const events: EventDef[] = [
     score: { type: 'win', target: 'pvp', mode: 'sum', label: 'bouts won', min: 2 },
     prizes: prizes(900, 'Champion of the Melee', ['officers_sabre', 1]),
     participation: { xp: 60 },
-    gossip: ['Are you for the sand today? They say a Malay from the regiment has not lost in three Melees.', 'I have ten fanams on the big Kandyan. Do not tell my wife.'],
+    gossip: ['Are you for the sand today? They say a Malay from the regiment has not lost in three Melees.', 'I have ten duits on the big Kandyan. Do not tell my wife.'],
   },
   {
     id: 'tourney_of_honour', name: 'The Tourney of Honour', kind: 'competition',
@@ -412,8 +412,8 @@ HELP alone lists every topic. Good fortune go with you, ayubowan.`),
   People remember you. Treat them well, do them a service, GIVE them something they like, and they warm to you, and tell you things they would not tell a stranger. Cheat or insult them and they remember that too.
   People keep their own hours: a shopkeeper goes home at dusk; a fisherman is at sea before dawn; a watchman works at night. If someone is not where you expect, try another time of day.
   SAY <words> speaks aloud to everyone present. WHISPER <name> <words> is private.`),
-  help('money', 'Money, shops and trade', ['money', 'coins', 'shop', 'shops', 'buy', 'sell', 'trade', 'bank', 'banks', 'haggle', 'price', 'market', 'fanam', 'challis', 'rix-dollar', 'backroom', 'back room', 'pawn', 'pawnbroker', 'redeem', 'pledge', 'pledges', 'outpost', 'merchant', 'merchants'],
-    `The island's money: 12 copper **challis** make a silver **fanam**; 12 fanams make a **rix-dollar**. PURSE shows what you carry.
+  help('money', 'Money, shops and trade', ['money', 'coins', 'shop', 'shops', 'buy', 'sell', 'trade', 'bank', 'banks', 'haggle', 'price', 'market', 'duit', 'duits', 'backroom', 'back room', 'pawn', 'pawnbroker', 'redeem', 'pledge', 'pledges', 'outpost', 'merchant', 'merchants'],
+    `The island's money is the **duit**, a small copper coin: every price is a plain count of duits. PURSE shows what you carry.
   LIST, what a shopkeeper sells. BUY <thing>, SELL <thing> (SELL ALL FISH and the like work too). VALUE <thing>, what they would give.
   HAGGLE, try for a better price; your Bartering skill and your standing with the seller decide.
   Cheap, common goods sell only by the **lot**, a tied bundle of ten, twenty or thirty (HELP BUNDLES).

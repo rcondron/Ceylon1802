@@ -28,9 +28,9 @@ export const negomboPeople: NpcDef[] = [
       topic('marsh|muthurajawela|fields', 'East of the causeway, keep to the stumps and then to the old bunds; where you can see lilies, there is bottom. Where the water is black and has no lilies, there is no bottom, or there is something lying on it. In the middle is the old bargemen’s chapel. Do not go at night. It is not only the animals. There are men who use that chapel who do not go there to pray.', { leads: ['deacon', 'smugglers'] }),
       topic('deacon|crocodile|betje', 'Fourteen feet, and thirty years the terror of this canal, and now a hide on somebody’s wall. I have told the bargemen they may wash their pots at the bank again. They do not believe me yet. …Thank you. I do not say it often; I have not had the practice.', { if: { questDone: 'negombo_deacon' } }),
       topic('deacon|crocodile|betje', 'What is that you are carrying? Give it, no, only let me see. …That is Gabriel’s bell. The sexton’s bell; my grandfather described it to me, the dent in the lip and all. Then it is true. He is dead, the old devil, and you have had your arm down his throat to prove it.', { if: { all: [{ questActive: 'negombo_deacon' }, { hasItem: 'negombo_deacons_bell' }] } }),
-      topic('deacon|crocodile|betje', 'You have heard of him. Fourteen feet. He took the sexton of the marsh chapel in my grandfather’s time, bell and all (you can hear it in his belly when he moves) and last Michaelmas he took my Betje off this very bank. A small brown dog of no breed. She had opinions about barges. …The Government offers a rix-dollar. I would add my blessing, which is worth less, but I have had more practice giving it.'),
+      topic('deacon|crocodile|betje', 'You have heard of him. Fourteen feet. He took the sexton of the marsh chapel in my grandfather’s time, bell and all (you can hear it in his belly when he moves) and last Michaelmas he took my Betje off this very bank. A small brown dog of no breed. She had opinions about barges. …The Government offers a duit. I would add my blessing, which is worth less, but I have had more practice giving it.'),
       topic('smugglers|bark|night', 'I open the gates for what has a pass. What goes round by the marsh at night I do not open the gates for, and so I cannot tell you about it, can I? Ask at the Fort. Ask carefully.'),
-      topic('barge|colombo|passage', 'Yusuf’s padda-boat goes down every forenoon with the salt fish. Six challis and you sit on the roof; it is slow, but nobody ever drowned of slowness. Say the word when you want to go. (TRAVEL)'),
+      topic('barge|colombo|passage', 'Yusuf’s padda-boat goes down every forenoon with the salt fish. Six duits and you sit on the roof; it is slow, but nobody ever drowned of slowness. Say the word when you want to go. (TRAVEL)'),
       topic('town|negombo|lodging', 'Negombo. Fish, churches and more fish. You will want the Three Herrings; Schokman keeps it; a Company sergeant-major, and has not forgiven anybody. The Fort is at the far end of the bazaar; the officer there likes strangers to show themselves.'),
       topic('name|yourself|family', 'Hendrik Toussaint, sluice-master, like my father and his. Burgher. Which is to say Dutch enough for the English to distrust and brown enough for the Dutch to have done so too.'),
     ],
@@ -44,7 +44,7 @@ export const negomboPeople: NpcDef[] = [
     react: { returning: 'Back again? The water is where you left it.', friend: 'Ah, come and lean. There is room on the beam for two.' },
     services: {
       transport: [
-        { to: 'colombo_point', label: 'Colombo, by the canal barge', cost: 6, msg: 'You pay six challis and climb onto the thatched roof of Yusuf’s padda-boat among the baskets of salt fish. The polers lean on their poles. Palm gardens, marsh, palm gardens again; a kingfisher; a dog on the bank that follows for a mile. Somewhere past noon you wake to the smell of the Kelani mouth, and step ashore at Mutwal Point.' },
+        { to: 'colombo_point', label: 'Colombo, by the canal barge', cost: 6, msg: 'You pay six duits and climb onto the thatched roof of Yusuf’s padda-boat among the baskets of salt fish. The polers lean on their poles. Palm gardens, marsh, palm gardens again; a kingfisher; a dog on the bank that follows for a mile. Somewhere past noon you wake to the smell of the Kelani mouth, and step ashore at Mutwal Point.' },
       ],
     },
     persona: 'A dry, unhurried old Dutch Burgher lock-keeper. Speaks slowly, in short ironic sentences, with a countryman’s fatalism. Proud of his family’s century at the lock. Grieves for his little dog and hates the crocodile that took her.',
@@ -67,7 +67,7 @@ export const negomboPeople: NpcDef[] = [
     ],
     topics: [
       topic('prawns|kraals|fishing|lagoon', 'The prawn is a fool. He walks along a fence looking for the end of it, and the end of it is my basket. By night they come to a light; by day they sulk in the mud and you want bait on the bottom. The lagoon gives pearl-spot too, and mullet, and crab among the mangrove roots, and there is one old barramundi out by the channel the men call the Ghost, that has broken every line in Negombo.', { leads: ['lessons', 'ghost'] }),
-      topic('lessons|learn|teach', 'I will teach anyone who will stand in mud. How to bait for the bottom, how to feel the difference between a crab and a snag, when to strike. A few challis a lesson; cheaper than hunger. (TRAIN)'),
+      topic('lessons|learn|teach', 'I will teach anyone who will stand in mud. How to bait for the bottom, how to feel the difference between a crab and a snag, when to strike. A few duits a lesson; cheaper than hunger. (TRAIN)'),
       topic('ghost|barramundi', 'Silver, and as long as my eldest. He lives in the deep cut under the fort wall and takes a live bait at the turn of the tide, when he takes anything. My husband hooked him the week we were married. That is nineteen years, and he still talks about it more than he talks about the wedding.'),
       topic('dark moon|run|contest', 'On the dark of the moon the whole lagoon comes down to the kraals with torches, and whoever lands the most prawns by dawn takes the purse. I have won it four times. I would have won it five, but I was having Sebastian.'),
       topic('husband|children|family', 'Anthony is on the sea, he fishes the reef for Dom Lourenço’s boats. The children are those ones guarding the mats. The baby is the one eating sand.'),
@@ -109,7 +109,7 @@ export const negomboPeople: NpcDef[] = [
       topic('sewn|nails|stitches', 'Iron rusts, and iron is stiff. A sewn boat works in a sea like a basket, every plank gives a little and none of them splits. You bore the holes in pairs, draw the coir through wet, drive a peg, and pay the seam with resin. I can show you the cut and the boring. The patience you must bring yourself.'),
       topic('parish boat|project|seine', 'The big seine wants a big boat, and the big boats belong to four families. So the widows get what the four families feel like giving. Father Caetano wants a boat that belongs to the parish. I will build her for my rice. But she wants forty planks, cord, canvas, more than a poor shore can find in a year. If you have hands or timber, the stocks are there. (PROJECTS)'),
       topic('timber|wood|planks', 'Breadfruit for the hull, because it does not split. Jak for the booms. For plank, any straight jungle timber, there is a stand left along the stream on the red road, east of the canal head. You will want an axe to fell and my bench to saw at.'),
-      topic('lessons|learn|carpentry', 'I teach the saw, the adze, the mallet and the eye. Mostly the eye. A few challis the lesson. (TRAIN)'),
+      topic('lessons|learn|carpentry', 'I teach the saw, the adze, the mallet and the eye. Mostly the eye. A few duits the lesson. (TRAIN)'),
       topic('juse|carver|duwa', 'Juse Mendis, on Duwa. He was my master’s other apprentice. I went to boats; he went to saints. He says a saint must float in the mind the way a boat floats in the water. I say at least nobody drowns if his goes wrong.'),
       topic('name|yourself', 'Manuel Tissera. My father built boats on this sand, and his father. When I am gone my son will, if he ever learns to keep an edge on a tool.'),
     ],
@@ -176,7 +176,7 @@ export const negomboPeople: NpcDef[] = [
       { text: 'Who is that? Come where I can see you. …No, I cannot see you there either. Never mind; sit down. You have a young step. Do you like riddles?' },
     ],
     topics: [
-      topic('riddles|game', 'When I was a girl we had no tavern; we had riddles. The whole beach, at night, waiting for the boats. I know them all, and I made some of them. Put down a few challis, if you like, to make it sharp, or play for nothing, I do not mind. (PLAY RIDDLES)'),
+      topic('riddles|game', 'When I was a girl we had no tavern; we had riddles. The whole beach, at night, waiting for the boats. I know them all, and I made some of them. Put down a few duits, if you like, to make it sharp, or play for nothing, I do not mind. (PLAY RIDDLES)'),
       topic('nets|mending', 'A net is holes tied together with string, child. All the art is in the knot. This one (see) never slips, never jams, and my grandmother’s grandmother tied it the same. The Hollanders have a knot. It is not as good.'),
       topic('deacon|crocodile|sexton', 'I knew the sexton! Old Gabriel, of the marsh chapel. Rang the bell for the bargemen’s Mass and drank what they gave him. One evening he went down to the water to wash the cruets and there was a great splash and one ring of the bell (one) and that was Gabriel. They have called the beast the Deacon ever since, because he has the bell and has taken, as you might say, holy orders.'),
       topic('weather|signs|sea', 'Listen to the reef. When it talks low and steady, go out. When it is silent and the air is thick, stay home and mend. When the crabs come up into the houses, pray.'),
@@ -217,7 +217,7 @@ export const negomboPeople: NpcDef[] = [
     fallback: ['That is not in stock.', 'Hm. For that you must ask someone with fewer scruples or more learning.'],
     barks: [
       'flicks the beads of his abacus without looking at them.',
-      '“Two fanams.; One and a half? My friend, I have children.; One and three-quarters, and I throw in the string.”',
+      '“Two duits.; One and a half? My friend, I have children.; One and three-quarters, and I throw in the string.”',
       'polishes his spectacles on his sarong and pushes them back up on his forehead, unused.',
     ],
     shop: {
@@ -246,7 +246,7 @@ export const negomboPeople: NpcDef[] = [
     room: 'negombo_tavern', doing: 'is polishing a pewter measure behind the counter', faction: 'merchants',
     greeting: [
       { if: { questDone: 'negombo_magazine' }, text: 'Ha. The one who opened the chest. Your measure is on the house tonight, and do not let it be said a Schokman never thanked an Englishman’s friend.' },
-      { if: { time: 'night' }, text: 'Late. A bed is a fanam; the door is barred at midnight and I do not unbar it for the Governor. What will you drink?' },
+      { if: { time: 'night' }, text: 'Late. A bed is a duit; the door is barred at midnight and I do not unbar it for the Governor. What will you drink?' },
       { text: 'Goeden dag. Arrack, toddy, a plate of prawns, a bed. The prices are on the slate and I do not discuss them. Sit where you like, except there. That is Sergeant Meijer’s place. He has been dead four years, but it is his place.' },
     ],
     topics: [
@@ -257,7 +257,7 @@ export const negomboPeople: NpcDef[] = [
         { text: 'The capitulation said the Company’s chest and papers were to be given up. Paymaster Van Dort gave up the papers. He said the chest had gone to Colombo in January. It had not; I carried one end of it down the magazine steps myself, the night before, and he locked it with a word, not a key, “with the fort’s own birthday”, he said, and laughed. Then he died of a fever at Tuticorin. I kept the key of the grating. I have never gone down. A man my age does not care to learn what he would do with a chest of silver. (WORK)' },
       ]),
       topic('birthday|year|date', 'The fort’s birthday? I was a sergeant, not an antiquary. But the Company carved its dates where it could see them. Look over the gate.'),
-      topic('lodging|bed|room', 'A fanam the night. Clean straw, a net against the mosquitoes, and nobody will rob you, because I sleep across the door. (RENT)'),
+      topic('lodging|bed|room', 'A duit the night. Clean straw, a net against the mosquitoes, and nobody will rob you, because I sleep across the door. (RENT)'),
       topic('news|rumours|talk', 'Fishermen talk about fish and soldiers about pay. But I will tell you what I notice: the peelers’ headman has not come in for his Saturday measure these three weeks, and Mr. Quint of the Cinnamon Department drinks alone. Something is sour at Kadirana.'),
       topic('malays|soldiers|regiment', 'The Malays? Good soldiers. They served the Company before they served the King, and they will tell you so. The Jemadar at the gate teaches the blade to anyone who can pay and stand the bruises.'),
       topic('name|yourself|service', 'Schokman. Coenraad Schokman, Sergeant-Major, Honourable Company’s service, twenty-two years. Born in Galle. Never seen Holland. Do not tell me that is strange; I know it.'),
@@ -297,7 +297,7 @@ export const negomboPeople: NpcDef[] = [
       ]),
       topic('report|juwan|informing|seen', 'Kalu Juwan. By night, on the ebb, under my own west wall, where, God forgive me, there is no sentry because I have not the men. And the bark is the peelers’ own over-cut. …You understand I must act on this. There will be a picket at the bridge tonight and a search at Kadirana tomorrow. It is not a pleasant duty. It is the duty. Here: the Government’s thanks, and mine, in writing.',
         { if: deciding, do: [{ setFlag: 'negombo_decided' }, { setFlag: 'negombo_informed' }, { coins: 110 }, { giveItem: 'negombo_commendation' }, { rep: ['crown', 8] }, { rep: ['smugglers', -8] }, { rep: ['cinnamon', -4] }, { questProgress: ['negombo_night_boats', 'decide'] }] }),
-      topic('deacon|crocodile|reward', 'The brute in the canal marsh. There is a rix-dollar on it from the Agent of Revenue, whose surveyors will not go near the place. Bring me proof and I shall pay it with pleasure; I have had three petitions about goats.'),
+      topic('deacon|crocodile|reward', 'The brute in the canal marsh. There is a duit on it from the Agent of Revenue, whose surveyors will not go near the place. Bring me proof and I shall pay it with pleasure; I have had three petitions about goats.'),
       topic('malays|jemadar|regiment', 'The best light troops in the island. Jemadar Drahman has forgotten more soldiering than I have learned. If you want to be taught to use a blade properly, ask him, he does it for a fee and, I think, for amusement.'),
       topic('hamilton|canal|survey', 'Mr. Hamilton means to drain Muthurajawela with a new cut and give Colombo back its rice. A capital scheme. It will take two years, a thousand men, and more money than this district has seen since the Portuguese. Naturally Colombo has approved it.'),
       topic('name|yourself|home', 'James Peverell, Lieutenant, 51st Foot, detached. Of Dorset, which I mention only because nobody here has heard of it, and I find I like to say the word.'),
@@ -310,7 +310,7 @@ export const negomboPeople: NpcDef[] = [
     ],
     react: { weapon: 'Sheathe that, if you please. You are inside a King’s fort.', returning: 'Back? Good. I see few enough faces that are not fishermen’s.' },
     persona: 'A conscientious, overworked, homesick young British subaltern. Dry, self-mocking, correct. Wants to do right and is boxed in by orders from Colombo. Respects his Malay soldiers.',
-    knowledge: ['Cinnamon is the main revenue of the colony and a Government monopoly.', 'He has too few men to guard the lagoon mouth at night.', 'There is a reward of one rix-dollar for the marsh crocodile.'],
+    knowledge: ['Cinnamon is the main revenue of the colony and a Government monopoly.', 'He has too few men to guard the lagoon mouth at night.', 'There is a reward of one duit for the marsh crocodile.'],
   },
   {
     id: 'negombo_jemadar', name: 'Jemadar Drahman', short: 'a compact Malay officer', pronoun: 'he', keywords: ['jemadar', 'drahman', 'malay', 'soldier', 'sergeant'],
@@ -326,7 +326,7 @@ export const negomboPeople: NpcDef[] = [
     ],
     topics: [
       topic('kris|blade|sword', 'It is my grandfather’s. The waves in the blade are not for show; they open a wound and they turn a parry. But the kris is only the last hand’s-breadth of the art. The rest is the feet.'),
-      topic('lessons|learn|teach|training', 'I teach the blade and I teach how not to be hit, which is the greater part. A few challis the lesson, and you will be sore. If you are not sore I have robbed you. (TRAIN)'),
+      topic('lessons|learn|teach|training', 'I teach the blade and I teach how not to be hit, which is the greater part. A few duits the lesson, and you will be sore. If you are not sore I have robbed you. (TRAIN)'),
       topic('malays|regiment|service', 'My grandfather came from Java in chains, a prince’s soldier exiled by the Company. His son served the Company. I served the Company; now I serve King George. We are Malays. We serve, and we remember who we were.'),
       topic('lieutenant|peverell', 'The Tuan Lieutenant is young and he is just. He asks before he orders. That is rare, and I have told the men to keep him alive.'),
       topic('smugglers|lagoon|night', 'I guard what I am ordered to guard with the men I am given. There is no post on the west wall. A soldier does not see what he is not posted to see.'),
@@ -383,7 +383,7 @@ export const negomboPeople: NpcDef[] = [
       topic('eyes|shell|sebastian', 'I have a Saint Sebastian on the bench who has waited a year for his eyes. Painted eyes are dead eyes. The old carvers set in a sliver of mother-of-pearl, so that the candle moves in them, but my diving days are done, and the boys bring me oyster-shell fit for buttons. The right shell lies on the ledge off the reef. (WORK)'),
       topic('passion|play|lent', 'Three nights. The Last Supper on the Thursday; the Judgement, the Way, the Cross on the Friday; and on Saturday before light, the tomb is empty and every bell on the lagoon rings. I have been a Roman soldier forty times. One year I shall be promoted to Simon of Cyrene.'),
       topic('manuel|tissera|boats', 'Manuel! He planes a board as if he were punishing it. A good man. His boats float. I told him: mine have to float too, Manuel, in here. (He taps his forehead.)'),
-      topic('pilate|wig|dutch', 'Ah, you noticed. My grandfather carved that Pilate in the year the Fiscal fined the island fifty rix-dollars for a procession. He gave him the Fiscal’s wig and the Fiscal’s nose. The Fiscal came to the play, and laughed, and did not understand why everybody else laughed more.'),
+      topic('pilate|wig|dutch', 'Ah, you noticed. My grandfather carved that Pilate in the year the Fiscal fined the island fifty duits for a procession. He gave him the Fiscal’s wig and the Fiscal’s nose. The Fiscal came to the play, and laughed, and did not understand why everybody else laughed more.'),
       topic('name|yourself', 'Juse Mendis. Carver to Our Lord, Our Lady and such of the apostles as the white ants have spared.'),
     ],
     fallback: ['Hm? I was listening to Saint Peter. What did you say?', 'I do not know. Ask the Father; he reads.'],
@@ -633,7 +633,7 @@ export const negomboPeople: NpcDef[] = [
     fallback: ['That is not a matter of account, and I know nothing about it.', 'Ask at the Three Herrings. They know everything there, and most of it is even true.'],
     barks: [
       'rules a red line under a column of figures and looks at it with stern satisfaction.',
-      'bites a silver fanam, frowns, and drops it in a bowl by itself.',
+      'bites a silver duit, frowns, and drops it in a bowl by itself.',
       'looks over her spectacles at a boatman who has not taken off his head-cloth, until he does.',
     ],
     gifts: {
@@ -734,10 +734,10 @@ export const negomboQuests: QuestDef[] = [
   {
     id: 'negombo_deacon', name: 'The Deacon of the Marsh', giver: 'negombo_lockkeeper', turnIn: 'negombo_commandant', level: 8, category: 'side',
     if: { minLevel: 6 },
-    desc: 'An old crocodile the marsh people call the Deacon has grown bold along the canal. It took Hendrik Toussaint’s dog from the lock bank. The Government has put a rix-dollar on it; the lock-keeper would like it dead for nothing.',
-    offer: 'You look as if you could use a rix-dollar, and I know where one is lying, fourteen feet long, in the pool before the old marsh chapel. East from the causeway, through the reed channels. The Government will pay you at the Fort. I ask only one thing: when it is done, come and tell me first. I should like to know before the Lieutenant does. Take a friend if you have one. Take two.',
+    desc: 'An old crocodile the marsh people call the Deacon has grown bold along the canal. It took Hendrik Toussaint’s dog from the lock bank. The Government has put a duit on it; the lock-keeper would like it dead for nothing.',
+    offer: 'You look as if you could use a duit, and I know where one is lying, fourteen feet long, in the pool before the old marsh chapel. East from the causeway, through the reed channels. The Government will pay you at the Fort. I ask only one thing: when it is done, come and tell me first. I should like to know before the Lieutenant does. Take a friend if you have one. Take two.',
     progress: 'East off the marsh causeway, through the reed channels, to the drowned chapel. He lies in the pool before the door.',
-    complete: 'Dead? You are sure?; Then here is the Agent’s rix-dollar, and I shall have the satisfaction of telling Mr. Hamilton that his surveyors have run out of excuses. The bell you may keep; I should not know which form to enter it on. Well done. I mean that; it is not a phrase from the manual.',
+    complete: 'Dead? You are sure?; Then here is the Agent’s duit, and I shall have the satisfaction of telling Mr. Hamilton that his surveyors have run out of excuses. The bell you may keep; I should not know which form to enter it on. Well done. I mean that; it is not a phrase from the manual.',
     objectives: [
       { id: 'kill', type: 'kill', target: 'negombo_deacon', text: 'Kill the Deacon at the drowned chapel in Muthurajawela',
         done: 'It is done. The marsh is very quiet. Hendrik Toussaint will want to hear of it.' },

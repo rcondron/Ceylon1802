@@ -230,7 +230,7 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'proclamation', name: 'proclamation post', keywords: ['post', 'proclamation', 'notice', 'board'],
         desc: 'A post at the basin’s edge with a notice-frame nailed to it, under a little roof of tiles.',
-        read: 'NOTICE.; Mr. HAMILTON, Agent of Revenue, is by order of His Excellency surveying the line of a NEW CANAL from the Kelani River to the Negombo Lagoon, for the draining of the Mootoo Rajawelle and the recovery of its fields. Labourers are wanted.; All CINNAMON remains the property of Government. Persons found carrying bark by night will answer for it at the Fort.; A REWARD of one rix-dollar is offered for the great crocodile of the canal marsh, lately grown bold.' },
+        read: 'NOTICE.; Mr. HAMILTON, Agent of Revenue, is by order of His Excellency surveying the line of a NEW CANAL from the Kelani River to the Negombo Lagoon, for the draining of the Mootoo Rajawelle and the recovery of its fields. Labourers are wanted.; All CINNAMON remains the property of Government. Persons found carrying bark by night will answer for it at the Fort.; A REWARD of one duit is offered for the great crocodile of the canal marsh, lately grown bold.' },
     ],
   },
   {

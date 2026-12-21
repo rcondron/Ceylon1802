@@ -1059,7 +1059,7 @@ export const pack: ContentPack = {
       ],
       participation: { xp: 45 },
       mods: { sell: 1.15, fish: 1.15 },
-      gossip: ['A purser paid a rix-dollar for a single seer-fish last time the ships were in, and thought he had the best of it.', 'When the squadron is in, do your fishing at Nilaveli and your selling on the quay. The headman’s steelyard is honest for one day in the season.', 'Two thousand sailors, and one punch-house. Peg Dowsett bars the door at sunset and serves them through the window.'],
+      gossip: ['A purser paid a duit for a single seer-fish last time the ships were in, and thought he had the best of it.', 'When the squadron is in, do your fishing at Nilaveli and your selling on the quay. The headman’s steelyard is honest for one day in the season.', 'Two thousand sailors, and one punch-house. Peg Dowsett bars the door at sunset and serves them through the window.'],
     },
     {
       id: 'rajarata_noosing', name: 'The Great Noosing at Minneriya', kind: 'hunt', region: 'rajarata',

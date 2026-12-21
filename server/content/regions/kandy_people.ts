@@ -62,7 +62,7 @@ export const kandyPeople: NpcDef[] = [
         { if: seeking, text: 'The casket-tusker? The whole pass has heard it. They say he sat down on a great man’s litter and went off across the fields like a hill taking a walk. If I were an elephant with such a thing on my conscience, I should go where the kitul grows and the gun-men do not. But nobody has asked a carrier.' },
         { text: 'The King’s elephants? They come down to the river at Katugastota, north of the city, morning and evening. It is a thing to see. Keep the width of the river between you and the tuskers.' },
       ]),
-      topic('sell|dealers|strait', '(He turns round at last, and looks at you carefully, and then spits to one side and nods.) Done. Do not tell me where he is: tell my nephew, tonight, and nobody else. Here is your price, in rix-dollars, counted; and here is a thing worth more. That is the seal of the Madige. Press it in wax on any bale between Puttalam and Batticaloa and it will be believed. I do not give it for the money’s sake. I give it because you have just trusted a Moorman with a hanging matter, and that should be remembered on both sides.',
+      topic('sell|dealers|strait', '(He turns round at last, and looks at you carefully, and then spits to one side and nods.) Done. Do not tell me where he is: tell my nephew, tonight, and nobody else. Here is your price, in duits, counted; and here is a thing worth more. That is the seal of the Madige. Press it in wax on any bale between Puttalam and Batticaloa and it will be believed. I do not give it for the money’s sake. I give it because you have just trusted a Moorman with a hanging matter, and that should be remembered on both sides.',
         { if: deciding, do: [{ setFlag: 'kandy_decided' }, { setFlag: 'kandy_to_trader' }, { coins: 1300 }, { giveItem: 'kandy_madige_ring' }, { rep: ['merchants', 6] }, { rep: ['smugglers', 4] }, { rep: ['kandy', -7] }, { questProgress: ['kandy_tusker', 'decide'] }] }),
       topic('sell|dealers|strait', [
         { if: { flag: 'kandy_to_trader' }, text: 'That business is done, and we shall not have another like it, God willing. Have you anything smaller? (SELL)' },
@@ -187,7 +187,7 @@ export const kandyPeople: NpcDef[] = [
     room: 'kandy_hetti_vidiya', doing: 'is turning oil-cakes in a pan at the rest-hall’s cooking-place, and watching the street over the top of it', faction: 'kandy',
     greeting: [
       { if: { questDone: 'kandy_arrival' }, text: 'The secretary has seen you, then; you walk like somebody who has been seen. Good. Your mat is where you left it. Eat something.' },
-      { text: 'A new face, and wet to the knee from the ferry. Put your load down there, not there. A mat is twelve challis and the fire is free; the oil-cakes are neither. Have you been before the King’s secretary yet? No? Then eat first; nobody should meet that man on an empty stomach.' },
+      { text: 'A new face, and wet to the knee from the ferry. Put your load down there, not there. A mat is twelve duits and the fire is free; the oil-cakes are neither. Have you been before the King’s secretary yet? No? Then eat first; nobody should meet that man on an empty stomach.' },
     ],
     topics: [
       topic('city|manners|rules|customs', 'Three things, and I tell every stranger. Do not go about after the evening drum without a torch: a person in the dark is a thief until he proves otherwise. Do not stand in the Great Street when a chief passes: sit, or go behind something. And when you pass the Temple, take off whatever is on your head, even if it is raining, even if it is your own hair. Do that and you will be liked. We are an easy people to live among, once you know which way we are looking.'),
@@ -201,7 +201,7 @@ export const kandyPeople: NpcDef[] = [
         { if: seeking, text: 'Bandula? Child, the city talks of nothing else. He was the gentlest tusker in the stables; he used to take a plantain from a baby. Somebody fired a gun beside his ear at the rehearsal, close as I am to you, and he went through the minister’s litter like a pot through a spider’s web. Some say it was an accident. The drummers were nearest; ask them.' },
         { text: 'This week? The casket-tusker has run off from the stables at Katugastota, and the keepers are going about with faces like spoiled milk. There are robbers on the Matale road again after dark. And the old master of the Ilangam is looking for somebody to go up into the cloud after a man who used to be his friend. Take your choice.' },
       ]),
-      topic('rest|mat|sleep|lodging', 'Twelve challis the night, your own mat or one of mine. Nobody will touch your bundle in my hall: they know what I do with this ladle. (REST, SLEEP.)'),
+      topic('rest|mat|sleep|lodging', 'Twelve duits the night, your own mat or one of mine. Nobody will touch your bundle in my hall: they know what I do with this ladle. (REST, SLEEP.)'),
       topic('name|yourself|family', 'Dingiri Amma. My husband was the rest-hall keeper, and then he died, and the headman looked about for a man to replace him and could not find one who frightened the Chetties as much as I do.'),
     ],
     fallback: ['I keep a rest-hall, not a library. Ask at the monastery.', 'That I have not been told yet. Come back tomorrow.'],

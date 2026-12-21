@@ -29,9 +29,9 @@ list
 !expect Ismail Lebbe Marikar's goods
 !expect Canvas sack
 buy tinderbox
-!expect You buy a tinderbox from Ismail Lebbe Marikar for 2 fanams and 6 challis.
+!expect You buy a tinderbox from Ismail Lebbe Marikar for 30 duits.
 buy 2 torch
-!expect You buy 2 torches from Ismail Lebbe Marikar for 8 challis.
+!expect You buy 2 torches from Ismail Lebbe Marikar for 8 duits.
 buy hand line
 !expect I don't sell that. LIST will show you what I have.
 sell biscuit
@@ -39,8 +39,7 @@ sell biscuit
 sell 2 biscuit
 !expect You have nothing like that in your hands or your open packs.
 purse
-!expect Your purse holds 2 fanams and 9 challis.
-!expect 12 challis make a fanam; 12 fanams make a rix-dollar.
+!expect Your purse holds 33 duits.
 
 # The errand ends with the landlady, and the reward is a level.
 go blue anchor
@@ -51,7 +50,7 @@ talk landlady
 quests
 !expect Quests completed: 1.
 rent
-!expect You pay 1 fanam.
+!expect You pay 12 duits.
 !expect You wake rested. If you are struck down, this is where you will be brought.
 effects
 !expect Well rested

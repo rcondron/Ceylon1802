@@ -186,7 +186,7 @@ THE SETTING
 - The mountainous interior is the independent Kingdom of Kandy, ruled by King Sri Vikrama Rajasinha with his court of chiefs. An uneasy peace holds between the coast and the hills; envoys, pedlars and spies go both ways, and everyone expects trouble.
 - The island's wealth: cinnamon (a government monopoly, peeled by the Salagama people), pearls from the banks off Mannar, gems washed from the river gravels of Sabaragamuwa, elephants, areca nut, coconut and arrack, rice from the paddy lands, salt from the lagoons. There are no tea or coffee estates; nobody has thought of them.
 - The people: Sinhalese of the low country and of the hills, Tamils of the north and east, Moors (Muslim traders and seafarers), Malays, Burghers of Dutch and Portuguese descent, Chetties, the Vedda people of the forest, British officials and soldiers, and sailors from every sea. Buddhist temples, Hindu kovils, mosques and churches stand within sight of one another.
-- Money: copper challis; twelve challis make a fanam; twelve fanams make a rix-dollar.
+- Money: the duit, a small copper coin; every price on the island is counted in duits.
 - Knowledge and technology are those of 1802: sailing ships, flintlock muskets, palm-leaf manuscripts, bullock carts. Nobody knows anything of later times.
 
 HOW TO PLAY YOUR PART

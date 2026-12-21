@@ -66,55 +66,34 @@ export function listJoin(parts: string[], conj = 'and'): string {
   return `${parts.slice(0, -1).join(', ')} ${conj} ${parts[parts.length - 1]}`;
 }
 
-// ── Money ── 12 challis = 1 fanam, 12 fanams = 1 rix-dollar.
+// ── Money ── Everything on the island is counted in duits, the small Dutch copper.
 
-export const CHALLIS_PER_FANAM = 12;
-export const CHALLIS_PER_RIX = 144;
-
-export function money(challis: number): string {
-  const n = Math.max(0, Math.floor(challis));
+export function money(duits: number): string {
+  const n = Math.max(0, Math.floor(duits));
   if (n === 0) return 'nothing';
-  const rd = Math.floor(n / CHALLIS_PER_RIX);
-  const f = Math.floor((n % CHALLIS_PER_RIX) / CHALLIS_PER_FANAM);
-  const c = n % CHALLIS_PER_FANAM;
-  const parts: string[] = [];
-  if (rd) parts.push(`${rd} rix-dollar${rd === 1 ? '' : 's'}`);
-  if (f) parts.push(`${f} fanam${f === 1 ? '' : 's'}`);
-  if (c) parts.push(`${c} challi${c === 1 ? '' : 's'}`);
-  return listJoin(parts);
+  return `${n} duit${n === 1 ? '' : 's'}`;
 }
-export function moneyShort(challis: number): string {
-  const n = Math.max(0, Math.floor(challis));
-  const rd = Math.floor(n / CHALLIS_PER_RIX);
-  const f = Math.floor((n % CHALLIS_PER_RIX) / CHALLIS_PER_FANAM);
-  const c = n % CHALLIS_PER_FANAM;
-  const parts: string[] = [];
-  if (rd) parts.push(`${rd}rd`);
-  if (f) parts.push(`${f}f`);
-  if (c || parts.length === 0) parts.push(`${c}c`);
-  return parts.join(' ');
+export function moneyShort(duits: number): string {
+  const n = Math.max(0, Math.floor(duits));
+  return `${n}d`;
 }
 
 /**
- * Parse an amount such as "5 fanams", "2 rd 3 f", "40", "1 rix-dollar 6 fanams".
- * A bare number means challis. Returns null if nothing parseable.
+ * Parse an amount such as "5 duits", "12d", "40".
+ * A bare number means duits. Returns null if nothing parseable.
  */
 export function parseMoney(input: string): number | null {
   const s = input.toLowerCase().replace(/,|\band\b/g, ' ').trim();
   if (!s) return null;
   if (/^\d+$/.test(s)) return parseInt(s, 10);
-  const re = /(\d+)\s*(rix-?dollars?|rix|rd|fanams?|f|challis|challies|challi|c)\b/g;
+  const re = /(\d+)\s*(duits?|d)\b/g;
   let total = 0;
   let matched = false;
   let rest = s;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     matched = true;
-    const n = parseInt(m[1], 10);
-    const unit = m[2];
-    if (unit.startsWith('r')) total += n * CHALLIS_PER_RIX;
-    else if (unit.startsWith('f')) total += n * CHALLIS_PER_FANAM;
-    else total += n;
+    total += parseInt(m[1], 10);
     rest = rest.replace(m[0], ' ');
   }
   if (!matched || rest.trim()) return null;

@@ -38,8 +38,8 @@ give biscuit to kumara
 !expect You give a ship’s biscuit to Kumara.
 !expect [Kumara] Anula gives you a ship’s biscuit.
 !as Kumara
-give 3 challis to anula
-!expect [Anula] Kumara gives you 3 challis.
+give 3 duits to anula
+!expect [Anula] Kumara gives you 3 duits.
 stow all
 
 # A party: invited, joined, spoken in, followed, left.
@@ -95,21 +95,21 @@ report anula testing the report command
 !goto colombo_wharf
 attack kumara
 !expect You cannot attack Kumara here. Challenge them to a DUEL, or settle it somewhere lawless.
-duel kumara 12 challis
-!expect [Kumara] Anula challenges you to a duel for 1 fanam a side. (ACCEPT or DECLINE)
+duel kumara 12 duits
+!expect [Kumara] Anula challenges you to a duel for 12 duits a side. (ACCEPT or DECLINE)
 !as Kumara
 decline
 !expect [Anula] Kumara declines your challenge.
 !seasoned 8
 !as Anula
-duel kumara 12 challis
+duel kumara 12 duits
 !as Kumara
 accept
-!expect Anula and Kumara square off for a duel — 1 fanam a side!
+!expect Anula and Kumara square off for a duel — 12 duits a side!
 !rounds 3
 !expect Fight!
 !rounds 40
-!expect Anula is beaten — Kumara wins the duel and takes the 2 fanams stake!
+!expect Anula is beaten — Kumara wins the duel and takes the 24 duits stake!
 duel
 !expect Your duelling record: 1 won, 0 lost
 # Nobody is the worse for a friendly bout.
@@ -118,13 +118,13 @@ tend anula
 
 # A sale between players: offered at a price, examined, accepted, paid.
 !as Anula
-offer cutlass to kumara for 8 challis
-!expect [Kumara] Anula offers you a worn cutlass for 8 challis.
+offer cutlass to kumara for 8 duits
+!expect [Kumara] Anula offers you a worn cutlass for 8 duits.
 !as Kumara
 accept
 !expect Your hands are full.
 # The offer stands while the buyer makes room.
 stow left
 accept
-!expect You pay Anula 8 challis and take a worn cutlass.
-!expect [Anula] Kumara pays you 8 challis for a worn cutlass.
+!expect You pay Anula 8 duits and take a worn cutlass.
+!expect [Anula] Kumara pays you 8 duits for a worn cutlass.

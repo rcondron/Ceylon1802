@@ -5,7 +5,7 @@
 talk farmer
 !expect Punchi Appuhamy says
 buy chilli seed
-!expect You buy a pinch of chilli seed from Punchi Appuhamy for 2 challis.
+!expect You buy a pinch of chilli seed from Punchi Appuhamy for 2 duits.
 buy mammoty
 buy water pot
 plant chilli
@@ -33,9 +33,9 @@ talk chetty
 bank
 !expect You have nothing on deposit
 deposit 1000
-!expect Muttiah Chetty counts 6 rix-dollars, 11 fanams and 4 challis twice and enters it in the ledger.
+!expect Muttiah Chetty counts 1000 duits twice and enters it in the ledger.
 withdraw 200
-!expect Left on deposit: 5 rix-dollars, 6 fanams and 8 challis.
+!expect Left on deposit: 800 duits.
 !give coir_rope
 get rope
 put rope in strongbox

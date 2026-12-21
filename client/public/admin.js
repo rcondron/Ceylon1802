@@ -332,7 +332,7 @@
       { head: 'Level', cls: 'num', cell: c => String(c.level) },
       { head: 'Was', cell: c => String(c.background).replace(/_/g, ' ') },
       { head: 'Where', cell: c => c.room },
-      { head: 'Purse / bank', cls: 'num', cell: c => `${c.coins} / ${c.bank} challis` },
+      { head: 'Purse / bank', cls: 'num', cell: c => `${c.coins} / ${c.bank} duits` },
       { head: 'Played', cls: 'num', cell: c => `${c.hours} h` },
       { head: 'Last here', cell: c => when(c.lastActive ?? c.createdAt) },
       { head: 'Account', cell: c => c.account },

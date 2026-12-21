@@ -31,14 +31,14 @@ export const gallePeople: NpcDef[] = [
       topic('arrack|stills|renter', 'Bastian Renda-rala has the arrack rent for the whole district, and paid the Government more for it than this town is worth. Go down to the landing and look. If he likes your face he will show you the stills; if he does not, he will show you the cooper’s mallet.'),
       topic('news|gossip|talk', [
         { if: { questActive: 'galle_false_lights' }, text: 'A brig on the Rumassala rocks, and eleven drowned, and the cargo gone before the Master Attendant could get a boat round. Now, I am only a basket-woman. But a ship does not mistake a cliff for an anchorage unless somebody has helped her.' },
-        { text: 'The fish-renter has seized the boats of some village past Galle for the tax; the tappers are asking another challi a pot; and a ship went on the rocks by Galle in the last blow. That is the whole coast for you: taxes, toddy and wrecks.' },
+        { text: 'The fish-renter has seized the boats of some village past Galle for the tax; the tappers are asking another duit a pot; and a ship went on the rocks by Galle in the last blow. That is the whole coast for you: taxes, toddy and wrecks.' },
       ]),
       topic('name|yourself|family', 'Baba Nona. My husband is a tapper; he comes down from his trees on Sundays. It is an excellent arrangement and I recommend it.'),
     ],
     fallback: ['That did not come past my stall, and so I doubt it happened.', 'Ask at Galle. They know everything at Galle, and charge for it.'],
     barks: [
       'bites off an end of palm-leaf and spits it neatly to one side.',
-      '“Hats! The sun is free, the hat is two challis!”',
+      '“Hats! The sun is free, the hat is two duits!”',
       'counts a passing string of bullock carts under her breath, and seems dissatisfied with the total.',
     ],
     react: { returning: 'Back up the road already? Then you have news. Sit.', friend: 'Here is my best customer, who has never yet bought anything large.' },
@@ -107,7 +107,7 @@ export const gallePeople: NpcDef[] = [
       topic('tapping|toddy|sap|flower', 'You bind the flower so it cannot open, and beat it every day for a week, gently, to make it weep. Then you slice the tip, a hair’s breadth, and hang the pot. Slice too much and the tree is finished for the season; too little and you have climbed for nothing. (TAP the palms. You want a tapping-knife.)'),
       topic('climbing|climb|trunk|notches', 'Toes in the notches, belly to the tree, and go up with your legs; your arms are only to stop you falling off backwards. People climb with their arms, and are tired in ten feet. I can teach you. It costs a little, and the ground is very forgiving the first few times. (TRAIN)'),
       topic('gourd|tree|tall palm|stash', 'The tall one by the road? That was old Juwan’s tree; he kept his savings in the crown because, he said, no thief ever looks up. He was right. He died, and nobody has been able to tell his widow which crown. If you are ever up there, look about you.'),
-      topic('renter|bastian|arrack|price', 'The Renda-rala pays three challis a pot and sells it for thirty when it has been through his copper. We have asked for four. He says he has been ruined twice. He looks very well on it.'),
+      topic('renter|bastian|arrack|price', 'The Renda-rala pays three duits a pot and sells it for thirty when it has been through his copper. We have asked for four. He says he has been ruined twice. He looks very well on it.'),
       topic('name|yourself|family', 'Sirineris. Tapper, son of tappers. We are born on the ground, but that is an accident.'),
     ],
     fallback: ['I would not know. You cannot see that from up there.', 'Ask the Renda-rala. He knows the price of everything below forty feet.'],
@@ -123,7 +123,7 @@ export const gallePeople: NpcDef[] = [
     knowledge: [
       'Toddy tappers walk coir ropes slung between palm crowns, a foot-rope and a hand-rope.',
       'A dead tapper named Juwan hid his savings in the crown of the tall palm by the road.',
-      'The arrack renter pays three challis a pot for sap.',
+      'The arrack renter pays three duits a pot for sap.',
     ],
   },
   {
@@ -356,9 +356,9 @@ export const gallePeople: NpcDef[] = [
         { if: { questActive: 'galle_mask' }, text: 'The Ambalangoda devil-mask? A very fine old piece; much the best in my series. The dancer fellow lent it to me to draw, and I, well, I gave him a receipt. I meant to pay. He would not name a price. It is going to the Society’s museum, where ten thousand people will see it, instead of being sweated into by one man at midnight.; You have come to ask for it back. Hm. Well. You may PAY me what it is worth to science; you may try to PERSUADE me that I am in the wrong, though better men have failed; or you may TRADE me another mask to fill the place on the wall. I am a reasonable man.' },
         { text: 'You are looking at my masks. Ambalangoda work, nearly all. The gold one at the end is the best: a god, not a demon. I had it on loan, and I mean to keep it for the Society.' },
       ]),
-      topic('pay|price|buy|money', 'Four rix-dollars would not be too much for such a piece, and I shall say thirty-two fanams, since you ask civilly. I shall give it to the hospital fund; you need not look at me like that.',
-        { if: { all: [wantsMask, { coins: 384 }] }, do: [{ msg: 'You count thirty-two fanams into his hand. Dr. Cobb lifts the golden mask down from its nail, removes the paper ticket with some regret, and gives it to you.' }, { coins: -384 }, { giveItem: 'galle_deva_mask' }, { questProgress: ['galle_mask', 'get'] }] }),
-      topic('pay|price|buy|money', 'Thirty-two fanams, for the hospital fund. You do not appear to have it about you. Come back when you do; or think of something cleverer.', { if: wantsMask }),
+      topic('pay|price|buy|money', 'Four duits would not be too much for such a piece, and I shall say thirty-two duits, since you ask civilly. I shall give it to the hospital fund; you need not look at me like that.',
+        { if: { all: [wantsMask, { coins: 384 }] }, do: [{ msg: 'You count thirty-two duits into his hand. Dr. Cobb lifts the golden mask down from its nail, removes the paper ticket with some regret, and gives it to you.' }, { coins: -384 }, { giveItem: 'galle_deva_mask' }, { questProgress: ['galle_mask', 'get'] }] }),
+      topic('pay|price|buy|money', 'Thirty-two duits, for the hospital fund. You do not appear to have it about you. Come back when you do; or think of something cleverer.', { if: wantsMask }),
       topic('persuade|reason|argue|wrong', '…A tool. You say it is a tool. (He takes off his spectacles and polishes them for some time.) I had a case of lancets stolen from me at Madras, in ’94. They were my father’s. I operated for a month with a set borrowed from a ship’s surgeon, and I never once cut true.; Damn it. Damn it, take the thing. And tell him I am sorry; I should not know how.',
         { if: { all: [wantsMask, { any: [{ skill: ['diplomacy', 12] }, { skill: ['medicine', 15] }, { attr: ['presence', 14] }] }] }, do: [{ msg: 'Dr. Cobb lifts the golden mask down from its nail and puts it into your hands, rather quickly, like a man taking off a dressing.' }, { giveItem: 'galle_deva_mask' }, { questProgress: ['galle_mask', 'get'] }, { skillXp: ['diplomacy', 80] }] }),
       topic('persuade|reason|argue|wrong', 'My dear fellow, I have heard all that from the dancer himself, and with gestures. Superstition is superstition. You will need a better argument than that, or a better tongue to put it with.', { if: wantsMask }),
@@ -409,7 +409,7 @@ export const gallePeople: NpcDef[] = [
         { if: { flag: 'galle_decided' }, text: 'An old servant of the Company, like myself. One hears he has fallen into bad ways. I have not seen him in years.; That is what I shall say, you understand, whoever asks.' },
         { text: 'The name is familiar. A boatswain of the Company’s, long ago; a rough fellow. I really could not tell you what became of him.' },
       ]),
-      topic('silence|price|bargain|book', 'So you can read. (He closes the ledger, slowly, and folds his hands on it.) Let us be men of business. That book hangs four fishermen and inconveniences me. The fishermen will hang in any case, the moment an Englishman reads their names. I, on the other hand, can be grateful. Sixty fanams, now, in silver: more than the Government will give you. The book goes into my stove. Hendrik shows no more lights; I give you my word, and my word is the one thing I do not sell cheap. And you have a friend in Pedlar Street for as long as you live on this coast.; There. That is sense. Nobody is wiser, nobody is hanged, and the dead, my friend, are dead either way.',
+      topic('silence|price|bargain|book', 'So you can read. (He closes the ledger, slowly, and folds his hands on it.) Let us be men of business. That book hangs four fishermen and inconveniences me. The fishermen will hang in any case, the moment an Englishman reads their names. I, on the other hand, can be grateful. Sixty duits, now, in silver: more than the Government will give you. The book goes into my stove. Hendrik shows no more lights; I give you my word, and my word is the one thing I do not sell cheap. And you have a friend in Pedlar Street for as long as you live on this coast.; There. That is sense. Nobody is wiser, nobody is hanged, and the dead, my friend, are dead either way.',
         { if: deciding, do: [{ setFlag: 'galle_decided' }, { setFlag: 'galle_silenced' }, { takeItem: 'galle_wreckers_book' }, { coins: 720 }, { rep: ['smugglers', 8] }, { rep: ['merchants', 4] }, { rep: ['crown', -5] }, { rep: ['fishers', -3] }, { questProgress: ['galle_false_lights', 'decide'] }] }),
       topic('silence|price|bargain|book', [
         { if: { flag: 'galle_silenced' }, text: 'It burned very well; the canvas cover took a little longer. We need not mention it again.' },
@@ -712,7 +712,7 @@ export const gallePeople: NpcDef[] = [
       { text: 'There is no fish to sell, stranger. There are no boats to catch it. If you have come to look at a village with its legs cut off, look, and go on.' },
     ],
     topics: [
-      topic('boats|canoes|seized|notice', 'Eight oru. My father built two of them. The renter’s men came with a paper and a guard of sepoys and put the Government’s wax on every one, for eleven rix-dollars of tax that we could not pay because the fish did not run in the south-west blow. A boat under seal catches nothing. So next season we shall owe twenty-two.'),
+      topic('boats|canoes|seized|notice', 'Eight oru. My father built two of them. The renter’s men came with a paper and a guard of sepoys and put the Government’s wax on every one, for eleven duits of tax that we could not pay because the fish did not run in the south-west blow. A boat under seal catches nothing. So next season we shall owe twenty-two.'),
       topic('fish-rent|tax|renter|government', 'One fish in four to the King. It was so under the Dutch, and the Portuguese, and the kings before them; we do not complain of the share. But the Dutch took it in fish, on the beach. The English sell the right to a renter for silver, and the renter wants silver from us, and a fish cannot be turned into silver when there is nobody to buy it.'),
       topic('fishing|nets|sea|learn', 'I have forgotten more about this sea than the Master Attendant has in his books. Where the seer run and when; how to read the birds; how to throw a net from a rock so that it opens like a flower. I will teach anyone. It is all I have left to give that the renter cannot seal. (TRAIN)'),
       topic('wreck|hopewell|brig|rocks', [
@@ -723,7 +723,7 @@ export const gallePeople: NpcDef[] = [
         { if: { flag: 'galle_decided' }, text: 'It is finished. Let it be finished.' },
         { text: 'I know nothing about any light.; You should go, stranger. It will be dark soon, and the road past Rumassala is not good at night.' },
       ]),
-      topic('warn|book|truth|confess', 'So it is written down. (The wooden needle stops.) Then hear the rest of it, since you have come here first, and not to the fort. The big man, Hendrik, came when the children had not eaten for two days. Six rix-dollars, to carry oil up the Point and keep a fire. He said: it is only to bring the smugglers’ boat in; no harm to anyone. Twice we lit it and nothing came, and we believed him. The third night the brig came. We heard her strike. I have heard a great many things in my life, and I will hear that one when I am dying. We went out. We got seven. Kirineris and little Juwan went under her counter and did not come up. And Hendrik’s men went past us in the dark, past the men in the water, to the bales.; I will take that book to the Master Attendant myself, and my eight crews with me, and we will say all of it, with the Burgher’s name at the front. They may hang us. But they will hang him beside us; and you have given us the chance to walk in on our own feet. Here. My father tied this for me. I have no son at home to wear it now.',
+      topic('warn|book|truth|confess', 'So it is written down. (The wooden needle stops.) Then hear the rest of it, since you have come here first, and not to the fort. The big man, Hendrik, came when the children had not eaten for two days. Six duits, to carry oil up the Point and keep a fire. He said: it is only to bring the smugglers’ boat in; no harm to anyone. Twice we lit it and nothing came, and we believed him. The third night the brig came. We heard her strike. I have heard a great many things in my life, and I will hear that one when I am dying. We went out. We got seven. Kirineris and little Juwan went under her counter and did not come up. And Hendrik’s men went past us in the dark, past the men in the water, to the bales.; I will take that book to the Master Attendant myself, and my eight crews with me, and we will say all of it, with the Burgher’s name at the front. They may hang us. But they will hang him beside us; and you have given us the chance to walk in on our own feet. Here. My father tied this for me. I have no son at home to wear it now.',
         { if: deciding, do: [{ setFlag: 'galle_decided' }, { setFlag: 'galle_warned' }, { takeItem: 'galle_wreckers_book' }, { giveItem: 'galle_fishers_knot' }, { rep: ['fishers', 10] }, { rep: ['crown', 2] }, { rep: ['smugglers', -6] }, { rep: ['merchants', -3] }, { questProgress: ['galle_false_lights', 'decide'] }] }),
       topic('warn|book|truth|confess', [
         { if: { flag: 'galle_warned' }, text: 'We said all of it. The Master Attendant listened with his face turned to the window, and at the end he said: who went out to her? I told him. He said: then I will stand surety for your boats. I have not understood the English before this, and I do not now, but I have stopped trying.' },
@@ -744,10 +744,10 @@ export const gallePeople: NpcDef[] = [
     persona: 'A gaunt, proud, grief-struck old headman of the fishing hamlet of Talpe, whose boats have been seized for tax. Speaks little, in short hard sentences, mending nets as he talks. Carries the guilt of having let his starving men light the false beacon that wrecked the Hopewell.',
     knowledge: [
       'The Government takes a quarter of every catch as fish-rent; under the British it is farmed to a renter who demands cash.',
-      'The eight canoes of Talpe were seized for eleven rix-dollars of arrears.',
+      'The eight canoes of Talpe were seized for eleven duits of arrears.',
       'His men rescued seven survivors of the Hopewell; two of his own drowned doing it.',
     ],
-    secrets: ['His men, starving, were paid six rix-dollars by Black Hendrik to keep a fire on Rumassala point, and were told it was only to guide a smugglers’ boat.'],
+    secrets: ['His men, starving, were paid six duits by Black Hendrik to keep a fire on Rumassala point, and were told it was only to guide a smugglers’ boat.'],
   },
   {
     id: 'galle_coir_woman', name: 'Nonnohamy', short: 'a broad, loud, laughing woman', pronoun: 'she', keywords: ['coir-woman', 'spinner', 'nonnohamy', 'forewoman', 'woman', 'beater'],

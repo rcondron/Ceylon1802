@@ -27,7 +27,7 @@ export const colomboPeople: NpcDef[] = [
       { text: 'Still alive, {name}? Good. The island has not eaten you yet. It tries with everyone.' },
     ],
     topics: [
-      topic('page|ledger|proof|paper', '(He goes the colour of his own paper.) Where did you... no. No, do not tell me. …Two hundred and twelve rix-dollars. That is what my father left us, with his name on it: a debt to the Chetty in Sea Street, and my mother in the house in Hulftsdorp that he mortgaged to pay the interest. A tally clerk has eighteen rix-dollars a month. Kalu Rodrigo found me the way such men always find such people. “Only write it down as rats,” he said. “Who counts rats?” (He coughs for some time.) You may take that page to Mr Tench. It is your right, and he will make a great example of me. Or you may GIVE it to me, and I swear on my father’s grave that no bale will go down that ramp again. I have nothing to bargain with but that.',
+      topic('page|ledger|proof|paper', '(He goes the colour of his own paper.) Where did you... no. No, do not tell me. …Two hundred and twelve duits. That is what my father left us, with his name on it: a debt to the Chetty in Sea Street, and my mother in the house in Hulftsdorp that he mortgaged to pay the interest. A tally clerk has eighteen duits a month. Kalu Rodrigo found me the way such men always find such people. “Only write it down as rats,” he said. “Who counts rats?” (He coughs for some time.) You may take that page to Mr Tench. It is your right, and he will make a great example of me. Or you may GIVE it to me, and I swear on my father’s grave that no bale will go down that ramp again. I have nothing to bargain with but that.',
         { if: { hasItem: 'colombo_ledger_page' }, label: 'the torn page' }),
       topic('advice|tips|rules|newcomer', 'Three rules for the newly landed. One: you have two hands, and whatever is in them is all the world sees of you; STOW what you are not using, and look at your HANDS before you walk into a church or a counting-house. Two: nobody in Colombo tells you anything unless you ask; ASK everyone about everything. Three: the sun kills more Europeans in this island than the Kandyans ever did. Drink. Rest in the heat. And type HELP when you are lost, there is no shame in it.',
         { leads: ['town', 'money'] }),
@@ -41,8 +41,8 @@ export const colomboPeople: NpcDef[] = [
       topic('dutch|burghers|burgher|company|grandfather', 'My grandfather came out from Delft as a soldier of the Honourable Company with one shirt and the fever. He married here, as they all did. So we are Dutch by name, Sinhalese by the weather, Portuguese in the kitchen, and since ’96 English by conquest. When the English ask what a Burgher is, I say: the people who were running this town before you came and will be running it after you are gone. But I say it politely.'),
       topic('english|british|governor|north', 'Mr North? A clever gentleman. He reads Greek, they say, and keeps a good table, and he would dearly like to be remembered for something. That is the dangerous kind. The Company’s governors only wanted to be rich; you knew where you were with them.'),
       topic('searcher|tench|customs', 'Mr Tench, in the Customs House, east of here. A loud man, and an honest one, which is rarer and a good deal more inconvenient. Everyone who lands must be entered in his book. He was a purser in the King’s navy and looks at every bale as if it had personally lied to him.'),
-      topic('anchor|lodging|bed|anna|inn|tavern', 'The Blue Anchor, in the Pettah, north side of Main Street. The widow de Waas keeps it. A fanam the night, clean sheets, and she knows more of what goes on in this town than the Governor’s whole office. Tell her Pieter sent you.'),
-      topic('money|coins|bank|shroff', 'Twelve challis to the fanam; twelve fanams to the rix-dollar. Do not carry more than you can afford to lose; Muttiah Chetty in Sea Street keeps a strongbox for anyone who asks, and nobody has ever robbed a Chetty twice. If you find old Company coin, the duits and ducatoons, he will give you its weight honestly.'),
+      topic('anchor|lodging|bed|anna|inn|tavern', 'The Blue Anchor, in the Pettah, north side of Main Street. The widow de Waas keeps it. A duit the night, clean sheets, and she knows more of what goes on in this town than the Governor’s whole office. Tell her Pieter sent you.'),
+      topic('money|coins|bank|shroff', 'Every price on the island is counted in duits, the little copper coin. Do not carry more than you can afford to lose; Muttiah Chetty in Sea Street keeps a strongbox for anyone who asks, and nobody has ever robbed a Chetty twice. If you find old Company coin, the duits and ducatoons, he will give you its weight honestly.'),
       topic('name|yourself|you|pieter', 'Pieter Jansz, tally clerk to His Majesty’s Customs, formerly to the Honourable Company, as my father was and his father. Three generations of us have counted what other people own. It gives one a certain view of things.'),
       topic('kalu|rodrigo', '(Too quickly.) I do not know the name.', { hidden: true }),
     ],
@@ -66,9 +66,9 @@ export const colomboPeople: NpcDef[] = [
     persona: 'A dry, precise, anxious and fundamentally kind young Dutch Burgher clerk. Counts things aloud in the middle of sentences. Formal English with an occasional Dutch “ja” or “nee”. Proud of his family, frightened for his mother, and ashamed of something. Deflects any talk of cinnamon or the godown cellar.',
     knowledge: [
       'New arrivals must report to Josiah Tench, the Searcher, at the Customs House east of the wharf.',
-      'The Blue Anchor punch-house in the Pettah, kept by the widow Anna de Waas, lets beds at a fanam a night.',
+      'The Blue Anchor punch-house in the Pettah, kept by the widow Anna de Waas, lets beds at a duit a night.',
       'Don Bastian the storekeeper pays a bounty for rats killed in the godown lane north of the wharf.',
-      'Money: 12 challis make a fanam, 12 fanams a rix-dollar. Muttiah Chetty in Sea Street keeps strongboxes.',
+      'Money: the duit, copper, and prices plain. Muttiah Chetty in Sea Street keeps strongboxes.',
       'The south-west monsoon (May to September) closes the Colombo roadstead to shipping.',
     ],
     secrets: ['Never admit to falsifying the tally books, to knowing Kalu Rodrigo, or to the tunnel under the godowns, unless the player is holding the torn ledger page.'],
@@ -111,7 +111,7 @@ export const colomboPeople: NpcDef[] = [
     react: { returning: 'You again. Still on the dry side of the sea, I see.', friend: 'Ha! My passenger. Come, sit in the stern like a governor.' },
     services: {
       transport: [
-        { to: 'colombo_point', label: 'Mutwal Point, by the shore', cost: 3, sea: true, msg: 'You pay Siman three challis and take a place among the bales. Eight oars bite together; the oar-song starts; the fort wall slides by, then the godowns, then the palms of Mutwal. He runs her in through the surf at the river mouth with one contemptuous sweep of the steering oar, and you jump ashore dry to the knee.' },
+        { to: 'colombo_point', label: 'Mutwal Point, by the shore', cost: 3, sea: true, msg: 'You pay Siman three duits and take a place among the bales. Eight oars bite together; the oar-song starts; the fort wall slides by, then the godowns, then the palms of Mutwal. He runs her in through the surf at the river mouth with one contemptuous sweep of the steering oar, and you jump ashore dry to the knee.' },
       ],
       train: { skills: ['navigation', 'diving'], max: 15, cost: 4 },
     },
@@ -567,7 +567,7 @@ export const colomboPeople: NpcDef[] = [
     greeting: [
       { if: { time: 'dawn' }, text: 'First of the day! Sit, sit, the first hopper is for luck, the second is for hunger. Egg in it? Of course egg in it; look at you.' },
       { if: { background: 'farmers_child' }, text: 'Aiyo, a village child, I can tell by the feet, and so thin! What did they feed you on that ship, rope? Sit. Eat.' },
-      { text: 'Hoppers! Hot hoppers! You, yes, you with the hungry face. Come. One challi and you will not need to eat till noon.' },
+      { text: 'Hoppers! Hot hoppers! You, yes, you with the hungry face. Come. One duit and you will not need to eat till noon.' },
     ],
     topics: [
       topic('hoppers|appa|food|eat', 'Rice flour, coconut milk, a little toddy to make it rise, and a night to think about it. Then the pan, very hot, and you swirl (so) thin and crisp at the edge, soft in the middle. Plain, or with an egg. And string hoppers, steamed, for people with no teeth and Englishmen.'),
@@ -614,12 +614,12 @@ export const colomboPeople: NpcDef[] = [
     ],
     greeting: [
       { if: { questActive: 'colombo_first_steps' }, text: 'A new face, and looking for someone. That’ll be me.' },
-      { if: { questNone: 'colombo_first_steps' }, text: 'Good day. Punch is two challis the glass, a bed is a fanam, and trouble is extra. You look fresh landed, if Pieter Jansz on the wharf has not talked to you yet, he will.' },
+      { if: { questNone: 'colombo_first_steps' }, text: 'Good day. Punch is two duits the glass, a bed is a duit, and trouble is extra. You look fresh landed, if Pieter Jansz on the wharf has not talked to you yet, he will.' },
       { if: { time: 'night' }, text: 'Late for honest folk. Never mind; I keep a house for all sorts, so long as they pay and don’t bleed on the sand. What’ll it be?' },
       { text: 'So. You again. Sit where you like, not there, that’s the Sergeant’s. What’ll it be?' },
     ],
     topics: [
-      topic('rooms|bed|lodging|sleep|rent', 'A fanam the night (twelve challis) a clean mat, a net, and nobody goes through your pockets, which is more than they’ll promise you at the Burgher’s Arms. RENT, and you’ll wake whole. And mark this: wherever you last took a bed is where they’ll carry you if you’re knocked on the head. Better here than the hospital. The hospital charges.'),
+      topic('rooms|bed|lodging|sleep|rent', 'A duit the night (twelve duits) a clean mat, a net, and nobody goes through your pockets, which is more than they’ll promise you at the Burgher’s Arms. RENT, and you’ll wake whole. And mark this: wherever you last took a bed is where they’ll carry you if you’re knocked on the head. Better here than the hospital. The hospital charges.'),
       topic('punch|arrack|drink|madeira', 'Punch, from panch, five: arrack, lime, jaggery, nutmeg, water. My husband’s receipt. Arrack by the bottle if you’ve a long road. Toddy for the mornings. And Madeira, for officers and funerals.'),
       topic('husband|widow|captain|waas', 'Captain de Waas, of the Company’s artillery. Thirty years with the guns on that sea wall, you’ll have seen them. He had them shotted and run out the morning the English came, and then the order came down from the Governor to draw the charges and open the gate. He obeyed it. He was dead inside the twelvemonth. The surgeon wrote “fever.” I know what I’d have written.', { leads: ['surrender'] }),
       topic('surrender|1796|meuron|fall', 'You want to know how Colombo fell? It was sold. The Company kept a Swiss regiment (de Meuron’s) because the Company never fought where it could hire. And a Scotch professor, a Mr Cleghorn, went to Switzerland with a bag of English gold and bought the colonel across a dinner table. The Swiss marched out; there was nobody to man the walls; and old van Angelbeek signed. Not a shot. My husband never fired a gun in anger in thirty years, and the one day he might have… well. That is the English for you. They do not conquer. They purchase.'),
@@ -663,7 +663,7 @@ export const colomboPeople: NpcDef[] = [
     },
     persona: 'A formidable, dry, clear-eyed Dutch Burgher widow who runs her tavern with military order. Says little, misses nothing, never flatters. Bitter about the 1796 surrender and loyal to her dead husband’s memory; quietly kind to strays. Trades in information as carefully as in arrack.',
     knowledge: [
-      'A bed at the Blue Anchor costs a fanam (12 challis); the last inn you rented at is where you are carried when struck down.',
+      'A bed at the Blue Anchor costs a duit (12 duits); the last inn you rented at is where you are carried when struck down.',
       'Colombo surrendered in February 1796 after Hugh Cleghorn bought over the Swiss de Meuron regiment.',
       'Kandyan officials seized areca from Puttalam traders; the Customs Searcher is missing seventeen bales of cinnamon.',
       'Lamprais (lomprijst) is the Burgher Sunday dish: rice, mixed-meat curry and sambols baked in a plantain leaf.',
@@ -685,7 +685,7 @@ export const colomboPeople: NpcDef[] = [
     topics: [
       topic('pancha|game|cowries|rules|play', 'Pancha keliya. Six shells. You throw, the mouths that fall upward are your count. A one, a five or a six brings a counter onto the board, and gives you the shells again. Then you race your three counters round and home before I race mine; land on me and I go back to the start, unless I sit on a marked square. That is all. A child learns it in a morning and a wise man loses money at it all his life. PLAY, and name a stake, or play for nothing, the first time.'),
       topic('luck|cheat|trick', 'Luck? There is no luck. There is the wrist, and there is knowing when to move which counter. I do not cheat. Why would I cheat? Cheating is for people who cannot play.'),
-      topic('stakes|money|bet', 'Small, small. Two challis, five, up to five fanams if you are feeling rich or I am feeling poor. The widow will not have more on her floor; she says big stakes bring knives.'),
+      topic('stakes|money|bet', 'Small, small. Two duits, five, up to five duits if you are feeling rich or I am feeling poor. The widow will not have more on her floor; she says big stakes bring knives.'),
       topic('malays|regiment|people', 'My grandfather was a prince’s soldier in Madura. The Dutch sent him here in chains with his prince; then they found he could fight and gave him a musket instead. Now we fight for the English. Tomorrow, who knows? We are soldiers. It is the one thing nobody has ever taken from us.'),
       topic('kris|knife|blade', 'You do not touch another man’s kris. Not ever. It has a spirit, this one was my father’s and it has drunk. You see the waves in the blade? Each smith has his number: three, five, seven. And you never draw it only to look. If it comes out, it must taste something, even if it is only a lime.'),
       topic('subedar|kassim|officer', 'Tuan Kassim. He can cut a hanging thread with a sword and not move the weight on the end. I have seen it. He will teach you, if he thinks you are worth the trouble. Most are not. I am not; he has told me so, very kindly.'),
@@ -710,7 +710,7 @@ export const colomboPeople: NpcDef[] = [
     persona: 'A cheerful, charming, sharp Malay corporal and expert cowrie-gambler. Speaks light, quick, friendly English; calls everyone “friend”. Proud of his people’s soldiering, reverent about his kris, and quietly troubled that kinsmen serve the King of Kandy.',
     knowledge: [
       'Pancha keliya: six cowries are thrown, a one, five or six enters a counter and earns another throw; first to bring three counters home wins.',
-      'Stakes at the Blue Anchor run from nothing to five fanams.',
+      'Stakes at the Blue Anchor run from nothing to five duits.',
       'The Ceylon Malays descend from soldiers and exiled princes brought from Java and Madura by the Dutch.',
       'Subedar Tuan Kassim on Slave Island teaches the sword to those he judges worthy.',
     ],

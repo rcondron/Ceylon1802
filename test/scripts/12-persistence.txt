@@ -27,7 +27,7 @@ hands
 !expect Left hand: a bundle of 7 coconuts.
 !goto colombo_shroff
 deposit 100
-!expect On deposit: 8 fanams and 4 challis.
+!expect On deposit: 100 duits.
 drop bundle
 !give coir_rope
 deposit rope
@@ -36,7 +36,7 @@ get bundle
 !skill fishing 30
 !goto colombo_tavern
 score
-!expect on deposit 8 fanams and 4 challis
+!expect on deposit 100 duits
 quests
 !expect [x] Walk through the fort to the Pettah
 
@@ -52,7 +52,7 @@ inv
 !expect a pair of canvas trousers — on your legs
 score
 !expect Anula — level 1 · Deckhand
-!expect on deposit 8 fanams and 4 challis
+!expect on deposit 100 duits
 quests
 !expect Come Ashore
 !expect [x] Report to the Searcher at the Customs House
@@ -73,7 +73,7 @@ unbundle 2
 drop all
 !goto colombo_shroff
 balance
-!expect You have 8 fanams and 4 challis on deposit
+!expect You have 100 duits on deposit
 !expect Your strongbox holds a coil of coir rope.
 withdraw rope
 !expect coil of coir rope

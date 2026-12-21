@@ -26,11 +26,11 @@ bundle
 !expect The bundle is a full lot of 10 already
 # Cheap common goods are bought only by the full tied lot, by whoever pays best.
 value bundle
-!expect Podi Menike would give you 4 challis for the lot.
+!expect Podi Menike would give you 4 duits for the lot.
 sell 3 coconuts
 !expect Coconuts I do not buy by the piece. Tie them in bundles of 10
 sell coconut
-!expect You sell a bundle of 10 coconuts to Podi Menike for 4 challis.
+!expect You sell a bundle of 10 coconuts to Podi Menike for 4 duits.
 sell coconut
 !expect Coconuts sell only in tied bundles of 10.
 bundle 10 coconut
@@ -95,7 +95,7 @@ backroom
 !expect Ismail Lebbe Marikar's back room
 !expect Explorer’s pack
 buy explorers pack
-!expect You buy an explorer’s pack from Ismail Lebbe Marikar for 12 rix-dollars and 6 fanams.
+!expect You buy an explorer’s pack from Ismail Lebbe Marikar for 1800 duits.
 # Rare things are few: one, and then none until he has another.
 buy explorers pack
 !expect I'm out of explorer’s packs for now.
@@ -138,23 +138,23 @@ talk widow
 !expect Aletta Toussaint says
 !coins 5000
 deposit 1000
-!expect Aletta Toussaint counts 6 rix-dollars, 11 fanams and 4 challis twice and enters it in the ledger.
+!expect Aletta Toussaint counts 1000 duits twice and enters it in the ledger.
 balance
 !expect on deposit
 withdraw 400
-!expect Aletta Toussaint counts out 2 rix-dollars, 9 fanams and 4 challis onto the table.
+!expect Aletta Toussaint counts out 400 duits onto the table.
 !goto negombo_chilaw_road
 talk meera
 !expect Meera Saibo says
 !give deer_hide 3
 value hide
-!expect Meera Saibo would give you 4 fanams and 3 challis for the lot.
+!expect Meera Saibo would give you 51 duits for the lot.
 sell all hide
-!expect You sell 3 deer hides to Meera Saibo for 4 fanams and 3 challis.
+!expect You sell 3 deer hides to Meera Saibo for 51 duits.
 !give fowl_feather 20
 sell feathers
 !expect Jungle-fowl feathers I do not buy by the piece. Tie them in bundles of 20
 bundle
 !expect A full lot of 20: the count traders buy by.
 sell bundle
-!expect You sell a bundle of 20 jungle-fowl feathers to Meera Saibo for 11 challis.
+!expect You sell a bundle of 20 jungle-fowl feathers to Meera Saibo for 11 duits.

@@ -1090,7 +1090,7 @@ register(['extinguish', 'douse', 'snuff'], (p, arg) => light(p, arg, false), { c
 register(['refill', 'fill'], (p, arg) => refill(p, arg), { cat: 'Hands & inventory', usage: 'REFILL <lamp> — with oil you carry. FILL <gourd> — with water, at a well, stream or tank.' });
 register(['empty'], (p, arg) => empty(p, arg), { cat: 'Hands & inventory', usage: 'EMPTY <container> [INTO <container>].' });
 register(['purse', 'coins', 'money', 'wealth'], p => {
-  p.send('inventory', `Your purse holds ${money(p.coins)}.${p.bank ? ` You have ${money(p.bank)} on deposit.` : ''}\n(12 challis make a fanam; 12 fanams make a rix-dollar.)`);
+  p.send('inventory', `Your purse holds ${money(p.coins)}.${p.bank ? ` You have ${money(p.bank)} on deposit.` : ''}`);
 }, { cat: 'Hands & inventory', usage: 'PURSE — count your money.', free: true });
 
 export { handsText, inventoryText, matchesWords };

@@ -14,7 +14,7 @@ function addTags(base: string[], extra?: string[]): string[] | undefined {
   return all.length ? all : undefined;
 }
 
-/** Any item: id, name, type, weight (lb), value (challis), description, then any other fields. */
+/** Any item: id, name, type, weight (lb), value (duits), description, then any other fields. */
 export function item(id: Id, name: string, type: ItemType, weight: number, value: number, desc: string, x: Extra = {}): ItemDef {
   return { id, name, type, weight, value, desc, ...x };
 }

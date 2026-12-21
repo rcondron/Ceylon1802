@@ -12,10 +12,10 @@ talk mestre
 # Everyone on the wharf who carries is heard, with every fare; what is closed to a newcomer says so.
 travel
 !expect Mestre Jacinto Rozairo can take you
-!expect Galle, down the south-west coast — 5 fanams (not available to you yet)
-!expect Mannar, up the west coast by the pearl banks — 9 fanams (not available to you yet)
+!expect Galle, down the south-west coast — 60 duits (not available to you yet)
+!expect Mannar, up the west coast by the pearl banks — 108 duits (not available to you yet)
 !expect Siman Tindal can take you
-!expect Mutwal Point, by the shore — 3 challis
+!expect Mutwal Point, by the shore — 3 duits
 # A refusal is spoken by the carrier; a place nobody goes to brings the list again.
 travel galle
 !expect Mestre Jacinto Rozairo says
@@ -28,24 +28,24 @@ travel kandy
 # A pass from the Government opens the northern passage; those left on the wharf see the going.
 !give travel_pass 1
 travel mannar
-!expect You pay your nine fanams and are rowed out to the sloop.
+!expect You pay a hundred and eight duits and are rowed out to the sloop.
 !expect Mannar: the Dhoni Quay
 !expect [Watcher] Greenhorn takes passage with Mestre Jacinto Rozairo.
 !absent Greenhorn is gone.
 talk muttu
 travel
 !expect Muttu Karuppan can take you
-!expect Jaffna, up the coast inside the shoals — 6 fanams
-!expect Colombo, down the west coast — 9 fanams
+!expect Jaffna, up the coast inside the shoals — 72 duits
+!expect Colombo, down the west coast — 108 duits
 # Part of a place's name will do; and those on the quay see the coming.
 travel col
-!expect You pay your nine fanams and step down among the bales.
+!expect You pay a hundred and eight duits and step down among the bales.
 !expect The Landing Wharf
 !expect [Watcher] Greenhorn arrives.
 
 # A short hop along the shore, by the other carrier.
 travel mutwal
-!expect You pay Siman three challis and take a place among the bales.
+!expect You pay Siman three duits and take a place among the bales.
 !expect [Watcher] Greenhorn takes passage with Siman Tindal.
 travel
 !goto colombo_wharf
@@ -61,25 +61,25 @@ travel galle
 # Standing enough opens Galle without a pass.
 !level 9
 travel
-!expect Galle, down the south-west coast — 5 fanams
-!absent Galle, down the south-west coast — 5 fanams (not available to you yet)
+!expect Galle, down the south-west coast — 60 duits
+!absent Galle, down the south-west coast — 60 duits (not available to you yet)
 travel galle
-!expect You pay your five fanams
+!expect You pay your sixty duits
 
 # The yathra at Dodanduwa: a keel and ribs until the builders finish her, then a ship that goes round the island.
 !goto galle_hikkaduwa
 talk abaran
 !expect a pilot without a ship
 travel
-!expect Colombo, north up the palm coast — 4 fanams (not available to you yet)
+!expect Colombo, north up the palm coast — 48 duits (not available to you yet)
 travel colombo
 !expect In what? There is the ship: a keel, some ribs, and the Baas’s good intentions.
 !absent You pay
 !worldflag galle_yathra_built
 travel
-!expect Colombo, north up the palm coast — 4 fanams
-!expect Trincomalee, east about round the Basses — 1 rix-dollar and 2 fanams (not available to you yet)
+!expect Colombo, north up the palm coast — 48 duits
+!expect Trincomalee, east about round the Basses — 168 duits (not available to you yet)
 travel colombo
-!expect You pay your four fanams and are paddled out on a raft to the yathra.
+!expect You pay your forty-eight duits and are paddled out on a raft to the yathra.
 !expect The Landing Wharf
 !expect [Watcher] Greenhorn arrives.

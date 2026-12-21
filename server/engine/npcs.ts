@@ -820,7 +820,7 @@ export function sell(p: Player, npc: NpcDef, list: items.Inst[], qty: number): v
   if (!sold.length) {
     if (odd) { lotNote(); return; }
     say(p, npc, full ? 'Empty it first. I buy the bag, not what is in it.'
-      : worthless ? 'That is not worth a challi to me. Bring me more of it, or bring me better.'
+      : worthless ? 'That is not worth a duit to me. Bring me more of it, or bring me better.'
         : refused ? "That's not something I deal in." : 'You have nothing of the kind to sell.');
     return;
   }

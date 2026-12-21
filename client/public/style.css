@@ -382,6 +382,7 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .m-error { color: var(--red); }
 .m-chat { color: var(--sea); }
 .m-npc { padding-left: 0.75em; border-left: 2px solid var(--brass); }
+.m-player { border: 1px solid var(--faint); border-radius: var(--radius); padding: 0.5em 0.75em; margin: 0.35em 0; background: color-mix(in srgb, var(--brass) 6%, transparent); white-space: pre-wrap; }
 .m-quest { color: var(--jade); }
 .m-skill { color: var(--jade); font-family: var(--ui); font-size: 0.86em; }
 .m-loot { color: color-mix(in srgb, var(--brass) 75%, var(--text)); }

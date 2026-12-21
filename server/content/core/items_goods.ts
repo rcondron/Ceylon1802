@@ -251,7 +251,7 @@ export const goods: ItemDef[] = [
     { article: 'the', unique: true, tags: ['legendary'], hands: 2 }),
   fish('old_man_of_the_kelani', 'Old Man of the Kelani', 110.0, 2200, 'A walaya longer than a canoe, scarred, whiskered and immensely old.',
     { article: 'the', unique: true, tags: ['legendary'], hands: 2 }),
-  fish('rathu_raja', 'Rathu Raja', 62.0, 3000, 'The Red King: a mahseer with scales the size of rix-dollars, each one edged in copper.',
+  fish('rathu_raja', 'Rathu Raja', 62.0, 3000, 'The Red King: a mahseer with scales the size of duits, each one edged in copper.',
     { article: '', unique: true, tags: ['legendary'], hands: 2 }),
   fish('pearl_eater', 'Pearl-Eater', 380.0, 4200, 'A grouper as big as a ship’s boat, which has lived for a century on the oyster banks. Divers leave offerings so as not to meet it.',
     { article: 'the', unique: true, tags: ['legendary'], hands: 2 }),

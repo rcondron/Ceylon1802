@@ -120,7 +120,7 @@ export interface Cond {
   season?: Season | Season[];
   moon?: 'full' | 'new';
   tide?: 'low' | 'high';
-  /** Carries at least this many challis. */
+  /** Carries at least this many duits. */
   coins?: number;
   /** Named world event is currently running. */
   event?: Id;
@@ -1009,7 +1009,7 @@ export type PackKind = (typeof PACK_KINDS)[number];
 
 export type MessageType =
   | 'text' | 'room' | 'combat' | 'system' | 'chat' | 'error' | 'inventory' | 'status'
-  | 'quest' | 'skill' | 'npc' | 'event' | 'vitals' | 'loot';
+  | 'quest' | 'skill' | 'npc' | 'event' | 'vitals' | 'loot' | 'player';
 
 export interface GameMessage {
   type: MessageType;

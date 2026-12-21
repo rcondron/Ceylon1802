@@ -258,11 +258,11 @@ function registerAdmin(): void {
   register(['@coins'], (p, arg) => {
     const m = arg.trim().match(/^(-?\d+)(?:\s+(\S+))?$/);
     const target = m?.[2] ? findPlayerByName(m[2]) : p;
-    if (!m || !target) { p.send('system', '@COINS <challis> [player]'); return; }
+    if (!m || !target) { p.send('system', '@COINS <duits> [player]'); return; }
     ch.addCoins(target, parseInt(m[1], 10));
-    audit('admin_coins', `${p.name} gave ${m[1]} challis to ${target.name}`, p.accountId);
+    audit('admin_coins', `${p.name} gave ${m[1]} duits to ${target.name}`, p.accountId);
     p.send('system', `${target.name} now has ${money(target.coins)}.`);
-  }, { ...A, usage: '@COINS <challis> [player] — add (or with a minus, take) money.' });
+  }, { ...A, usage: '@COINS <duits> [player] — add (or with a minus, take) money.' });
   register(['@xp'], (p, arg) => {
     const m = arg.trim().match(/^(\d+)(?:\s+(\S+))?$/);
     const target = m?.[2] ? findPlayerByName(m[2]) : p;
