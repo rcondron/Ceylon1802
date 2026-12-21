@@ -469,9 +469,14 @@ register(['haggle', 'bargain'], (p, arg) => {
   if (npc) npcs.haggle(p, npc);
 }, { cat: 'Trade', usage: 'HAGGLE — try to talk a trader into better prices for the day.' });
 register(['train', 'practice', 'practise'], (p, arg) => {
-  const npc = service(p, '', n => !!n.services?.train, 'Nobody here gives lessons. (Skills also grow simply by using them.)');
-  if (npc) npcs.train(p, npc, arg);
-}, { cat: 'People', usage: 'TRAIN [skill] — pay a teacher for a lesson.' });
+  // TRAIN, TRAIN <skill>, TRAIN WITH <teacher>, TRAIN <skill> WITH <teacher>.
+  let skillArg = arg.trim();
+  let who = '';
+  const m = /^(?:(.*?)\s+)?with\s+(.+)$/i.exec(skillArg);
+  if (m) { skillArg = (m[1] ?? '').trim(); who = m[2].trim(); }
+  const npc = service(p, who, n => !!n.services?.train, 'Nobody here gives lessons. (HELP <skill> names a teacher; skills also grow simply by using them.)');
+  if (npc) npcs.train(p, npc, skillArg);
+}, { cat: 'People', usage: 'TRAIN [skill] [WITH <teacher>] — spend a training point on a rank. (HELP TRAIN)' });
 register(['learn'], (p, arg) => {
   const npc = service(p, '', n => !!n.services?.recipes?.length, 'Nobody here has a craft to teach you.');
   if (npc) npcs.learnFrom(p, npc, arg);

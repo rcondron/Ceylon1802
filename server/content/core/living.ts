@@ -401,7 +401,7 @@ HELP alone lists every topic. Good fortune go with you, ayubowan.`),
   help('levels', 'Experience, levels and skills', ['level', 'xp', 'experience', 'skills', 'skill', 'train', 'attributes', 'improve', 'rank', 'progress'],
     `Nearly everything you do earns **experience**: fighting, finishing quests, finding new places, landing a fish, making something for the first time. Earn enough and you rise a **level**: more health, stamina and focus, and a point to spend on an attribute (IMPROVE <attribute>).
   **Skills** are separate, and rise by use. Swing a sword and your Blades improves; peel cinnamon and your Peeling does. Skills run from 0 to 100; harder work teaches more.
-  TRAIN <skill>, a teacher will bring you along faster, for a fee. ASK people what they TEACH.
+  Each new level also brings a **training point**: TRAIN <skill> with the right teacher turns one into a rank. HELP TRAIN says how; HELP <skill> names the teacher.
   LEARN <recipe>, some things must be taught: a master's pattern, a secret of the trade.
   The seven **attributes** (strength, agility, endurance, intellect, perception, presence, willpower) shape everything else. SCORE explains them.
   **Titles** are earned by deeds (TITLE to choose one). **Reputation** with the island's peoples (REPUTATION) opens doors, lowers prices, and unlocks work that strangers are never offered.

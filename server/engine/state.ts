@@ -59,6 +59,8 @@ export interface CharData {
   cooldowns?: Record<string, number>;
   /** Counters for achievements. */
   counts?: Record<string, number>;
+  /** Unspent training points: one comes with each new level, and a teacher turns one into a skill rank. */
+  trainPoints?: number;
   /** Names of NPCs the character has been introduced to. */
   met?: string[];
   /** Rooms visited (for the map), capped. */

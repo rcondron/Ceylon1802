@@ -303,6 +303,10 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .hud-details[hidden] { display: none; }
 .hud-details .k { color: var(--dim); white-space: nowrap; }
 .hud-details .v { min-width: 0; overflow-wrap: anywhere; }
+.hud-details .v-gauge { display: flex; flex-direction: column; gap: 2px; padding-top: 0.25rem; }
+.hud-details .v-gauge .meter { width: 100%; max-width: 16rem; }
+.hud-details .num { color: var(--dim); font-size: 0.78rem; }
+.meter.wt i { background: var(--brass); }
 .conditions { display: flex; gap: 0.1rem; align-items: center; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .conditions::-webkit-scrollbar { display: none; }
 .conditions li { flex: none; }

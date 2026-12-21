@@ -860,6 +860,7 @@ export function haggle(p: Player, npc: NpcDef): void {
 export function train(p: Player, npc: NpcDef, arg: string): void {
   const t = npc.services?.train;
   if (!t) { p.send('error', `${npc.name} is not a teacher.`); return; }
+  const pts = p.data.trainPoints ?? 0;
   const skills = t.skills.map(id => world.skills.get(id)).filter((s): s is NonNullable<typeof s> => !!s);
   const q = arg.trim().toLowerCase();
   if (!q) {
@@ -867,9 +868,9 @@ export function train(p: Player, npc: NpcDef, arg: string): void {
       const rank = ch.baseSkill(p, s.id);
       return rank >= t.max ? `  ${s.name} — you have learned all ${npc.name} can teach (rank ${rank})`
         : rank >= ch.lessonCap(p) ? `  ${s.name} — rank ${rank}: as far as lessons can take you at level ${p.level}; practise, or come back with more experience`
-          : `  ${s.name} — rank ${rank} → ${rank + 1} for ${money(t.cost * (rank + 1))}`;
+          : `  ${s.name} — rank ${rank} → ${rank + 1} for one training point`;
     });
-    p.send('text', `**${npc.name} can teach** (up to rank ${t.max}):\n${lines.join('\n')}\n(TRAIN <skill>)`);
+    p.send('text', `**${npc.name} can teach** (up to rank ${t.max}):\n${lines.join('\n')}\n(TRAIN <skill> — you have ${pts} training point${pts === 1 ? '' : 's'}; one comes with each new level.)`);
     return;
   }
   const skill = skills.find(s => s.name.toLowerCase().startsWith(q) || s.id.startsWith(q.replace(/\s+/g, '_')));
@@ -881,14 +882,33 @@ export function train(p: Player, npc: NpcDef, arg: string): void {
     p.send('text', `*(Lessons can take a skill as far as rank ${ch.lessonCap(p)} at level ${p.level}: ten, and three more for every level. Beyond that, only practice teaches.)*`);
     return;
   }
-  const cost = t.cost * (rank + 1);
-  if (p.coins < cost) { say(p, npc, `A lesson is ${money(cost)}. Come back when you have it.`); return; }
-  ch.addCoins(p, -cost);
+  if (pts <= 0) {
+    say(p, npc, 'Willing enough, I see. But a lesson wants something to hang on: go and season yourself a little, and come back when you have grown.');
+    p.send('text', '*(A lesson costs one training point, and a training point comes with each new level. HELP TRAIN.)*');
+    return;
+  }
+  p.data.trainPoints = pts - 1;
   const s = p.skills.get(skill.id) ?? { rank: 0, xp: 0 };
   p.skills.set(skill.id, s);
-  p.send('text', `You pay ${money(cost)} and ${npc.name} drills you patiently in ${skill.name.toLowerCase()}.`);
+  p.send('text', `${npc.name} drills you patiently in ${skill.name.toLowerCase()}. *(One training point spent; ${pts - 1} remain${pts - 1 === 1 ? 's' : ''}.)*`);
   ch.gainSkill(p, skill.id, ch.skillXpToNext(s.rank) - s.xp);
   ch.savePlayer(p);
+}
+
+/** The teacher to send a student to for a skill: a Colombo master first, the best max after that. */
+export function trainerFor(skillId: Id): { npc: NpcDef; room: string } | null {
+  let best: { npc: NpcDef; room: string; max: number; colombo: boolean } | null = null;
+  for (const npc of world.npcs.values()) {
+    const t = npc.services?.train;
+    if (!t?.skills.includes(skillId)) continue;
+    const room = world.rooms.get(npc.room);
+    if (!room) continue;
+    const colombo = room.id.startsWith('colombo');
+    if (!best || (colombo && !best.colombo) || (colombo === best.colombo && t.max > best.max)) {
+      best = { npc, room: room.title, max: t.max, colombo };
+    }
+  }
+  return best ? { npc: best.npc, room: best.room } : null;
 }
 
 export function heal(p: Player, npc: NpcDef): void {

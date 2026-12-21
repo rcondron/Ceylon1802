@@ -225,8 +225,10 @@ export function gainXp(p: Player, amount: number, quiet = false): void {
     p.xp -= xpToNext(p.level);
     p.level++;
     p.attrPoints += 2;
+    p.data.trainPoints = (p.data.trainPoints ?? 0) + 1;
     p.hp = maxHp(p); p.sp = maxSp(p); p.fp = maxFp(p);
-    p.send('system', `**You have reached level ${p.level}!** You feel stronger, and have ${p.attrPoints} attribute point${p.attrPoints === 1 ? '' : 's'} to spend (IMPROVE <attribute>).`);
+    const tp = p.data.trainPoints;
+    p.send('system', `**You have reached level ${p.level}!** You feel stronger, and have ${p.attrPoints} attribute point${p.attrPoints === 1 ? '' : 's'} to spend (IMPROVE <attribute>) and ${tp} training point${tp === 1 ? '' : 's'} for a teacher (HELP TRAIN).`);
     const t = LEVEL_TITLES[p.level];
     if (t) addTitle(p, t);
     if (p.level % 5 === 0) {
@@ -596,6 +598,10 @@ export function sendVitals(p: Player): void {
     right: r ? items.nameOf(r, { notes: true }) : null,
     left: l ? items.nameOf(l, { notes: true }) : (r && r.def.hands === 2 ? '(both hands)' : null),
     weight: Math.round(items.carriedWeight(p.id)), cap: carryCap(p),
+    skills: [...p.skills.entries()].filter(([, s]) => s.rank > 0)
+      .map(([id, s]) => ({ name: world.skills.get(id)?.name ?? id, rank: s.rank }))
+      .sort((a, b) => b.rank - a.rank || a.name.localeCompare(b.name)),
+    points: p.data.trainPoints ?? 0,
     statuses: activeStatuses(p).map(s => ({ name: s.name, icon: s.icon, good: s.good, desc: s.desc })),
     target, pose: p.pose, down: p.isDown, hidden: p.hidden,
     clock: clockText(t), tod: t.timeOfDay, weather: region ? weatherNow(region.climate) : 'clear',

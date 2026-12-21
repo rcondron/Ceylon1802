@@ -818,13 +818,24 @@
     const v = state.vitals;
     const box = $('hud-details');
     if (!v || box.hidden) return;
+    const out = [];
+    // A gauge row: the bar on top and its number beneath.
+    const gauge = (label, cls, value, max, text) => {
+      const meter = el('span', `meter ${cls}`);
+      const fill = document.createElement('i');
+      fill.style.width = pct(value, max);
+      meter.append(fill);
+      const cell = el('span', 'v v-gauge');
+      cell.append(meter, el('span', 'num', text));
+      out.push(el('span', 'k', label), cell);
+    };
+    gauge('Health', 'hp', v.hp, v.hpMax, `${v.hp} of ${v.hpMax}`);
+    gauge('Stamina', 'sp', v.sp, v.spMax, `${v.sp} of ${v.spMax}`);
+    gauge('Focus', 'fp', v.fp, v.fpMax, `${v.fp} of ${v.fpMax}`);
+    gauge('Level', 'xp', v.xp, v.xpNext, `level ${v.level} \u00b7 ${v.xp} of ${v.xpNext} experience`);
+    gauge('Carrying', 'wt', v.weight, v.cap, `${v.weight} of ${v.cap} lb`);
     const rows = [
-      ['Health', `${v.hp} of ${v.hpMax}`],
-      ['Stamina', `${v.sp} of ${v.spMax}`],
-      ['Focus', `${v.fp} of ${v.fpMax}`],
-      ['Level', `${v.level} \u2014 ${v.xp} of ${v.xpNext} experience`],
-      ['Purse', v.purse],
-      ['Carrying', `${v.weight} of ${v.cap} lb`],
+      ['Purse', `\u{1FA99} ${v.purse}`],
     ];
     if (v.down) rows.push(['State', 'senseless']);
     else if (v.hidden) rows.push(['State', 'hidden']);
@@ -832,7 +843,11 @@
     for (const s of v.statuses ?? []) rows.push([`${s.icon || (s.good ? '\u2728' : '\u26a0\ufe0f')} ${s.name}`, s.desc || '']);
     const party = v.party ?? [];
     if (party.length) rows.push(['Company', party.map(m => `${m.name} (${Math.max(0, Math.min(100, m.pct))}% health)`).join(', ')]);
-    box.replaceChildren(...rows.flatMap(([k, val]) => [el('span', 'k', k), el('span', 'v', String(val))]));
+    const skills = v.skills ?? [];
+    if (skills.length) rows.push(['Skills', skills.map(s => `${s.name} ${s.rank}`).join(' \u00b7 ')]);
+    if (v.points > 0) rows.push(['Training', `${v.points} point${v.points === 1 ? '' : 's'} to spend with a teacher (HELP TRAIN)`]);
+    out.push(...rows.flatMap(([k, val]) => [el('span', 'k', k), el('span', 'v', String(val))]));
+    box.replaceChildren(...out);
   }
 
   $('hud').addEventListener('click', (e) => {

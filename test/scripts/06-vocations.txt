@@ -28,7 +28,7 @@ stow all
 talk fisherman
 !expect Quest complete: A Line in the Water
 
-# A teacher drills a skill, for a fee, as far as the teacher's own limit.
+# A teacher drills a skill, for a training point, as far as the teacher's own limit.
 train
 !expect Old Juse can teach (up to rank 25):
 train fishing

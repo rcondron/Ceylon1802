@@ -39,17 +39,72 @@ function help(p: Player, arg: string): void {
       { help: [...world.help.values()].map(h => ({ id: h.id, title: h.title })) });
     return;
   }
+  // Skills: HELP TRAIN tells how training works; HELP <skill> (or HELP TRAIN <skill>) describes one and names its teacher.
+  if (q === 'train' || q === 'training') { trainingHelp(p); return; }
+  const sq = q.replace(/^train(?:ing)?\s+/, '').replace(/\s+skill$/, '');
+  const bySkill = (text: string) => [...world.skills.values()].find(s => s.id === text.replace(/\s+/g, '_') || s.name.toLowerCase() === text);
+  if (sq !== q) {
+    const trained = bySkill(sq) ?? [...world.skills.values()].find(s => s.name.toLowerCase().startsWith(sq));
+    if (trained) { skillHelp(p, trained); return; }
+  }
   const topic = world.help.get(q.replace(/\s+/g, '_'))
     ?? [...world.help.values()].find(h => h.title.toLowerCase() === q || (h.keywords ?? []).includes(q))
     ?? [...world.help.values()].find(h => h.title.toLowerCase().includes(q) || (h.keywords ?? []).some(k => k.startsWith(q)));
-  if (topic) { p.send('text', `**${topic.title}**\n${topic.text}`); return; }
+  if (topic) {
+    // A topic that shares its name with a skill also points the reader at the teacher.
+    const twin = bySkill(q);
+    const note = twin ? `\n\n${teacherLine(twin)}` : '';
+    p.send('text', `**${topic.title}**\n${topic.text}${note}`);
+    return;
+  }
+  const exact = bySkill(sq);
+  if (exact) { skillHelp(p, exact); return; }
   const cmd = findCommand(q);
   if (cmd && (!cmd.opts.admin || p.isAdmin)) {
     const also = cmd.names.length > 1 ? `\n(Also: ${cmd.names.slice(1).map(n => n.toUpperCase()).join(', ')})` : '';
     p.send('text', `${cmd.opts.usage ?? `${cmd.name.toUpperCase()} — no further notes.`}${also}`);
     return;
   }
+  const near = [...world.skills.values()].find(s => s.name.toLowerCase().startsWith(sq) || s.id.startsWith(sq.replace(/\s+/g, '_')));
+  if (near) { skillHelp(p, near); return; }
   p.send('text', `There is no help on "${arg.trim()}". (HELP alone lists the topics; COMMANDS lists everything you can type.)`);
+}
+
+const SKILL_KINDS: Record<string, string> = {
+  combat: 'a fighting skill', survival: 'a skill of the wild', craft: 'a craft', social: 'a social skill',
+};
+
+/** HELP TRAIN: how ranks, practice, points and teachers fit together. */
+function trainingHelp(p: Player): void {
+  const pts = p.data.trainPoints ?? 0;
+  p.send('text', [
+    '**Training**',
+    'Every skill has a rank from 0 to 100, and rises with use: fish and your fishing grows, fight and your blade-work grows.',
+    'Each new level also brings one **training point**. Spend it with a teacher: stand with them and TRAIN <skill>, or TRAIN <skill> WITH <teacher> when several masters share a room. One point buys one rank.',
+    'Teachers for every skill keep shop in and about Colombo; HELP <skill> tells what a skill does and names its teacher. Lessons can take a skill to rank ten, and three more for every level; beyond that only practice teaches.',
+    `You have ${pts} training point${pts === 1 ? '' : 's'} to spend. (SKILLS shows your ranks.)`,
+  ].join('\n'));
+}
+
+/** Who teaches a skill, and how to ask them. */
+function teacherLine(s: import('../types').SkillDef): string {
+  const npcs = require('../npcs') as typeof import('../npcs');
+  const t = npcs.trainerFor(s.id);
+  if (!t) return `No teacher takes pupils in ${s.name.toLowerCase()}; only practice teaches it.`;
+  return `Teacher: **${t.npc.name}**, at ${t.room}. (TRAIN ${s.name.toUpperCase()} WITH ${t.npc.name.split(' ').pop()?.toUpperCase()})`;
+}
+
+/** HELP <skill>: what it is, where you stand, and who teaches it. */
+function skillHelp(p: Player, s: import('../types').SkillDef): void {
+  const rank = ch.baseSkill(p, s.id);
+  const eff = ch.skillRank(p, s.id);
+  const pts = p.data.trainPoints ?? 0;
+  p.send('text', [
+    `**${s.name}** — ${SKILL_KINDS[s.category] ?? 'a skill'}, quickened by ${s.attr}.`,
+    s.desc,
+    `Your rank: ${rank}${eff !== rank ? ` (${eff} with gear)` : ''}. Ranks rise with practice, and a teacher adds one for a training point (you have ${pts}; one comes with each new level).`,
+    teacherLine(s),
+  ].join('\n'));
 }
 
 // ─────────────────────────────── Character sheet ───────────────────────────────
@@ -85,6 +140,8 @@ function score(p: Player): void {
     ATTRS.slice(4).map(a => attrText(p, a.key)).join(' · '),
   ];
   if (p.attrPoints > 0) lines.push(`*You have ${p.attrPoints} attribute point${p.attrPoints === 1 ? '' : 's'} to spend. (IMPROVE <attribute>)*`);
+  const tpts = p.data.trainPoints ?? 0;
+  if (tpts > 0) lines.push(`*You have ${tpts} training point${tpts === 1 ? '' : 's'} for a teacher. (HELP TRAIN)*`);
   lines.push('');
   lines.push(`Fighting: ${w.inst ? items.nameOf(w.inst, { article: '' }) : 'bare hands'} (${w.spec.dmg[0]}–${w.spec.dmg[1]} ${w.spec.type}), ${p.stance} stance, armor ${combat.armorSoak(p)}. You favour your ${p.handed} hand.`);
   lines.push(`Purse ${money(p.coins)}${p.bank ? ` · on deposit ${money(p.bank)}` : ''} · load ${Math.round(items.carriedWeight(p.id))} of ${ch.carryCap(p)} lb.`);
@@ -123,6 +180,8 @@ function skills(p: Player, arg: string): void {
     }
   }
   if (out.length === 1) out.push('  You have no practised skills yet. Everything you do teaches you something.');
+  const pts = p.data.trainPoints ?? 0;
+  if (pts > 0) out.push(`You have ${pts} training point${pts === 1 ? '' : 's'} to spend with a teacher. (TRAIN <skill> WITH <teacher> · HELP TRAIN)`);
   out.push('(SKILLS ALL lists every skill; SKILLS <name> describes one.)');
   p.send('status', '```\n' + out.join('\n') + '\n```');
 }
