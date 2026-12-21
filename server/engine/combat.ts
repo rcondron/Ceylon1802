@@ -643,20 +643,28 @@ function killMob(mob: Mob, killer: Player): void {
   }
 
   const drops = items.rollLoot(def.loot ?? [], 0, undefined, ch.luck(killer));
-  const names: string[] = [];
-  for (const d of drops) {
-    const idef = world.items.get(d.item);
-    if (!idef) continue;
-    const inst = items.place(items.createItem(d.item, d.qty, { nowhere: true }, items.freshState(idef)), { room: roomId });
-    names.push(items.nameOf(inst, { qty: d.qty }));
-  }
-  if (names.length) toRoom(roomId, 'loot', person ? `Left behind: ${listJoin(names)}.` : `It leaves behind ${listJoin(names)}.`);
-  // People are beaten, not butchered: nobody leaves a carcass to be skinned.
+  // People are beaten, not butchered: no body is left, but what they carried falls where they stood —
+  // and a chest, box or trunk among it falls locked, a job for a lockpick.
   if (!def.nocorpse && !person && world.items.has('carcass')) {
     items.createItem('carcass', 1, { room: roomId }, {
-      creature: def.id, name: `${def.name} carcass`,
-      desc: `The remains of ${withArticle(def.name, def.article)}.${def.skin?.length ? ' With a skinning knife, a hunter could make use of it (SKIN CARCASS).' : ''}`,
+      creature: def.id, name: `dead ${def.name}`,
+      desc: `The remains of ${withArticle(def.name, def.article)}. (SEARCH it for anything worth taking${def.skin?.length ? '; with a skinning knife, a hunter could make use of it — SKIN CARCASS' : ''}.)`,
+      loot: drops,
     });
+  } else {
+    const names: string[] = [];
+    for (const d of drops) {
+      const idef = world.items.get(d.item);
+      if (!idef) continue;
+      const state = items.freshState(idef);
+      if (person && idef.container && /chest|strongbox|trunk|coffer|casket|lacquer/i.test(`${idef.id} ${idef.name}`)) {
+        state.open = false; state.locked = true;
+        state.pick = Math.max(15, Math.min(60, 15 + def.level * 2));
+      }
+      const inst = items.place(items.createItem(d.item, d.qty, { nowhere: true }, state), { room: roomId });
+      names.push(items.nameOf(inst, { qty: d.qty, notes: true }));
+    }
+    if (names.length) toRoom(roomId, 'loot', person ? `Left behind: ${listJoin(names)}.` : `It leaves behind ${listJoin(names)}.`);
   }
   if (def.behavior === 'boss') {
     const who = [...credit].map(c => c.name).join(', ');

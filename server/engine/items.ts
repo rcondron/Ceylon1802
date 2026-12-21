@@ -43,9 +43,11 @@ export interface InstState {
   desc?: string;
   /** Character id of the owner of a personal container (vault box, tent chest). */
   owner?: string;
-  /** Creature id for a carcass; skinned flag. */
+  /** Creature id for a carcass; skinned flag; what a SEARCH of the body yields; whether it has been gone over. */
   creature?: string;
   skinned?: boolean;
+  loot?: { item: string; qty: number }[];
+  searched?: boolean;
   /** Fixture bookkeeping. */
   stockedAt?: number;
   hidden?: number;

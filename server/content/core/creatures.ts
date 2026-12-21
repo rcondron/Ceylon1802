@@ -53,9 +53,9 @@ const human = ['human'];
 export const creatures: CreatureDef[] = [
   // ───────────── Vermin and small game ─────────────
   creature('wharf_rat', 'wharf rat', 1, 'territorial', 'A sleek brown rat the size of a kitten, grown bold on spilled rice.',
-    { damageType: 'bite', tags: [...beast, 'vermin'], loot: [{ item: 'rat_tail', chance: 0.85 }], nocorpse: true, death: 'The rat squeals and lies still.' }),
+    { damageType: 'bite', tags: [...beast, 'vermin'], loot: [{ item: 'rat_tail', chance: 0.85 }], death: 'The rat squeals and lies still.' }),
   creature('bandicoot', 'bandicoot rat', 2, 'passive', 'A big, bristling field rat with a snout like a pig’s. It can clear a seed-bed in a night.',
-    { damageType: 'bite', tags: [...beast, 'vermin'], loot: [{ item: 'rat_tail', chance: 0.9 }], nocorpse: true }),
+    { damageType: 'bite', tags: [...beast, 'vermin'], loot: [{ item: 'rat_tail', chance: 0.9 }] }),
   creature('land_crab', 'land crab', 1, 'passive', 'A purple-backed crab that sidles off with one claw raised like a fencer.',
     { damageType: 'claw', tags: beast, loot: [{ item: 'crab_meat', chance: 0.6 }], nocorpse: true }),
   creature('jungle_fowl', 'jungle fowl', 1, 'skittish', 'The wild cock of the island: flame-orange hackles, a purple tail, and a crow like a rusty hinge.',
@@ -214,9 +214,9 @@ export const creatures: CreatureDef[] = [
 
   // ───────────── People ─────────────
   creature('footpad', 'footpad', 3, 'aggressive', 'A thin man with a cloth over the lower half of his face and a cudgel held low.',
-    { tags: human, damageType: 'crush', coins: [2, 12], flee: 0.25, loot: [{ item: 'ironwood_cudgel', chance: 0.05 }, { item: 'arrack', chance: 0.15 }, { item: 'betel_quid', chance: 0.4 }], nocorpse: true, death: 'The footpad drops his cudgel, clutches his ribs and stumbles away into the dark.' }),
+    { tags: human, damageType: 'crush', coins: [2, 12], flee: 0.25, loot: [{ item: 'ironwood_cudgel', chance: 0.05 }, { item: 'arrack', chance: 0.15 }, { item: 'betel_quid', chance: 0.4 }, { item: 'small_strongbox', chance: 0.05 }], nocorpse: true, death: 'The footpad drops his cudgel, clutches his ribs and stumbles away into the dark.' }),
   creature('smuggler', 'smuggler', 6, 'territorial', 'A hard-eyed boatman with a cutlass in his sash and a bale he would rather you had not seen.',
-    { tags: human, damageType: 'slash', coins: [6, 30], flee: 0.2, rep: [['smugglers', -3], ['crown', 1]], loot: [{ item: 'arrack', chance: 0.3 }, { item: 'cinnamon_bark', qty: [1, 3], chance: 0.3 }, { item: 'iron_cutlass', chance: 0.04 }], nocorpse: true, death: 'The smuggler goes down cursing, rolls into the shadows and is gone.' }),
+    { tags: human, damageType: 'slash', coins: [6, 30], flee: 0.2, rep: [['smugglers', -3], ['crown', 1]], loot: [{ item: 'arrack', chance: 0.3 }, { item: 'cinnamon_bark', qty: [1, 3], chance: 0.3 }, { item: 'iron_cutlass', chance: 0.04 }, { item: 'small_strongbox', chance: 0.1 }], nocorpse: true, death: 'The smuggler goes down cursing, rolls into the shadows and is gone.' }),
   creature('deserter', 'deserter', 8, 'aggressive', 'A gaunt soldier in the rags of a red coat, with a musket he has kept clean when he kept nothing else.',
     {
       tags: human, damageType: 'pierce', coins: [4, 26], flee: 0.2,

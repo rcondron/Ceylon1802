@@ -18,7 +18,8 @@ attack rat
 !fight
 !expect The rat squeals and lies still.
 !expect Rats in the Godowns: Kill wharf rats in the godown lane (1/6)
-!expect It leaves behind a rat tail.
+search rat
+!expect You search the dead wharf rat and find: a rat tail.
 attack rat
 !fight
 !expect (2/6)

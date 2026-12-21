@@ -701,6 +701,9 @@ export function pickLock(p: Player, arg: string): void {
   if (!tool) { p.send('error', items.carriedTool(p.id, 'lockpick') ? 'You need your lockpick in hand.' : 'You need a lockpick for that.'); return; }
   const difficulty = c.state.pick;
   if (difficulty === undefined || difficulty >= 999) { p.send('text', `The lock on ${the(c)} is beyond any pick.`); return; }
+  // A spoiled attempt leaves the fingers no good for a spell; practice shortens it.
+  const wait = ch.cooldownLeft(p, `picklock:${c.id}`);
+  if (wait > 0) { p.send('text', `You have just fumbled that lock. Steady your hands a moment. (${Math.ceil(wait)}s)`); return; }
   const room = world.rooms.get(p.roomId);
   if ((room?.flags ?? []).includes('safe') && !c.ownerId && c.fixtureKey && !c.fixtureKey.startsWith('tent:')) {
     // Picking locks under the eyes of the watch is a quick way to lose standing.
@@ -718,11 +721,15 @@ export function pickLock(p: Player, arg: string): void {
       items.saveState(c);
       p.send('text', `*Click.* The lock of ${the(c)} gives.`);
       ch.gainXp(p, 8 + Math.round(difficulty / 2), true);
-    } else if (res.margin < -40) {
-      p.send('text', 'The pick snaps off in the lock with a tiny, final sound.');
-      items.setQty(tool, tool.qty - 1);
     } else {
-      p.send('text', 'The wards slip away from the pick. You will have to try again.');
+      const cd = Math.max(5, 30 - Math.floor(ch.skillRank(p, 'lockpicking') / 4));
+      ch.setCooldown(p, `picklock:${c.id}`, cd);
+      if (res.margin < -40) {
+        p.send('text', 'The pick snaps off in the lock with a tiny, final sound.');
+        items.setQty(tool, tool.qty - 1);
+      } else {
+        p.send('text', `The wards slip away from the pick. You will have to try again. (Your fingers want ${cd}s to steady.)`);
+      }
     }
   });
 }

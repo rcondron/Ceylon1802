@@ -98,13 +98,11 @@ export function showRoom(p: Player, full = false): void {
   lines.push(...voc.projectLines(p, room));
   lines.push(...voc.structureLines(p, room.id));
 
-  // What a dead creature leaves cannot be pocketed, but it must not go unseen.
-  const carcasses = visibleFixtures(p).filter(f => f.state.creature);
-  if (carcasses.length) lines.push(`Lying here: ${listJoin(carcasses.map(f => items.nameOf(f, { notes: true })))}.`);
-  // Only what a player could pick up, each thing named singly; a tied bundle is one thing.
+  // Only what a player could pick up, each thing named singly; a tied bundle is one thing, its count kept for a closer LOOK.
   const named: string[] = [];
   for (const i of items.looseInRoom(room.id)) {
-    if (i.state.tied || i.qty === 1) named.push(items.nameOf(i, { notes: true }));
+    if (i.state.tied) named.push(`a bundle of ${i.def.plural ?? pluralize(i.def.name)}`);
+    else if (i.qty === 1) named.push(items.nameOf(i, { notes: true }));
     else for (let k = 0; k < i.qty && named.length <= 14; k++) named.push(items.nameOf(i, { qty: 1, notes: true }));
   }
   if (named.length) lines.push(`Items: ${named.slice(0, 14).join(', ')}${named.length > 14 ? ', and more besides' : ''}.`);
@@ -114,11 +112,13 @@ export function showRoom(p: Player, full = false): void {
   const folk: string[] = [];
   for (const o of others) folk.push(playerListing(o));
   for (const npc of npcs.npcsInRoom(room.id)) folk.push(cap(npcs.npcLabel(p, npc)));
+  const dead = visibleFixtures(p).filter(f => f.state.creature);
   for (const m of here) {
     const foe = m.targetId ? players.get(m.targetId) : undefined;
     const fight = foe && foe.roomId === m.roomId ? ` (fighting ${foe === p ? 'YOU' : foe.name})` : '';
     folk.push(`${combat.mobName(m, 'a')}${fight}`);
   }
+  for (const f of dead) folk.push(items.nameOf(f));
   if (folk.length) lines.push(`Also here: ${folk.join(', ')}.`);
   p.send('room', lines.join('\n'), roomData(p, room));
 }
@@ -402,11 +402,38 @@ export function lookAt(p: Player, raw: string): void {
 
 // ─────────────────────────────── Searching ───────────────────────────────
 
-export function search(p: Player): void {
+/** Going over a dead creature turns out whatever it carried; once is enough. */
+function searchBody(p: Player, body: items.Inst): void {
+  const name = items.nameOf(body, { article: 'the' });
+  if (body.state.searched) { p.send('text', `You have been over ${name} already; there is nothing more.`); return; }
+  body.state.searched = true;
+  const loot = body.state.loot ?? [];
+  delete body.state.loot;
+  items.saveState(body);
+  toRoom(p.roomId, 'text', `${p.name} goes over ${name}.`, p);
+  const names: string[] = [];
+  for (const d of loot) {
+    const idef = world.items.get(d.item);
+    if (!idef) continue;
+    const inst = items.place(items.createItem(d.item, d.qty, { nowhere: true }, items.freshState(idef)), { room: p.roomId });
+    names.push(items.nameOf(inst, { qty: d.qty, notes: true }));
+  }
+  p.send('loot', names.length ? `You search ${name} and find: ${listJoin(names)}.` : `You search ${name} and find nothing worth taking.`);
+}
+
+export function search(p: Player, arg = ''): void {
   const room = world.rooms.get(p.roomId);
   if (!room) return;
   if (!canSee(p)) { p.send('error', 'You grope about in the dark and find nothing. You need a light.'); return; }
   if (p.target) { p.send('error', 'Not while you are fighting!'); return; }
+  // SEARCH <dead creature>: go over a body for whatever it carried or grew.
+  if (arg.trim()) {
+    const bodies = visibleFixtures(p).filter(f => f.state.creature);
+    const body = findMatch(parseTarget(arg), bodies, i => items.matchNames(i));
+    if (!body) { p.send('error', 'There is no body like that here to search. (SEARCH alone goes over the place itself.)'); return; }
+    searchBody(p, body);
+    return;
+  }
   const left = ch.cooldownLeft(p, `search:${room.id}`);
   if (left > 0) { p.send('text', 'You have only just been over this place. Give it a moment.'); return; }
   if (p.sp < 2) { p.send('error', 'You are too tired to search properly.'); return; }
@@ -504,7 +531,7 @@ export function peer(p: Player, arg: string): void {
 
 register(['look', 'l'], (p, arg) => lookAt(p, arg), { cat: 'Looking', usage: 'LOOK — see where you are. LOOK <thing|person|direction>, LOOK IN <container>.', down: false, busy: true });
 register(['examine', 'x', 'exa', 'inspect'], (p, arg) => { if (!arg.trim()) p.send('text', 'Examine what?'); else lookAt(p, arg); }, { cat: 'Looking', usage: 'EXAMINE <thing> — look closely at something.', busy: true });
-register(['search'], p => search(p), { cat: 'Looking', usage: 'SEARCH — look for hidden things where you stand.' });
+register(['search'], (p, arg) => search(p, arg), { cat: 'Looking', usage: 'SEARCH — look for hidden things where you stand; SEARCH <dead creature> goes over a body.' });
 register(['read'], (p, arg) => read(p, arg), { cat: 'Looking', usage: 'READ <thing> — read a notice, book, letter or inscription.' });
 register(['peer'], (p, arg) => peer(p, arg), { cat: 'Looking', usage: 'PEER <direction or place> — see what lies that way before you walk.', busy: true });
 
