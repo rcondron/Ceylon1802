@@ -33,7 +33,7 @@ const rooms: RoomDef[] = [
   // ─────────────────────────────── The harbour ───────────────────────────────
   {
     id: 'colombo_wharf', region: 'colombo', title: 'The Landing Wharf', terrain: 'town', flags: ['safe'], fish: 'harbour', xy: [0, 0],
-    desc: 'A stone jetty runs out from the foot of the fort wall into water the colour of jade. There is no proper harbour here, only an open roadstead: the ships lie at anchor half a mile out, and everything — pepper, cinnamon, governors — comes ashore in flat-bottomed lighters rowed by singing boatmen. Coolies trot past under bales. To the south the Water Gate leads into the fort; the customs house stands to the east, a rampart walk climbs to the west, and a lane of old Dutch warehouses runs north along the shore.',
+    desc: 'A stone jetty runs out from the foot of the fort wall into water the colour of jade. There is no proper harbour here, only an open roadstead: the ships lie at anchor half a mile out, and everything (pepper, cinnamon, governors) comes ashore in flat-bottomed lighters rowed by singing boatmen. Coolies trot past under bales. Small fish dimple the surface, and a man with a line could fill a basket. To the south the Water Gate leads into the fort; the customs house stands to the east, a rampart walk climbs to the west, and a lane of old Dutch warehouses runs north along the shore.',
     descNight: 'The jetty is quiet under the stars, the lighters drawn up and the riding lights of the ships swinging far out on the dark water. A lantern burns at the Water Gate to the south. The customs house to the east is shuttered; the rampart walk climbs to the west, and the warehouse lane runs north.',
     exits: { north: 'colombo_godowns', south: 'colombo_water_gate', east: 'colombo_customs', west: 'colombo_rampart' },
     details: {
@@ -45,7 +45,7 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'notice_board', name: 'notice board', keywords: ['board', 'notices', 'notice', 'proclamation'],
         desc: 'A board nailed up beside the gate, thick with paper: proclamations in English, Dutch, Sinhala and Tamil.',
-        read: 'BY HIS EXCELLENCY THE HONOURABLE FREDERICK NORTH, GOVERNOR.\nWhereas these Settlements are from the first day of January 1802 a Colony of the Crown: all persons landing are to report at the Customs House. — The trade in CINNAMON is reserved to Government; persons found in possession of bark not delivered to the Cinnamon Department will be prosecuted. — ELEPHANTS are the property of the Crown. — A reward is offered for the destruction of RATS in the public warehouses; apply to the Storekeeper.\n(Underneath, in pencil: "Lodgings & good arrack at the Blue Anchor, Pettah.")' },
+        read: 'BY HIS EXCELLENCY THE HONOURABLE FREDERICK NORTH, GOVERNOR.\nWhereas these Settlements are from the first day of January 1802 a Colony of the Crown: all persons landing are to report at the Customs House.; The trade in CINNAMON is reserved to Government; persons found in possession of bark not delivered to the Cinnamon Department will be prosecuted.; ELEPHANTS are the property of the Crown.; A reward is offered for the destruction of RATS in the public warehouses; apply to the Storekeeper.\n(Underneath, in pencil: "Lodgings & good arrack at the Blue Anchor, Pettah.")' },
       { id: 'mooring_post', name: 'mooring post', keywords: ['post', 'bollard'],
         desc: 'An old ship’s cannon sunk muzzle-down in the stones to make a bollard. Generations of hawsers have polished it like glass.' },
     ],
@@ -58,17 +58,17 @@ const rooms: RoomDef[] = [
     details: {
       ledgers: 'Column after column of copperplate: ship, master, whence, cargo, duty. Somebody has drawn a small elephant in one margin.',
       clerks: 'Burgher lads mostly, in threadbare coats, writing English with Dutch spelling.',
-      scales: 'A great pair of beam scales hangs from the rafters, its brass pans big enough to weigh a man — which, on pay-days and for wagers, they do.',
+      scales: 'A great pair of beam scales hangs from the rafters, its brass pans big enough to weigh a man, which, on pay-days and for wagers, they do.',
     },
     fixtures: [
-      { id: 'unclaimed', item: 'crate', name: 'crate of unclaimed baggage', desc: 'Stencilled UNCLAIMED — TO BE SOLD. The lid is loose.', open: false,
+      { id: 'unclaimed', item: 'crate', name: 'crate of unclaimed baggage', desc: 'Stencilled UNCLAIMED; TO BE SOLD. The lid is loose.', open: false,
         contents: [{ item: 'cotton_shirt', chance: 0.5 }, { item: 'candle', qty: [1, 3], chance: 0.6 }, { item: 'ships_biscuit', qty: [1, 2], chance: 0.6 }, { item: 'empty_bottle', chance: 0.4 }, { item: 'voc_duit', qty: [1, 3], chance: 0.3 }],
         restock: 3600 },
     ],
   },
   {
     id: 'colombo_rampart', region: 'colombo', title: 'The Sea Rampart', terrain: 'town', fish: 'harbour', xy: [-1, 0],
-    desc: 'The walk along the top of the sea wall, wide enough for a gun carriage. Black iron cannon squat in their embrasures, staring at an empty horizon; below, the swell breaks white on the rocks the Dutch fort was built upon. Boys fish from the foot of the wall with hand-lines. From here you can see the whole roadstead, the surf line running south down the Galle Face, and inland — very far off, blue as smoke — the cone of Adam’s Peak. Steps lead back down east to the wharf.',
+    desc: 'The walk along the top of the sea wall, wide enough for a gun carriage. Black iron cannon squat in their embrasures, staring at an empty horizon; below, the swell breaks white on the rocks the Dutch fort was built upon. Boys fish from the foot of the wall with hand-lines. From here you can see the whole roadstead, the surf line running south down the Galle Face, and inland (very far off, blue as smoke) the cone of Adam’s Peak. Steps lead back down east to the wharf.',
     descNight: 'The rampart is windy and dark, the cannon black shapes against a sea that glimmers faintly. A sentry’s lantern moves along the far bastion. Steps lead down east to the wharf.',
     exits: { east: 'colombo_wharf' },
     details: {
@@ -78,7 +78,7 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'cannon', name: 'old cannon', keywords: ['cannon', 'gun', 'guns', 'muzzle', 'nest'],
         desc: 'A Dutch eighteen-pounder, cast in Amsterdam: the letters VOC are entwined on the barrel under a crust of paint. Someone has left a bird’s nest in the muzzle. (You could READ the breech, or SEARCH the cannon.)',
-        read: 'On the breech, in raised letters: ·VOC· A — ME FECIT CIPRIANUS CRANS — AMSTELODAMI Ao 1741.',
+        read: 'On the breech, in raised letters: ·VOC· A (ME FECIT CIPRIANUS CRANS) AMSTELODAMI Ao 1741.',
         actions: [{ verbs: ['search', 'reach', 'feel'], once: true, done: 'There is nothing else in the muzzle but twigs.',
           do: [{ msg: 'You reach past the bird’s nest into the muzzle and your fingers close on something cold: a little coin, green with age, that some gunner must have hidden for luck.', giveItem: 'voc_duit', xp: 10 }] }] },
       { id: 'flagstaff', name: 'flagstaff', keywords: ['flag', 'staff', 'union'],
@@ -91,7 +91,7 @@ const rooms: RoomDef[] = [
   {
     id: 'colombo_godowns', region: 'colombo', title: 'The Old Dutch Godowns', terrain: 'town', xy: [0, 1],
     desc: 'A narrow lane between two rows of warehouses, their walls a yard thick and their doors studded with iron. The Company stored a century of cinnamon here, and the smell has soaked into the stones. Now half of them stand empty, and the rats have noticed: they run along the gutters in broad daylight. A trapdoor and a ramp lead down into the cellar of the nearest godown; a watchman’s brazier smoulders at the head of it. Beside it a stove-in barrel serves the watchman for table and cupboard both. The wharf lies south; the lane runs on north-east toward the fishing village of Mutwal.',
-    descNight: 'The warehouse lane is a slot of darkness that rustles. Small eyes catch what light there is — most of it from the watchman’s brazier, glowing red at the head of the cellar ramp. The wharf lies south and the lane runs on north-east.',
+    descNight: 'The warehouse lane is a slot of darkness that rustles. Small eyes catch what light there is, most of it from the watchman’s brazier, glowing red at the head of the cellar ramp. The wharf lies south and the lane runs on north-east.',
     exits: { south: 'colombo_wharf', northeast: 'colombo_mutwal', down: 'colombo_cellar' },
     details: {
       doors: 'Teak, bleached silver, with wrought-iron hinges in the shape of tulips.',
@@ -120,15 +120,15 @@ const rooms: RoomDef[] = [
       { id: 'flagstone', name: 'loose flagstone', keywords: ['flagstone', 'stone', 'slab', 'floor'], hidden: 14,
         desc: [
           { if: { flag: 'colombo_tunnel_found' }, text: 'The flagstone is heaved aside. Below it a shaft drops a few feet into a passage running west, toward the sea.' },
-          { text: 'One of the floor slabs in the far corner does not sit quite true, and the dust around its edges has been disturbed — not long ago. It might be lifted, with something to lever it.' },
+          { text: 'One of the floor slabs in the far corner does not sit quite true, and the dust around its edges has been disturbed, not long ago. It might be lifted, with something to lever it.' },
         ],
         actions: [{ verbs: ['lift', 'lever', 'pry', 'prise', 'move', 'pull', 'open'], if: { any: [{ tool: 'crowbar' }, { attr: ['strength', 13] }] },
-          else: 'You get your fingers under the edge and heave, but it is far too heavy. With a crowbar, perhaps — or a stronger back.',
+          else: 'You get your fingers under the edge and heave, but it is far too heavy. With a crowbar, perhaps, or a stronger back.',
           once: true, done: 'The slab is already aside. The passage lies open to the west.',
-          do: [{ msg: 'You work the slab up and walk it aside. Cool, salt-smelling air breathes out of a square black hole: a passage, running west under the lane toward the shore. Somebody has been bringing things in — or out — without troubling the customs house.',
+          do: [{ msg: 'You work the slab up and walk it aside. Cool, salt-smelling air breathes out of a square black hole: a passage, running west under the lane toward the shore. Somebody has been bringing things in (or out) without troubling the customs house.',
             setFlag: 'colombo_tunnel_found', discover: ['colombo_tunnel', 'The smugglers’ passage under the godowns', 40] }] }] },
       { id: 'nest', name: 'great rat-nest', keywords: ['nest', 'nests', 'rags', 'heap', 'rat-nest'],
-        desc: 'In the angle of two arches the rats have built a nest the size of a haycock: shredded sacking, rags, straw, the lining of somebody’s hat. Things glint in it. (You could SEARCH the nest — if you do not mind what else is in there.)',
+        desc: 'In the angle of two arches the rats have built a nest the size of a haycock: shredded sacking, rags, straw, the lining of somebody’s hat. Things glint in it. (You could SEARCH the nest, if you do not mind what else is in there.)',
         actions: [{ verbs: ['search', 'rummage', 'dig', 'reach', 'feel'], cooldown: 90,
           do: [
             { msg: 'You grit your teeth and plunge both arms into the reeking heap of rags and sacking, feeling about among things you would rather not name.' },
@@ -162,7 +162,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_cove', region: 'colombo', title: 'A Cove Below the Rocks', terrain: 'beach', fish: 'harbour', xy: [-2, 1],
-    desc: 'A scrap of sand hidden between two shoulders of black rock, invisible from the rampart above and from the sea unless you know where to look. A slim outrigger canoe is drawn up above the tide line, its sail furled, and the sand is scored with the tracks of others. The mouth of a tunnel opens in the rock to the east.',
+    desc: 'A scrap of sand hidden between two shoulders of black rock, invisible from the rampart above and from the sea unless you know where to look. A slim outrigger canoe is drawn up above the tide line, its sail furled, and the sand is scored with the tracks of others. Fish shoal in the shallows, easy work for a line. The mouth of a tunnel opens in the rock to the east.',
     descNight: 'Starlight on wet sand, and the hiss of the swell. A canoe lies drawn up like a sleeping animal. The tunnel mouth is a deeper blackness to the east.',
     exits: { east: 'colombo_tunnel' },
     details: {
@@ -176,7 +176,7 @@ const rooms: RoomDef[] = [
           { text: 'Wedged into a cleft of the rock above the tide-line, under a flap of old sailcloth: a tarred sea-chest with an iron hasp and a ship’s padlock. It might be forced with a bar, or picked by someone with the knack. (OPEN CHEST)' },
         ],
         actions: [{ verbs: ['open', 'force', 'pry', 'prise', 'break', 'lever', 'unlock', 'pick', 'search'], if: { any: [{ flag: 'colombo_cache_looted' }, { tool: 'crowbar' }, { tool: 'lockpick' }, { attr: ['strength', 14] }] },
-          else: 'The hasp is iron and the padlock is a good one. You will want a crowbar, a set of picks — or a great deal more muscle.',
+          else: 'The hasp is iron and the padlock is a good one. You will want a crowbar, a set of picks, or a great deal more muscle.',
           do: [
             { if: { all: [{ flag: 'colombo_cache_looted' }, { any: [{ not: { questActive: 'colombo_leak' } }, { hasItem: 'colombo_ledger_page' }, { flag: 'colombo_page_done' }] }] },
               msg: 'You lift the lid. There is nothing in the chest now but packing straw.' },
@@ -205,7 +205,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_king_street', region: 'colombo', title: 'King Street', terrain: 'town', flags: ['safe'], xy: [0, -2],
-    desc: 'The principal street of the fort, straight as a ruled line and roofed with the branches of old suriya trees whose yellow flowers litter the roadway. Low Dutch houses stand along it behind deep verandahs, where gentlemen in shirtsleeves take the air and stare at the passers-by. Midway down the street a stone-kerbed well serves the houses, its coping grooved by a century of ropes. The Governor’s house — still called by everyone the King’s House — closes the view to the west. The military hospital lies east, the Water Gate north, and the parade ground south.',
+    desc: 'The principal street of the fort, straight as a ruled line and roofed with the branches of old suriya trees whose yellow flowers litter the roadway. Low Dutch houses stand along it behind deep verandahs, where gentlemen in shirtsleeves take the air and stare at the passers-by. Midway down the street a stone-kerbed well serves the houses, its coping grooved by a century of ropes. The Governor’s house (still called by everyone the King’s House) closes the view to the west. The military hospital lies east, the Water Gate north, and the parade ground south.',
     exits: { north: 'colombo_water_gate', west: 'colombo_kings_house', east: 'colombo_hospital', south: 'colombo_parade' },
     details: {
       trees: 'Suriya, the tulip tree. The Dutch planted them along every street they built in the East, and they have outlasted the Dutch.',
@@ -216,7 +216,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_kings_house', region: 'colombo', title: 'The Portico of the King’s House', terrain: 'town', flags: ['safe'], xy: [-1, -2],
-    desc: 'A broad flight of steps under a colonnade, where a punkah-boy dozes at his rope and a sentry stands rigid beside a striped box. This was the Dutch governors’ residence; now Mr North governs from it — a clever, hospitable, restless man, they say, who reads Greek at breakfast and dreams of adding the Kandyan kingdom to His Majesty’s dominions before supper. The doors behind the colonnade are shut to those without business. King Street lies east.',
+    desc: 'A broad flight of steps under a colonnade, where a punkah-boy dozes at his rope and a sentry stands rigid beside a striped box. This was the Dutch governors’ residence; now Mr North governs from it, a clever, hospitable, restless man, they say, who reads Greek at breakfast and dreams of adding the Kandyan kingdom to His Majesty’s dominions before supper. The doors behind the colonnade are shut to those without business. King Street lies east.',
     exits: { east: 'colombo_king_street' },
     details: {
       colonnade: 'White pillars, lately repainted. The whitewash does not quite hide the Dutch East India Company’s monogram in the pediment.',
@@ -229,7 +229,7 @@ const rooms: RoomDef[] = [
     desc: 'The old Dutch hospital: a long ward under an immense tiled roof, open on both sides to verandahs and the sea wind. Rows of cane cots stand under mosquito curtains. It smells of vinegar, bark and lamp-oil. At the far end an apothecary’s counter is fenced off with a brass rail, and behind it rise shelves of blue-and-white jars with Latin on them. A dispensary brazier glows there under a simmering pan of bark-water. King Street is to the west.',
     exits: { west: 'colombo_king_street' },
     details: {
-      jars: 'CORT. PERUV. — TINCT. OPII — PULV. RHEI. And a large one, unlabelled, of arrack.',
+      jars: 'CORT. PERUV.; TINCT. OPII; PULV. RHEI. And a large one, unlabelled, of arrack.',
       cots: 'Most are occupied by soldiers down with fever, which kills ten for every one who dies by a bullet in this island.',
     },
     fixtures: [{ id: 'hearth', item: 'cooking_hearth', name: 'dispensary brazier', desc: 'A charcoal brazier where decoctions are simmered.' }],
@@ -248,9 +248,9 @@ const rooms: RoomDef[] = [
         actions: [{ verbs: ['aim', 'shoot', 'fire'], if: { holding: 'tag:firearm' }, else: 'You have no firearm in your hands.', cooldown: 60,
           check: { skill: 'firearms', difficulty: 6, fail: 'You squint, squeeze, and jerk. Splinters fly from the rampart a good yard above the target. A watching drummer-boy sniggers.' },
           do: [
-            { msg: 'You settle the piece into your shoulder, breathe out, and squeeze. When the smoke clears there is a new hole in the painted man — not in his hat.', xp: 5 },
+            { msg: 'You settle the piece into your shoulder, breathe out, and squeeze. When the smoke clears there is a new hole in the painted man, not in his hat.', xp: 5 },
             { if: { not: { skill: ['firearms', 10] } }, skillXp: ['firearms', 12] },
-            { if: { skill: ['firearms', 10] }, msg: 'A painted man who stands still has nothing more to teach you. You need a living mark now — or a master.' },
+            { if: { skill: ['firearms', 10] }, msg: 'A painted man who stands still has nothing more to teach you. You need a living mark now, or a master.' },
           ] }] },
     ],
   },
@@ -271,7 +271,7 @@ const rooms: RoomDef[] = [
   // ─────────────────────────────── The Pettah ───────────────────────────────
   {
     id: 'colombo_kayman_gate', region: 'colombo', title: 'Kayman’s Gate', terrain: 'town', flags: ['safe'], xy: [1, -3],
-    desc: 'The east gate of the fort, and the hinge between two worlds. Behind you: order, pipeclay and silence. Ahead, over the causeway, the Pettah — the Outer Town — roars like a surf. A squat belfry stands beside the gate. The causeway crosses the moat that joins the lake to the sea; the Dutch named the gate for the crocodiles — kaaimans — that used to gather beneath it for the town’s scraps. The parade ground lies west, the Pettah’s Main Street east, and a path runs south along the lake shore.',
+    desc: 'The east gate of the fort, and the hinge between two worlds. Behind you: order, pipeclay and silence. Ahead, over the causeway, the Pettah (the Outer Town) roars like a surf. A squat belfry stands beside the gate. The causeway crosses the moat that joins the lake to the sea; the Dutch named the gate for the crocodiles (kaaimans) that used to gather beneath it for the town’s scraps. The parade ground lies west, the Pettah’s Main Street east, and a path runs south along the lake shore.',
     exits: { west: 'colombo_parade', east: 'colombo_pettah', south: 'colombo_lake' },
     details: {
       moat: 'Green water, lily pads, and now and then a pair of nostrils that may be a log.',
@@ -280,7 +280,7 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'bell', name: 'gate bell', keywords: ['bell', 'belfry', 'rope'],
         desc: 'A bronze bell hung in an open belfry: it tolls the curfew at eight, when the gate is shut on the Pettah. It was cast for a Portuguese church the Dutch pulled down. A rope hangs temptingly within reach.',
-        read: 'Round the lip of the bell: AVE GRATIA PLENA DOMINUS TECUM — 1594.',
+        read: 'Round the lip of the bell: AVE GRATIA PLENA DOMINUS TECUM, 1594.',
         actions: [{ verbs: ['ring', 'pull', 'toll'], cooldown: 600,
           do: [{ msg: 'You haul on the rope. The bell gives a single enormous, sweet note that rolls out over the Pettah and sets every crow in Colombo into the air. A sentry gives you a look that would curdle milk. "That’s a flogging, if you was in the regiment," he says. "Hop it."',
             roomMsg: '{name} rings the gate bell. Every crow in Colombo takes to the air.' }] }] },
@@ -294,7 +294,7 @@ const rooms: RoomDef[] = [
     details: {
       stalls: 'Brassware, betel boxes, coir mats, palm-leaf fans, glass bangles, caged mynahs and one extremely bored monkey.',
       parrots: 'A row of green parakeets on a perch, all swearing in Portuguese.',
-      shop: 'ISMAIL LEBBE MARIKAR — GENERAL DEALER — SHIPS SUPPLIED, in three alphabets.',
+      shop: 'ISMAIL LEBBE MARIKAR (GENERAL DEALER) SHIPS SUPPLIED, in three alphabets.',
     },
   },
   {
@@ -302,7 +302,7 @@ const rooms: RoomDef[] = [
     desc: 'A big, low, smoky room that was a Dutch merchant’s hall before it came down in the world. The floor is sanded, the tables are scarred with initials in five languages, and a blue-painted anchor hangs over a counter where a brass-bound punch bowl the size of a font does steady business. Behind the counter a kitchen hearth keeps a blackened kettle at the boil. Sailors, clerks, soldiers and men of no stated profession drink side by side. Stairs go up to the lodging rooms. In one corner a game of cowries is in progress on a mat. The door to Main Street is south.',
     exits: { south: 'colombo_pettah' },
     details: {
-      bowl: 'Arrack, lime, jaggery, nutmeg and water: the five ingredients that give punch its name — panch, five.',
+      bowl: 'Arrack, lime, jaggery, nutmeg and water: the five ingredients that give punch its name, panch, five.',
       initials: 'J.V.D.B. 1761. TOM HOBBS HIS MARK. Something in Arabic. A very well carved ship.',
       anchor: 'A real one, a small kedge, painted sky blue. Nobody now alive knows why.',
     },
@@ -332,7 +332,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_shroff', region: 'colombo', title: 'The Shroff’s Counting-House', terrain: 'building', flags: ['safe', 'indoors', 'bank'], xy: [5, -3],
-    desc: 'A bare whitewashed room, swept spotless. The only furniture is a low desk, a mattress, a brass lamp hung with jasmine, and — filling the back wall — a row of iron strongboxes, each with its owner’s mark painted on the lid. Here coin of every realm is changed for coin of any other, at a price; money is kept, lent, and sent to Madras by a slip of paper. Sea Street is west.',
+    desc: 'A bare whitewashed room, swept spotless. The only furniture is a low desk, a mattress, a brass lamp hung with jasmine, and (filling the back wall) a row of iron strongboxes, each with its owner’s mark painted on the lid. Here coin of every realm is changed for coin of any other, at a price; money is kept, lent, and sent to Madras by a slip of paper. Sea Street is west.',
     exits: { west: 'colombo_sea_street' },
     details: {
       strongboxes: 'Dozens of them. One will be yours, if you open an account. (DEPOSIT, WITHDRAW, VAULT.)',
@@ -345,7 +345,7 @@ const rooms: RoomDef[] = [
     exits: { north: 'colombo_sea_street' },
     details: {
       trays: 'Under the cloth: a half-made necklace like a row of gold seeds, and a ring waiting for its stone.',
-      tools: 'Every handle is worn to the shape of one man’s hand — and his father’s before him.',
+      tools: 'Every handle is worn to the shape of one man’s hand, and his father’s before him.',
     },
     fixtures: [{ id: 'wheel', item: 'cutting_wheel' }, { id: 'brazier', item: 'smithy_forge', name: 'goldsmith’s charcoal pot', desc: 'A clay pot of glowing charcoal and a brass blowpipe: forge enough for gold and silver.' }],
   },
@@ -378,7 +378,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_wolvendaal', region: 'colombo', title: 'Wolvendaal Church', terrain: 'town', flags: ['safe', 'sacred'], xy: [4, -5],
-    desc: 'On the hill the Dutch called the Dale of Wolves — having mistaken the jackals — stands their great church, built in the form of a cross with walls five feet thick and gables like a Zeeland farmhouse. Inside it is whitewashed, cool and bare; the floor is paved wall to wall with the carved gravestones of governors, and their painted hatchments hang overhead. In the churchyard the stones are humbler and the grass grows long. The artisans’ yard is back down the hill to the west; a road goes north-east toward Grandpass.',
+    desc: 'On the hill the Dutch called the Dale of Wolves (having mistaken the jackals) stands their great church, built in the form of a cross with walls five feet thick and gables like a Zeeland farmhouse. Inside it is whitewashed, cool and bare; the floor is paved wall to wall with the carved gravestones of governors, and their painted hatchments hang overhead. In the churchyard the stones are humbler and the grass grows long. The artisans’ yard is back down the hill to the west; a road goes north-east toward Grandpass.',
     exits: { west: 'colombo_yard', northeast: 'colombo_grandpass' },
     details: {
       hatchments: 'Black lozenges painted with coats of arms: a ship, three roses, a wild man with a club. Each for a Dutch governor who came out to make his fortune and stayed for good.',
@@ -388,17 +388,17 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'memorial', name: 'memorial board', keywords: ['board', 'memorial', 'tablet', 'inscription'],
         desc: 'A black board lettered in gold, in Dutch, listing the Company’s governors of Ceylon from first to last.',
-        read: 'GOUVERNEURS VAN CEYLON onder de Ed. Oost-Indische Compagnie.\n...the first line reads: "Colombo, door Gods zegen op de Portugeezen veroverd, den 12 Mey Ao 1656" — Colombo, by God’s blessing taken from the Portuguese, 12 May 1656.\n...and the last: "Johan Gerard van Angelbeek — overgegeven aan de Engelschen, 16 Feb. 1796."' },
+        read: 'GOUVERNEURS VAN CEYLON onder de Ed. Oost-Indische Compagnie.\n...the first line reads: "Colombo, door Gods zegen op de Portugeezen veroverd, den 12 Mey Ao 1656"; Colombo, by God’s blessing taken from the Portuguese, 12 May 1656.\n...and the last: "Johan Gerard van Angelbeek, overgegeven aan de Engelschen, 16 Feb. 1796."' },
       { id: 'gravestones', name: 'gravestones', keywords: ['stones', 'graves', 'gravestone', 'tombstones', 'floor', 'tombs'],
-        desc: 'The floor of the church is one great pavement of gravestones, deeply carved with arms, skulls, hourglasses and long Dutch names. In the churchyard outside they are plainer. One small slab by the yard wall bears no name at all — only a carved lion holding a sword.',
-        read: 'HIER RUST... HIER LEYT BEGRAVEN... "Hier onder rust den Edelen Heer Gerard Hulft, Directeur Generaal, gesneuvelt voor Colombo, 10 April 1656." — Hulft, who commanded the siege and was killed a month before the town fell. They named Hulftsdorp for him.' },
+        desc: 'The floor of the church is one great pavement of gravestones, deeply carved with arms, skulls, hourglasses and long Dutch names. In the churchyard outside they are plainer. One small slab by the yard wall bears no name at all, only a carved lion holding a sword.',
+        read: 'HIER RUST... HIER LEYT BEGRAVEN... "Hier onder rust den Edelen Heer Gerard Hulft, Directeur Generaal, gesneuvelt voor Colombo, 10 April 1656."; Hulft, who commanded the siege and was killed a month before the town fell. They named Hulftsdorp for him.' },
       { id: 'nameless_stone', name: 'nameless stone', keywords: ['nameless', 'lion', 'slab', 'unmarked'],
         desc: [
           { if: { flag: 'colombo_poorbox_found' }, text: 'The little slab with the lion has been lifted and set back. The cavity under it is empty now.' },
-          { text: 'A small slab against the churchyard wall, carved with a lion holding a sword — the old arms of the Company’s Ceylon — and no name or date. Scratched faintly below the lion, as if with a nail, are the words: "ZEG HET JAAR" — say the year. (You could ANSWER it.)' },
+          { text: 'A small slab against the churchyard wall, carved with a lion holding a sword (the old arms of the Company’s Ceylon) and no name or date. Scratched faintly below the lion, as if with a nail, are the words: "ZEG HET JAAR", say the year. (You could ANSWER it.)' },
         ],
         answer: { accept: ['1656', 'sixteen fifty-six', 'sixteen fifty six'], wrong: 'Nothing happens. The lion keeps his secret.', flag: 'colombo_poorbox_found',
-          solved: [{ msg: 'You speak the year aloud, feeling slightly foolish — and then notice what the scratched words were really telling you: the lion’s sword points at one corner of the slab, where four small figures are cut: 1·6·5·6. You press there. The corner tips, and the slab swings up on a hidden pin. Beneath it is a rotted leather bag: the church’s poor-box, hidden when the English guns were at the gate, and never reclaimed.',
+          solved: [{ msg: 'You speak the year aloud, feeling slightly foolish, and then notice what the scratched words were really telling you: the lion’s sword points at one corner of the slab, where four small figures are cut: 1·6·5·6. You press there. The corner tips, and the slab swings up on a hidden pin. Beneath it is a rotted leather bag: the church’s poor-box, hidden when the English guns were at the gate, and never reclaimed.',
             giveItem: ['silver_ducatoon', 2], xp: 120, discover: ['colombo_poorbox', 'The hidden poor-box of Wolvendaal', 60], rumor: '{name} has found the lost poor-box of Wolvendaal church, hidden since the English came.' },
             { giveItem: ['voc_duit', 8] }, { rep: ['merchants', 2] }] } },
     ],
@@ -408,7 +408,7 @@ const rooms: RoomDef[] = [
   // ─────────────────────────────── North: Mutwal and Grandpass ───────────────────────────────
   {
     id: 'colombo_mutwal', region: 'colombo', title: 'Mutwal Fishing Village', terrain: 'village', fish: 'harbour', xy: [1, 2],
-    desc: 'A village of cadjan huts under coconut palms at the mouth of the Kelani river, where the fishing canoes are drawn up in a row on the sand like the teeth of a comb. Nets hang drying on poles — brown clouds of mesh — and under them women sort the morning’s catch into baskets. A little whitewashed chapel with a wooden cross stands among the palms: these are Catholic people, converted by the Portuguese and stubborn about it ever since. Husk pits stink quietly behind the huts. A village cooking fire burns in a ring of blackened stones, shared by every pot in the row. The warehouse lane runs south-west, Sea Street south, the Grandpass road east, and a path leads north to the rocks of the point.',
+    desc: 'A village of cadjan huts under coconut palms at the mouth of the Kelani river, where the fishing canoes are drawn up in a row on the sand like the teeth of a comb. Nets hang drying on poles (brown clouds of mesh) and under them women sort the morning’s catch into baskets. A little whitewashed chapel with a wooden cross stands among the palms: these are Catholic people, converted by the Portuguese and stubborn about it ever since. Husk pits stink quietly behind the huts. A village cooking fire burns in a ring of blackened stones, shared by every pot in the row. The warehouse lane runs south-west, Sea Street south, the Grandpass road east, and a path leads north to the rocks of the point.',
     descNight: 'The village sleeps early; the canoes will launch before dawn. A lamp burns before the chapel, and the surf is loud. The lane runs south-west, Sea Street south, the Grandpass road east; a path leads north to the point.',
     exits: { southwest: 'colombo_godowns', south: 'colombo_sea_street', east: 'colombo_grandpass', north: 'colombo_point' },
     details: {
@@ -422,7 +422,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_point', region: 'colombo', title: 'Mutwal Point', terrain: 'beach', fish: 'harbour', xy: [1, 3],
-    desc: 'A spit of sand and black rock where the brown Kelani pushes out into the green sea, and the two waters meet in a long wavering line. Terns dive along it. Dead coral lies heaped along the tide-mark, and driftwood brought down from the hills by the river — whole trees sometimes — is stranded on the bar. It is the best place near the town to wet a line. Fishermen’s canoes cross the bar to the north bank, where the old Dutch canal road sets out for Negombo. The village lies south.',
+    desc: 'A spit of sand and black rock where the brown Kelani pushes out into the green sea, and the two waters meet in a long wavering line. Terns dive along it. Dead coral lies heaped along the tide-mark, and driftwood brought down from the hills by the river (whole trees sometimes) is stranded on the bar. It is the best place near the town to wet a line. Fishermen’s canoes cross the bar to the north bank, where the old Dutch canal road sets out for Negombo. The village lies south.',
     descNight: 'The river mouth by night: a wide, moving darkness, and a line of pale surf on the bar. Something large rolls and sighs out in the channel. A canoe’s lantern is crossing to the north bank. The village lies south.',
     exits: { south: 'colombo_mutwal' },
     details: {
@@ -434,7 +434,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_grandpass', region: 'colombo', title: 'The Grandpass Road', terrain: 'road', xy: [3, 2],
-    desc: 'The high road out of Colombo to the north and east, raised on a bank above the paddy fields and shaded by rain trees. It leads to the Grand Pass, the ferry over the Kelani — and beyond the river, by degrees, to the hills and the King of Kandy’s country. Potters live along this stretch: rows of raw pots stand drying in the sun, and a beehive kiln smokes beside the road where the bank has been dug for clay. Mutwal lies west, Wolvendaal south-west, paddy fields south; the road goes on east to the ferry.',
+    desc: 'The high road out of Colombo to the north and east, raised on a bank above the paddy fields and shaded by rain trees. It leads to the Grand Pass, the ferry over the Kelani, and beyond the river, by degrees, to the hills and the King of Kandy’s country. Potters live along this stretch: rows of raw pots stand drying in the sun, and a beehive kiln smokes beside the road where the bank has been dug for clay. Mutwal lies west, Wolvendaal south-west, paddy fields south; the road goes on east to the ferry.',
     exits: { west: 'colombo_mutwal', southwest: 'colombo_wolvendaal', south: 'colombo_paddy' },
     details: {
       pots: 'Water pots, cooking chatties and lamps by the hundred, red as the earth they came from.',
@@ -468,7 +468,7 @@ const rooms: RoomDef[] = [
     },
     features: [
       { id: 'altar', name: 'flower altar', keywords: ['altar', 'flowers', 'offering', 'offerings'],
-        desc: 'A stone slab before the shrine, heaped with flowers: frangipani, jasmine and blue water-lily. You might OFFER something here — a lotus, a lamp’s worth of oil — or simply BOW.',
+        desc: 'A stone slab before the shrine, heaped with flowers: frangipani, jasmine and blue water-lily. You might OFFER something here (a lotus, a lamp’s worth of oil) or simply BOW.',
         actions: [
           { verbs: ['offer', 'give', 'place', 'lay', 'put', 'leave'], item: 'lotus_root', consume: true, cooldown: 1800,
             do: [{ msg: 'You lay your offering on the slab among the flowers and stand a moment with your hands together. Something unknots between your shoulders.', status: ['blessed', 900], rep: ['sangha', 1] }] },
@@ -484,7 +484,7 @@ const rooms: RoomDef[] = [
   // ─────────────────────────────── South and east: the Galle Face, the lake, the gardens ───────────────────────────────
   {
     id: 'colombo_galle_face', region: 'colombo', title: 'The Galle Face', terrain: 'beach', xy: [0, -4],
-    desc: 'A mile of open turf between the fort’s southern ditch and the sea, kept clear by the Dutch so that their guns should have a field of fire, and used by the English to gallop horses and fly kites. The surf thunders on a steep beach of coarse sand. In the cool of the evening all Colombo that owns a carriage drives up and down here, bowing; at this hour there are only crows, crabs and a few boys. The Galle Gate leads north into the fort, the lake shore lies east, and the coast road sets off south through Colpetty for Galle — seventy miles of coconut palms.',
+    desc: 'A mile of open turf between the fort’s southern ditch and the sea, kept clear by the Dutch so that their guns should have a field of fire, and used by the English to gallop horses and fly kites. The surf thunders on a steep beach of coarse sand. In the cool of the evening all Colombo that owns a carriage drives up and down here, bowing; at this hour there are only crows, crabs and a few boys. The Galle Gate leads north into the fort, the lake shore lies east, and the coast road sets off south through Colpetty for Galle, seventy miles of coconut palms.',
     descNight: 'The Galle Face by night is all wind and surf and stars. The fort is a black mass to the north with one lantern at the gate. The lake shore lies east; the coast road runs south.',
     exits: { north: 'colombo_parade', east: 'colombo_lake', south: 'colombo_colpetty' },
     details: {
@@ -510,7 +510,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_lake', region: 'colombo', title: 'The Lake Shore', terrain: 'lake', flags: ['water'], fish: 'tank', xy: [1, -4],
-    desc: 'The Beira lake spreads out here, a mile of still water covered with lotus and dotted with islands. Along the shore the dhobies stand knee-deep, slapping the garrison’s linen on flat stones with a sound like musketry. Further along, where the wind will carry the smell away from the town, a tanner has his vats under a tamarind tree. A causeway leads east across to Slave Island. Kayman’s Gate is north, and the Galle Face lies west.',
+    desc: 'The Beira lake spreads out here, a mile of still water covered with lotus and dotted with islands. Along the shore the dhobies stand knee-deep, slapping the garrison’s linen on flat stones with a sound like musketry. Further along, where the wind will carry the smell away from the town, a tanner has his vats under a tamarind tree. A causeway leads east across to Slave Island. Fish shoal in the shallows, easy work for a line. Kayman’s Gate is north, and the Galle Face lies west.',
     descNight: 'The lake is a sheet of black glass pricked with stars, and loud with frogs. A causeway leads east; Kayman’s Gate is north and the Galle Face west.',
     exits: { north: 'colombo_kayman_gate', west: 'colombo_galle_face', east: 'colombo_slave_island' },
     details: {
@@ -532,7 +532,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_ground', region: 'colombo', title: 'The Malay Lines Sword-Ground', terrain: 'plain', flags: ['arena', 'nocamp'], xy: [2, -6],
-    desc: 'A square of earth beaten as hard as a threshing-floor, fenced with bamboo rails polished by the elbows of spectators. Posts wrapped in coir rope stand at one side, hacked half through. Here the regiment practises with the kris and the sword, and here — by long custom — anyone with a quarrel or a wager may fight it out under the eye of the Subedar. The lines are to the north.',
+    desc: 'A square of earth beaten as hard as a threshing-floor, fenced with bamboo rails polished by the elbows of spectators. Posts wrapped in coir rope stand at one side, hacked half through. Here the regiment practises with the kris and the sword, and here (by long custom) anyone with a quarrel or a wager may fight it out under the eye of the Subedar. The lines are to the north.',
     exits: { north: 'colombo_slave_island' },
     details: {
       rails: 'Initials, tallies of wagers, and one careful drawing of a fighting cock.',
@@ -549,7 +549,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_gardens', region: 'colombo', title: 'The Cinnamon Gardens', terrain: 'field', xy: [3, -5],
-    desc: 'The famous gardens of Maradana: twelve miles round, planted by the Dutch governor Falck when it was discovered — to general astonishment — that cinnamon would grow in rows like any cabbage. The bushes are coppiced to head height, each stool sending up a sheaf of straight wands with glossy leaves, the youngest tipped with scarlet. White sand shows between the rows. The air smells faintly of cloves and warm earth. Peelers squat in the shade of a thatched shed, stripping bark with small, quick knives. A cart track leads west to Slave Island; eastward the rows give way to scrub.',
+    desc: 'The famous gardens of Maradana: twelve miles round, planted by the Dutch governor Falck when it was discovered (to general astonishment) that cinnamon would grow in rows like any cabbage. The bushes are coppiced to head height, each stool sending up a sheaf of straight wands with glossy leaves, the youngest tipped with scarlet. White sand shows between the rows. The air smells faintly of cloves and warm earth. Peelers squat in the shade of a thatched shed, stripping bark with small, quick knives. A cart track leads west to Slave Island; eastward the rows give way to scrub.',
     exits: { west: 'colombo_slave_island', east: 'colombo_wilds' },
     details: {
       shed: 'The peeling shed: bundles of cut wands at one end, and at the other the bark, drying in quills on lines of coir, pale gold.',
@@ -562,7 +562,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'colombo_wilds', region: 'colombo', title: 'The Overgrown Gardens', terrain: 'jungle', xy: [4, -6],
-    desc: 'Beyond the last tended rows the cinnamon has been left to itself since the Company fell, and it has gone back to being a forest. Bushes have shot up into trees; creepers rope them together; lantana and wild guava choke the old cart tracks. Things rustle. There are pig-rootings in the sand, and once — unmistakably — the print of a cat rather larger than a cat should be. A boundary stone leans among the roots. The tended gardens are back to the west.',
+    desc: 'Beyond the last tended rows the cinnamon has been left to itself since the Company fell, and it has gone back to being a forest. Bushes have shot up into trees; creepers rope them together; lantana and wild guava choke the old cart tracks. Things rustle. There are pig-rootings in the sand, and once (unmistakably) the print of a cat rather larger than a cat should be. A boundary stone leans among the roots. The tended gardens are back to the west.',
     exits: { west: 'colombo_gardens' },
     details: {
       prints: 'A fishing cat, probably. Probably.',
@@ -571,8 +571,8 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'boundary_stone', name: 'boundary stone', keywords: ['stone', 'boundary', 'marker'],
         desc: 'A dressed stone post, leaning, cut with the entwined letters V·O·C and beneath them the number 17. The earth at its foot is softer than the ground around.',
-        read: 'V·O·C — 17 — and, lower down and much cruder: a little arrow pointing at the ground.',
-        actions: [{ verbs: ['dig'], if: { tool: 'shovel' }, else: 'You scrape at the earth with your hands and soon give it up. You need something to dig with — a mammoty would do it.', once: true,
+        read: 'V·O·C (17) and, lower down and much cruder: a little arrow pointing at the ground.',
+        actions: [{ verbs: ['dig'], if: { tool: 'shovel' }, else: 'You scrape at the earth with your hands and soon give it up. You need something to dig with, a mammoty would do it.', once: true,
           done: 'You have already dug here. There is only the hole.',
           do: [{ msg: 'You dig at the foot of the stone. A foot down the blade rings on a glazed jar, its mouth sealed with pitch: some overseer’s private savings, buried against a rainy day that turned out to be the end of the Company.',
             giveItem: ['voc_duit', 12], xp: 80, discover: ['colombo_overseer_jar', 'An overseer’s buried jar', 30] }, { giveItem: 'silver_ducatoon' }, { giveItem: 'clay_jar' }] }] },
@@ -597,7 +597,7 @@ export const pack: ContentPack = {
   projects: [
     {
       id: 'colombo_ambalama', name: 'The Grandpass Rest-House', room: 'colombo_grandpass',
-      desc: 'The headmen of Grandpass want an ambalama — a wayside rest-house — raised by the ferry road, where pilgrims and carriers waiting for the raft may sleep under a roof instead of under the rain trees. The village gives the ground; the timber, thatch and labour must be found.',
+      desc: 'The headmen of Grandpass want an ambalama (a wayside rest-house) raised by the ferry road, where pilgrims and carriers waiting for the raft may sleep under a roof instead of under the rain trees. The village gives the ground; the timber, thatch and labour must be found.',
       needs: [{ item: 'plank', qty: 40 }, { item: 'cadjan', qty: 60 }, { item: 'cut_stone', qty: 24 }, { item: 'lime_mortar', qty: 12 }, { item: 'iron_nails', qty: 30 }],
       labor: 300, flag: 'colombo_ambalama_built',
       site: 'By the roadside, pegs and string mark out the plan of a rest-house; a few squared posts already stand, and a heap of materials waits under matting. (PROJECTS)',

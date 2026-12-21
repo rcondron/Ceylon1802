@@ -223,7 +223,7 @@ const travellers: NpcDef[] = [
       { from: 21, to: 4, room: '', leave: 'Mestre Rozairo hails a passing lighter in three languages, steps down into her, and is rowed out toward the riding-lights.', arrive: 'A lighter bumps the jetty in the dark before dawn, and Mestre Rozairo climbs out of her with a coil of rope over his shoulder.' },
     ],
     greeting: [
-      { if: { all: [{ maxLevel: 7 }, { lacksItem: 'travel_pass' }] }, text: 'Good day to you. — No, do not tell me: off the Indiaman, and not long since. You are still walking as if the jetty would roll. Then learn Colombo first. My sloop goes to harder places than this, and she will be going to them next month also.' },
+      { if: { all: [{ maxLevel: 7 }, { lacksItem: 'travel_pass' }] }, text: 'Good day to you.; No, do not tell me: off the Indiaman, and not long since. You are still walking as if the jetty would roll. Then learn Colombo first. My sloop goes to harder places than this, and she will be going to them next month also.' },
       { text: 'Good day, good day. You are looking at the ships, and so you are looking at the wrong ones. Those great ladies go to Bengal and to England. The little one yonder, with the patch in her mainsail, goes where people really want to go: south to Galle, north to Mannar. Rozairo, master and owner.' },
     ],
     topics: [
@@ -288,7 +288,7 @@ const travellers: NpcDef[] = [
       topic('dondra|head|cape|devundara|temple', 'The Head of Dondra. The Sinhalese had a temple there once, to the god who guards this island, with a roof of gilded copper that ships steered by; the Portuguese pulled it down for the stone. Now there are a few pillars and a fishing village. Every boat that passes throws something into the sea for the god all the same: a coconut, a little rice. I am a Muslim, and I do not throw. But I do not laugh at the men who do.'),
       topic('dry country|ruhuna|yala|dangers|country|elephants', 'What is there in the dry country? Salt. Thorn. Elephants that come down to the lagoons at evening by fifties. Bears, in the fruit season. Inland, a holy place where every faith of this island goes on pilgrimage together and does not quarrel, which is its chief miracle. And not much water. Carry your own.'),
       topic('weather|monsoon|wind|sea|storm', 'From May the wind is in the south-west and this coast is all surf; I come to Galle then only when the salt-store is full and the Agent is shouting. From December it blows off the land, and my own coast is easy. In between, a week of glass. A sampan is light. She goes over the sea, not through it; but she must have somewhere to run to.'),
-      topic('galle|master attendant|pilot|harbour', 'Galle is a good harbour with a bad door. The Master Attendant keeps a pilot-boat, and he is right to. — He is an angry man, that one; but he is angry at the rocks, not at people. I have known the other kind of port officer.'),
+      topic('galle|master attendant|pilot|harbour', 'Galle is a good harbour with a bad door. The Master Attendant keeps a pilot-boat, and he is right to.; He is an angry man, that one; but he is angry at the rocks, not at people. I have known the other kind of port officer.'),
       topic('oemar|pawnbroker|baba|cousin', 'Baba Oemar, under the arch of the gate, is my mother’s cousin. When I am in Galle I eat at his house, and he tells me what my salt is worth before I sell it. He is never wrong, which is why he is rich and I am a boatman.'),
     ],
     fallback: ['I do not know. I know salt, wind and the road east.', 'Ask ashore. A boatman who talks about the land is only guessing.'],
@@ -431,7 +431,7 @@ const travellers: NpcDef[] = [
       { from: 19, to: 5, room: '', leave: 'Sivakami Ammal ties up her bundle of accounts, says a word to the men in the dhonis that makes them all look busier, and goes away through the sally-port with her grandson carrying the stool.', arrive: 'A boy comes out of the sally-port with a stool and an umbrella; and behind him, at her own pace, Sivakami Ammal.' },
     ],
     greeting: [
-      { text: 'Come under the umbrella; the sun on this jetty is not a thing to stand talking in. — Now. Two of those dhonis are mine: the one with the green sternpost goes east about to Trincomalee, and the other down the coast to Mannar. You will wish to know the fares. Everybody does, and then they wish to argue. I do not argue.' },
+      { text: 'Come under the umbrella; the sun on this jetty is not a thing to stand talking in.; Now. Two of those dhonis are mine: the one with the green sternpost goes east about to Trincomalee, and the other down the coast to Mannar. You will wish to know the fares. Everybody does, and then they wish to argue. I do not argue.' },
     ],
     topics: [
       topic('passage|dhoni|dhonis|boats|fares|voyage', 'Two boats; two tindals, both my late husband’s kinsmen, both honest because I keep the accounts. To Trincomalee, ten fanams. To Mannar, six. You pay me, here; my tindal is told; you go aboard. Nobody pays on the water. On the water a fare has a way of becoming a different fare. (TRAVEL)'),

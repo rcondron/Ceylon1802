@@ -497,6 +497,12 @@
   async function loadEvents() {
     const data = await act('GET', '/events');
     if (!data) return;
+    $('events-paused-row').replaceChildren(
+      h('span', { class: data.paused ? 'warn' : 'dim', text: data.paused ? 'Events are paused: nothing opens, by schedule or by the director. ' : 'Events run on their own: the calendar and the director may open them. ' }),
+      button(data.paused ? 'Resume events' : 'Pause all events', async () => {
+        if (await act('POST', '/events/paused', { paused: !data.paused }, data.paused ? 'Events resumed.' : 'Events paused.')) loadEvents();
+      }),
+    );
     $('events-active').replaceChildren(...(data.active.length ? data.active.map(a => h('div', { class: 'event-row' },
       h('b', { text: a.name }), ' ', tag(a.kind), ' ', h('span', { class: 'dim', text: `${minutes(a.minutesLeft)} left ` }),
       button('End now', async () => { if (await act('POST', `/events/${a.rowId}/end`, {}, `${a.name} has ended.`)) loadEvents(); }),

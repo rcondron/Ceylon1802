@@ -31,7 +31,7 @@ const region: RegionDef = {
 const beast = ['beast'];
 
 const creatures: CreatureDef[] = [
-  creature('negombo_deacon', 'the Deacon', 9, 'boss', 'An old marsh crocodile, fourteen feet of black armour, with a rope of weed trailing from its jaw. When it moves, something inside it clanks dully — the marsh people swear it is the handbell of the sexton it took off the canal bank in the Dutch time.',
+  creature('negombo_deacon', 'the Deacon', 9, 'boss', 'An old marsh crocodile, fourteen feet of black armour, with a rope of weed trailing from its jaw. When it moves, something inside it clanks dully, the marsh people swear it is the handbell of the sexton it took off the canal bank in the Dutch time.',
     {
       article: '', keywords: ['deacon', 'crocodile', 'croc', 'kimbula'], tags: [...beast, 'crocodile'], damageType: 'bite', armor: 5, tough: 2.2, worth: 4,
       attacks: [
@@ -60,18 +60,18 @@ const items: ItemDef[] = [
   weapon('negombo_gutting_knife', 'Karava gutting knife', 'blades', [3, 7], 'slash', 2.2, 0.6, 52, 'A broad, short-bladed fish knife with a horn grip, ground so often that the edge has gone hollow. It is as sharp as bad news.', { level: 4, tool: ['knife', 'skinning_knife'] }),
   wear('negombo_scapular', 'fisherman’s scapular', 'neck', 0, 0.05, 30, 'Two small squares of brown wool joined by cords, with a picture of Our Lady stitched on one and a boat on the other. The Negombo men will not put to sea without one.', { bonus: { luck: 1 }, skillBonus: { fishing: 2 } }),
   tool('negombo_koketta', 'brass koketta', ['peeling_knife'], 0.4, 160, 'The cinnamon peeler’s own tool: a small curved blade with a brass rubbing-rod set in the same handle, to loosen the bark before the cut. This one is old and beautifully balanced, its handle worn to the shape of a hand.', { tier: 2, skillBonus: { peeling: 3 } }),
-  item('negombo_dark_lantern', 'dark lantern', 'light', 1.4, 130, 'A blackened tin lantern with a sliding shutter, so that it can be made to show a light in one direction only — and to nobody else. It smells faintly of cinnamon.', { light: { minutes: 70, fuel: 'lamp_oil' }, keywords: ['lantern', 'lamp'] }),
+  item('negombo_dark_lantern', 'dark lantern', 'light', 1.4, 130, 'A blackened tin lantern with a sliding shutter, so that it can be made to show a light in one direction only, and to nobody else. It smells faintly of cinnamon.', { light: { minutes: 70, fuel: 'lamp_oil' }, keywords: ['lantern', 'lamp'] }),
   // Things carried for other people
   item('negombo_medicine_basket', 'covered basket of physic', 'misc', 1.5, 0, 'A small covered basket packed by Father Caetano: a bottle of fever draught wrapped in cloth, a twist of sugar, a clean bandage and a wax candle.', { bound: true, keywords: ['basket', 'physic', 'medicine'] }),
   item('negombo_cellar_key', 'rusted magazine key', 'key', 0.3, 0, 'A heavy iron key, brown with rust, with the letters VOC cut into the bow. A tag of rotten leather still hangs from it.', { bound: true, keywords: ['key'] }),
   item('negombo_commendation', 'letter of commendation', 'book', 0.05, 0, 'A half-sheet of official paper, folded and sealed with the wafer of the Negombo garrison.', { bound: true, keywords: ['letter', 'commendation', 'commandant’s letter'],
-    read: 'Negombo Fort. — The bearer has rendered a material service to Government in the matter of the Cinnamon Investment, and is to be shown civility by all officers, headmen and renters of this District. — J. Peverell, Lieut., Commanding.' }),
+    read: 'Negombo Fort.; The bearer has rendered a material service to Government in the matter of the Cinnamon Investment, and is to be shown civility by all officers, headmen and renters of this District.; J. Peverell, Lieut., Commanding.' }),
   // Things found only here
-  item('negombo_deacons_bell', 'sexton’s handbell', 'treasure', 2, 260, 'A brass handbell, green and pitted, its wooden handle long since digested. Round the lip runs a worn inscription: S. SEBASTIAÕ ORA PRO NOBIS. It is the bell the Deacon swallowed with the sexton of the old canal chapel, and it still rings — flat, but it rings.', { unique: true, keywords: ['bell', 'handbell'] }),
+  item('negombo_deacons_bell', 'sexton’s handbell', 'treasure', 2, 260, 'A brass handbell, green and pitted, its wooden handle long since digested. Round the lip runs a worn inscription: S. SEBASTIAÕ ORA PRO NOBIS. It is the bell the Deacon swallowed with the sexton of the old canal chapel, and it still rings, flat, but it rings.', { unique: true, keywords: ['bell', 'handbell'] }),
   item('negombo_voc_seal', 'silver Company seal', 'treasure', 0.3, 420, 'A paymaster’s desk seal of heavy silver with an ebony grip. The face is cut with the monogram of the Dutch East India Company and the letter N for Negombo. Nobody has pressed it into wax since 1796.', { unique: true, keywords: ['seal'] }),
   item('negombo_lockmasters_call', 'lock-master’s silver call', 'treasure', 0.1, 150, 'A boatswain’s whistle of Dutch silver on a rotted lanyard, engraved with a canal barge and the date 1731. Blown, it still gives a thin, piercing note that makes every dog on the towpath bark.', { unique: true, keywords: ['call', 'whistle'] }),
   item('negombo_delft_tile', 'blue Delft tile', 'treasure', 0.6, 90, 'A glazed tile painted in blue with a windmill, a skater and a very small dog. One corner is chipped. Somebody prised it out of a Dutch wall in a hurry.', { keywords: ['tile', 'delft'] }),
-  item('negombo_carved_saint', 'carved Saint Sebastian', 'treasure', 0.8, 180, 'A figure of the martyr a span high, carved from one piece of jak wood: bound to his tree, pierced with arrows, and looking — as Juse Mendis carves all his saints — mildly surprised. The eyes are slivers of mother-of-pearl, and seem to follow you.', { unique: true, keywords: ['saint', 'sebastian', 'statue', 'figure'] }),
+  item('negombo_carved_saint', 'carved Saint Sebastian', 'treasure', 0.8, 180, 'A figure of the martyr a span high, carved from one piece of jak wood: bound to his tree, pierced with arrows, and looking (as Juse Mendis carves all his saints) mildly surprised. The eyes are slivers of mother-of-pearl, and seem to follow you.', { unique: true, keywords: ['saint', 'sebastian', 'statue', 'figure'] }),
 ];
 
 const rooms: RoomDef[] = [
@@ -91,7 +91,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_marsh_edge', region: 'negombo', title: 'The Edge of Muthurajawela', terrain: 'swamp', xy: [0, 1],
-    desc: 'The road crosses the marsh on a causeway hardly wider than a cart. On either hand lie miles of reed, sedge and standing water under an enormous sky — land that was the richest paddy in the low country until the salt crept in. The old field-bunds still show as long straight ridges going nowhere. The causeway runs north to the canal towpath and south to the palm gardens; eastward a line of stepping-stumps leads off into the reeds.',
+    desc: 'The road crosses the marsh on a causeway hardly wider than a cart. On either hand lie miles of reed, sedge and standing water under an enormous sky, land that was the richest paddy in the low country until the salt crept in. The old field-bunds still show as long straight ridges going nowhere. The causeway runs north to the canal towpath and south to the palm gardens; eastward a line of stepping-stumps leads off into the reeds.',
     descNight: 'The marsh is all sound at night: frogs, the plop of things going into water, a bittern booming far off. The causeway is a pale strip leading north and south. To the east the reeds stand black.',
     exits: { south: 'negombo_canal_road', north: 'negombo_towpath', east: 'negombo_reed_channels' },
     details: {
@@ -109,7 +109,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_reed_channels', region: 'negombo', title: 'The Reed Channels', terrain: 'swamp', flags: ['water'], fish: 'lagoon', xy: [1, 1],
-    desc: 'Narrow lanes of brown water wind between walls of reed twice the height of a man. The stepping-stumps give out here; you go on by old bunds, by tussocks, and at last knee-deep. Dragonflies hang in the still air. Something has flattened a broad slide in the mud of the bank, leading down into the water. The causeway is back to the west; eastward the channels open toward a stand of dead trees.',
+    desc: 'Narrow lanes of brown water wind between walls of reed twice the height of a man. The stepping-stumps give out here; you go on by old bunds, by tussocks, and at last knee-deep. Dragonflies hang in the still air. Something has flattened a broad slide in the mud of the bank, leading down into the water. Fish rise here through the day, and a line cast from the bank would do well. The causeway is back to the west; eastward the channels open toward a stand of dead trees.',
     descNight: 'Between the reed walls it is as dark as a cellar, and the water is warm about your knees. Every splash sounds enormous. The causeway is back to the west; the channels wind on east.',
     exits: { west: 'negombo_marsh_edge', east: { to: 'negombo_marsh_heart', msg: 'You wade on between the reeds, feeling for the old bund with your feet. The water smells of rot and salt.' } },
     details: {
@@ -128,14 +128,14 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_marsh_heart', region: 'negombo', title: 'The Drowned Chapel', terrain: 'swamp', flags: ['water'], fish: 'lagoon', xy: [2, 1],
-    desc: 'In the middle of the marsh a hummock of firm ground carries the stump of a building: four courses of coral-stone wall, a doorway without a door, and a stone cross lying broken in the mud. This was the canal chapel, where the bargemen heard Mass in the Dutch time, before the water rose. Dead trees stand round it, white as bone, and a wide black pool lies before the door, without a ripple. The only way out is back west through the reeds.',
+    desc: 'In the middle of the marsh a hummock of firm ground carries the stump of a building: four courses of coral-stone wall, a doorway without a door, and a stone cross lying broken in the mud. This was the canal chapel, where the bargemen heard Mass in the Dutch time, before the water rose. Dead trees stand round it, white as bone, and a wide black pool lies before the door, without a ripple. Something turns beneath the surface now and then: good water for a line. The only way out is back west through the reeds.',
     descNight: 'The ruined chapel is a darker shape on a dark hummock, and the pool before it holds a few drowned stars. It is very quiet here. It is the quiet of something listening.',
     exits: { west: 'negombo_reed_channels' },
     details: {
-      cross: 'Coral-stone, snapped across the shaft. Someone has laid a fresh frangipani flower on it — the marsh people do not forget their dead.',
+      cross: 'Coral-stone, snapped across the shaft. Someone has laid a fresh frangipani flower on it, the marsh people do not forget their dead.',
       pool: 'Black, deep, and too still. A raft of water-lily covers half of it. The lilies on the near side have been pushed under by something heavy.',
       trees: 'Killed by the salt, years ago. Cormorants sit in them with their wings held out.',
-      wall: 'The chapel walls stand to the height of your chest. Inside, the floor is mud — but mud that has been walked on lately, and by boots.',
+      wall: 'The chapel walls stand to the height of your chest. Inside, the floor is mud, but mud that has been walked on lately, and by boots.',
     },
     features: [
       { id: 'altar_step', name: 'altar step', keywords: ['altar', 'step', 'slab'],
@@ -154,7 +154,7 @@ const rooms: RoomDef[] = [
   {
     id: 'negombo_towpath', region: 'negombo', title: 'The Towpath at the Old Lock', terrain: 'road', flags: ['water'], fish: 'lagoon', xy: [0, 2],
     ambient: ['A padda-boat is poled slowly into the lock, low in the water under its thatched roof.', 'A kingfisher drops off a mooring pole like a thrown jewel.', 'The lock gates groan, and the water between them begins to climb.'],
-    desc: 'Here the canal is stepped up from the marsh by a lock of Dutch brick, its timber gates black with age and bearded with fern. A lock-keeper’s cottage with a stepped gable stands beside it, and a line of barges waits its turn, the bargemen cooking rice on their decks. Beside the lower gate three iron sluice-wheels are set in a brick pier, each with a word cast into its rim. The towpath runs north toward the town and south across the marsh; a sandy track leads west to the lagoon shore.',
+    desc: 'Here the canal is stepped up from the marsh by a lock of Dutch brick, its timber gates black with age and bearded with fern. A lock-keeper’s cottage with a stepped gable stands beside it, and a line of barges waits its turn, the bargemen cooking rice on their decks. Beside the lower gate three iron sluice-wheels are set in a brick pier, each with a word cast into its rim. A line cast here seldom waits long, for the water is thick with fish. The towpath runs north toward the town and south across the marsh; a sandy track leads west to the lagoon shore.',
     descNight: 'A lamp burns in the lock-keeper’s window, and the barges are moored nose to tail for the night, each with its cooking-fire down to embers. The lock gates drip in the dark. The towpath runs north and south; a track leads west.',
     exits: { south: 'negombo_marsh_edge', north: 'negombo_town_gate', west: 'negombo_prawn_kraals' },
     details: {
@@ -173,25 +173,25 @@ const rooms: RoomDef[] = [
           progress: 'The wheel grinds round a quarter-turn and sticks fast. Deep in the brickwork, water begins to run.',
           fail: 'The wheel turns, and somewhere below a paddle bangs shut. The water in the old chamber shivers and settles back exactly where it was. Wrong order.',
           solved: [
-            { msg: 'The third wheel comes round with a shriek of rust. With a long sucking roar the old side-chamber empties itself through the sluices — first into the canal, then the lagoon cut, then away toward the sea — and in a minute you are looking down at a floor of black mud that has not seen daylight in sixty years. Half-sunk in it is an iron-bound box: the toll-chest that went into the lock, the bargemen say, with the lock-master’s whistle and the lock-master’s temper, the night of the great flood of ’39.',
+            { msg: 'The third wheel comes round with a shriek of rust. With a long sucking roar the old side-chamber empties itself through the sluices (first into the canal, then the lagoon cut, then away toward the sea) and in a minute you are looking down at a floor of black mud that has not seen daylight in sixty years. Half-sunk in it is an iron-bound box: the toll-chest that went into the lock, the bargemen say, with the lock-master’s whistle and the lock-master’s temper, the night of the great flood of ’39.',
               giveItem: 'negombo_lockmasters_call', xp: 180, discover: ['negombo_toll_chest', 'The drowned toll-chest of the old lock', 60], rumor: '{name} has drained the old lock at Negombo and brought up the lock-master’s lost toll-chest.' },
             { giveItem: ['voc_duit', 20] }, { giveItem: ['silver_ducatoon', 3] }, { rep: ['merchants', 2] },
           ],
         } },
       { id: 'lock_stone', name: 'builder’s stone', keywords: ['stone', 'inscription', 'builder'],
         desc: 'A slab of grey stone let into the lock wall, the letters cut deep and filled with lead.',
-        read: 'G. TOUSSAINT SLUYSMEESTER 1731. And beneath, smaller: “Eerst de vaart, dan het meer, dan de zee — zo vindt het water zijn weg.”' },
+        read: 'G. TOUSSAINT SLUYSMEESTER 1731. And beneath, smaller: “Eerst de vaart, dan het meer, dan de zee, zo vindt het water zijn weg.”' },
     ],
     spawns: [{ creature: 'negombo_pond_heron', max: 1, respawn: 240 }],
   },
   {
     id: 'negombo_prawn_kraals', region: 'negombo', title: 'The Prawn Kraals', terrain: 'lake', flags: ['water'], fish: 'lagoon', xy: [-1, 2],
     ambient: ['A crow lands on a drying mat and is seen off by a very small child with a very large stick.', 'Something silver skips three times across the shallows and is gone.', 'A heron stands on a kraal stake, pretending to be part of the fence.'],
-    desc: 'The lagoon opens before you, wide and shallow and the colour of pewter, fringed with mangrove. Out from the shore run the kraals: fences of split bamboo staked in the mud in long funnels and hearts, to lead the prawns at night into a trap they cannot find the way out of. Drying mats pink with prawns cover the beach, guarded by small children with sticks against the crows. A track runs east to the canal; the shore curves north toward the boat-builders’ yard.',
+    desc: 'The lagoon opens before you, wide and shallow and the colour of pewter, fringed with mangrove. Out from the shore run the kraals: fences of split bamboo staked in the mud in long funnels and hearts, to lead the prawns at night into a trap they cannot find the way out of. Drying mats pink with prawns cover the beach, guarded by small children with sticks against the crows. The fishing here is spoken well of, and a baited line would prove it. A track runs east to the canal; the shore curves north toward the boat-builders’ yard.',
     descNight: 'Lights are moving out on the black lagoon: fishermen wading the kraals with torches of coconut frond, scooping the prawns that come to the flame. The water is warm and smells of mud and salt. A track runs east; the shore curves north.',
     exits: { east: 'negombo_towpath', north: 'negombo_boatyard' },
     details: {
-      kraals: 'Ja-kotu, the fishermen call them — Malay fences. A leader-fence runs out from the shore; the prawns follow it into a heart-shaped pound and then into a smaller one, and there they stay.',
+      kraals: 'Ja-kotu, the fishermen call them; Malay fences. A leader-fence runs out from the shore; the prawns follow it into a heart-shaped pound and then into a smaller one, and there they stay.',
       mats: 'Thousands of small prawns spread to dry, turning from grey to coral in the sun.',
       mangrove: 'Stilt-rooted trees standing in the mud at the lagoon’s edge. Mud crabs live among the roots, and so do the people who catch them.',
       children: 'Solemn, naked and armed. No crow has taken a prawn from these mats in living memory.',
@@ -202,7 +202,7 @@ const rooms: RoomDef[] = [
   // ─────────────────────────────── The town ───────────────────────────────
   {
     id: 'negombo_boatyard', region: 'negombo', title: 'The Boat-Builders’ Yard', terrain: 'beach', flags: ['safe'], stations: ['workbench'], xy: [-1, 3],
-    desc: 'A stretch of beach under tamarind trees, deep in wood-chips, where the outrigger canoes of the whole coast are born. A hull lies on the stocks: one great log hollowed to the thickness of a hand, with washstrakes sewn onto it — sewn, with coir cord through bored holes, for there is not a nail in an oruwa. Adzes ring. A bin of offcuts stands by the stocks, picked over for kindling. A pot of fish-oil and resin smokes over a fire. The lagoon shore runs south to the prawn kraals, the fish-beach lies north, and the town is east.',
+    desc: 'A stretch of beach under tamarind trees, deep in wood-chips, where the outrigger canoes of the whole coast are born. A hull lies on the stocks: one great log hollowed to the thickness of a hand, with washstrakes sewn onto it, sewn, with coir cord through bored holes, for there is not a nail in an oruwa. Adzes ring. A bin of offcuts stands by the stocks, picked over for kindling. A pot of fish-oil and resin smokes over a fire. The lagoon shore runs south to the prawn kraals, the fish-beach lies north, and the town is east.',
     descNight: 'The yard is deserted, the unfinished hull a long pale shape on its stocks. The embers under the resin-pot glow when the wind touches them. The shore runs south and north; the town lies east.',
     exits: { south: 'negombo_prawn_kraals', east: 'negombo_town_gate', north: 'negombo_fish_beach' },
     details: {
@@ -230,7 +230,7 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'proclamation', name: 'proclamation post', keywords: ['post', 'proclamation', 'notice', 'board'],
         desc: 'A post at the basin’s edge with a notice-frame nailed to it, under a little roof of tiles.',
-        read: 'NOTICE. — Mr. HAMILTON, Agent of Revenue, is by order of His Excellency surveying the line of a NEW CANAL from the Kelani River to the Negombo Lagoon, for the draining of the Mootoo Rajawelle and the recovery of its fields. Labourers are wanted. — All CINNAMON remains the property of Government. Persons found carrying bark by night will answer for it at the Fort. — A REWARD of one rix-dollar is offered for the great crocodile of the canal marsh, lately grown bold.' },
+        read: 'NOTICE.; Mr. HAMILTON, Agent of Revenue, is by order of His Excellency surveying the line of a NEW CANAL from the Kelani River to the Negombo Lagoon, for the draining of the Mootoo Rajawelle and the recovery of its fields. Labourers are wanted.; All CINNAMON remains the property of Government. Persons found carrying bark by night will answer for it at the Fort.; A REWARD of one rix-dollar is offered for the great crocodile of the canal marsh, lately grown bold.' },
     ],
   },
   {
@@ -240,7 +240,7 @@ const rooms: RoomDef[] = [
     exits: { south: 'negombo_town_gate', west: 'negombo_fish_beach', east: 'negombo_tavern', north: 'negombo_fort' },
     details: {
       baskets: 'Seer and paraw, sprats by the bushel, crabs tied with a twist of palm leaf, and a ray the size of a cart-wheel that three women are arguing over.',
-      nets: 'Cast-nets, drag-nets, and the great shore-seine — the ma-dela — that takes forty men to haul.',
+      nets: 'Cast-nets, drag-nets, and the great shore-seine (the ma-dela) that takes forty men to haul.',
       shop: 'Sacks, jars, coils, bundles and a smell of camphor. A brass scale hangs in the doorway.',
     },
     fixtures: [
@@ -298,7 +298,7 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'surrender_print', name: 'framed paper', keywords: ['paper', 'frame', 'framed', 'print', 'capitulation'],
         desc: 'A yellowed sheet of Dutch print in a black frame, hung where the landlord can see it from behind his counter.',
-        read: '“ARTICLES of CAPITULATION of the Fort of NEGOMBO, the 9th of February 1796.” Most of it is about the garrison marching out with the honours of war. Someone has underlined, in old brown ink, the article providing that the Company’s chest and papers be delivered up — and written in the margin, in Dutch: “The papers, yes.”' },
+        read: '“ARTICLES of CAPITULATION of the Fort of NEGOMBO, the 9th of February 1796.” Most of it is about the garrison marching out with the honours of war. Someone has underlined, in old brown ink, the article providing that the Company’s chest and papers be delivered up, and written in the margin, in Dutch: “The papers, yes.”' },
     ],
   },
   {
@@ -334,11 +334,11 @@ const rooms: RoomDef[] = [
       { id: 'pay_chest', name: 'iron chest', keywords: ['chest', 'iron', 'wheels', 'lock', 'box', 'coffer'],
         desc: [
           { if: { flag: 'negombo_paychest_found' }, text: 'The paymaster’s chest stands open and empty, its four brass wheels still showing the year the fort was built.' },
-          { text: 'A paymaster’s chest of black iron, bolted to the wall. Four brass wheels are set in the lid, each turning through the figures 0 to 9, and under them a line is engraved in Dutch: “HET GEBOORTEJAAR VAN DIT FORT” — the birth-year of this fort. (You could ANSWER it with a number.)' },
+          { text: 'A paymaster’s chest of black iron, bolted to the wall. Four brass wheels are set in the lid, each turning through the figures 0 to 9, and under them a line is engraved in Dutch: “HET GEBOORTEJAAR VAN DIT FORT”, the birth-year of this fort. (You could ANSWER it with a number.)' },
         ],
         answer: { accept: ['1678', 'sixteen seventy-eight', 'sixteen seventy eight'], wrong: 'You set the wheels and try the lid. It does not stir. A rat watches you with interest.', flag: 'negombo_paychest_found',
           solved: [
-            { msg: 'You turn the wheels to 1-6-7-8, and the lid gives with a click as crisp as the day it was made. The Company’s chest — the one the capitulation said should be handed over, and never was. The paymaster seems to have paid the garrison out of it before he hid it: there is little left but the bottom layer, and the seal of his office in a wash-leather bag.',
+            { msg: 'You turn the wheels to 1-6-7-8, and the lid gives with a click as crisp as the day it was made. The Company’s chest, the one the capitulation said should be handed over, and never was. The paymaster seems to have paid the garrison out of it before he hid it: there is little left but the bottom layer, and the seal of his office in a wash-leather bag.',
               giveItem: 'negombo_voc_seal', xp: 220, discover: ['negombo_paychest', 'The paymaster’s chest of Negombo Fort', 80], rumor: '{name} has opened the lost Dutch pay-chest under Negombo Fort.' },
             { giveItem: ['silver_ducatoon', 5] }, { giveItem: ['voc_duit', 24] },
           ] } },
@@ -377,14 +377,14 @@ const rooms: RoomDef[] = [
     },
     onEnter: [
       { if: { all: [{ objectiveOpen: ['negombo_night_boats', 'watch'] }, { time: ['night', 'dusk'] }] },
-        do: [{ msg: 'You settle into the shadow of the fort wall and wait. The tide turns. And then, with no more sound than a fish makes, three canoes come down the channel on the ebb — no sails, no lights, paddles muffled — each riding low under long bundles wrapped in matting. As the last one passes, the wind brings you the smell of it: cinnamon. A man steps out of the dark at the bridge-foot to see them through. He has seen you too.',
+        do: [{ msg: 'You settle into the shadow of the fort wall and wait. The tide turns. And then, with no more sound than a fish makes, three canoes come down the channel on the ebb (no sails, no lights, paddles muffled) each riding low under long bundles wrapped in matting. As the last one passes, the wind brings you the smell of it: cinnamon. A man steps out of the dark at the bridge-foot to see them through. He has seen you too.',
           setFlag: 'negombo_saw_boats', questProgress: ['negombo_night_boats', 'watch'] }] },
     ],
     spawns: [{ creature: 'land_crab', max: 2, respawn: 240 }],
   },
   {
     id: 'negombo_duwa', region: 'negombo', title: 'The Island of Duwa', terrain: 'village', flags: ['safe'], fish: 'lagoon', stations: ['workbench'], xy: [-2, 5],
-    desc: 'A sandbank with a village on it: forty palm-thatched houses, a chapel, and more boats than people. Every Lent the whole island turns actor, and plays the Passion of Our Lord from Thursday night to Saturday dawn with life-sized wooden figures, as the Oratorian fathers taught their great-grandparents. The figures live the rest of the year in a long shed by the chapel, where an old man is generally to be found carving another. The footbridge leads back east.',
+    desc: 'A sandbank with a village on it: forty palm-thatched houses, a chapel, and more boats than people. Every Lent the whole island turns actor, and plays the Passion of Our Lord from Thursday night to Saturday dawn with life-sized wooden figures, as the Oratorian fathers taught their great-grandparents. The figures live the rest of the year in a long shed by the chapel, where an old man is generally to be found carving another. Fish shoal in the shallows, easy work for a line. The footbridge leads back east.',
     descNight: 'Duwa sleeps early: the men will be on the water before the stars go. A single lamp burns in the carver’s shed, and the tide talks under the bridge to the east.',
     exits: { east: 'negombo_lagoon_mouth' },
     details: {
@@ -423,7 +423,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_kadirana', region: 'negombo', title: 'The Cinnamon Gardens of Kadirana', terrain: 'jungle', xy: [2, 3],
-    desc: 'The finest cinnamon in the world grows here, in white quartz sand that would not feed a goat. The bushes are kept coppiced to the height of a man — a sea of glossy leaves, the new shoots flushing scarlet — and between them move the peelers, each with a curved knife and a brass rod, cutting the two-year sticks and sliding the bark off whole. Government watchers stand at the corners. The red road leads back west; the peelers’ village lies east, and a path goes north into the coconut gardens.',
+    desc: 'The finest cinnamon in the world grows here, in white quartz sand that would not feed a goat. The bushes are kept coppiced to the height of a man (a sea of glossy leaves, the new shoots flushing scarlet) and between them move the peelers, each with a curved knife and a brass rod, cutting the two-year sticks and sliding the bark off whole. Government watchers stand at the corners. The red road leads back west; the peelers’ village lies east, and a path goes north into the coconut gardens.',
     descNight: 'The gardens are silent, and the white sand between the bushes glimmers. A watcher’s fire burns at the far corner. Nobody is supposed to be here at night. The road is west, the village east, the palm gardens north.',
     exits: { west: 'negombo_cinnamon_road', east: 'negombo_peelers_village', north: 'negombo_coconut_estate' },
     details: {
@@ -438,7 +438,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_peelers_village', region: 'negombo', title: 'The Peelers’ Village', terrain: 'village', flags: ['safe', 'farmland'], plots: 4, stations: ['workbench', 'fire'], xy: [3, 3],
-    desc: 'A village of the Salagama people, the cinnamon peelers: mud-walled houses under jak and breadfruit trees, each with a peeling-shed open on one side. In the sheds whole families sit cross-legged over the day’s cut — scraping the outer skin from the bark with a small blade, fitting the curls one inside another into quills as long as an arm, laying them on string hammocks to dry. A basket of bark scrapings waits at every shed door, kept for the oil-boilers. A few vegetable plots are hoed out behind the houses. The gardens are back to the west.',
+    desc: 'A village of the Salagama people, the cinnamon peelers: mud-walled houses under jak and breadfruit trees, each with a peeling-shed open on one side. In the sheds whole families sit cross-legged over the day’s cut, scraping the outer skin from the bark with a small blade, fitting the curls one inside another into quills as long as an arm, laying them on string hammocks to dry. A basket of bark scrapings waits at every shed door, kept for the oil-boilers. A few vegetable plots are hoed out behind the houses. The gardens are back to the west.',
     descNight: 'The peeling-sheds are empty, the quills taken in out of the dew. Lamps show in the houses, and somewhere a woman is singing a child to sleep. The gardens lie west.',
     exits: { west: 'negombo_kadirana' },
     details: {
@@ -455,7 +455,7 @@ const rooms: RoomDef[] = [
   },
   {
     id: 'negombo_coconut_estate', region: 'negombo', title: 'The Toddy Gardens', terrain: 'field', stations: ['still', 'fire'], xy: [2, 4],
-    desc: 'A coconut garden where nobody looks at the ground. High overhead, from crown to crown, run pairs of coir ropes — one for the feet, one for the hands — and along them the toddy-tappers walk from palm to palm all morning with a knife, a mallet and a gourd, never coming down. Below, under a lean-to black with smoke, a pot-still drips arrack into a jar. The tavern is west; a path runs south into the cinnamon gardens.',
+    desc: 'A coconut garden where nobody looks at the ground. High overhead, from crown to crown, run pairs of coir ropes (one for the feet, one for the hands) and along them the toddy-tappers walk from palm to palm all morning with a knife, a mallet and a gourd, never coming down. Below, under a lean-to black with smoke, a pot-still drips arrack into a jar. The tavern is west; a path runs south into the cinnamon gardens.',
     descNight: 'The palms rattle overhead in the night wind, and the rope-walks are thin lines against the stars. The still is cold. The tavern’s lights are west; a path runs south.',
     exits: { west: 'negombo_tavern', south: 'negombo_kadirana' },
     details: {
@@ -512,7 +512,7 @@ export const pack: ContentPack = {
   projects: [
     {
       id: 'negombo_parish_boat', name: 'The Parish Sea-Boat', room: 'negombo_boatyard',
-      desc: 'The parish wants a great ma-dela boat of its own — a sewn plank-boat big enough to carry the shore-seine and forty men — so that the widows’ share of every haul need no longer be begged from the boat-owners. Manuel Tissera will build her for nothing but his rice, if the timber, cord and canvas can be found.',
+      desc: 'The parish wants a great ma-dela boat of its own (a sewn plank-boat big enough to carry the shore-seine and forty men) so that the widows’ share of every haul need no longer be begged from the boat-owners. Manuel Tissera will build her for nothing but his rice, if the timber, cord and canvas can be found.',
       needs: [{ item: 'plank', qty: 40 }, { item: 'rough_timber', qty: 12 }, { item: 'coir_rope', qty: 10 }, { item: 'coir_fibre', qty: 40 }, { item: 'canvas', qty: 8 }],
       labor: 260, flag: 'negombo_parish_boat_built',
       site: 'On a second set of stocks a broad keel-plank has been laid, with a few ribs standing up from it like the bones of a fish. (PROJECTS)',

@@ -93,7 +93,6 @@ export function showRoom(p: Player, full = false): void {
   }
 
   lines.push(...voc.nodeLines(p, room));
-  if (room.fish) lines.push('The water here looks worth fishing. (FISH)');
   lines.push(...voc.plotLines(p, room));
   lines.push(...voc.projectLines(p, room));
   lines.push(...voc.structureLines(p, room.id));

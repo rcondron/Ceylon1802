@@ -496,6 +496,7 @@ adminRouter.post('/world/:kind/:id/revert', h((req, res) => {
 adminRouter.get('/events', h((_req, res) => {
   const now = Date.now();
   res.json({
+    paused: events.eventsPaused(),
     active: events.activeEvents().map(a => ({
       rowId: a.row.id, id: a.def.id, name: a.def.name, kind: a.def.kind, minutesLeft: Math.max(0, Math.round((a.row.ends_at - now) / 60000)),
       scores: (db.prepare('SELECT character_name, score, detail FROM event_scores WHERE event_id = ? AND score > 0 ORDER BY score DESC LIMIT 5').all(a.row.id) as
@@ -504,6 +505,14 @@ adminRouter.get('/events', h((_req, res) => {
     upcoming: events.upcomingEvents(8).map(u => ({ id: u.def.id, name: u.def.name, inGameHours: Math.round(u.inGameHours * 10) / 10 })),
     defs: [...world.events.values()].map(e => ({ id: e.id, name: e.name, kind: e.kind, scheduled: !!e.schedule, director: !!e.director, hours: e.schedule?.hours ?? 6 })),
   });
+}));
+
+adminRouter.post('/events/paused', h((req, res) => {
+  const on = !!req.body?.paused;
+  events.setEventsPaused(on);
+  if (on) events.tickEvents(); // winds up whatever is running now
+  audit(on ? 'events_paused' : 'events_resumed', {});
+  res.json({ ok: true, paused: on });
 }));
 
 adminRouter.post('/events/start', h((req, res) => {

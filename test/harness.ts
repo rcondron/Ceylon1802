@@ -76,6 +76,8 @@ export function boot(): void {
   if (booted) return;
   const report = bootWorld(true);
   if (report.world.errors.length) throw new Error(`World has errors:\n${report.world.errors.join('\n')}`);
+  // The island starts quiet by default; the tests exercise a running world.
+  require('../server/engine/events').setEventsPaused(false);
   booted = true;
 }
 

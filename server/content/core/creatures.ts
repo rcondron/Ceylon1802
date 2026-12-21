@@ -293,7 +293,7 @@ export const creatures: CreatureDef[] = [
     {
       article: '', tags: [...beast, 'snake'], damageType: 'venom', tough: 2.3, worth: 6, armor: 10, keywords: ['cobra', 'naga', 'snake'],
       attacks: [
-        { name: 'strike', dmg: [34, 56], type: 'venom', status: ['poison', 30, 0.4], msg: 'The White Cobra strikes — a blur as long as a boat — and its fangs go into {target}' },
+        { name: 'strike', dmg: [34, 56], type: 'venom', status: ['poison', 30, 0.4], msg: 'The White Cobra strikes (a blur as long as a boat) and its fangs go into {target}' },
         { name: 'coil', dmg: [33, 54], type: 'crush', status: ['stunned', 3, 0.25] },
         { name: 'spray of venom', dmg: [20, 34], type: 'venom', status: ['weakened', 25, 0.5], weight: 0.5, msg: 'The White Cobra rears back and spits a mist of venom into the eyes of {target}' },
       ],

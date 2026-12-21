@@ -62,7 +62,17 @@ function announce(def: EventDef, message: string): void {
   else toAll('event', message);
 }
 
+/** While the world is paused, nothing opens and whatever runs is wound up.
+ * The island starts quiet: the keeper resumes events from the admin page when ready. */
+export function eventsPaused(): boolean {
+  return !!getWorldState<boolean>('events_paused', true);
+}
+export function setEventsPaused(on: boolean): void {
+  setWorldState('events_paused', on);
+}
+
 export function startEvent(defId: Id, gameHours?: number, key?: string): ActiveEvent | null {
+  if (eventsPaused()) return null;
   const def = world.events.get(defId);
   if (!def || isEventActive(defId)) return null;
   const hours = gameHours ?? def.schedule?.hours ?? 6;
@@ -189,6 +199,10 @@ function scheduledOn(def: EventDef, dayIndex: number): boolean {
 /** Runs every half minute: open scheduled events whose window covers now, close finished ones. */
 export function tickEvents(): void {
   const now = Date.now();
+  if (eventsPaused()) {
+    for (const ev of [...active]) endEvent(ev);
+    return;
+  }
   for (const ev of [...active]) {
     if (now >= ev.row.ends_at) endEvent(ev);
     else spawnEventCreatures(ev);
@@ -246,6 +260,7 @@ function whenText(gameHours: number): string {
 
 export function eventsText(): string {
   const lines: string[] = [];
+  if (eventsPaused()) return 'The island is quiet: no festivals, fairs or competitions are being held for the present.';
   if (active.length) {
     lines.push('**Happening now**');
     for (const a of active) {
@@ -610,7 +625,7 @@ let lastBeat = 0;
 /** Called every minute. Stirs the world every so often while anyone is playing. */
 export function directorTick(): void {
   expireBounties();
-  if (players.size === 0) return;
+  if (eventsPaused() || players.size === 0) return;
   const every = Number(getWorldState<number>('director_minutes', 12)) * 60000;
   const now = Date.now();
   if (lastBeat === 0) { lastBeat = now - every + 90000; return; }

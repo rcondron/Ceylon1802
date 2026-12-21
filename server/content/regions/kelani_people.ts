@@ -24,7 +24,7 @@ export const kelaniPeople: NpcDef[] = [
       topic('ferry|crossing|rope|hawser', 'She is two canoes and a floor, and I am the engine. Forty crossings a day; my father pulled her before me, and the river has had neither of us yet. Step on when you like. Pilgrims I carry for nothing on a poya day. The Government’s ferry-renter does not know that, and you need not be the one to tell him.'),
       topic('river|kelani|flood|water', 'When it rains in the King’s hills we know it here two days after: she comes up brown, then red, and then she brings the trees down. In the great flood I took a family off their own roof-ridge with this ferry, and a cobra came with them and sat as good as gold the whole way. Everything is polite in a flood.'),
       topic('temple|kelaniya|pilgrims', 'The Teacher himself sat there, on a throne of gems that two snake-kings had been fighting over. That is what the monks say, and I have carried enough monks to believe some of it. The Portuguese broke it and the King mended it. Go over and look; there is an old stone by the dagoba with writing on it that nobody has ever got the better of.', { leads: ['kandy'] }),
-      topic('road|upriver|hanwella|kaduwela|valley', 'East along the bank. Half a day brings you to Kaduwela: there is a rest-house, and a widow who runs it like a regiment. Then the jak-tree road — do not walk that one at night — and then Hanwella, where the English keep a fort and a boy to sit in it. After Hanwella the river climbs, and you come to old Sitawaka, and after that to a hedge. The hedge is the end of the world, for the present.'),
+      topic('road|upriver|hanwella|kaduwela|valley', 'East along the bank. Half a day brings you to Kaduwela: there is a rest-house, and a widow who runs it like a regiment. Then the jak-tree road (do not walk that one at night) and then Hanwella, where the English keep a fort and a boy to sit in it. After Hanwella the river climbs, and you come to old Sitawaka, and after that to a hedge. The hedge is the end of the world, for the present.'),
       topic('fish|fishing|giant|old man', 'There is a catfish in the deep pool under the temple bank that we call the Old Man. My grandfather hooked him and lost a canoe. I have seen his back twice: it is as wide as this deck. If you fish this river, fish it with something you can afford to lose.'),
       topic('crocodile|crocodiles|bathing', 'They keep to the slack water, and they are lazier than people think. But you see those stakes at the bathing-places? Nobody drove those in for ornament. Wash inside the fence.'),
       topic('kandy|king|frontier|war', 'I will tell you how I know there is trouble coming. The areca boats are coming down half empty; the English officers are going up with brass tubes for looking through; and the monks have stopped travelling. When monks stay at home, buy rice.'),
@@ -34,7 +34,7 @@ export const kelaniPeople: NpcDef[] = [
     fallback: ['That is on the far bank of what I know.', 'Ask at the rest-house in Kaduwela. Everything that is known on this river is known there by supper.'],
     barks: [
       'leans his whole weight on the hawser, and the ferry begins to move.',
-      '“Mind the bullock! — No, madam, he has never bitten anyone. He only looks as if he has.”',
+      '“Mind the bullock!; No, madam, he has never bitten anyone. He only looks as if he has.”',
       'shades his eyes and studies the colour of the river for a long moment.',
       { if: { weather: ['rain', 'storm'] }, text: 'bails the lee canoe with half a coconut shell, without hurry.' },
     ],
@@ -62,7 +62,7 @@ export const kelaniPeople: NpcDef[] = [
     ],
     topics: [
       topic('temple|kelaniya|vihara|dagoba', 'It has been built four times that we know of. A king builds; a flood, or a foreigner, unbuilds; and the people carry sand up from the river and begin again. The Portuguese captain who pulled it down used the stones for a church. The church is gone now too. I do not say this to boast. I say it because it is restful.', { leads: ['portuguese', 'naga'] }),
-      topic('naga|nagas|throne|riddle|stone', 'In the time of the Teacher two kings of the Naga people — Mahodara and his sister’s son Chulodara — drew up their armies over a throne set with gems, each swearing it was his. The Teacher came and sat in the air between them, and showed them darkness, and then light; and they were ashamed, and gave the throne to him. He sat on it here, the chronicle says, and it lies under that dagoba still. Whoever cut the offering-stone was asking a child’s question. But it is surprising how few grown people can answer one.'),
+      topic('naga|nagas|throne|riddle|stone', 'In the time of the Teacher two kings of the Naga people (Mahodara and his sister’s son Chulodara) drew up their armies over a throne set with gems, each swearing it was his. The Teacher came and sat in the air between them, and showed them darkness, and then light; and they were ashamed, and gave the throne to him. He sat on it here, the chronicle says, and it lies under that dagoba still. Whoever cut the offering-stone was asking a child’s question. But it is surprising how few grown people can answer one.'),
       topic('portuguese|church|ruin', 'In the year they count as 1575 a captain named de Brito came up the river with soldiers and pulled down every stone. The monks carried the books away in rice-sacks. Some of those books I have read, and you may still see where the weevils dined.'),
       topic('kelanitissa|flood|sea|princess|viharamahadevi', 'A king of this place, Kelanitissa, had a monk put to death in a cauldron of oil, on a false suspicion. The sea rose and came inland seven leagues, and would not go back until the king’s daughter was set adrift in a golden boat to appease it. She came ashore in the south, married a king there, and bore the greatest of our kings. You may think that the sea is easily bought, or that daughters pay for fathers. Both are true.'),
       topic('sitawaka|rajasinha|lion|mulleriyawa', 'Rajasinha. As a boy of sixteen he was called Tikiri Bandara, and he broke a Portuguese army in the rice-fields at Mulleriyawa, a morning’s walk from this court, so that not one in ten got back to Colombo. That was the field where the Lion first fed, as his own people put it. Then he killed his father for the throne, and asked my order whether such a sin could be washed out. He was told the truth. He did not forgive us for it; he burned books, and took another god, and began that temple at Berendi which he never finished. I pity him. It is not required, but I do.', { leads: ['temple'] }),
@@ -74,7 +74,7 @@ export const kelaniPeople: NpcDef[] = [
     fallback: ['That I do not know. It is a pleasant thing to say at my age.', 'Hm. Ask me again when you have walked farther; the question may have changed.'],
     barks: [
       'sweeps a single leaf the whole length of the court, unhurried.',
-      '“Mind the lines in the sand, child. — No, walk on them. That is what they are for.”',
+      '“Mind the lines in the sand, child.; No, walk on them. That is what they are for.”',
       'pauses with his broom to watch the painter at work, and sighs very slightly.',
     ],
     react: { weapon: 'You may carry that here. You may not draw it. The sand shows blood, and I am the one who rakes.', friend: 'Come and sit. The broom can wait; it is used to it.' },
@@ -98,16 +98,16 @@ export const kelaniPeople: NpcDef[] = [
     greeting: 'Do not jog the scaffold. …Good. Now you may speak, if you can do it without breathing on the red.',
     topics: [
       topic('painting|murals|wall', 'First the lime, three coats, polished with a stone. Then the drawing, in red line: that is the whole of the art, and takes a morning. Then the colours, flat, each in its place, which takes a year and is what people admire. I am at the war of the two Naga kings. The throne is done. The Teacher I shall leave till last; one should be in practice for that.', { leads: ['colours', 'naga'] }),
-      topic('colours|pigments|paint', 'Five, and all from this island, or the wall will reject them. White from the kaolin clay, makulu. Black from lamp-smoke. Yellow — from gamboge when I can get it; turmeric will serve for an under-coat. Red from cinnabar if a king is paying, and from lac if a temple is. And the blue-green I will not tell you. I am short of lac, of turmeric and of good white clay, and the old one has promised to find me somebody with legs.'),
-      topic('naga|kings|throne', 'Look: Mahodara here, Chulodara there — you can tell a Naga because the hoods of the cobra stand up behind his head. And between them the thing they wanted, with every gem on it a different colour, which was a great labour. A king will fight for a chair. I have painted it eleven times in eleven temples, and it never stops being foolish.'),
+      topic('colours|pigments|paint', 'Five, and all from this island, or the wall will reject them. White from the kaolin clay, makulu. Black from lamp-smoke. Yellow, from gamboge when I can get it; turmeric will serve for an under-coat. Red from cinnabar if a king is paying, and from lac if a temple is. And the blue-green I will not tell you. I am short of lac, of turmeric and of good white clay, and the old one has promised to find me somebody with legs.'),
+      topic('naga|kings|throne', 'Look: Mahodara here, Chulodara there, you can tell a Naga because the hoods of the cobra stand up behind his head. And between them the thing they wanted, with every gem on it a different colour, which was a great labour. A king will fight for a chair. I have painted it eleven times in eleven temples, and it never stops being foolish.'),
       topic('kandy|king|hills', 'I am of the hill country; my father painted for the King’s grandfather. When this temple was to be put back, the King sent money and he sent me, and the Dutch at Colombo let us both pass, which astonished everybody. The English have not turned me out. They come and look, and say it is very curious, and ask why the faces are all alike.'),
       topic('brush|brushes|squirrel', 'Squirrel hair for the line; a cat’s for the wash; and for the finest, the hairs from the inside of a calf’s ear. No, I did not say it was a dignified trade.'),
       topic('name|yourself', 'Appu Naide, of the painter-folk. We are born with our caste’s tools in our hands, like smiths. It saves a great deal of deciding.'),
     ],
-    fallback: ['Ask the old one. I only know what goes on a wall.', 'Hm? — No. Stand out of my light.'],
+    fallback: ['Ask the old one. I only know what goes on a wall.', 'Hm?; No. Stand out of my light.'],
     barks: [
       'leans back, squints at the wall with one eye shut, and leans in again.',
-      '“Too wet. Too wet! — There. Now it will hold.”',
+      '“Too wet. Too wet!; There. Now it will hold.”',
       'grinds something yellow on a stone slab with the heel of his hand.',
     ],
     persona: 'A Kandyan temple painter (sittara) of hereditary craft, sent by the King to repaint Kelaniya. Abrupt, absorbed, vain about his line, secretly kind. Explains his art precisely when asked. Mildly amused by the English.',
@@ -127,18 +127,18 @@ export const kelaniPeople: NpcDef[] = [
       { text: 'Walk on the bund, not in the field, if you please. Every foot in that mud is a mouthful of rice. …There. Now, what does a traveller want with a cultivator?' },
     ],
     topics: [
-      topic('field|paddy|rice|farming', 'Two harvests a year if the rains are honest, and the rains are never honest. You plough with buffaloes, you sow, you set out the shoots, you watch the water day and night like a sick child — and then, when the ear is filling, come the pigs. I can teach you what I know. There are plots lying idle by the bank, and seed in my basket. (TRAIN, LIST)', { leads: ['boar'] }),
-      topic('boar|boars|pigs|night', 'They come out of the Labugama side after dark, a sounder of them, and what they do not eat they roll in. I sit up in the hut and rattle and shout. The young ones run. But there is one — grey, the height of a calf — that stands and looks at the hut until I stop. He has eaten from these fields since my father was a young man. We call him the Grey One, and we do not call him anything worse where he might hear.'),
-      topic('battle|mulleriyawa|portuguese|war', 'My grandfather’s grandfather’s time; but ask any child here. The Portuguese came out from Colombo to burn Sitawaka, sixteen hundred of them with drums. Prince Tikiri — a boy — met them here in the rice, with elephants and men carrying only swords, and came in on both sides where the mud was deepest. The fields were red to the river. That is why the stone says the Lion fed here. He was called the Lion afterwards, and that was where he got the taste.', { leads: ['finds'] }),
+      topic('field|paddy|rice|farming', 'Two harvests a year if the rains are honest, and the rains are never honest. You plough with buffaloes, you sow, you set out the shoots, you watch the water day and night like a sick child, and then, when the ear is filling, come the pigs. I can teach you what I know. There are plots lying idle by the bank, and seed in my basket. (TRAIN, LIST)', { leads: ['boar'] }),
+      topic('boar|boars|pigs|night', 'They come out of the Labugama side after dark, a sounder of them, and what they do not eat they roll in. I sit up in the hut and rattle and shout. The young ones run. But there is one (grey, the height of a calf) that stands and looks at the hut until I stop. He has eaten from these fields since my father was a young man. We call him the Grey One, and we do not call him anything worse where he might hear.'),
+      topic('battle|mulleriyawa|portuguese|war', 'My grandfather’s grandfather’s time; but ask any child here. The Portuguese came out from Colombo to burn Sitawaka, sixteen hundred of them with drums. Prince Tikiri (a boy) met them here in the rice, with elephants and men carrying only swords, and came in on both sides where the mud was deepest. The fields were red to the river. That is why the stone says the Lion fed here. He was called the Lion afterwards, and that was where he got the taste.', { leads: ['finds'] }),
       topic('stone|pillar|lion', 'The leaning stone? The korale set it up. It says what happened, for people who can read, and it holds up my boundary, for people who cannot. I put a little turmeric on it at the new year. One should be polite to whatever is in one’s field.'),
-      topic('finds|plough|digging|rust', 'Every ploughing. Musket balls, buckles, the iron hats they wore. My boy found a sword-hilt like a rusty basket. There is a bank along the south side nobody ploughs — that is where they were buried, or where they fell thickest. If you want to turn it over with a mammoty I will not stop you. I will not join you either.'),
+      topic('finds|plough|digging|rust', 'Every ploughing. Musket balls, buckles, the iron hats they wore. My boy found a sword-hilt like a rusty basket. There is a bank along the south side nobody ploughs, that is where they were buried, or where they fell thickest. If you want to turn it over with a mammoty I will not stop you. I will not join you either.'),
       topic('taxes|service|governor|rajakariya', 'In the Dutch time I owed the Government so many days’ labour for my land, and I gave them, and that was the end of it. Now the English Governor says service is slavery and I am free, and must pay a tax in money instead. I have never had money. I had days. Nobody asked me which I would rather keep.'),
       topic('name|yourself|family', 'Punchi Appuhamy. These four fields, a wife, a buffalo that is a fool and a son who is not. It is enough when the pigs leave it alone.'),
     ],
     fallback: ['That is a matter for people who wear coats.', 'I know rice and I know pigs. For that, ask at the rest-house.'],
     barks: [
       'scoops up a double handful of mud and slaps it onto the bund.',
-      '“Hoo! Hoo-oo! Get out of it!” — and the clapper rattles like a stick along a fence.',
+      '“Hoo! Hoo-oo! Get out of it!”, and the clapper rattles like a stick along a fence.',
       'studies the western sky, and shakes his head at it.',
     ],
     shop: { sells: ['paddy_seed', 'kurakkan_seed', 'pumpkin_seed', 'manioc_cutting', 'ginger_set', 'onion_sets', 'rice', 'turmeric'], buys: ['food'], buyRate: 0.4 },
@@ -167,12 +167,12 @@ export const kelaniPeople: NpcDef[] = [
       topic('devale|pattini|goddess', 'South by the path, in the na-trees. When the pox came two years ago this village carried its dead out by the back way, at night, and every mother who kept a child went there with a clay doll. I hung one myself. The kapurala is a sensible man, for a holy one.'),
       topic('olinda|game|board', 'You see the board there, with the red seeds? Olinda. My mother taught me, and hers her. The carters think it is a women’s game until they have lost their supper-money at it. I play in the evenings, when the pots are scoured. (PLAY OLINDA)'),
       topic('news|rumours|road|carters', 'The jak-tree road has footpads again. The price of areca is up, because less is coming down from the King’s side. And a raft was cut loose from the Timber Reach, which has not happened since the Dutch hanged a man for it. Something is making bold people bolder.'),
-      topic('husband|widow|name', 'Engeltina — my mother worked in a Dutch house and liked the sound of it. My husband kept this place, and drank what it earned. Now I keep it, and it earns. I do not wish him back, God rest him, and I say a prayer for him every Sunday so that He will.'),
+      topic('husband|widow|name', 'Engeltina, my mother worked in a Dutch house and liked the sound of it. My husband kept this place, and drank what it earned. Now I keep it, and it earns. I do not wish him back, God rest him, and I say a prayer for him every Sunday so that He will.'),
     ],
     fallback: ['Not at my veranda, that I have heard.', 'Ask a carter. They know everything and only half of it is lies.'],
     barks: [
       'slaps a carter’s hand away from the curry-pot without looking round.',
-      '“Sita! More leaves! — And the big ladle, child, not the one for invalids.”',
+      '“Sita! More leaves!; And the big ladle, child, not the one for invalids.”',
       'counts the sleepers on the veranda under her breath, and then counts the mats.',
     ],
     react: { returning: 'Back? Then you were fed properly the first time. Sit.', friend: 'Here is one of mine. Sita, the good mat.' },
@@ -194,16 +194,16 @@ export const kelaniPeople: NpcDef[] = [
       { from: 21, to: 6, room: '', leave: 'Barend Lourensz closes his empty register, locks his case and goes in to lie awake.', arrive: 'Barend Lourensz comes out onto the veranda with his case and his register, and sits down to wait.' },
     ],
     greeting: [
-      { if: { questDone: 'kelani_cowpox' }, text: 'My friend! Look — (he turns the register) — nineteen names. Nineteen! Dr. Christie has written to me himself. Sit down; are you hurt anywhere? I should like to do something for you.' },
-      { text: 'Good day! Have you come to be vaccinated? — No. No, of course. Nobody has. Forgive me. Are you hurt? I can at least bind a cut; they have not taken that from me.' },
+      { if: { questDone: 'kelani_cowpox' }, text: 'My friend! Look ((he turns the register)) nineteen names. Nineteen! Dr. Christie has written to me himself. Sit down; are you hurt anywhere? I should like to do something for you.' },
+      { text: 'Good day! Have you come to be vaccinated?; No. No, of course. Nobody has. Forgive me. Are you hurt? I can at least bind a cut; they have not taken that from me.' },
     ],
     topics: [
-      topic('cow-pox|cowpox|vaccine|vaccination|inoculation', 'It is the greatest thing in the history of medicine and I cannot give it away. Listen: a scratch on the arm, with matter from the cow-pox — a mild thing, a blister, three days’ fever at most — and that person can never take the smallpox. Never! It came out to Bombay overland, arm to arm, and to us this August. Dr. Christie vaccinated the Governor’s own household. And here I sit, with the cure for the worst plague of this island in my lap, and the people cross the road to avoid me.', { leads: ['smallpox', 'pattini'] }),
-      topic('smallpox|pox|epidemic|plague', 'Two years ago it took one in four of those who caught it. The villages emptied: people ran to the jungle and left their sick with a pot of water and a prayer. I was a pupil at the Colombo hospital and helped bury eleven in a morning. The old way — inoculating with the real pox — saves many and kills some, and frightens everyone. This is not that. This kills nobody. But try saying so to a mother who has buried two.'),
+      topic('cow-pox|cowpox|vaccine|vaccination|inoculation', 'It is the greatest thing in the history of medicine and I cannot give it away. Listen: a scratch on the arm, with matter from the cow-pox (a mild thing, a blister, three days’ fever at most) and that person can never take the smallpox. Never! It came out to Bombay overland, arm to arm, and to us this August. Dr. Christie vaccinated the Governor’s own household. And here I sit, with the cure for the worst plague of this island in my lap, and the people cross the road to avoid me.', { leads: ['smallpox', 'pattini'] }),
+      topic('smallpox|pox|epidemic|plague', 'Two years ago it took one in four of those who caught it. The villages emptied: people ran to the jungle and left their sick with a pot of water and a prayer. I was a pupil at the Colombo hospital and helped bury eleven in a morning. The old way (inoculating with the real pox) saves many and kills some, and frightens everyone. This is not that. This kills nobody. But try saying so to a mother who has buried two.'),
       topic('christie|superintendent|hospital', 'Dr. Thomas Christie, Superintendent of Hospitals. He has sent vaccinators into every district, with a register to keep and a quota to fill. Mine is thirty a month. I have done none, and the month is nearly out. I am a Burgher; I shall not be given a second district.'),
-      topic('pattini|devale|kapurala|goddess', 'The people say the smallpox is the goddess’s play — that she walks through the village and touches whom she likes. To scratch a child against it is to slap her hand away. So the priest of the devale has only to frown and my register stays white. I have not spoken to him. I — would not know how to begin. He is an old man in a red sash, and I am a boy in a hot coat.'),
+      topic('pattini|devale|kapurala|goddess', 'The people say the smallpox is the goddess’s play, that she walks through the village and touches whom she likes. To scratch a child against it is to slap her hand away. So the priest of the devale has only to frown and my register stays white. I have not spoken to him. I, would not know how to begin. He is an old man in a red sash, and I am a boy in a hot coat.'),
       topic('lancet|points|case', 'Ivory points, charged with lymph from the last arm and dried. They keep a fortnight if they are kept cool and out of the light. These are nine days old. (He closes the case very gently.)'),
-      topic('leeches|fever|forest', 'If you are going into the Labugama, wear gaiters or rub your ankles with lime and tobacco; a leech-bite goes bad in a day in that damp. And for the fever, bark — the Peruvian bark, not prayers. I have both draughts and paste. (LIST)'),
+      topic('leeches|fever|forest', 'If you are going into the Labugama, wear gaiters or rub your ankles with lime and tobacco; a leech-bite goes bad in a day in that damp. And for the fever, bark, the Peruvian bark, not prayers. I have both draughts and paste. (LIST)'),
       topic('name|yourself|family', 'Barend Lourensz, Sub-Assistant Vaccinator, Kaduwela Station. My father was a clerk in the Company’s pay-office and wished me to be a notary. I wished to be of use. It is a harder trade than he warned me.'),
     ],
     fallback: ['I am afraid that is outside my instructions.', 'I could not say. I know the arm, from the shoulder to the elbow, rather well.'],
@@ -234,9 +234,9 @@ export const kelaniPeople: NpcDef[] = [
       topic('pattini|goddess|anklet|story', 'She was a woman once, in the Tamil country: Kannagi, a merchant’s wife. Her husband was put to death by a king, on a false charge of stealing the queen’s anklet. She walked into the court, broke her own anklet open on the floor to prove the lie, tore off her breast and burned the city with her curse. That is who the low country prays to when the pox comes: not a gentle goddess, a just one. King Gajabahu brought her anklet over the sea, and rested with it on this spot.', { leads: ['pox'] }),
       topic('pox|smallpox|vaccinator|scratch|doctor', [
         { if: { questDone: 'kelani_cowpox' }, text: 'Nineteen children scratched at her own door, and the lamp burning the whole time, and not one the worse. The goddess has many hands. I think now that some of them hold little ivory needles.' },
-        { text: 'The pox is her play: she goes through a village like a child through a garden, touching this flower and not that. So when a boy in a black coat says he can scratch an arm and the goddess must then pass by, the mothers hear an insult. I do not. I have buried too many to be proud for her. A goddess who burned a city for one unjust death is not jealous of a thorn that saves a child. But they will not go to his veranda. They would come here, if her lamp were lit for it — properly lit, a whole night, which takes oil I have not got.' },
+        { text: 'The pox is her play: she goes through a village like a child through a garden, touching this flower and not that. So when a boy in a black coat says he can scratch an arm and the goddess must then pass by, the mothers hear an insult. I do not. I have buried too many to be proud for her. A goddess who burned a city for one unjust death is not jealous of a thorn that saves a child. But they will not go to his veranda. They would come here, if her lamp were lit for it, properly lit, a whole night, which takes oil I have not got.' },
       ]),
-      topic('blessing|bless|vow|coconut', 'You see the black stone? Take a coconut — a whole one, with the water in it — make your vow, and dash it down. If it breaks clean she has heard. If it shatters, think again about what you asked for. I sell them at the door for those who come empty-handed. (LIST, then OFFER COCONUT)'),
+      topic('blessing|bless|vow|coconut', 'You see the black stone? Take a coconut (a whole one, with the water in it) make your vow, and dash it down. If it breaks clean she has heard. If it shatters, think again about what you asked for. I sell them at the door for those who come empty-handed. (LIST, then OFFER COCONUT)'),
       topic('gammaduwa|ceremony|dance|ritual', 'When a village has been spared, or wants to be, we build her a hall of green boughs and dance the night through: the breaking of the anklet, the killing and raising of the husband, the fire-walking at dawn. It takes thirty men, seven drums and more rice than this korale grows. We have not had one since the pox. People are still paying for the funerals.'),
       topic('devale|shrine|trees', 'The na-trees were planted by a king; you may count the rings when one falls, as I did, and get to four hundred before your eyes give out. The shrine is younger. The Portuguese burned the old one and the goddess, who is patient about buildings, waited.'),
       topic('monks|temple|kelaniya', 'The old Venerable at Kelaniya and I are good friends. He keeps the Teacher’s path, which leads out of the world; I keep the door of one who helps you while you are still in it. Most people need both, and we do not quarrel over customers.'),
@@ -271,7 +271,7 @@ export const kelaniPeople: NpcDef[] = [
     topics: [
       topic('rafts|timber|logs|trade', 'It is cut in the King’s forests when the Disawa allows, hauled to the water by elephants, and sent down loose on the flood. Here we catch it, sort it by its brands and lash it into rafts; and then we ride it to Colombo, eight days, sleeping on it. The merchant gets a hundred rix-dollars a raft. We get our rice, and the ride.', { leads: ['woods', 'pirates'] }),
       topic('woods|halmilla|jak|nadun|kinds', 'Halmilla for casks and boats: it is the only wood arrack will lie quiet in. Jak for furniture, yellow as butter when it is cut and brown as a nut in a year. Nadun for house-timber. Ebony and calamander you will not find on my rafts; those are the Crown’s, and a man can be flogged for a walking-stick. For learning, any straight pole will do. There is a stand behind the saw-pit. (CHOP)'),
-      topic('pirates|robbers|thieves|stolen', 'River people from above the rapids. They oil their bodies so you cannot grip them, come down at night on a couple of plantain-stems, cut a raft loose and ride her into a backwater to hack off the brands. They had one of mine eight nights ago — forty halmilla logs. They have been back since, to look at the rest. They come at dusk.'),
+      topic('pirates|robbers|thieves|stolen', 'River people from above the rapids. They oil their bodies so you cannot grip them, come down at night on a couple of plantain-stems, cut a raft loose and ride her into a backwater to hack off the brands. They had one of mine eight nights ago, forty halmilla logs. They have been back since, to look at the rest. They come at dusk.'),
       topic('crocodile|shin|scar', 'That? I was washing off the bark-sap, there, by the third raft. He took the leg and I took his eye, with my thumb, and after a little we agreed to differ. He still lives in this pool. He looks at me with the other one.'),
       topic('felling|axe|lessons', 'Cut low, cut on the side you want it to fall, and then stand where it is not going. That is all there is; the rest is arms. I can teach you the axe and the saw-pit, and a little joinery, such as a raftsman needs. (TRAIN)'),
       topic('flood|season|great felling', 'When the river rises we must have every log on the bank and branded, or the flood takes it for itself. I put up a purse then for the best axe in the valley. You will hear of it when it comes: the whole river rings.'),
@@ -282,14 +282,14 @@ export const kelaniPeople: NpcDef[] = [
     fallback: ['I do not know that. I know wood and water.', 'Ask at Hanwella. They know everything at Hanwella; ask them why they do not catch my pirates.'],
     barks: [
       'steps from one floating log to the next without a ripple.',
-      '“Heave! — Not you, you are heaving the wrong way. Heave!”',
+      '“Heave!; Not you, you are heaving the wrong way. Heave!”',
       'runs a thumb over a brand on a log-butt and grunts.',
     ],
     shop: { sells: ['hatchet', 'kaththa', 'hand_saw', 'carpenters_mallet', 'coir_rope', 'kelani_raft_pole', { item: 'felling_axe', stock: 2, restock: 2400 }], buys: ['all'], buyRate: 0.3 },
     services: {
       train: { skills: ['woodcutting', 'carpentry'], max: 35, cost: 4 },
       transport: [
-        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by timber raft', cost: 4, msg: 'You pay four challis and step out onto a hundred feet of floating forest. The raft swings into the stream as slowly as a turning season. Two men at the sweeps, a pot of rice on a clay hearth amidships, the banks going by like a painted screen — and some hours later the white dome of Kelaniya rises over the palms, and they pole you in to the ferry stage.' },
+        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by timber raft', cost: 4, msg: 'You pay four challis and step out onto a hundred feet of floating forest. The raft swings into the stream as slowly as a turning season. Two men at the sweeps, a pot of rice on a clay hearth amidships, the banks going by like a painted screen, and some hours later the white dome of Kelaniya rises over the palms, and they pole you in to the ferry stage.' },
       ],
     },
     persona: 'A gigantic, slow-spoken Sinhalese raft-master on the Kelani. Laconic, proud of his craft, grimly humorous about danger. Hates the river pirates who steal branded logs. Bears an old grudge with a one-eyed crocodile.',
@@ -308,7 +308,7 @@ export const kelaniPeople: NpcDef[] = [
       { from: 6, to: 18, room: 'kelani_plumbago_pits' },
       { from: 18, to: 6, room: '', leave: 'Simon Fernando chalks a last figure, locks the tool-shed and follows his men up the forest path before the light goes.', arrive: 'Simon Fernando comes down the forest path at the head of his pitmen, already counting.' },
     ],
-    greeting: 'Stand clear of the windlass. — You are not a Government inspector? No; an inspector would have a cleaner coat. Then you are welcome. Touch nothing you wish to stay white.',
+    greeting: 'Stand clear of the windlass.; You are not a Government inspector? No; an inspector would have a cleaner coat. Then you are welcome. Touch nothing you wish to stay white.',
     topics: [
       topic('plumbago|black lead|ore|graphite', 'Black lead. It is not lead, whatever the English call it: it is a kind of coal that will not burn. The old people blacked their pots with it. The Hollanders took a few hundredweight a year for their gun-founders. Now there is an English gentleman at Colombo who writes that London will take all I can send, for melting-pots and for pencils. Pencils! A stick of dirt in a stick of wood, and a guinea a gross.', { leads: ['pits', 'uses'] }),
       topic('pits|shafts|mining|lessons', 'It lies in veins, like fat in meat, going down at a slant. Where a vein comes to the surface we open a cut; when the cut is too deep we sink a shaft. A new hand starts in the open cut there, where the roof cannot fall on him because there is no roof. I will teach you to read a vein and swing a pick without breaking your shins. (TRAIN, then MINE)'),
@@ -321,7 +321,7 @@ export const kelaniPeople: NpcDef[] = [
     fallback: ['I deal in what is under the ground. Ask someone who lives on top of it.', 'Hm. Not my vein.'],
     barks: [
       'bites the end of his tally-stick and does a sum on his fingers.',
-      '“Thirty-one seers. — Thirty-one, I said, not thirty-two; I can read my own scale.”',
+      '“Thirty-one seers.; Thirty-one, I said, not thirty-two; I can read my own scale.”',
       'rubs a chip of ore between finger and thumb and looks at the shine.',
     ],
     shop: { sells: ['pickaxe', 'mammoty', 'torch', 'lantern', 'lamp_oil', 'tinderbox', 'work_gloves', 'gunny_sack'], buys: ['all'], buyRate: 0.35 },
@@ -343,9 +343,9 @@ export const kelaniPeople: NpcDef[] = [
       { from: 21, to: 6, room: '', leave: 'Ensign Fenwick rolls up his map, gives the night’s parole to the sergeant and goes in to write to his mother.', arrive: 'Ensign Fenwick comes out of his quarters buttoning his coat, takes the sergeant’s report and unrolls his map.' },
     ],
     greeting: [
-      { if: { flag: 'kelani_reported' }, text: 'Ah — you. I sent your tally-cord down to Colombo with my covering letter. I have had no answer. I am beginning to think that is the answer. Sit down, at any rate; you did right, and I wanted to say so to somebody.' },
+      { if: { flag: 'kelani_reported' }, text: 'Ah, you. I sent your tally-cord down to Colombo with my covering letter. I have had no answer. I am beginning to think that is the answer. Sit down, at any rate; you did right, and I wanted to say so to somebody.' },
       { if: { questDone: 'kelani_arrival' }, text: 'Back again? Good. Every face on this road that I can put a name to is one fewer to worry about.' },
-      { text: 'Halt a moment, if you please. I like to know who is on my road. Name, business, and where from? — I ask everybody. I should ask the Governor.' },
+      { text: 'Halt a moment, if you please. I like to know who is on my road. Name, business, and where from?; I ask everybody. I should ask the Governor.' },
     ],
     topics: [
       topic('fort|hanwella|post|garrison', 'Thirty rank and file of the 51st, half of them down with fever at any one time; a sergeant; an armourer older than the fort; and two six-pounders, one of which I am not permitted to fire. The Dutch held the river with this for a hundred years. I am told it is a compliment to be given it. I was told that by the officer who was leaving.', { leads: ['frontier'] }),
@@ -353,12 +353,12 @@ export const kelaniPeople: NpcDef[] = [
       topic('war|governor|north|colombo', 'I am an ensign. I am not told. But the Governor wants a road to Trincomalee through the King’s country and the King does not want it; and the King’s chief minister writes letters to Colombo that the King, they say, has not seen. One does not need to be told. Something will be found to quarrel about. I only hope it is not found on my stretch of road.'),
       topic('deserters|kessler|ruins|band', 'There is a band of them in the ruins at Sitawaka, between my last picket and the King’s gate, where neither of us can touch them without marching into the other’s arms. Europeans, mostly: Swiss and Germans of the old de Meuron regiment who ran when it changed service, and some of our own I am ashamed to say. A sergeant called Kessler leads them. They rob the areca carriers. I have a standing reward out, and thirty sick men.', { leads: ['areca'] }),
       topic('areca|nuts|seizure|cassim', 'Cassim Lebbe has been up here twice: forty amunams of his areca seized by the Kandyans at the thorn-gate, he says, and what does the Government mean to do. I have written it down. If it is true it is the sort of thing wars are made of. I should like very much to know that it is true before I send it to Colombo.'),
-      topic('report|tally|proof|cord', 'So. Let me see it. (He counts the knots twice, moving his lips, and reads the palm-leaf.) Forty up, four to the King’s gate, thirty-six passed. Passed! Then the Kandyans took their tenth and let it by, and the rest was stolen on our side — by Kessler — by men who wore our coat. …You understand what you are giving me. Cassim Lebbe’s complaint is on its way to being a grievance of state. This knocks the bottom out of it, and puts the blame on a British deserter. Colombo will not thank me. I shall send it all the same, with every knot described. Here: that is what Government pays for intelligence. And this is a line in my own hand, for whatever my hand is worth after today.',
+      topic('report|tally|proof|cord', 'So. Let me see it. (He counts the knots twice, moving his lips, and reads the palm-leaf.) Forty up, four to the King’s gate, thirty-six passed. Passed! Then the Kandyans took their tenth and let it by, and the rest was stolen on our side (by Kessler) by men who wore our coat. …You understand what you are giving me. Cassim Lebbe’s complaint is on its way to being a grievance of state. This knocks the bottom out of it, and puts the blame on a British deserter. Colombo will not thank me. I shall send it all the same, with every knot described. Here: that is what Government pays for intelligence. And this is a line in my own hand, for whatever my hand is worth after today.',
         { if: deciding, do: [{ setFlag: 'kelani_decided' }, { setFlag: 'kelani_reported' }, { takeItem: 'kelani_areca_tally' }, { coins: 150 }, { giveItem: 'kelani_ensigns_chit' }, { rep: ['crown', 8] }, { rep: ['kandy', 2] }, { rep: ['merchants', -3] }, { questProgress: ['kelani_areca', 'decide'] }] }),
       topic('report|tally|proof|cord', [
         { if: { flag: 'kelani_reported' }, text: 'It went down by the dawn boat under my seal, with a covering letter I wrote four times over. Whatever Colombo makes of it, they cannot now say that they were not told.' },
         { if: { flag: 'kelani_decided' }, text: 'I gather the matter has been settled elsewhere, and without me. I should have liked to see that cord. One likes to be right, even late.' },
-        { text: 'If you learn anything of what really became of that areca — anything I can hold in my hand — bring it to me first. I would rather be right than early.' },
+        { text: 'If you learn anything of what really became of that areca (anything I can hold in my hand) bring it to me first. I would rather be right than early.' },
       ], { if: { any: [{ questActive: 'kelani_areca' }, { questDone: 'kelani_areca' }] } }),
       topic('map|survey|sketch', 'My own. The Dutch maps stop at the hedge, with a drawing of an elephant. I pace the roads and ask the carriers, and put in what three of them agree on. It will be the best map of this frontier in existence, and I daresay nobody will look at it until they need it in a hurry.'),
       topic('home|england|yourself|name', 'Hugh Fenwick, of Hexham, in Northumberland, where it is cold, and it rains sideways, and I would give a month’s pay to be rained on sideways. I have been in the island fourteen months. I have not yet had the fever. The surgeon says that is only the island being polite.'),
@@ -366,7 +366,7 @@ export const kelaniPeople: NpcDef[] = [
     fallback: ['I am afraid I have no information on that head.', 'You would have to ask the Mudaliyar, in the bazaar. He knows this country; I merely command it.'],
     barks: [
       'measures a distance on his map with a pair of dividers and writes a small, neat figure.',
-      '“Sergeant! Who is that on the east road? — Then find out, if you please.”',
+      '“Sergeant! Who is that on the east road?; Then find out, if you please.”',
       'takes off his hat, looks at the sweat-band with distaste, and puts it on again.',
     ],
     react: { weapon: 'You will oblige me by sheathing that inside the works. My sentries are sick men and nervous.', returning: 'You again. Good; report anything you saw on the road.' },
@@ -388,7 +388,7 @@ export const kelaniPeople: NpcDef[] = [
     ],
     greeting: 'If it is a firelock, lay it on the bench and say what is wrong with it, and then I will tell you what is really wrong with it. If it is not a firelock I am busy.',
     topics: [
-      topic('guns|muskets|firelocks|firearms', 'A firelock is three things: a lock, a stock and a barrel, and a fool behind it makes four. The English musket is a good plain gun, and they give it to men who clean it with brick-dust. I keep thirty of them shooting. I can teach you to load, to prime, to hold, and — which is rarer — to mend what you have broken. (TRAIN, LIST)', { leads: ['powder', 'flint', 'bondikula'] }),
+      topic('guns|muskets|firelocks|firearms', 'A firelock is three things: a lock, a stock and a barrel, and a fool behind it makes four. The English musket is a good plain gun, and they give it to men who clean it with brick-dust. I keep thirty of them shooting. I can teach you to load, to prime, to hold, and (which is rarer) to mend what you have broken. (TRAIN, LIST)', { leads: ['powder', 'flint', 'bondikula'] }),
       topic('powder|gunpowder|nitre|saltpetre', 'Seventy-five parts of nitre, fifteen of charcoal, ten of brimstone, if you want it for cannon; I make it three, one and one for small arms, ground wet in a mortar and nowhere near a pipe. Charcoal anyone can burn. Brimstone comes by sea and I sell it dear. Nitre you may scrape for nothing in the old Dutch tunnel at the plumbago pits, if you do not mind bats.'),
       topic('flint|lock|priming|misfire', 'Seven misfires in ten are the flint, two are damp priming, and the last is God. Knap the edge square; seat it in a fold of leather, never lead; half-cock, prime, shut the pan, and then keep your thumb off it till you mean it. And clean the lock every night, with oil, not brick-dust. You may write that down. Nobody does.'),
       topic('cartridge|cartridges|rolling', 'A twist of paper, a charge, a ball, tied off with thread: that is all. Bite the end, prime from it, pour the rest down the barrel and ram ball and paper after. A soldier who rolls his own knows what is in them. Sit at the bench and I will see what your fingers are worth.'),
@@ -400,7 +400,7 @@ export const kelaniPeople: NpcDef[] = [
     fallback: ['That is not ironmongery, and so it is not my affair.', 'Ask the Ensign. He is paid to have opinions.'],
     barks: [
       'snaps a musket-lock at an empty pan and listens to the sound it makes.',
-      '“Brick-dust! Look at that — he has scoured the browning clean off. I shall scour him.”',
+      '“Brick-dust! Look at that, he has scoured the browning clean off. I shall scour him.”',
       'holds a flint to the light, turns it, and knaps one edge with three small taps.',
     ],
     shop: {
@@ -426,13 +426,13 @@ export const kelaniPeople: NpcDef[] = [
       { from: 19, to: 7, room: '', leave: 'Don Abraham Jayatilleke rises, and the whole veranda rises with him; he bows to nobody in particular and goes in.', arrive: 'Don Abraham Jayatilleke takes his chair on the veranda, a servant sets a spittoon at his elbow, and the business of the korale begins.' },
     ],
     greeting: [
-      { if: { questDone: 'kelani_lion' }, text: 'Be seated. No — the chair, not the bench; the bench is for petitioners, and the person who cleared Sitawaka petitions nobody in my korale.' },
+      { if: { questDone: 'kelani_lion' }, text: 'Be seated. No, the chair, not the bench; the bench is for petitioners, and the person who cleared Sitawaka petitions nobody in my korale.' },
       { text: 'You are welcome to Hanwella. Be seated; the boy will bring betel. I shall be with you when I have finished giving this man the half of his neighbour’s jak tree, which is what both of them came for.' },
     ],
     topics: [
       topic('korale|hewagam|district|duty', 'The Hewagam Korale: from Kaduwela to the frontier, and from the river to the Labugama. Eleven thousand souls, of whom I know perhaps four thousand by name and the rest by their fathers. I collect the Government’s revenue, find its carriers, hear its small quarrels and tell it, very politely, when it is about to be a fool.', { leads: ['flags'] }),
       topic('flags|portuguese|dutch|english|masters', 'My great-great-grandfather was baptised by the Portuguese and given the name of Don. My grandfather took the Dutch oath and their Reformed religion, as one takes an umbrella. I have sworn to King George. Do you think us faithless? We are the most faithful people in the island: we have been faithful to this korale for three hundred years, whoever happened to be signing the letters.'),
-      topic('sitawaka|rajasinha|ruins|lion', 'My ancestors served there, before they served anybody from over the sea. It was a great city for seventy years: Mayadunne built it out of pure rage against the Portuguese, and his son Rajasinha the Lion nearly drove them into the harbour. The palace floor is still to be seen, and under it — every child here will tell you — the Lion’s treasury, behind a door that only opens to a word.', { leads: ['door'] }),
+      topic('sitawaka|rajasinha|ruins|lion', 'My ancestors served there, before they served anybody from over the sea. It was a great city for seventy years: Mayadunne built it out of pure rage against the Portuguese, and his son Rajasinha the Lion nearly drove them into the harbour. The palace floor is still to be seen, and under it (every child here will tell you) the Lion’s treasury, behind a door that only opens to a word.', { leads: ['door'] }),
       topic('door|word|treasury|riddle', 'I have stood before it. It asks where the Lion first fed. Now, a scholar would look for that in a chronicle. But Rajasinha was not a scholar; he was a boy who won a battle. Go and ask the cultivators of the river plain what their ploughs turn up, and read the stone they have put at the corner of their bund. I have told you nothing. One does not give away the keys of one’s former employers.'),
       topic('deserters|kessler|band', 'Wolves, living in a king’s house. The Ensign cannot go for them without leaving his fort to the fever, and the King’s people will not cross the gate. So the carriers are robbed between two governments, each very sorry. I have offered what I can. It needs someone who belongs to neither side and is afraid of neither.'),
       topic('areca|trade|moors|carriers', 'Areca is the money of this frontier. The Moors buy it in the King’s country, the King takes his tenth at the gate, my carriers bring it down, and Colombo ships it to the Coast. When that chain breaks at any link, every link accuses the next. Cassim Lebbe accuses the King. He is a clever man. Clever men are not always curious.'),
@@ -467,20 +467,20 @@ export const kelaniPeople: NpcDef[] = [
     greeting: [
       { if: { flag: 'kelani_claimed' }, text: 'My friend, my partner! Speak low. The petition has gone to Colombo with eleven signatures and a seal. Now we wait, and say nothing, and prosper.' },
       { if: { any: [{ flag: 'kelani_reported' }, { flag: 'kelani_gave_proof' }] }, text: 'Oh, it is you. The one with the tender conscience. Well: I have lost thirty-six amunams and you have lost a friend. Buy something, at least.' },
-      { text: 'Peace on you. You want something; everybody wants something; I have most things. But be quick, or sit down — I am short forty amunams of areca and my head is full of it.' },
+      { text: 'Peace on you. You want something; everybody wants something; I have most things. But be quick, or sit down; I am short forty amunams of areca and my head is full of it.' },
     ],
     topics: [
-      topic('areca|nuts|consignment|loss', 'Forty amunams. Bought with my own silver at Ruwanwella, in the King’s country, from his own people, and sent down on the backs of twenty carriers. And at the thorn-gate — so my carriers swear — the King’s gate-warden took the whole of it. Seized! From a subject of the King of England! I have told the Ensign, and the Ensign has written it in a book. I want it written in a larger book.'),
+      topic('areca|nuts|consignment|loss', 'Forty amunams. Bought with my own silver at Ruwanwella, in the King’s country, from his own people, and sent down on the backs of twenty carriers. And at the thorn-gate (so my carriers swear) the King’s gate-warden took the whole of it. Seized! From a subject of the King of England! I have told the Ensign, and the Ensign has written it in a book. I want it written in a larger book.'),
       topic('trade|business|goods|shop', 'I buy what comes down from the hills and sell what goes up. Tools, cloth, salt, lamps, rope; and I will buy nearly anything from you, at a price that will sadden you. (LIST)'),
       topic('kandy|king|frontier|gate', 'I have traded through that hedge for twenty years. One pays the King his tenth at the gate, one pays the gate-warden a little for his trouble, one salutes, one goes through. It was a system. Now the English and the King glare at one another over my sacks, and a merchant does not know whose hand to fill.'),
-      topic('claim|eighty|compensation|bargain', 'You have found — what? Let me see. (He reads the palm-leaf strip, and then, very carefully, he smiles.) So. The King took four and Kessler took thirty-six. And who pays me for thirty-six? Kessler? Hear me. The Governor at Colombo is looking for one thing only, a wrong done by Kandy to a British subject. If this cord goes into my cooking-fire, then my forty amunams were seized at the gate — eighty, let us say eighty; grief has affected my memory — and the Government will make it good and thank me for the grievance. You shall have a third, now, in silver, for a closed mouth. There. Feel the weight of that. It is done; and we never spoke.',
+      topic('claim|eighty|compensation|bargain', 'You have found, what? Let me see. (He reads the palm-leaf strip, and then, very carefully, he smiles.) So. The King took four and Kessler took thirty-six. And who pays me for thirty-six? Kessler? Hear me. The Governor at Colombo is looking for one thing only, a wrong done by Kandy to a British subject. If this cord goes into my cooking-fire, then my forty amunams were seized at the gate, eighty, let us say eighty; grief has affected my memory, and the Government will make it good and thank me for the grievance. You shall have a third, now, in silver, for a closed mouth. There. Feel the weight of that. It is done; and we never spoke.',
         { if: deciding, do: [{ setFlag: 'kelani_decided' }, { setFlag: 'kelani_claimed' }, { takeItem: 'kelani_areca_tally' }, { coins: 280 }, { rep: ['merchants', 8] }, { rep: ['kandy', -8] }, { questProgress: ['kelani_areca', 'decide'] }] }),
       topic('claim|eighty|compensation|bargain', [
         { if: { flag: 'kelani_claimed' }, text: 'Speak low! The petition is gone: eighty amunams, eleven signatures, one seal. There was never any cord. We do not discuss cords.' },
         { if: { flag: 'kelani_decided' }, text: 'There was a cord, and there was a moment when it was worth something to me. Both are gone. Buy something, or let me count.' },
         { text: 'When the Government makes good my loss, I shall not forget who helped me to prove it. Find me proof, my friend. Any proof.' },
       ], { if: { any: [{ questActive: 'kelani_areca' }, { questDone: 'kelani_areca' }] } }),
-      topic('moors|puttalam|people', 'We are everywhere on this island where there is something to carry from one place to another. The Sinhalese grow, the Europeans govern, and we — we move things. Nobody loves a people that moves things. Everybody needs one.'),
+      topic('moors|puttalam|people', 'We are everywhere on this island where there is something to carry from one place to another. The Sinhalese grow, the Europeans govern, and we, we move things. Nobody loves a people that moves things. Everybody needs one.'),
       topic('boat|passage|downriver|colombo', 'My boat goes down to the Kelaniya ferry when she is loaded. Eight challis, and you sit on the sacks. Tell me when. (TRAVEL)'),
       topic('prices|news|market', 'Areca dear, cloth dear, rice steady, fear very cheap. If you have gems from the rapids, the old man up there will tell you what they are and I will tell you what they are worth, and those are two different things.'),
       topic('name|yourself|family', 'Cassim Lebbe, son of Ahamadu Lebbe, of this bazaar since my grandfather came up the river with one bale of cloth and no shoes.'),
@@ -488,7 +488,7 @@ export const kelaniPeople: NpcDef[] = [
     fallback: ['There is no profit in that question.', 'Ask the Mudaliyar; he knows everything that cannot be weighed.'],
     barks: [
       'flicks through a bundle of palm-leaf receipts like a man shuffling cards.',
-      '“Thirty-eight, thirty-nine — where is forty? Who has forty? — Ah. You were sitting on it.”',
+      '“Thirty-eight, thirty-nine, where is forty? Who has forty?; Ah. You were sitting on it.”',
       'bites a silver coin, looks at it, and drops it into his sash.',
     ],
     shop: {
@@ -499,7 +499,7 @@ export const kelaniPeople: NpcDef[] = [
         { item: 'bee_smoker', stock: 2, restock: 1800 }, { item: 'snare', stock: 3, restock: 1200 }],
       buys: ['all'], buyRate: 0.4,
       backroom: {
-        intro: 'Come in out of the bazaar a moment. — You understand, areca is not all that comes down from the thorn-gate in my sacks. The King’s smiths make things the fort would rather were not sold on this side, and a man who knows the weight of a sack learns not to ask what else is in it. For a friend, I open the sacks.',
+        intro: 'Come in out of the bazaar a moment.; You understand, areca is not all that comes down from the thorn-gate in my sacks. The King’s smiths make things the fort would rather were not sold on this side, and a man who knows the weight of a sack learns not to ask what else is in it. For a friend, I open the sacks.',
         sells: [{ item: 'kandyan_bow', stock: 1, restock: 10800 }, { item: 'angam_bracers', stock: 1, restock: 10800 }, { item: 'lacquered_shield', stock: 1, restock: 14400 },
           { item: 'keteriya', stock: 1, restock: 21600 }, { item: 'patisthana', stock: 1, restock: 21600 }, { item: 'kandyan_brigandine', stock: 1, restock: 43200 }],
       },
@@ -511,7 +511,7 @@ export const kelaniPeople: NpcDef[] = [
     services: {
       appraise: true, train: { skills: ['bartering'], max: 30, cost: 5 },
       transport: [
-        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by areca boat', cost: 8, msg: 'You pay eight challis and climb onto a hill of gunny sacks under the boat’s thatch. Downstream is easy: the polers only steer. Forest, clearings, the Timber Reach with its sleeping rafts, the rest-house at Kaduwela and a smell of curry across the water — and by the afternoon the white temple of Kelaniya is in sight, and she ties up at the ferry.' },
+        { to: 'kelani_ferry', label: 'the Kelaniya ferry, by areca boat', cost: 8, msg: 'You pay eight challis and climb onto a hill of gunny sacks under the boat’s thatch. Downstream is easy: the polers only steer. Forest, clearings, the Timber Reach with its sleeping rafts, the rest-house at Kaduwela and a smell of curry across the water, and by the afternoon the white temple of Kelaniya is in sight, and she ties up at the ferry.' },
       ],
     },
     persona: 'A sharp, voluble Ceylon Moor merchant of the Hanwella bazaar who buys areca in Kandyan country. Calculating, quick-tempered, charming when it pays. Genuinely wronged by robbers, and entirely willing to turn the wrong into a larger claim against Kandy.',
@@ -530,19 +530,19 @@ export const kelaniPeople: NpcDef[] = [
       { from: 6, to: 19, room: 'kelani_hanwella_bazaar' },
       { from: 19, to: 6, room: '', leave: 'Hendrick Achari banks his fire with ash, hangs up his hammers in order of size and goes to wash.', arrive: 'Hendrick Achari rakes the ash off last night’s embers, sets his boy to the bellows and picks up a hammer.' },
     ],
-    greeting: 'Stand upwind of the sparks. — So. Iron to buy, iron to mend, or do you want to learn why your arms are too thin for it?',
+    greeting: 'Stand upwind of the sparks.; So. Iron to buy, iron to mend, or do you want to learn why your arms are too thin for it?',
     topics: [
       topic('forge|smithing|iron|lessons', 'Iron wants three things: heat, a hammer, and a man who is not in a hurry. Bring it to the colour of a ripe mango, strike while it holds that colour, and put it back the moment it dulls. I can show you nails and fittings first, then tools; blades come later, when you have stopped hitting your own thumb. (TRAIN, LIST)', { leads: ['plumbago', 'steel'] }),
       topic('plumbago|crucible|black lead', 'For brass you must melt, and to melt you must have a pot that will not crack in the fire. Clay alone cracks. Clay with black lead in it will stand till the brass runs like water. Fernando at the pits sends me a basket when he can find a carrier, which is one month in three.'),
       topic('steel|kandyan steel|furnaces', 'The best steel on this island is not made by any smith. In the hills above Balangoda they build furnaces on the windy side of a ridge and let the monsoon blow the fire: no bellows, only the wind, for days. What comes out the Arabs used to carry to Damascus for swords. I buy a little when the hill pedlars bring it, and I do not ask what they paid.'),
       topic('tools|ironware|goods', 'Mammoties, picks, axes, sickles, nails by the hundred, and a boar-spear when I have the time to do it properly: a broad blade and a cross-bar, so that the pig cannot run up the shaft at you. The cultivators at Mulleriyawa ought to buy one. They buy a clapper. (LIST)'),
       topic('guns|barrels|armourer', 'I weld the barrels and old Jansz at the fort bores and proves them. A skelp of iron round a rod, hammered at a welding heat, a hand’s breadth at a time. One cold shut in the seam and it bursts at the proof and takes somebody’s fingers. So far, not mine.'),
-      topic('name|yourself|caste', 'Hendrick: the Dutch minister gave it to my father with a splash of water. Achari is what we are — smiths, of the craftsmen’s caste, since before any minister. A king cannot make war or a farmer make rice without us, and both of them would sooner we came to the back door.'),
+      topic('name|yourself|caste', 'Hendrick: the Dutch minister gave it to my father with a splash of water. Achari is what we are, smiths, of the craftsmen’s caste, since before any minister. A king cannot make war or a farmer make rice without us, and both of them would sooner we came to the back door.'),
     ],
     fallback: ['I cannot hammer that into any shape.', 'Ask the Mudaliyar. He is paid for talk; I am paid by the piece.'],
     barks: [
       'plunges a glowing blade into the trough, and vanishes for a moment in steam.',
-      '“Blow, boy! — Not like a flute. Like a buffalo.”',
+      '“Blow, boy!; Not like a flute. Like a buffalo.”',
       'turns a new sickle to the light and tests the edge on the hair of his forearm.',
     ],
     gifts: {
@@ -588,7 +588,7 @@ export const kelaniPeople: NpcDef[] = [
     barks: [
       'lifts a ladle of syrup and watches the way it falls back into the pan.',
       'goes up a bamboo ladder like a man going upstairs in his own house.',
-      '“Not yet… not yet… now!” — and swings the pan off the fire.',
+      '“Not yet… not yet… now!”, and swings the pan off the fire.',
     ],
     shop: { sells: ['jaggery', 'kitul_treacle', 'kitul_sap', 'tapping_knife', 'climbing_loop', 'cardamom'], buys: ['food', 'spice'], buyRate: 0.4 },
     services: { train: { skills: ['climbing', 'cooking'], max: 30, cost: 3 } },
@@ -610,10 +610,10 @@ export const kelaniPeople: NpcDef[] = [
     ],
     topics: [
       topic('elephants|herd|ford|crossing', 'Nineteen, and a calf of this season. They come down from the Labugama when the light goes, drink, cross, and feed in the river meadows till the morning star. The old cow leads. The big one with the torn ear comes last, alone, and stands in the middle of the ford a long while, as though he were counting them. Do not go near him. Do not go near any of them; but him least.', { leads: ['pearl'] }),
-      topic('hunting|tracking|lessons', 'A track tells you three things: what, when and how it felt. Edges sharp, it is new; a spider’s thread across it, last night; a blade of grass standing up in it again, yesterday. And whether the beast was walking easy or looking over its shoulder — that is in the length of the stride. I can teach you to read, and to move so that you are not read. (TRAIN)'),
+      topic('hunting|tracking|lessons', 'A track tells you three things: what, when and how it felt. Edges sharp, it is new; a spider’s thread across it, last night; a blade of grass standing up in it again, yesterday. And whether the beast was walking easy or looking over its shoulder, that is in the length of the stride. I can teach you to read, and to move so that you are not read. (TRAIN)'),
       topic('deer|boar|game|meat', 'Spotted deer on the meadow side at dawn and dusk; they are stupid at dusk. Pig in the forest: take pig with a spear and a firm heart or leave it alone. Skin what you kill at once, and waste nothing. The woman at the Kaduwela rest-house pays for venison, and feeds half the road on it.'),
       topic('leopard|cat', 'There is one that walks the fort ditch at night. I have seen her mark on the tamarind. She takes the garrison’s dogs, which is a kindness to the garrison. I shall not hunt her unless she changes her habits.'),
-      topic('pearl|gaja-mutu|elephant pearl|legend', 'You have heard that story. Once in a thousand years, they say, a pearl grows in the forehead of a great tusker, and the man who carries it cannot be trampled. My teacher believed he had found one, in the skull of a tusker that died in this river. He hid it — he would never say where, only that it was “where the water has dug a cupboard” — and went up to the frontier to sell his skill to the King. He did not come back. I have sat by this ford eleven years. I have never looked. A thing like that, it is better to have near than to have.'),
+      topic('pearl|gaja-mutu|elephant pearl|legend', 'You have heard that story. Once in a thousand years, they say, a pearl grows in the forehead of a great tusker, and the man who carries it cannot be trampled. My teacher believed he had found one, in the skull of a tusker that died in this river. He hid it (he would never say where, only that it was “where the water has dug a cupboard”) and went up to the frontier to sell his skill to the King. He did not come back. I have sat by this ford eleven years. I have never looked. A thing like that, it is better to have near than to have.'),
       topic('kandy|king|hills|home', 'I was born above the hedge. I shot for the King’s kitchen: deer, and peafowl for the feasts. Then a great man wanted a certain other man to have an accident while hunting, and asked me to arrange the beaters. I left that night. Here nobody asks me for anything but meat.'),
       topic('bow|arrows|archery', 'A bow should be as long as its owner and a little prouder. Draw to the ear, not the chin. And look at where the arrow is going, not at the arrow; the arrow knows its own business. I have bows, and arrows of my own fletching. (LIST)'),
       topic('name|yourself', 'Kalu Banda. It is not the name I had above the hedge. It is a good enough name for sitting by a river.'),
@@ -645,11 +645,11 @@ export const kelaniPeople: NpcDef[] = [
     greeting: 'Come down, come down, the stones do not bite. You have the look of somebody who has never seen a sapphire with the mud still on it. Shall I show you how it is done, or only tell you lies about it?',
     topics: [
       topic('gems|stones|gravel|illam', 'The river brings them out of the hills, a little every flood, and drops them where it slows. Dig under the top pebbles until you come to the blue clay, the illam: that is where they lie. Most of what you wash will be quartz and sorrow. Then one day there is a wet spark in the bottom of the basket that is a different colour from the world, and after that you are ruined for honest labour.', { leads: ['washing', 'ratnapura'] }),
-      topic('washing|basket|sift', 'Fill the basket a third. Wade in to your thighs. Turn it, so, and so — round, with a little dip — and the water takes the clay and the light stuff over the rim. The heavy stuff stays in the point of the basket, and stones are heavy. Then tip it on a flat rock in the sun and look with your whole face. There is a mammoty and a basket there. (DIG the gravel, then WASH)'),
+      topic('washing|basket|sift', 'Fill the basket a third. Wade in to your thighs. Turn it, so, and so (round, with a little dip) and the water takes the clay and the light stuff over the rim. The heavy stuff stays in the point of the basket, and stones are heavy. Then tip it on a flat rock in the sun and look with your whole face. There is a mammoty and a basket there. (DIG the gravel, then WASH)'),
       topic('river|rapids|gold', 'There is gold in it too, in the black sand at the tail of the rapid: dust, and now and then a grain like a flattened lentil. It needs a better hand with the basket than stones do, and it pays worse. I pan it when the gems are sulking.'),
       topic('ratnapura|sabaragamuwa|gem country', 'This is only the doorstep. South over the hills is Sabaragamuwa, and the City of Gems, where they sink pits forty feet through the paddy-fields and a man may wash a king’s ransom on a Tuesday. The road goes off the Sitawaka road, southward. They have cutters there too, with wheels. Here you must sell your stones in their dirt.'),
-      topic('kovil|berendi|temple|verse|bull', 'Berendi? I carried water there as a boy, for the old pandaram’s father. There are three stone knobs on the plinth, and we children used to push them, and nothing ever came of it but a clout on the ear. The old man had a rhyme for the lamp-lighting — the Bull that carries the god, and the Snake at his throat, and something after. Ask the pandaram. He will remember; he remembers the price of rice in the Dutch time.'),
-      topic('luck|omens|gemmers', 'Never whistle on the gravel. Never say “none” — say “the basket is resting”. If a kingfisher crosses left to right, dig; right to left, go home and mend your basket. And the first stone of the season goes to the devale, however good it is. Especially if it is good.'),
+      topic('kovil|berendi|temple|verse|bull', 'Berendi? I carried water there as a boy, for the old pandaram’s father. There are three stone knobs on the plinth, and we children used to push them, and nothing ever came of it but a clout on the ear. The old man had a rhyme for the lamp-lighting, the Bull that carries the god, and the Snake at his throat, and something after. Ask the pandaram. He will remember; he remembers the price of rice in the Dutch time.'),
+      topic('luck|omens|gemmers', 'Never whistle on the gravel. Never say “none”, say “the basket is resting”. If a kingfisher crosses left to right, dig; right to left, go home and mend your basket. And the first stone of the season goes to the devale, however good it is. Especially if it is good.'),
       topic('appraise|value|buy|sell', 'Show me. I will tell you what it is, and whether it will cut clean or fly to pieces on the wheel. I buy a little, too, for a man in Colombo, and pay better than the Moor because I cannot bear to see a good stone go cheap. (APPRAISE, SELL)'),
       topic('name|yourself|bag', 'Babun. And the bag? One stone. I found it when I was nineteen. No, you may not see it. Nobody has seen it but my wife, and she is dead, and I do not think she told.'),
     ],
@@ -688,7 +688,7 @@ export const kelaniPeople: NpcDef[] = [
       { from: 6, to: 18, room: 'kelani_berendi' },
       { from: 18, to: 6, room: '', leave: 'Murugesu Pandaram lights a single clay lamp on the top step, bows to the empty plinth and goes away down the stream.', arrive: 'Murugesu Pandaram comes up the stream with a brass pot and a handful of red flowers, and climbs the seven steps.' },
     ],
-    greeting: 'Vanakkam. You may come up. Shoes off, if you are wearing them. He is not here — he has never been here — but one should behave as though he might arrive.',
+    greeting: 'Vanakkam. You may come up. Shoes off, if you are wearing them. He is not here (he has never been here) but one should behave as though he might arrive.',
     topics: [
       topic('kovil|temple|berendi', 'It was to be the house of Bhairava: the Lord Shiva in his terrible form, who wanders with a dog and carries a skull, and who pardons what no other god will touch. The king brought stonecutters from the Tamil country, two thousand of them, and they worked eleven years. Then the king died, and the cutters put down their chisels on the day the news came. You can see where.', { leads: ['king', 'plinth'] }),
       topic('king|rajasinha|sin|father', 'He had killed his father. Everyone knew it; he knew it most. The monks of his own religion told him there was no washing that out, in this life or the next seven. A holy man of ours told him that Bhairava himself once cut off a god’s head and wandered until he was forgiven, and might understand. So he turned, and built this. I do not know whether he was forgiven. He died of a splinter in his foot, raving. My people say the temple was not finished because the god did not choose to come.'),
@@ -736,7 +736,7 @@ export const kelaniPeople: NpcDef[] = [
         { if: { flag: 'kelani_frontier_leave' }, text: 'You hold the Disawa’s leaf. When you are of a mind to see the King’s country, the hurdle will be lifted for you. Go carefully, speak softly, and take your shoes off where others do.' },
         { text: 'No foreigner passes without the Disawa’s leave, and the Disawa does not give his leave to faces he does not know. Traders with business, pilgrims to the Tooth, and those who have done the King some service: those I may let through. You are, at present, none of the three.' },
       ]),
-      topic('proof|tally|cord|truth', 'You found it. (He turns the clay seal to the light: a flat cap and a staff.) That is my mark, and that is my count. Forty; four; thirty-six. You could have carried this to the Moor, who would have burned it, or kept it and sold your silence. You have brought it to the one man it clears, across a frontier, for nothing. I shall send it up to the Disawa by tonight’s runner, with your description, so that when your Governor’s complaint arrives it will find the answer already sitting in the chair. And for you — this. It is not much to look at. It will open more doors than gold.',
+      topic('proof|tally|cord|truth', 'You found it. (He turns the clay seal to the light: a flat cap and a staff.) That is my mark, and that is my count. Forty; four; thirty-six. You could have carried this to the Moor, who would have burned it, or kept it and sold your silence. You have brought it to the one man it clears, across a frontier, for nothing. I shall send it up to the Disawa by tonight’s runner, with your description, so that when your Governor’s complaint arrives it will find the answer already sitting in the chair. And for you, this. It is not much to look at. It will open more doors than gold.',
         { if: deciding, do: [{ setFlag: 'kelani_decided' }, { setFlag: 'kelani_gave_proof' }, { setFlag: 'kelani_frontier_leave' }, { takeItem: 'kelani_areca_tally' }, { giveItem: 'kelani_gate_leave' }, { rep: ['kandy', 10] }, { rep: ['crown', -3] }, { rep: ['merchants', -2] }, { questProgress: ['kelani_areca', 'decide'] }] }),
       topic('proof|tally|cord|truth', [
         { if: { flag: 'kelani_gave_proof' }, text: 'It has gone up to the Disawa with my count beside it. The King’s people have long memories, for good as well as for ill; you will find that out when you come through.' },
@@ -772,10 +772,10 @@ export const kelaniPeople: NpcDef[] = [
       { from: 19, to: 6, room: '', leave: 'Xavier Candappa locks his money-box, chains it to the post, tests the chain twice, and goes off to his lodging looking over his shoulder.', arrive: 'Xavier Candappa unchains his money-box, dusts his signboard with his sleeve, and sits down behind it hopefully.' },
     ],
     greeting: [
-      { text: 'A customer! — That is to say: good day. Candappa, of Candappa of Sea Street; you will know my uncle. No? Everybody knows my uncle. I lend on pledges, I keep money, I give bills on Colombo. Please, please: put something on the mat.' },
+      { text: 'A customer!; That is to say: good day. Candappa, of Candappa of Sea Street; you will know my uncle. No? Everybody knows my uncle. I lend on pledges, I keep money, I give bills on Colombo. Please, please: put something on the mat.' },
     ],
     topics: [
-      topic('pawn|pledge|loan|lend|ticket|terms', 'My uncle’s terms exactly; he made me say them a hundred times before he let me on the boat. Three parts in ten of the value, advanced on the spot. Seven days. The advance and a quarter again to redeem. On the eighth day the pledge is sold — though between ourselves nobody up here has ever let it come to the eighth day. They are all too frightened of what my uncle would say. (PAWN, REDEEM, PLEDGES.)'),
+      topic('pawn|pledge|loan|lend|ticket|terms', 'My uncle’s terms exactly; he made me say them a hundred times before he let me on the boat. Three parts in ten of the value, advanced on the spot. Seven days. The advance and a quarter again to redeem. On the eighth day the pledge is sold, though between ourselves nobody up here has ever let it come to the eighth day. They are all too frightened of what my uncle would say. (PAWN, REDEEM, PLEDGES.)'),
       topic('bank|deposit|money|bills|ledger|silver', 'The areca men do not like to carry silver down a river with rapids in it, and who can blame them? So they leave it with me, and I give them a line in the book, and at Colombo my uncle’s neighbour Muttiah Chetty pays it out. Or the other way about. It is the same money everywhere; that is the beauty of a ledger. (DEPOSIT, WITHDRAW, BALANCE, VAULT.)'),
       topic('uncle|philip|sea street|colombo|well', 'Philip Candappa, behind the grating in Sea Street. He has not smiled at a customer in forty years, and they queue in the road. I smile at everybody, and look at me. He says a pawnbroker should be like a well: deep, cold, and no questions. I am trying to be a well.'),
       topic('hanwella|bazaar|here|river|frogs', 'It is very… green. There is a fort with a handful of soldiers in it, and a river with a crocodile in it, and at night there is nothing whatever except frogs. But the areca comes through here, every nut of it, and where a crop comes through, money comes through. My uncle saw that from Sea Street with his eyes shut.'),
@@ -783,7 +783,7 @@ export const kelaniPeople: NpcDef[] = [
       topic('sell|buy|unredeemed|bargains', 'I have not very much, yet. A few things my uncle sent up to dress the stall, and one or two the fort has left with me. But I buy outright, anything honest, and I am told I pay too much. (LIST.)'),
       topic('name|yourself|family|mother', 'Xavier. For the saint who came to this island, or is said to have. My mother had hopes for me.'),
     ],
-    fallback: ['I — do not know. I shall write and ask my uncle.', 'That is not in the ledger. I am fairly sure it is not in the ledger.'],
+    fallback: ['I, do not know. I shall write and ask my uncle.', 'That is not in the ledger. I am fairly sure it is not in the ledger.'],
     barks: [
       'moves his touchstone a quarter of an inch to the left, considers, and moves it back.',
       'waves hopefully at a passing areca trader, who does not see him.',
@@ -793,7 +793,7 @@ export const kelaniPeople: NpcDef[] = [
       coffee: { affinity: 3, text: 'Coffee! Oh, you cannot know. They drink a sort of boiled coriander here. Thank you; thank you. I shall write to my uncle that I have a client of taste.' },
       jaggery: { affinity: 2, text: 'For me? How very kind. Nobody has given me anything since I got off the boat, except advice.' },
     },
-    react: { weapon: 'Oh — please. My uncle has a grating. I have only a mat.', returning: 'You came back! I mean: good day. How may the house serve you?', friend: 'My best client! My only — my best client. Sit down, sit down; I have kept the dry corner of the mat for you.' },
+    react: { weapon: 'Oh, please. My uncle has a grating. I have only a mat.', returning: 'You came back! I mean: good day. How may the house serve you?', friend: 'My best client! My only, my best client. Sit down, sit down; I have kept the dry corner of the mat for you.' },
     shop: {
       sells: ['gem_pouch', 'lantern', 'ledger_book', { item: 'silver_ring', stock: 1, restock: 7200, price: 660 }, { item: 'kastane', stock: 1, restock: 10800, price: 650 },
         { item: 'brass_compass', stock: 1, restock: 10800, price: 420 }, { item: 'hide_shield', stock: 1, restock: 7200, price: 250 }],
@@ -819,7 +819,7 @@ export const kelaniPeople: NpcDef[] = [
     topics: [
       topic('barter|trade|buy|sell|shed|loot', 'Salt comes up; wax goes down. Cloth comes up; areca goes down. Dried fish comes up, the gods know why they want it, and hides and horn go down. I take the low-country coin since the English came, though I do not think much of it: a hide you can at least wear. Whatever the forest gave you I will look at, and I pay more than the bazaar at Hanwella, because I am nearer the forest. (LIST, SELL.)'),
       topic('salt|sea|siege', 'The King has mountains, rivers, elephants and the Tooth of the Buddha. He has no sea. Every grain of salt in the hill country has passed a gate like this one, and the people on your side know it, and so does the King. Remember that when they tell you who is besieging whom.'),
-      topic('king|kandy|maha nuwara|court|up the road', 'I said you may not ask. — He is the King. He is young, they say, and there are older men about him. That is all I know, and more than I should say at a gate.'),
+      topic('king|kandy|maha nuwara|court|up the road', 'I said you may not ask.; He is the King. He is young, they say, and there are older men about him. That is all I know, and more than I should say at a gate.'),
       topic('warden|gate|kadawata|thorns', 'The thorn-gate was here before my grandmother. It is not there to stop an army; an army would walk round it. It is there so that everyone who passes is seen to pass. The warden sees them. I see what they carry.'),
       topic('forest|hunters|hides|silent men', 'The men who bring me the best hides do not come by the road. They come out of the trees at evening, put down what they have, take salt and arrow-iron, and go. Some of them I have never heard speak. I do not cheat them. I should not like to find out what they do about it.'),
       topic('bundle|bundles|lots|count', 'Areca I take by the tied twenty, and betel the same, and vine by the twenty lengths. Loose, I do not look at it. A thing that is not counted is a quarrel waiting. (HELP BUNDLES.)'),
@@ -857,9 +857,9 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_arrival', name: 'Up the River', giver: 'kelani_ferryman', turnIn: 'kelani_ensign', level: 5, category: 'main', next: 'kelani_areca',
     desc: 'Baba Appu the ferryman says a stranger going up the Kelani should sleep at Kaduwela and then show his face to the officer at Hanwella fort, who likes to know who is on his road.',
-    offer: 'Going up-river? Then do it properly, the way the carters do. Half a day east is Kaduwela: eat at the widow’s rest-house and mind your manners. Then the jak-tree road — by daylight — to Hanwella, and go straight up to the fort and tell the English boy who you are before he sends a sergeant to ask. He is a civil boy. Tell him Baba Appu passed you, and that the river is rising. He will not know what to do with that, but it will please him to be told.',
+    offer: 'Going up-river? Then do it properly, the way the carters do. Half a day east is Kaduwela: eat at the widow’s rest-house and mind your manners. Then the jak-tree road (by daylight) to Hanwella, and go straight up to the fort and tell the English boy who you are before he sends a sergeant to ask. He is a civil boy. Tell him Baba Appu passed you, and that the river is rising. He will not know what to do with that, but it will please him to be told.',
     progress: 'East along the bank to Kaduwela; on by the jak-tree road to Hanwella; then up to the fort and speak to the Ensign.',
-    complete: 'From the ferry? Then you have walked my whole command, and I am obliged to you for coming up of your own accord: most people have to be fetched. The river rising — yes, thank you, I shall note it. Now, since you are here and evidently know how to use your legs: these will be of more use to you in this valley than anything I could say. The leeches hereabouts regard a bare ankle as a regimental dinner.',
+    complete: 'From the ferry? Then you have walked my whole command, and I am obliged to you for coming up of your own accord: most people have to be fetched. The river rising, yes, thank you, I shall note it. Now, since you are here and evidently know how to use your legs: these will be of more use to you in this valley than anything I could say. The leeches hereabouts regard a bare ankle as a regimental dinner.',
     objectives: [
       { id: 'kaduwela', type: 'visit', target: 'kelani_kaduwela', text: 'Reach the rest-house at Kaduwela' },
       { id: 'hanwella', type: 'visit', target: 'kelani_hanwella', text: 'Go on to Hanwella fort' },
@@ -870,9 +870,9 @@ export const kelaniQuests: QuestDef[] = [
     id: 'kelani_areca', name: 'Forty Amunams', giver: 'kelani_areca_trader', turnIn: 'kelani_mudaliyar', level: 8, category: 'main',
     if: { all: [{ questDone: 'kelani_arrival' }, { minLevel: 6 }] },
     desc: 'Cassim Lebbe of Hanwella swears that forty amunams of his areca were seized by the Kandyans at the thorn-gate. Ensign Fenwick has written it down; Colombo may make a war of it. Nobody has yet asked the Kandyans.',
-    offer: 'You are a stranger, you have legs, and you are not afraid of a hedge. Listen. Forty amunams of areca, mine, bought and paid for — and my carriers come home with empty hands and tell me the King’s gate-warden took the whole load. The Ensign nods and writes. Writing! I want somebody to go to that gate, look that man in the face, and ask him where my nuts are. He will lie. But you will see how he lies, and that is worth knowing. Go east, past the rapids and the old city. Mind the old city.',
+    offer: 'You are a stranger, you have legs, and you are not afraid of a hedge. Listen. Forty amunams of areca, mine, bought and paid for, and my carriers come home with empty hands and tell me the King’s gate-warden took the whole load. The Ensign nods and writes. Writing! I want somebody to go to that gate, look that man in the face, and ask him where my nuts are. He will lie. But you will see how he lies, and that is worth knowing. Go east, past the rapids and the old city. Mind the old city.',
     progress: 'The thorn-gate is east along the Sitawaka road, past the ruins. Ask the gate-warden about the areca; then find out where the load really went.',
-    complete: 'So it is done, and the river is already carrying three accounts of it down to Colombo. (He turns a leaf of betel over in his fingers.) I shall not tell you that you chose rightly; I am a Mudaliyar, not a monk. I will tell you what I have learned under three flags. A frontier is a place where every man is somebody’s witness — and the person who went and looked, before deciding what to say, is rarer here than sapphires. You went and looked. Whatever comes of it, this korale will know your name. Sit; eat. Then we must speak of the men in the ruins.',
+    complete: 'So it is done, and the river is already carrying three accounts of it down to Colombo. (He turns a leaf of betel over in his fingers.) I shall not tell you that you chose rightly; I am a Mudaliyar, not a monk. I will tell you what I have learned under three flags. A frontier is a place where every man is somebody’s witness, and the person who went and looked, before deciding what to say, is rarer here than sapphires. You went and looked. Whatever comes of it, this korale will know your name. Sit; eat. Then we must speak of the men in the ruins.',
     objectives: [
       { id: 'warden', type: 'talk', target: 'kelani_warden', topic: 'areca', text: 'Ask the gate-warden at the Kandyan frontier about the ARECA' },
       { id: 'tally', type: 'flag', target: 'tally', after: 'warden', text: 'Search the deserters’ camp in the ruins of Sitawaka for what became of the load' },
@@ -886,7 +886,7 @@ export const kelaniQuests: QuestDef[] = [
     desc: 'A band of deserters under a Swiss sergeant named Kessler holds the ruined audience hall of Sitawaka and lives by robbing the areca carriers. The Ensign cannot march on them and the Kandyans will not. The Mudaliyar wants it ended.',
     offer: 'Kessler. He sits in the hall where Rajasinha gave audience, with his boots on the dais, and takes a toll of every load between the gate and the fort. The Ensign has thirty sick men and a frontier he dare not approach under arms. The King’s people will not cross their own hedge. So my carriers are robbed in a strip of country that belongs to two governments and is defended by neither. I am too old to go, and too well dressed. You are neither. Go through the broken gate, north of the ruins, and take a friend if you have one. Bring me word that the hall is empty.',
     progress: 'The audience hall lies north of the ruins of Sitawaka, through the broken gate. Kessler is there. He will not be alone.',
-    complete: 'Dead. In that hall. (He is silent a moment.) My ancestors stood in that hall with their hands folded while a king decided whether they should live. I find I am not sorry that the last man to give orders there was put out of it by somebody I sent. The reward is the Government’s; the thanks are mine, and the korale’s. And if, while you were there, a certain door at the back happened to interest you — I have told you nothing about that. I am telling you nothing now.',
+    complete: 'Dead. In that hall. (He is silent a moment.) My ancestors stood in that hall with their hands folded while a king decided whether they should live. I find I am not sorry that the last man to give orders there was put out of it by somebody I sent. The reward is the Government’s; the thanks are mine, and the korale’s. And if, while you were there, a certain door at the back happened to interest you; I have told you nothing about that. I am telling you nothing now.',
     objectives: [
       { id: 'kill', type: 'kill', target: 'kelani_kessler', text: 'Put an end to Sergeant Kessler in the audience hall of Sitawaka' },
     ],
@@ -911,9 +911,9 @@ export const kelaniQuests: QuestDef[] = [
     id: 'kelani_stolen_raft', name: 'Brands Hacked Off', giver: 'kelani_raftmaster', level: 9, category: 'side',
     if: { minLevel: 7 },
     desc: 'River pirates from above the rapids have cut one raft loose from the Timber Reach and keep coming back at dusk for another. Sardiel Baas wants them discouraged.',
-    offer: 'They came again last night. Three of them, oiled like eels, on plantain-stems; I put a pole through one raft’s worth of darkness and hit nothing. They will come again at dusk, they always come at dusk, and there are only so many nights I can stay awake. You carry steel. Sit up with my rafts, and when they come over the side — three of them down, and I think the rest will remember they have families.',
+    offer: 'They came again last night. Three of them, oiled like eels, on plantain-stems; I put a pole through one raft’s worth of darkness and hit nothing. They will come again at dusk, they always come at dusk, and there are only so many nights I can stay awake. You carry steel. Sit up with my rafts, and when they come over the side, three of them down, and I think the rest will remember they have families.',
     progress: 'They come to the Timber Reach at dusk and by night. Three of them, driven off or worse.',
-    complete: 'Three! And the others gone up-river as if the Devil were poling after them. Good. Now I shall sleep; I had forgotten how. Take this — it is the best axe on the river, and it was going to the winner of the next Felling, and he can whistle for it.',
+    complete: 'Three! And the others gone up-river as if the Devil were poling after them. Good. Now I shall sleep; I had forgotten how. Take this, it is the best axe on the river, and it was going to the winner of the next Felling, and he can whistle for it.',
     objectives: [
       { id: 'kill', type: 'kill', target: 'river_pirate', qty: 3, text: 'Defeat three river pirates at the Timber Reach (they come at dusk and by night)' },
     ],
@@ -922,7 +922,7 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_black_lead', name: 'A Stick of Dirt', giver: 'kelani_pitmaster', turnIn: 'kelani_smith', level: 6, category: 'vocation',
     desc: 'Simon Fernando of the plumbago pits will let a newcomer dig in the open cut, on condition that the first basket is carried to the smith at Hanwella, who has been waiting a month for it.',
-    offer: 'You want to learn the pick? Good: I want a carrier. We shall both be satisfied. Take this pick. There is a vein showing in the wall of the near cut — the open one, where nothing can fall on you. Bring out four good lumps of plumbago, and then carry them to Hendrick Achari at the Hanwella smithy, who has been sending me rude messages since the new moon. He will pay you. I have already been paid, which is the difference between a renter and a miner. (MINE)',
+    offer: 'You want to learn the pick? Good: I want a carrier. We shall both be satisfied. Take this pick. There is a vein showing in the wall of the near cut, the open one, where nothing can fall on you. Bring out four good lumps of plumbago, and then carry them to Hendrick Achari at the Hanwella smithy, who has been sending me rude messages since the new moon. He will pay you. I have already been paid, which is the difference between a renter and a miner. (MINE)',
     progress: 'Four lumps of plumbago from the open cut, and then to Hendrick Achari, the smith in Hanwella bazaar.',
     complete: 'From Fernando? At last. (He breaks a lump across and looks at the grain.) Clean, and greasy; this is the good vein. With this I can make pots that will stand a brass-heat. Here is your carriage-money, and something over, because you did not pick out the best lumps for yourself on the way. I can always tell.',
     grant: [['pickaxe', 1]],
@@ -935,7 +935,7 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_powder', name: 'Bite, Prime, Ram', giver: 'kelani_armourer', level: 7, category: 'vocation',
     desc: 'Baas Lodewyk, the armourer of Hanwella fort, will not sell a firelock to anybody who cannot roll a cartridge for it.',
-    offer: 'You want to carry a gun in this valley? Then first you will learn what goes into it; I am tired of burying fools with a burst barrel beside them. Here is powder, here is ball, here is paper — enough to spoil a batch and still finish, which you will. Sit at my bench and roll me a dozen cartridges: the ball at the bottom, the charge on top, twisted and tied. Then come and tell me why seven muskets in ten misfire. If you say “bad luck” I shall take the cartridges back. (MAKE PAPER CARTRIDGE)',
+    offer: 'You want to carry a gun in this valley? Then first you will learn what goes into it; I am tired of burying fools with a burst barrel beside them. Here is powder, here is ball, here is paper, enough to spoil a batch and still finish, which you will. Sit at my bench and roll me a dozen cartridges: the ball at the bottom, the charge on top, twisted and tied. Then come and tell me why seven muskets in ten misfire. If you say “bad luck” I shall take the cartridges back. (MAKE PAPER CARTRIDGE)',
     progress: 'Roll a dozen paper cartridges, and then ask me about the FLINT.',
     complete: 'So: you can roll, and you can listen. That is two things more than the last draft from Colombo. Keep the cartridges; you made them, and you know now what is in them. And take this box to carry them in, so that they are dry when you want them and not a pudding in your pocket. When you have the price of a piece, come back, and I will sell you one that will not kill you.',
     grant: [['gunpowder', 3], ['lead_balls', 3], ['cartridge_paper', 3]],
@@ -948,9 +948,9 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_sweet_work', name: 'Until It Draws a Thread', giver: 'kelani_tapper', level: 5, category: 'vocation',
     desc: 'Old Ranhamy of the kitul slopes will show a visitor how the palm is tapped and the sap boiled, if the visitor will do the climbing.',
-    offer: 'You want to know how it is made? Then make it. I am sixty-eight and would be glad to watch somebody else go up a tree for once. Here is a tapper’s knife, and a pot to boil in. Go up the ladders and bring down four measures of sap; then sit at my fire and boil it — slowly! — till the ladle draws a thread. Two pots of treacle. If you burn it I shall laugh, but not unkindly. (TAP the palms, then MAKE KITUL TREACLE at the fire)',
+    offer: 'You want to know how it is made? Then make it. I am sixty-eight and would be glad to watch somebody else go up a tree for once. Here is a tapper’s knife, and a pot to boil in. Go up the ladders and bring down four measures of sap; then sit at my fire and boil it, slowly!, till the ladle draws a thread. Two pots of treacle. If you burn it I shall laugh, but not unkindly. (TAP the palms, then MAKE KITUL TREACLE at the fire)',
     progress: 'Four measures of sap from the palms, and two pots of treacle boiled at the fire in the shed.',
-    complete: '(He dips a finger, tastes, and closes his eyes.) Hah. A little past the thread — you were afraid to take it off. Everyone is, the first time. But it is treacle, and it is yours. Keep the knife and the pot. And take my old belt: I have a new one that my wife plaited, and I am forbidden to be seen in this. It has been up more trees than any monkey in the korale.',
+    complete: '(He dips a finger, tastes, and closes his eyes.) Hah. A little past the thread, you were afraid to take it off. Everyone is, the first time. But it is treacle, and it is yours. Keep the knife and the pot. And take my old belt: I have a new one that my wife plaited, and I am forbidden to be seen in this. It has been up more trees than any monkey in the korale.',
     grant: [['tapping_knife', 1], ['cooking_pot', 1]],
     objectives: [
       { id: 'tap', type: 'gather', target: 'kitul_sap', qty: 4, text: 'Tap four measures of kitul sap on the slopes' },
@@ -961,7 +961,7 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_gem_wash', name: 'The Basket Is Resting', giver: 'kelani_gemmer', level: 6, category: 'vocation',
     desc: 'Babun Appu, who has washed the gravels below Sitawaka for fifty years, has offered to show a stranger how a gem is got out of a river.',
-    offer: 'So you would like to be ruined for honest labour? Very well. Take the mammoty and that basket. Dig on the bar, under the top pebbles, till you come to blue clay: three baskets of that. Then wade in beside me and wash it, round and round, as you see me do — and look, look with your whole face. I do not say you will find a king’s sapphire. I say that the river owes every beginner one stone, and has always paid. (DIG the gravel, then WASH)',
+    offer: 'So you would like to be ruined for honest labour? Very well. Take the mammoty and that basket. Dig on the bar, under the top pebbles, till you come to blue clay: three baskets of that. Then wade in beside me and wash it, round and round, as you see me do, and look, look with your whole face. I do not say you will find a king’s sapphire. I say that the river owes every beginner one stone, and has always paid. (DIG the gravel, then WASH)',
     progress: 'Three loads of gem-gravel from the bar, washed in the river till the basket gives you a stone.',
     complete: 'Show me. …Ahh. (He turns it in the sun, wets it with his tongue, turns it again.) Well, it is not quartz, and it is not glass, and it is yours, and you will never forget the look of it in the wet basket. That is how it starts. Keep the basket and the hoe. And here is a pouch to carry your stones in, so that you do not keep them in your cheek like a monkey, as I did for twenty years.',
     grant: [['mammoty', 1], ['gem_basket', 1]],
@@ -974,7 +974,7 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_hunters_trail', name: 'How It Felt', giver: 'kelani_hunter', turnIn: 'kelani_hunter', level: 6, category: 'vocation',
     desc: 'Kalu Banda the tracker will teach a newcomer to hunt, beginning with meat for the rest-house at Kaduwela.',
-    offer: 'You wish to hunt. Then begin as I began: by feeding somebody. The deer come to the meadow side of this ford, and to the forest by the jak-tree road. Take two. Skin them where they fall — you will need a knife in your hand — and carry two portions of the meat down to the widow at Kaduwela, who feeds the road. Do not chase. Sit, and let them come to you. Everything comes to water.',
+    offer: 'You wish to hunt. Then begin as I began: by feeding somebody. The deer come to the meadow side of this ford, and to the forest by the jak-tree road. Take two. Skin them where they fall (you will need a knife in your hand) and carry two portions of the meat down to the widow at Kaduwela, who feeds the road. Do not chase. Sit, and let them come to you. Everything comes to water.',
     progress: 'Two spotted deer, taken and skinned; two portions of venison to Engeltina Hamine at the Kaduwela rest-house.',
     complete: 'She has sent word: the meat was clean-killed and well cut. Good. You wasted nothing, and you did not run. Take this bow; it is of my own making, and it will teach you faster than I can. And these. When you have missed with every one of them, come back, and we will begin.',
     objectives: [
@@ -987,9 +987,9 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_cowpox', name: 'The Goddess and the Thorn', giver: 'kelani_vaccinator', level: 5, category: 'side',
     desc: 'Barend Lourensz has been sent to vaccinate the valley against smallpox, and not one villager will come to him: they say the pox is the goddess Pattini’s play, and a scratch against it an insult. He has never dared speak to her priest.',
-    offer: 'You have been to the devale? No? But you could go. You are not — forgive me — you are not anybody; I mean you are not the Government. He might listen to you. Ask the kapurala what he truly thinks of the cow-pox. If there is anything, anything at all, that would bring the mothers — I will do it. And take the case with you. If he should say yes, I do not want to give him time to think again.',
+    offer: 'You have been to the devale? No? But you could go. You are not (forgive me) you are not anybody; I mean you are not the Government. He might listen to you. Ask the kapurala what he truly thinks of the cow-pox. If there is anything, anything at all, that would bring the mothers; I will do it. And take the case with you. If he should say yes, I do not want to give him time to think again.',
     progress: 'The Pattini devale is south of the rest-house. Ask the kapurala about the POX, and do what he asks.',
-    complete: 'At the devale? At her own door? With the lamp — and he held the children himself? (He sits down rather suddenly.) Nineteen. Nineteen in one night, and I have not slept, and I have never been so happy. It never occurred to me to ask. I thought he was the enemy. I have been sitting on this veranda for a month being afraid of an old gentleman who grows plantains. Take these — please — it is all I have that is worth giving. If ever you are ill in this valley, you will be the best-nursed person in Ceylon.',
+    complete: 'At the devale? At her own door? With the lamp, and he held the children himself? (He sits down rather suddenly.) Nineteen. Nineteen in one night, and I have not slept, and I have never been so happy. It never occurred to me to ask. I thought he was the enemy. I have been sitting on this veranda for a month being afraid of an old gentleman who grows plantains. Take these (please) it is all I have that is worth giving. If ever you are ill in this valley, you will be the best-nursed person in Ceylon.',
     grant: [['kelani_lancet_case', 1]],
     objectives: [
       { id: 'ask', type: 'talk', target: 'kelani_kapurala', topic: 'pox', text: 'Ask the kapurala of the Pattini devale about the POX' },
@@ -1027,9 +1027,9 @@ export const kelaniQuests: QuestDef[] = [
   {
     id: 'kelani_firewood', name: 'Wood for the Pilgrims’ Fire', giver: 'kelani_keeper', level: 5, category: 'daily', repeat: 3600,
     desc: 'The rest-house kitchen at Kaduwela never goes cold, and Engeltina Hamine never has enough firewood.',
-    offer: 'You have two arms and nothing in them. My kitchen burns a cartload a day and the wood-cutters are all up at the Reach, earning real money. Bring me four bundles of firewood — there is dead wood on the jak-tree road, and trimmings wherever they are felling — and you shall eat as well as anybody on this veranda, and have something for your pouch.',
+    offer: 'You have two arms and nothing in them. My kitchen burns a cartload a day and the wood-cutters are all up at the Reach, earning real money. Bring me four bundles of firewood (there is dead wood on the jak-tree road, and trimmings wherever they are felling) and you shall eat as well as anybody on this veranda, and have something for your pouch.',
     progress: 'Four bundles of firewood for the rest-house kitchen.',
-    complete: 'Good, dry, and split. Put it by the hearth — not there, there. Now sit down; nobody carries wood for me and goes away hungry.',
+    complete: 'Good, dry, and split. Put it by the hearth, not there, there. Now sit down; nobody carries wood for me and goes away hungry.',
     objectives: [
       { id: 'wood', type: 'deliver', target: 'firewood', qty: 4, to: 'kelani_keeper', text: 'Bring four bundles of firewood to Engeltina Hamine' },
     ],

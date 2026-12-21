@@ -206,7 +206,7 @@ export const goods: ItemDef[] = [
         do: [
           { msg: 'You slide the blade between the shells, cut the muscle and lever the oyster open.' },
           { if: { chance: 0.004 }, giveItem: 'great_pearl', msg: 'Something large rolls under your thumb. You stop breathing.', rumor: '{name} has opened an oyster and found a pearl the size of a musket ball.' },
-          { if: { chance: 0.04 }, giveItem: 'pearl', msg: 'There, in the fold of the mantle — a pearl!' },
+          { if: { chance: 0.04 }, giveItem: 'pearl', msg: 'There, in the fold of the mantle, a pearl!' },
           { if: { chance: 0.16 }, giveItem: 'seed_pearl' },
           { if: { chance: 0.3 }, giveItem: 'mother_of_pearl' },
         ],

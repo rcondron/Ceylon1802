@@ -21,7 +21,7 @@ export const gallePeople: NpcDef[] = [
     ],
     greeting: [
       { if: { questDone: 'galle_false_lights' }, text: 'Sit, sit! You are the one from the Galle business. I had it from a carter who had it from the Master Attendant’s own peon, so it is nearly true. Tell me the rest and I will tell you what it is worth.' },
-      { text: 'Baskets, mats, hats, boxes! — You are from Colombo; I can tell by the dust, it is a different colour. Going south? Everybody is going south. Buy a hat first: the sun on the Galle road has killed better heads than yours.' },
+      { text: 'Baskets, mats, hats, boxes!; You are from Colombo; I can tell by the dust, it is a different colour. Going south? Everybody is going south. Buy a hat first: the sun on the Galle road has killed better heads than yours.' },
     ],
     topics: [
       topic('baskets|weaving|plaiting|boxes', 'Indi-kola, the leaf of the wild date. We boil it, dry it, dye it with patangi wood for the red and mud for the black, and split it with a thumbnail. My mother could plait a box that held water. I can plait one that holds toddy, which is harder, because people try.'),
@@ -59,7 +59,7 @@ export const gallePeople: NpcDef[] = [
       { from: 20, to: 5, room: '', leave: 'Bastian Renda-rala locks the spirit-store with three keys, gives two of them to different men, and goes up the lane.', arrive: 'Bastian Renda-rala comes down the lane before the sun, collects his keys from two different men, and unlocks the spirit-store.' },
     ],
     greeting: [
-      { if: { skill: ['brewing', 30] }, text: 'Ah. You I will talk to. Put your nose over that cask and tell me how old it is. — Hm. Near enough. Come into the shed.' },
+      { if: { skill: ['brewing', 30] }, text: 'Ah. You I will talk to. Put your nose over that cask and tell me how old it is.; Hm. Near enough. Come into the shed.' },
       { text: 'If you are from the Collector, the books are in the office. If you are thirsty, the tavern is in the town. If you are neither, tell me what you want, and stand clear of the cooper.' },
     ],
     topics: [
@@ -67,7 +67,7 @@ export const gallePeople: NpcDef[] = [
       topic('toddy|tappers|sap|palms', 'Ten thousand trees feed these stills, and every one of them is climbed twice a day by a man with a pot. I am always short. If you can tap, or can carry what others have tapped, I pay for sap by the pot, every day, and no questions about which tree. (ASK ABOUT WORK.)'),
       topic('rent|government|revenue|tax', 'The Government does not make arrack; it would not know how. It sells the right to make it, at auction, to the man who bids highest, and that man is ruined or rich by the end of the year according to the rain. I have had the Kalutara rent six years. I have been ruined twice.'),
       topic('old arrack|cask|ageing|halmilla', [
-        { if: { skill: ['brewing', 40] }, text: 'Three years in halmilla wood, in the dark, and nobody to touch it. The wood takes the fire out and puts the gold in. I can show you how the cask is charred and how the spirit is cut before it goes in — but it is not a thing I show for nothing. (LEARN)' },
+        { if: { skill: ['brewing', 40] }, text: 'Three years in halmilla wood, in the dark, and nobody to touch it. The wood takes the fire out and puts the gold in. I can show you how the cask is charred and how the spirit is cut before it goes in, but it is not a thing I show for nothing. (LEARN)' },
         { text: 'That is not for beginners. When you can make a plain arrack that I cannot tell from my own, come and ask me again.' },
       ]),
       topic('river|boats|ratnapura|gem country', 'My casks go down to Colombo by sea. But the padda-boats there go up-river, to Ratnapura, with salt and cloth, and come down with whatever the gem country has to sell. The boatmen are honest in the sense that they have never been caught.'),
@@ -100,7 +100,7 @@ export const gallePeople: NpcDef[] = [
     ],
     greeting: [
       { if: { questDone: 'galle_rope_dare' }, text: 'Here is the one who went up! I have told them at the landing. They do not believe me, so you must go up again some day when they are watching.' },
-      { text: 'Mind your head; I drop things. — You are walking to Galle? On the ground? Well. Some people like it.' },
+      { text: 'Mind your head; I drop things.; You are walking to Galle? On the ground? Well. Some people like it.' },
     ],
     topics: [
       topic('ropes|rope-walk|walking|crowns', 'Two ropes: feet on the low one, hands on the high one, and do not look at your feet, because they know the way and you will only confuse them. I do a hundred and twenty trees before noon and touch the ground twice. My father fell, at fifty. He said it was the first rest he had ever had.'),
@@ -168,11 +168,11 @@ export const gallePeople: NpcDef[] = [
       { from: 19, to: 6, room: '', leave: 'Juanis Gurunnanse blows the dust off the unfinished face, wraps his chisels in a cloth and goes in.', arrive: 'Juanis Gurunnanse comes out with his roll of chisels, chooses a block from the smoke-rack and sits down with it between his feet.' },
     ],
     greeting: [
-      { if: { questDone: 'galle_carving' }, text: 'Let me see your hands. — Yes: you have kept at it; there is a callus where there should be one. Sit down. There is a block here that has been waiting for somebody.' },
+      { if: { questDone: 'galle_carving' }, text: 'Let me see your hands.; Yes: you have kept at it; there is a callus where there should be one. Sit down. There is a block here that has been waiting for somebody.' },
       { text: 'Look as long as you like. They look back; that is how you know they are finished. You want to buy a face, or to learn where faces come from?' },
     ],
     topics: [
-      topic('masks|faces|carving|kolam', 'Three kinds. Kolam, for the plays: the king, the queen, the drummer and his wife, the Dutchman, the policeman — people laugh at them, and so they must look like people. Raksha, the demon-kings, for the processions: cobras, flames, the great bird. And sanni, the eighteen, for the healing dance; those I carve fasting, and I do not sell them.'),
+      topic('masks|faces|carving|kolam', 'Three kinds. Kolam, for the plays: the king, the queen, the drummer and his wife, the Dutchman, the policeman, people laugh at them, and so they must look like people. Raksha, the demon-kings, for the processions: cobras, flames, the great bird. And sanni, the eighteen, for the healing dance; those I carve fasting, and I do not sell them.'),
       topic('wood|kaduru|block', 'Kaduru, from the marsh. Light as pith, and it does not split. We hang the blocks in the kitchen roof for a week, in the smoke, so the worm will never touch them. A mask of mine will outlast the man who dances in it, and his son.'),
       topic('paint|colours|lac', 'Yellow from orpiment, red from cinnabar, white from clay, black from lamp-soot, and lac over all so that the sweat of the dancer does not lift it. A demon must be bright. In torchlight, at midnight, across a crowd, he has to frighten a child and make its grandfather laugh.'),
       topic('learn|teach|lesson|chisel', 'Anyone can cut wood. To cut a face you must first see it in the block, and then take away only what is not the face. I will start you on a raksha; he is all eyes and teeth, and he forgives a beginner. Later, if your hand steadies, I may show you the Gurulu, the serpent-eater, which does not. (ASK ABOUT WORK, or TRAIN.)'),
@@ -253,12 +253,12 @@ export const gallePeople: NpcDef[] = [
       { from: 19, to: 6, room: '', leave: 'Odiris Baas lays his adze across the keel, where no apprentice will dare to move it, and walks up the beach.', arrive: 'Odiris Baas comes down the beach in the dawn, takes his adze off the keel and runs a thumb along its edge.' },
     ],
     greeting: [
-      { if: { worldFlag: 'galle_yathra_built' }, text: 'You see her? Fifty feet, sewn, not a nail in her, and she sits the water like a tern. The English master attendant came down from Galle to look, and walked round her twice, and said nothing. From an Englishman that is a poem. — You helped. I do not forget who carried planks.' },
-      { text: 'Stand out of the line of the keel, if you please; I am looking down it. — So. You have come to see a ship that is not there yet. Most people come when there is something to look at.' },
+      { if: { worldFlag: 'galle_yathra_built' }, text: 'You see her? Fifty feet, sewn, not a nail in her, and she sits the water like a tern. The English master attendant came down from Galle to look, and walked round her twice, and said nothing. From an Englishman that is a poem.; You helped. I do not forget who carried planks.' },
+      { text: 'Stand out of the line of the keel, if you please; I am looking down it.; So. You have come to see a ship that is not there yet. Most people come when there is something to look at.' },
     ],
     topics: [
       topic('yathra|ship|dhoni|keel', 'A yathra dhoni. My grandfather built them, and they carried the coast’s cinnamon to the Maldives and its salt to Bengal before any European keel touched these waters. Fifty feet; two masts; an outrigger the length of a canoe; and every plank sewn to its neighbour with coir yarn through holes you could not put a quill in. I have the keel. I have the knowledge. What I lack is everything in between. (PROJECTS)'),
-      topic('sewn|sewing|nails|coir', 'Iron rusts in a year in this sea, and where it rusts the wood rots. Coir yarn swells when it is wet and grips like a hand. A sewn ship works in a seaway — she gives, she breathes — where a nailed one cracks. The English laugh. Then they see a yathra go over the bar in a sea that has their brig standing off till morning.'),
+      topic('sewn|sewing|nails|coir', 'Iron rusts in a year in this sea, and where it rusts the wood rots. Coir yarn swells when it is wet and grips like a hand. A sewn ship works in a seaway (she gives, she breathes) where a nailed one cracks. The English laugh. Then they see a yathra go over the bar in a sea that has their brig standing off till morning.'),
       topic('timber|planks|wood|jak', 'Jak for the keel, del for the planking, domba for the masts. Planks I can always use, and rough timber for the ribs; rope by the mile; canvas; and oil, a great deal of oil, to pay the seams. Bring what you can. Every man who lays a plank on her has a share in her luck.'),
       topic('lime|kilns|coral|chunam', 'Coral off the reef, husk from the palms, two days’ fire, and you have lime. Slake it and it is chunam for your betel; mix it with sand and jaggery-water and it is the mortar that holds up Galle. The kilns will burn for anyone who brings them coral. (MAKE LIME MORTAR at a kiln.)'),
       topic('building|construction|learn|teach', 'I can teach you to raise a frame so that it stands, to scarf two timbers so that they are one, and to fell a tree so that it falls where the ship needs it and not where you were standing. Houses, ships, bridges: it is all one craft, and it begins with looking along a line. (TRAIN)'),
@@ -291,22 +291,22 @@ export const gallePeople: NpcDef[] = [
       { from: 21, to: 6, room: '', leave: 'Major Lyle hears the gate reported shut, signs the guard-book, and goes in to his quinine.', arrive: 'Major Lyle comes out onto the veranda with the guard-book under his arm, already reading.' },
     ],
     greeting: [
-      { if: { flag: 'galle_reported' }, text: 'Sit down. Four men of Talpe are in the cells under the Black Fort, on your book and their own admissions, and will go before the Supreme Court. Mr. Anthonisz dines with the Collector on Thursday. — I see your face. I had the same one, when I was younger. A book is evidence against the men named in it. It is not evidence against the man who is said to have written it, when he is rich enough to say he did not.' },
+      { if: { flag: 'galle_reported' }, text: 'Sit down. Four men of Talpe are in the cells under the Black Fort, on your book and their own admissions, and will go before the Supreme Court. Mr. Anthonisz dines with the Collector on Thursday.; I see your face. I had the same one, when I was younger. A book is evidence against the men named in it. It is not evidence against the man who is said to have written it, when he is rich enough to say he did not.' },
       { if: { flag: 'galle_warned' }, text: 'So. Eight fishermen walked into my guard-room of their own accord and told my adjutant a story that has put a Burgher of this town on his bail and a boatswain named Hendrik at the head of my list. I am told I have you to thank that they walked in, and were not dragged. I do thank you. It is a good deal tidier.' },
       { text: 'Good day to you. If you have business with the garrison I am the garrison. If it is with the Government, the Collector is at his country-house and I am, for my sins, the Government as well.' },
     ],
     topics: [
       topic('fort|galle|garrison|walls', 'Ninety acres of rock inside a wall that would stop a fleet, garrisoned by two companies of sepoys, a hundred Malays and the fever. The Dutch held it a hundred and fifty years, and gave it up in ’96 without a shot, on a letter from their own Prince. I should like to think we would do it more credit. I am not certain of it.'),
-      topic('wreck|hopewell|brig|rocks', 'A country brig out of Madras, lost on the Rumassala rocks three weeks ago in a squall, with eleven of her people. Her master is one of the eleven. The cargo was gone when our boat got round the point next morning — fourteen bales and some wine — which is quick work for honest salvage. Mr. Starke, the Master Attendant, has views. He will tell you them at length.'),
+      topic('wreck|hopewell|brig|rocks', 'A country brig out of Madras, lost on the Rumassala rocks three weeks ago in a squall, with eleven of her people. Her master is one of the eleven. The cargo was gone when our boat got round the point next morning (fourteen bales and some wine) which is quick work for honest salvage. Mr. Starke, the Master Attendant, has views. He will tell you them at length.'),
       topic('wreckers|bounty|reward|cove', 'There is a gang on this coast that lives by what the sea throws up, and is not content to wait for the sea. I cannot post a guard on every rock. I can pay for results. (ASK ABOUT WORK.)'),
       topic('anthonisz|chandler|burgher', [
-        { if: { flag: 'galle_silenced' }, text: 'A respectable man. He victuals half the ships in the roads and holds the garrison’s contract for lamp-oil. Why do you ask? — No. Never mind. I find I would rather not know why you ask.' },
+        { if: { flag: 'galle_silenced' }, text: 'A respectable man. He victuals half the ships in the roads and holds the garrison’s contract for lamp-oil. Why do you ask?; No. Never mind. I find I would rather not know why you ask.' },
         { text: 'A respectable man. He victuals half the ships in the roads and holds the garrison’s contract for lamp-oil. He was a member of the old Dutch council here. Why do you ask?' },
       ]),
       topic('talpe|fishermen|fish-rent|boats', 'The Government takes a share of every catch; it always has, under three flags. The renter who farms the tax seized the Talpe canoes for arrears. It is perfectly legal. It is also the most efficient way yet devised of turning eight fishermen into something else. I said as much, in writing. The letter was acknowledged.'),
       topic('kandy|war|king', 'There will be a war with Kandy within the year; every officer in the island knows it, and every officer who has seen that country dreads it. When it comes the troops will go up from Colombo. From here I shall send what I am asked for, and hold my walls, and read the casualty returns.'),
       topic('name|yourself|service', 'Lyle. Thirty-one years a soldier, eleven of them in the Indies; twice passed over, once thanked in General Orders, never yet shot. It is an ordinary record. Most are.'),
-      topic('report|book|evidence|receipt', '(He reads it through twice, standing, with no change of face whatever.) “Paid the Talpe men, by H., for showing a light.” A date. And under it the cargo of the Hopewell, bale by bale, in a clerk’s hand, and two initials. — You understand what you have put on my table. It is four men’s necks, and it is not the neck I should have chosen. I shall have the Talpe men taken tonight; I have no choice in it, and neither, now, have they. I shall write to Colombo for a warrant against two initials, and I shall be told that two initials are not a man. — Here is the Government’s reward for information in cases of wreck. And here is a letter over my own hand; show it to any officer in this island and he will listen to you. You have done your duty. I say so as one who has done his for thirty-one years, and knows to a farthing what it is worth.',
+      topic('report|book|evidence|receipt', '(He reads it through twice, standing, with no change of face whatever.) “Paid the Talpe men, by H., for showing a light.” A date. And under it the cargo of the Hopewell, bale by bale, in a clerk’s hand, and two initials.; You understand what you have put on my table. It is four men’s necks, and it is not the neck I should have chosen. I shall have the Talpe men taken tonight; I have no choice in it, and neither, now, have they. I shall write to Colombo for a warrant against two initials, and I shall be told that two initials are not a man.; Here is the Government’s reward for information in cases of wreck. And here is a letter over my own hand; show it to any officer in this island and he will listen to you. You have done your duty. I say so as one who has done his for thirty-one years, and knows to a farthing what it is worth.',
         { if: deciding, do: [{ setFlag: 'galle_decided' }, { setFlag: 'galle_reported' }, { takeItem: 'galle_wreckers_book' }, { coins: 320 }, { giveItem: 'galle_commandants_letter' }, { rep: ['crown', 8] }, { rep: ['fishers', -6] }, { rep: ['merchants', -2] }, { questProgress: ['galle_false_lights', 'decide'] }] }),
       topic('report|book|evidence|receipt', [
         { if: { flag: 'galle_reported' }, text: 'It is entered, sealed, and gone to Colombo. You did what the law asks of an honest subject. I have been doing what the law asks for thirty-one years, and I will tell you that it is not always a comfortable bed.' },
@@ -338,33 +338,33 @@ export const gallePeople: NpcDef[] = [
       { from: 20, to: 7, room: '', leave: 'Dr. Cobb looks in on his patients, locks the spirit-cupboard and goes off with a butterfly-net, on the chance of something nocturnal.', arrive: 'Dr. Cobb arrives at a trot with a covered basket that is making a noise, and unlocks his dispensary.' },
     ],
     greeting: [
-      { if: { questDone: 'galle_mask' }, text: 'Ah, it is you. I have been thinking about your mask. I went down to Ambalangoda — I thought I ought — and watched the whole thing through, dusk till dawn. Remarkable. I have seen worse done for a nervous fever at Guy’s Hospital, and at a guinea a visit. I have written a paper. I have left the mask out of it.' },
-      { text: 'Come in, come in — mind the python, he is only stuffed. Are you ill, or interesting? I see so many of the one and so few of the other.' },
+      { if: { questDone: 'galle_mask' }, text: 'Ah, it is you. I have been thinking about your mask. I went down to Ambalangoda (I thought I ought) and watched the whole thing through, dusk till dawn. Remarkable. I have seen worse done for a nervous fever at Guy’s Hospital, and at a guinea a visit. I have written a paper. I have left the mask out of it.' },
+      { text: 'Come in, come in, mind the python, he is only stuffed. Are you ill, or interesting? I see so many of the one and so few of the other.' },
     ],
     topics: [
       topic('serang|survivor|lascar|hopewell', [
         { if: { questDone: 'galle_false_lights' }, text: 'He is walking, on a crutch, and has shipped as serang of a dhony for Cochin. He asked me to thank whoever it was that asked him what he saw. Nobody else had.' },
-        { text: 'The serang of the Hopewell — her native boatswain. They took him off the rocks with his thigh broken in two places, and I have him in the end bed. His English is better than my Hindustani. He says this: they raised a light to the north-east in the squall, low down, and swinging — “a ship at her anchor, sahib, riding” — and the master said, there are the roads, and put the helm up for it. They struck five minutes after. And he says that when the canoes came out of the dark, some of the men in them pulled drowning people out of the water. And some paddled straight past them, to the cargo. He is quite clear on that. There were two kinds.' },
+        { text: 'The serang of the Hopewell, her native boatswain. They took him off the rocks with his thigh broken in two places, and I have him in the end bed. His English is better than my Hindustani. He says this: they raised a light to the north-east in the squall, low down, and swinging (“a ship at her anchor, sahib, riding”) and the master said, there are the roads, and put the helm up for it. They struck five minutes after. And he says that when the canoes came out of the dark, some of the men in them pulled drowning people out of the water. And some paddled straight past them, to the cargo. He is quite clear on that. There were two kinds.' },
       ]),
-      topic('medicine|healing|fever|hospital', 'Bark for the fever, opium for the flux, a knife for what is past both, and clean water for everything — which is the one thing I cannot get the Army to believe in. Sit down and let me look at you. (HEAL, or TRAIN if you have the stomach to learn.)'),
+      topic('medicine|healing|fever|hospital', 'Bark for the fever, opium for the flux, a knife for what is past both, and clean water for everything, which is the one thing I cannot get the Army to believe in. Sit down and let me look at you. (HEAL, or TRAIN if you have the stomach to learn.)'),
       topic('collection|curiosities|specimens|society', 'I correspond with the Linnean Society and with Sir Joseph Banks himself. Everything in this island is new to science: I could describe a species before breakfast every day for the rest of my life. Shells, reptiles, insects, the weapons and idols of the natives. It will all go to London in the end, properly ticketed.'),
       topic('mask|deva|eighteenth|dancer', 'You have it under your arm already. Take it back to the fellow, with my compliments, before I think better of it.',
         { if: { all: [{ objectiveOpen: ['galle_mask', 'get'] }, { hasItem: 'galle_deva_mask' }] }, do: [{ questProgress: ['galle_mask', 'get'] }] }),
       topic('mask|deva|eighteenth|dancer', [
         { if: { questDone: 'galle_mask' }, text: 'Back on its peg at Ambalangoda, where I am now persuaded it belongs. I have kept my drawing. A drawing does nobody any harm.' },
         { if: { objectiveDone: ['galle_mask', 'get'] }, text: 'You have it under your arm. Take it back to the fellow, with my compliments, before I think better of it.' },
-        { if: { questActive: 'galle_mask' }, text: 'The Ambalangoda devil-mask? A very fine old piece; much the best in my series. The dancer fellow lent it to me to draw, and I — well, I gave him a receipt. I meant to pay. He would not name a price. It is going to the Society’s museum, where ten thousand people will see it, instead of being sweated into by one man at midnight. — You have come to ask for it back. Hm. Well. You may PAY me what it is worth to science; you may try to PERSUADE me that I am in the wrong, though better men have failed; or you may TRADE me another mask to fill the place on the wall. I am a reasonable man.' },
+        { if: { questActive: 'galle_mask' }, text: 'The Ambalangoda devil-mask? A very fine old piece; much the best in my series. The dancer fellow lent it to me to draw, and I, well, I gave him a receipt. I meant to pay. He would not name a price. It is going to the Society’s museum, where ten thousand people will see it, instead of being sweated into by one man at midnight.; You have come to ask for it back. Hm. Well. You may PAY me what it is worth to science; you may try to PERSUADE me that I am in the wrong, though better men have failed; or you may TRADE me another mask to fill the place on the wall. I am a reasonable man.' },
         { text: 'You are looking at my masks. Ambalangoda work, nearly all. The gold one at the end is the best: a god, not a demon. I had it on loan, and I mean to keep it for the Society.' },
       ]),
       topic('pay|price|buy|money', 'Four rix-dollars would not be too much for such a piece, and I shall say thirty-two fanams, since you ask civilly. I shall give it to the hospital fund; you need not look at me like that.',
         { if: { all: [wantsMask, { coins: 384 }] }, do: [{ msg: 'You count thirty-two fanams into his hand. Dr. Cobb lifts the golden mask down from its nail, removes the paper ticket with some regret, and gives it to you.' }, { coins: -384 }, { giveItem: 'galle_deva_mask' }, { questProgress: ['galle_mask', 'get'] }] }),
       topic('pay|price|buy|money', 'Thirty-two fanams, for the hospital fund. You do not appear to have it about you. Come back when you do; or think of something cleverer.', { if: wantsMask }),
-      topic('persuade|reason|argue|wrong', '…A tool. You say it is a tool. (He takes off his spectacles and polishes them for some time.) I had a case of lancets stolen from me at Madras, in ’94. They were my father’s. I operated for a month with a set borrowed from a ship’s surgeon, and I never once cut true. — Damn it. Damn it, take the thing. And tell him I am sorry; I should not know how.',
+      topic('persuade|reason|argue|wrong', '…A tool. You say it is a tool. (He takes off his spectacles and polishes them for some time.) I had a case of lancets stolen from me at Madras, in ’94. They were my father’s. I operated for a month with a set borrowed from a ship’s surgeon, and I never once cut true.; Damn it. Damn it, take the thing. And tell him I am sorry; I should not know how.',
         { if: { all: [wantsMask, { any: [{ skill: ['diplomacy', 12] }, { skill: ['medicine', 15] }, { attr: ['presence', 14] }] }] }, do: [{ msg: 'Dr. Cobb lifts the golden mask down from its nail and puts it into your hands, rather quickly, like a man taking off a dressing.' }, { giveItem: 'galle_deva_mask' }, { questProgress: ['galle_mask', 'get'] }, { skillXp: ['diplomacy', 80] }] }),
-      topic('persuade|reason|argue|wrong', 'My dear fellow, I have heard all that from the dancer himself, and with gestures. Superstition is superstition. You will need a better argument than that — or a better tongue to put it with.', { if: wantsMask }),
-      topic('trade|exchange|swap|another', 'A raksha — and new: I can smell the lac. Did you carve this? You did! Cobras, tusks, the whole apparatus… and the chisel-marks still on it, which the old ones never show. Now that is a thing the Society has not got: a specimen with its maker’s account of how it was done. Sit down. Tell me every step, and take your gold fellow off the wall while you are talking.',
+      topic('persuade|reason|argue|wrong', 'My dear fellow, I have heard all that from the dancer himself, and with gestures. Superstition is superstition. You will need a better argument than that, or a better tongue to put it with.', { if: wantsMask }),
+      topic('trade|exchange|swap|another', 'A raksha, and new: I can smell the lac. Did you carve this? You did! Cobras, tusks, the whole apparatus… and the chisel-marks still on it, which the old ones never show. Now that is a thing the Society has not got: a specimen with its maker’s account of how it was done. Sit down. Tell me every step, and take your gold fellow off the wall while you are talking.',
         { if: { all: [wantsMask, { hasItem: 'galle_raksha_mask' }] }, do: [{ msg: 'You hand over the raksha mask. Dr. Cobb hangs it on the empty nail, steps back to admire it, and waves you toward the golden one without taking his eyes off the new arrival.' }, { takeItem: 'galle_raksha_mask' }, { giveItem: 'galle_deva_mask' }, { questProgress: ['galle_mask', 'get'] }] }),
-      topic('trade|exchange|swap|another', 'Another mask for the wall? I might. But I have the common sorts already. It would have to be something with a history — one whose maker I could question. The carvers at Ambalangoda teach, I am told.', { if: wantsMask }),
+      topic('trade|exchange|swap|another', 'Another mask for the wall? I might. But I have the common sorts already. It would have to be something with a history, one whose maker I could question. The carvers at Ambalangoda teach, I am told.', { if: wantsMask }),
       topic('name|yourself|family', 'Cobb. Ephraim Cobb, surgeon to the garrison, Fellow of the Linnean Society, and the only man in Galle who is glad when it rains, on account of the frogs.'),
     ],
     fallback: ['Not my province. Unless it has six legs?', 'I really could not say. Ask Major Lyle; he reads everything, poor man.'],
@@ -392,9 +392,9 @@ export const gallePeople: NpcDef[] = [
       { from: 21, to: 6, room: '', leave: 'Cornelis Anthonisz blots his ledger, locks it in the desk, and lights the lamp over the door for late-comers before he goes up.', arrive: 'Cornelis Anthonisz comes down in his snuff-coloured coat, puts out the door-lamp with a silver snuffer and opens his ledger.' },
     ],
     greeting: [
-      { if: { flag: 'galle_silenced' }, text: 'My dear friend. Come in out of the sun. There is always a chair in this store for you, and a glass, and — should you ever need it — a room upstairs with a good lock and no questions. We understand one another.' },
+      { if: { flag: 'galle_silenced' }, text: 'My dear friend. Come in out of the sun. There is always a chair in this store for you, and a glass, and (should you ever need it) a room upstairs with a good lock and no questions. We understand one another.' },
       { if: { flag: 'galle_warned' }, text: 'You. (He does not rise.) I am on my bail, my store-room is under the Fiscal’s seal, and eight fishermen who could not write their names are to be believed before a member of the old Council. I hope you are satisfied. I still have goods to sell. I do not suppose you have the face to buy them.' },
-      { if: { flag: 'galle_reported' }, text: 'Ah, the public-spirited stranger. A dreadful business. Those poor ignorant men of Talpe! I have sent rice to their families. As to a certain book — anybody may write initials in a book, as the Collector was good enough to observe at dinner. May I show you something in cordage?' },
+      { if: { flag: 'galle_reported' }, text: 'Ah, the public-spirited stranger. A dreadful business. Those poor ignorant men of Talpe! I have sent rice to their families. As to a certain book, anybody may write initials in a book, as the Collector was good enough to observe at dinner. May I show you something in cordage?' },
       { text: 'Good day, good day. Cordage, canvas, lanterns, biscuit, a boat-cloak, a quadrant? Whatever a ship needs, or a traveller. And for a traveller who is tired, a clean room above, at a fair price.' },
     ],
     topics: [
@@ -406,10 +406,10 @@ export const gallePeople: NpcDef[] = [
       ]),
       topic('dutch|company|council|old days', 'I was of the Political Council of Galle, the youngest member. We surrendered this fort in ’96 on the Prince’s letter, and I walked home and opened my store as usual. Governments are weather, my friend. One does not resent the monsoon. One mends the roof and sells umbrellas.'),
       topic('hendrik|boatswain|black hendrik', [
-        { if: { flag: 'galle_decided' }, text: 'An old servant of the Company, like myself. One hears he has fallen into bad ways. I have not seen him in years. — That is what I shall say, you understand, whoever asks.' },
+        { if: { flag: 'galle_decided' }, text: 'An old servant of the Company, like myself. One hears he has fallen into bad ways. I have not seen him in years.; That is what I shall say, you understand, whoever asks.' },
         { text: 'The name is familiar. A boatswain of the Company’s, long ago; a rough fellow. I really could not tell you what became of him.' },
       ]),
-      topic('silence|price|bargain|book', 'So you can read. (He closes the ledger, slowly, and folds his hands on it.) Let us be men of business. That book hangs four fishermen and inconveniences me. The fishermen will hang in any case, the moment an Englishman reads their names. I, on the other hand, can be grateful. Sixty fanams, now, in silver: more than the Government will give you. The book goes into my stove. Hendrik shows no more lights — I give you my word, and my word is the one thing I do not sell cheap. And you have a friend in Pedlar Street for as long as you live on this coast. — There. That is sense. Nobody is wiser, nobody is hanged, and the dead, my friend, are dead either way.',
+      topic('silence|price|bargain|book', 'So you can read. (He closes the ledger, slowly, and folds his hands on it.) Let us be men of business. That book hangs four fishermen and inconveniences me. The fishermen will hang in any case, the moment an Englishman reads their names. I, on the other hand, can be grateful. Sixty fanams, now, in silver: more than the Government will give you. The book goes into my stove. Hendrik shows no more lights; I give you my word, and my word is the one thing I do not sell cheap. And you have a friend in Pedlar Street for as long as you live on this coast.; There. That is sense. Nobody is wiser, nobody is hanged, and the dead, my friend, are dead either way.',
         { if: deciding, do: [{ setFlag: 'galle_decided' }, { setFlag: 'galle_silenced' }, { takeItem: 'galle_wreckers_book' }, { coins: 720 }, { rep: ['smugglers', 8] }, { rep: ['merchants', 4] }, { rep: ['crown', -5] }, { rep: ['fishers', -3] }, { questProgress: ['galle_false_lights', 'decide'] }] }),
       topic('silence|price|bargain|book', [
         { if: { flag: 'galle_silenced' }, text: 'It burned very well; the canvas cover took a little longer. We need not mention it again.' },
@@ -430,7 +430,7 @@ export const gallePeople: NpcDef[] = [
         'naval_hanger', 'iron_cutlass', 'galle_boarding_axe', { item: 'flintlock_pistol', stock: 2, restock: 3600 }, { item: 'spyglass', stock: 1, restock: 7200 }],
       buys: ['all', 'contraband'], buyRate: 0.42,
       backroom: {
-        intro: 'My dear friend — I think I may say friend; my ledger says so, and my ledger is never sentimental. Will you step through? The Company left this town in rather a hurry, and a number of its officers left their baggage with my father against bills which were, alas, never honoured. One does not put such things in the window.',
+        intro: 'My dear friend; I think I may say friend; my ledger says so, and my ledger is never sentimental. Will you step through? The Company left this town in rather a hurry, and a number of its officers left their baggage with my father against bills which were, alas, never honoured. One does not put such things in the window.',
         sells: [{ item: 'plumed_burgonet', stock: 1, restock: 43200 }, { item: 'steel_tassets', stock: 1, restock: 43200 }, { item: 'jackboots', stock: 1, restock: 14400 },
           { item: 'duelling_pistol', stock: 1, restock: 21600 }, { item: 'sea_rod', stock: 1, restock: 14400 }, { item: 'explorers_pack', stock: 1, restock: 21600 }],
       },
@@ -460,12 +460,12 @@ export const gallePeople: NpcDef[] = [
       { from: 18, to: 7, room: '', leave: 'Petronella Nona covers her pillow with a clean cloth, tucks it under her arm like a baby and goes in while there is still light to see the step.', arrive: 'Petronella Nona settles herself in her doorway, uncovers her pillow and counts her bobbins before she will say good morning to anybody.' },
     ],
     greeting: [
-      { if: { questDone: 'galle_lace' }, text: 'Show me. — Hm. The edge is even and you have not pulled the ground too tight. I have had girls three years who could not do that. Sit; there is a second pillow, and nobody has used it since my daughter married that clerk.' },
+      { if: { questDone: 'galle_lace' }, text: 'Show me.; Hm. The edge is even and you have not pulled the ground too tight. I have had girls three years who could not do that. Sit; there is a second pillow, and nobody has used it since my daughter married that clerk.' },
       { text: 'You may stand there if you do not stand in my light. It is lace, yes. No, you may not touch it. You may buy it, which is a different thing.' },
     ],
     topics: [
       topic('lace|pillow|bobbins|renda', 'Renda, the Portuguese called it, and we still do. They taught it to my grandmother’s grandmother, to keep convent girls out of mischief. A pricking of holes on parchment; pins in the holes; forty threads on forty bobbins; and you cross and twist, cross and twist, until there is a ship, or a bird, or a rose where there was nothing. A finger’s length is a morning’s work. I have made enough in my life to reach from here to Matara.'),
-      topic('learn|teach|lesson|try', 'You? With those hands? — Well. Hands can be taught; it is heads that are difficult. I will give you thread and show you the plain ground, the one we call the spider. If you can make two lengths that I would not be ashamed to sell, we shall see. (ASK ABOUT WORK, or TRAIN.)'),
+      topic('learn|teach|lesson|try', 'You? With those hands?; Well. Hands can be taught; it is heads that are difficult. I will give you thread and show you the plain ground, the one we call the spider. If you can make two lengths that I would not be ashamed to sell, we shall see. (ASK ABOUT WORK, or TRAIN.)'),
       topic('street|pedlar street|neighbours|gossip', 'I have sat in this door fifty years. I know what every person in Pedlar Street had for dinner and who paid for it. The gem-dealer opposite is honest, which is why he is poor. The comb-makers drink. And Mijnheer Anthonisz at the corner has grown rich selling ship’s stores cheaper than he could buy them, which is a great mystery to everyone and no mystery at all to me.'),
       topic('anthonisz|chandler|corner|mystery', [
         { if: { questDone: 'galle_false_lights' }, text: 'I said nothing for twenty years, and you have managed to say it in a week. I do not know whether to curtsey to you or box your ears.' },
@@ -548,7 +548,7 @@ export const gallePeople: NpcDef[] = [
       { from: 21, to: 5, room: '', leave: 'Mr. Starke takes a last look round the roads through his glass, counts the riding-lights aloud, and goes in.', arrive: 'Mr. Starke comes out of his office with his glass, counts the ships in the roads, and seems relieved to find them all still there.' },
     ],
     greeting: [
-      { if: { questDone: 'galle_hendrik' }, text: 'Here is the one. — Peon! A chair, and the good Madeira; no, the other good Madeira. — I have had eleven men on my conscience since that brig struck, and you have taken them off it. I do not make speeches. Sit down.' },
+      { if: { questDone: 'galle_hendrik' }, text: 'Here is the one.; Peon! A chair, and the good Madeira; no, the other good Madeira.; I have had eleven men on my conscience since that brig struck, and you have taken them off it. I do not make speeches. Sit down.' },
       { if: { questDone: 'galle_false_lights' }, text: 'The Point has been dark these three nights. I sleep, a little. Sit down; you are always welcome on this jetty.' },
       { text: 'If you are off a ship, report to the office. If you are for a ship, see the Nakhoda. If you are neither, do not stand on that warp; it is about to come taut.' },
     ],
@@ -556,12 +556,12 @@ export const gallePeople: NpcDef[] = [
       topic('harbour|bay|roads|ships', 'A fine deep bay with a reef across the mouth of it like a set of bad teeth. There are two channels. I have buoyed them, and I have a signal-staff on the Flag Rock, and a gun; and still, once in a year or two, a master comes in at night, in dirty weather, and tries to find his own way. If he is lucky he fetches up on the bar and can be got off.'),
       topic('wreck|hopewell|brig|rocks', [
         { if: { questDone: 'galle_false_lights' }, text: 'It is in my book, with a line under it. I have written to her owners at Madras. I did not tell them everything; a widow does not need everything.' },
-        { text: 'The Hopewell brig, Tranter master, forty days from Madras. She raised the land at dusk three weeks ago in a south-westerly blow. Any seaman would have stood off till daylight. Tranter was a seaman; I knew him. He stood in — straight in, a mile to the eastward of the channel, onto the Rumassala rocks, as if somebody had drawn him a line. Eleven drowned. And her cargo gone by the time my boat got round, clean as a picked bone. I have been thirty years at sea. Ships do not do that. (ASK ABOUT WORK.)' },
+        { text: 'The Hopewell brig, Tranter master, forty days from Madras. She raised the land at dusk three weeks ago in a south-westerly blow. Any seaman would have stood off till daylight. Tranter was a seaman; I knew him. He stood in, straight in, a mile to the eastward of the channel, onto the Rumassala rocks, as if somebody had drawn him a line. Eleven drowned. And her cargo gone by the time my boat got round, clean as a picked bone. I have been thirty years at sea. Ships do not do that. (ASK ABOUT WORK.)' },
       ]),
-      topic('avondster|dutchman|old wreck|bar', 'The Company’s yacht, lost inside the bar in 1659. You can see her from a canoe when the water is clear. She parted her cable at anchor on a calm night, which no ship ought to do; the Dutch held an inquiry and blamed the dead. The divers still bring copper out of her. They say there was a chest of plate that the Company’s own people got up, long ago — and that it never reached the Company.'),
+      topic('avondster|dutchman|old wreck|bar', 'The Company’s yacht, lost inside the bar in 1659. You can see her from a canoe when the water is clear. She parted her cable at anchor on a calm night, which no ship ought to do; the Dutch held an inquiry and blamed the dead. The divers still bring copper out of her. They say there was a chest of plate that the Company’s own people got up, long ago, and that it never reached the Company.'),
       topic('lights|beacon|rumassala|point', [
         { if: { objectiveDone: ['galle_false_lights', 'lights'] }, text: 'A swinging light on the Point, to look like a ship at anchor in the roads. God rot them. It is the oldest trick on any coast, and I sat here in my office with a telescope and never saw it, because my windows face the wrong way.' },
-        { text: 'There is an old Dutch fire-basket on the point of Rumassala. It has not been lit in my time. At least — I have not lit it.' },
+        { text: 'There is an old Dutch fire-basket on the point of Rumassala. It has not been lit in my time. At least; I have not lit it.' },
       ]),
       topic('talpe|fishermen|canoes|fish-rent', 'A village past the headland. Good boatmen: when my pilot-boat cannot get out, theirs can. Or could. The fish-renter has their canoes under seal for arrears. I protested; I am a sea-officer, I have no voice in revenue. Eight boats’ crews with nothing to do, sitting on a beach under Rumassala. I do not like the arithmetic of that.'),
       topic('passage|travel|colombo|dhony', 'See Nakhoda Seyadu, yonder, with the green turban. His dhony runs up to Colombo whenever the wind serves. He is the only master on this coast I would trust with my mother; she was a difficult woman, mind you.'),
@@ -667,10 +667,10 @@ export const gallePeople: NpcDef[] = [
     ],
     greeting: [
       { if: { flag: 'galle_warned' }, text: 'Sit down by me, child. I have physicked every baby in Talpe for forty years, and I know what you did and what you did not do. There is a tea here for those who have done right at some cost. It tastes foul. Drink it.' },
-      { text: 'Mind where you put your feet; that is medicine you are standing on. — There. Now. Are you sick, or lost, or only curious? I have something for all three, though the last is the hardest to cure.' },
+      { text: 'Mind where you put your feet; that is medicine you are standing on.; There. Now. Are you sick, or lost, or only curious? I have something for all three, though the last is the hardest to cure.' },
     ],
     topics: [
-      topic('rumassala|hill|hanuman|mountain', 'When Lakshmana lay dying of his wound, Hanuman was sent to the Himalaya for the herb that would save him. He could not tell which it was — he is a monkey, child, a great one, but a monkey — so he tore up the whole mountain and carried it south. A piece fell here. That is why things grow on this hill that grow nowhere else in Lanka, and why the monkeys are so above themselves.'),
+      topic('rumassala|hill|hanuman|mountain', 'When Lakshmana lay dying of his wound, Hanuman was sent to the Himalaya for the herb that would save him. He could not tell which it was (he is a monkey, child, a great one, but a monkey) so he tore up the whole mountain and carried it south. A piece fell here. That is why things grow on this hill that grow nowhere else in Lanka, and why the monkeys are so above themselves.'),
       topic('herbs|medicine|plants|gathering', 'There is a herb on these slopes the old books call the life-restorer; I will not show you which, but I will take it from you if you find it. Also iramusu for the blood, venivel for fevers and wounds, aralu for everything else. Pick in the morning, never strip a plant, and thank it. I do not say the plant hears. I say you will pick more carefully. (GATHER on the slopes.)'),
       topic('lights|light|beacon|point|fire-basket', [
         { if: { questDone: 'galle_false_lights' }, text: 'The Point is dark again, as it should be. I sleep in my own house now, and not in the roots of a tree with one eye open.' },
@@ -684,7 +684,7 @@ export const gallePeople: NpcDef[] = [
     fallback: ['There is no herb for that, and so I have not studied it.', 'Ask in Galle. They have opinions there by the bottle.'],
     barks: [
       'crushes a leaf, smells it, and tucks it into her basket with a small nod.',
-      '“Get away, you thief! That is not for you!” — this to a monkey, which retreats a yard and no farther.',
+      '“Get away, you thief! That is not for you!”, this to a monkey, which retreats a yard and no farther.',
       'loosens the earth round a root with her stick, patiently, as if drawing a tooth.',
     ],
     react: { returning: 'Back again, child. Sick, lost or curious?' },
@@ -706,7 +706,7 @@ export const gallePeople: NpcDef[] = [
     desc: 'A gaunt, grey man with the big knotted hands of a lifetime at the nets, sitting on an upturned basket with a torn cast-net across his knees and a wooden needle in his fingers. He is patabenda, headman, of the fishers of Talpe. He mends as he talks and does not raise his eyes from the mesh more often than he can help.',
     room: 'galle_talpe', doing: 'is mending a torn cast-net with a wooden needle, mesh by mesh, not looking up', faction: 'fishers',
     greeting: [
-      { if: { flag: 'galle_warned' }, text: '(He puts the net down and stands, which costs him something.) You are of this village now. There is a place at any fire in Talpe for you, and a seat in any boat — and we have boats again; the Master Attendant himself stood surety for the rent. I cannot give the sea back her eleven. I can tell you that no light will ever be shown from that Point again while one of my blood is living.' },
+      { if: { flag: 'galle_warned' }, text: '(He puts the net down and stands, which costs him something.) You are of this village now. There is a place at any fire in Talpe for you, and a seat in any boat, and we have boats again; the Master Attendant himself stood surety for the rent. I cannot give the sea back her eleven. I can tell you that no light will ever be shown from that Point again while one of my blood is living.' },
       { if: { flag: 'galle_reported' }, text: 'They took four. My son is one. (He goes on mending.) I do not say you did wrong; I am told it was the law. I say only that the man who paid us is selling rope in Galle this morning, and my son is in a hole under the Black Fort. Look at that as long as you like. I have.' },
       { if: { flag: 'galle_silenced' }, text: 'You have been to the Burgher. I can smell his silver on you. (He goes on mending.) Well. We are not hanged; I suppose we must thank you for that. I find I cannot.' },
       { text: 'There is no fish to sell, stranger. There are no boats to catch it. If you have come to look at a village with its legs cut off, look, and go on.' },
@@ -721,9 +721,9 @@ export const gallePeople: NpcDef[] = [
       ]),
       topic('light|lights|point|hendrik', [
         { if: { flag: 'galle_decided' }, text: 'It is finished. Let it be finished.' },
-        { text: 'I know nothing about any light. — You should go, stranger. It will be dark soon, and the road past Rumassala is not good at night.' },
+        { text: 'I know nothing about any light.; You should go, stranger. It will be dark soon, and the road past Rumassala is not good at night.' },
       ]),
-      topic('warn|book|truth|confess', 'So it is written down. (The wooden needle stops.) Then hear the rest of it, since you have come here first, and not to the fort. The big man, Hendrik, came when the children had not eaten for two days. Six rix-dollars, to carry oil up the Point and keep a fire. He said: it is only to bring the smugglers’ boat in; no harm to anyone. Twice we lit it and nothing came, and we believed him. The third night the brig came. We heard her strike. I have heard a great many things in my life, and I will hear that one when I am dying. We went out. We got seven. Kirineris and little Juwan went under her counter and did not come up. And Hendrik’s men went past us in the dark, past the men in the water, to the bales. — I will take that book to the Master Attendant myself, and my eight crews with me, and we will say all of it, with the Burgher’s name at the front. They may hang us. But they will hang him beside us; and you have given us the chance to walk in on our own feet. Here. My father tied this for me. I have no son at home to wear it now.',
+      topic('warn|book|truth|confess', 'So it is written down. (The wooden needle stops.) Then hear the rest of it, since you have come here first, and not to the fort. The big man, Hendrik, came when the children had not eaten for two days. Six rix-dollars, to carry oil up the Point and keep a fire. He said: it is only to bring the smugglers’ boat in; no harm to anyone. Twice we lit it and nothing came, and we believed him. The third night the brig came. We heard her strike. I have heard a great many things in my life, and I will hear that one when I am dying. We went out. We got seven. Kirineris and little Juwan went under her counter and did not come up. And Hendrik’s men went past us in the dark, past the men in the water, to the bales.; I will take that book to the Master Attendant myself, and my eight crews with me, and we will say all of it, with the Burgher’s name at the front. They may hang us. But they will hang him beside us; and you have given us the chance to walk in on our own feet. Here. My father tied this for me. I have no son at home to wear it now.',
         { if: deciding, do: [{ setFlag: 'galle_decided' }, { setFlag: 'galle_warned' }, { takeItem: 'galle_wreckers_book' }, { giveItem: 'galle_fishers_knot' }, { rep: ['fishers', 10] }, { rep: ['crown', 2] }, { rep: ['smugglers', -6] }, { rep: ['merchants', -3] }, { questProgress: ['galle_false_lights', 'decide'] }] }),
       topic('warn|book|truth|confess', [
         { if: { flag: 'galle_warned' }, text: 'We said all of it. The Master Attendant listened with his face turned to the window, and at the end he said: who went out to her? I told him. He said: then I will stand surety for your boats. I have not understood the English before this, and I do not now, but I have stopped trying.' },
@@ -759,11 +759,11 @@ export const gallePeople: NpcDef[] = [
     ],
     greeting: [
       { if: { flag: 'galle_king_solved' }, text: 'Here is the clever one! Three hundred years that stone has sat there with its mouth shut, and my own grandmother told me the answer on her knee and never thought to say it to the rock. Sit down. Girls, make room for a scholar.' },
-      { text: 'Come and sit, if you can stand the smell! You get used to it. After twenty years you cannot smell anything else; ask my husband. — What are you after? Rope? Stories? We make both here, by the fathom.' },
+      { text: 'Come and sit, if you can stand the smell! You get used to it. After twenty years you cannot smell anything else; ask my husband.; What are you after? Rope? Stories? We make both here, by the fathom.' },
     ],
     topics: [
-      topic('coir|rope|husk|fibre', 'Husk goes into the pit, in the salt mud, and stays six months, till it is black and soft. Then we beat it — like this — and the pith falls away and leaves the fibre. We dry it, clean it, and roll it on the thigh into yarn; two yarns make a cord, three cords a rope. Every ship from here to China is held together by something a woman of this coast rolled on her leg. Bring me fibre and I pay for it, any day. (ASK ABOUT WORK.)'),
-      topic('leper king|statue|kusta raja|rock', 'Ah, him. A king from over the water — some say from Siam, some say from the north — who had the sickness that turns the skin to scales. No doctor could do anything. A god told him in a dream: go to the shore of Lanka; there is a tree there, tall, with nuts as big as your head. Drink the water of those nuts and eat nothing else for three months. He did, and he was cured, and he was so glad that he planted the tree all down this coast. So you may thank the Leper King for every coconut you ever drank; and he stands there in the rock by the spring, waiting for somebody to tell him so.'),
+      topic('coir|rope|husk|fibre', 'Husk goes into the pit, in the salt mud, and stays six months, till it is black and soft. Then we beat it (like this) and the pith falls away and leaves the fibre. We dry it, clean it, and roll it on the thigh into yarn; two yarns make a cord, three cords a rope. Every ship from here to China is held together by something a woman of this coast rolled on her leg. Bring me fibre and I pay for it, any day. (ASK ABOUT WORK.)'),
+      topic('leper king|statue|kusta raja|rock', 'Ah, him. A king from over the water (some say from Siam, some say from the north) who had the sickness that turns the skin to scales. No doctor could do anything. A god told him in a dream: go to the shore of Lanka; there is a tree there, tall, with nuts as big as your head. Drink the water of those nuts and eat nothing else for three months. He did, and he was cured, and he was so glad that he planted the tree all down this coast. So you may thank the Leper King for every coconut you ever drank; and he stands there in the rock by the spring, waiting for somebody to tell him so.'),
       topic('island|galduwa|bay', 'The little island? You can wade to it at low water. The fishermen say there are cobras on it that have never seen a man. I say there are men in this village who have never seen a day’s work, so it comes out even.'),
       topic('rope-work|knots|tents|camp', 'You want to know rope, you have come to the right mat. I can show you a knot for every need: one to hold a boat, one to hold a tent in a gale, one to hold a husband. Lashing, splicing, pitching a shelter that stays up. My father was a lascar tent-pitcher with the Dutch army, and I learned it holding the other end. (TRAIN)'),
       topic('fishing|catamarans|seer|deep water', 'The men go out past the island at dusk with torches and come in at dawn. Seer-fish, tunny, now and then a sailfish as long as the boat. It is deep water close in, here. Throw a line off the rocks and see.'),
@@ -771,8 +771,8 @@ export const gallePeople: NpcDef[] = [
     ],
     fallback: ['I have not heard that, and I hear everything, so I doubt it.', 'Ask at Matara. They are very grand at Matara; they know things.'],
     barks: [
-      'brings her mallet down in time with the others — thock, thock, thock — without once breaking off her story.',
-      '“— and I said to her, if that is your daughter’s idea of a dowry —”',
+      'brings her mallet down in time with the others (thock, thock, thock) without once breaking off her story.',
+      '“...and I said to her, if that is your daughter’s idea of a dowry...”',
       'rolls a strand of fibre down her thigh into yarn in one long practised sweep.',
     ],
     react: { returning: 'Back! Girls, the stranger cannot keep away from us.' },
@@ -796,14 +796,14 @@ export const gallePeople: NpcDef[] = [
     ],
     greeting: [
       { if: { questDone: 'galle_matara_diamond' }, text: 'Sit to the spare wheel; it is yours whenever it is free. You have the first thing, which cannot be taught: you look before you cut. The rest is only ten thousand stones.' },
-      { text: 'Do not speak for a moment. — There. That facet is on. Now: what is it? If you have brought a stone, show it. If you have brought only your curiosity, sit down where your shadow does not fall on the wheel.' },
+      { text: 'Do not speak for a moment.; There. That facet is on. Now: what is it? If you have brought a stone, show it. If you have brought only your curiosity, sit down where your shadow does not fall on the wheel.' },
     ],
     topics: [
       topic('cutting|wheel|facets|lapidary', 'A stone comes out of the gravel looking like a bit of dirty glass. All the fire is inside it, and the cutter’s business is to make doors for the fire to come out of. Each facet is a door. Set them true, and the light goes in, turns round and comes out at your eye. Set one false, and it leaks out of the back of the stone and is lost. That is all there is. (CUT a rough stone at a wheel. POLISH it afterwards.)'),
       topic('matara diamond|zircon|white stone', 'Zircon. It comes out of the gravel brown or smoky; heat it in a crucible and it goes white as water; cut it well and it throws more colours than a diamond. The sea-captains buy them for their wives. I tell them what it is. I cannot help what they tell their wives.'),
-      topic('learn|teach|pupil|lesson', 'I take a pupil when I find one who can sit still. The spare wheel is there. I will give you a rough zircon or two — they are cheap, you may spoil them — and a dop to hold them with. Cut me one stone that I can look at without pain, and we shall talk further. (ASK ABOUT WORK, or TRAIN.)'),
+      topic('learn|teach|pupil|lesson', 'I take a pupil when I find one who can sit still. The spare wheel is there. I will give you a rough zircon or two (they are cheap, you may spoil them) and a dop to hold them with. Cut me one stone that I can look at without pain, and we shall talk further. (ASK ABOUT WORK, or TRAIN.)'),
       topic('gems|ratnapura|morawaka|rivers', 'The great stones come from Ratnapura, under the Peak; I have cut a blue from there that went to the King of Kandy’s treasury. But the hills behind this town give stones too: go up the Nilwala, where the stream from Morawaka comes in, and wash the gravel. Mind the river. It has taken two of my cousins.'),
-      topic('appraise|value|judge|worth', 'Give it here. — Do not tell me what you paid. I shall tell you what it is, and then you may weep or not as it turns out. (APPRAISE)'),
+      topic('appraise|value|judge|worth', 'Give it here.; Do not tell me what you paid. I shall tell you what it is, and then you may weep or not as it turns out. (APPRAISE)'),
       topic('eyes|sight|squint', 'Forty years at six inches. I can see a flaw in a sapphire that the dealer cannot find with a glass, and I cannot see my own grandchildren across the street. It is a fair exchange. They come closer.'),
       topic('name|yourself|family', 'Samel. Galladda is what we are: the stone-workers. My family cut the eyes for the great Buddha at Dondra before the Portuguese came, and I dare say for a few gods before that.'),
     ],
@@ -836,7 +836,7 @@ export const gallePeople: NpcDef[] = [
       { from: 19, to: 6, room: '', leave: 'Carolis Achari quenches his last piece, rakes the fire together under ash and hangs up his apron.', arrive: 'Carolis Achari blows up his fire from yesterday’s ashes, and chooses a hammer as carefully as another man would choose a pen.' },
     ],
     greeting: [
-      { text: 'Stand a little back from the sparks, if you will. — Now. You want a blade, or a cap for your head, or to learn how either is made? I do all three, and I do not hurry any of them.' },
+      { text: 'Stand a little back from the sparks, if you will.; Now. You want a blade, or a cap for your head, or to learn how either is made? I do all three, and I do not hurry any of them.' },
     ],
     topics: [
       topic('kastane|sword|lion|hilt', 'The sword of rank. A headman is given one with his office, and wears it across his body on a sash, and it is buried with him. The blade I forge; the hilt is the work: a lion’s head, the tongue curling, little demons for the guard, all chased and set with silver. A plain one takes me ten days. The one I made for the Maha Mudaliyar took a year, and he wept when he saw it.'),
@@ -853,7 +853,7 @@ export const gallePeople: NpcDef[] = [
       'plunges a glowing piece into the trough, and vanishes for a moment in steam.',
       'tests an edge on his thumbnail, and frowns at whatever the thumbnail tells him.',
     ],
-    react: { weapon: 'Let me see that. — Hm. It will do. I could make you a better.', returning: 'Back. Has it held its edge?' },
+    react: { weapon: 'Let me see that.; Hm. It will do. I could make you a better.', returning: 'Back. Has it held its edge?' },
     shop: {
       sells: ['kastane', 'naval_hanger', 'piha_kaetta', 'lascarin_pike', 'ankus', 'steel_cap', 'studded_jerkin', 'hide_shield', 'hide_greaves', 'hobnailed_boots', 'leather_gauntlets', 'iron_ingot', 'smiths_hammer',
         { item: 'dutch_rapier', stock: 1, restock: 3600 }, { item: 'war_mace', stock: 1, restock: 3600 }, { item: 'officers_sabre', stock: 1, restock: 7200 }],
@@ -922,7 +922,7 @@ export const gallePeople: NpcDef[] = [
       { from: 20, to: 6, room: '', leave: 'Baba Oemar snaps the great padlock shut, lifts one end of his chest as if it weighed nothing, and drags it in through a low door under the arch.', arrive: 'A low door under the arch opens; an ironbound chest is dragged out, and Baba Oemar sits down beside it as a sentry takes his post.' },
     ],
     greeting: [
-      { text: 'Sit. A man who stands is in a hurry, and I do not lend to men in a hurry. — So. What have you brought, and how long are you ashore?' },
+      { text: 'Sit. A man who stands is in a hurry, and I do not lend to men in a hurry.; So. What have you brought, and how long are you ashore?' },
     ],
     topics: [
       topic('pawn|pledge|loan|lend|ticket|terms', 'Thirty years I stood sentry on this gate for the Company, and watched every sailor go out with his pay and come back without it. So when they pensioned me I sat down on the same spot. A man puts his sextant, his ear-ring, his good coat in my chest; I give him three parts in ten of its worth; he goes and is a fool in the punch-houses. Seven days. He comes with what I gave and a quarter more, and takes his thing to sea. If his ship sails first, I sell it to the next ship. (PAWN, REDEEM, PLEDGES.)'),
@@ -930,7 +930,7 @@ export const gallePeople: NpcDef[] = [
       topic('regiment|company|soldier|sergeant|malay|java', 'The Company brought my grandfather from Java in chains, a prince’s brother, and made his son a soldier and his grandson a sergeant; and then one morning the Company was gone and the English were in the guardroom, very polite. They offered me a place in their Malay regiment. I said I had served one master who vanished. I would not risk another.'),
       topic('kris|knife|blade|hilt', 'It was my grandfather’s. Nine waves in the blade. It has not been drawn in anger since Batavia, and it will not be pledged, sold, or looked at too closely. Everything else under this arch has a price.'),
       topic('buy|sell|chest|unredeemed|bargains', 'What the ships left behind. Good things, some of them; a sailor buys well when he is sober. (LIST.) And I buy outright, if you want no ticket: anything a man might honestly own.'),
-      topic('gate|arch|cipher|arms|stone', 'Look up as you go out. The Company’s cipher on this side, with the cock and the lions; the English king’s arms on the other. They did not even turn the stone round. — I prefer this side. The cock at least looks as if he knows something.'),
+      topic('gate|arch|cipher|arms|stone', 'Look up as you go out. The Company’s cipher on this side, with the cock and the lions; the English king’s arms on the other. They did not even turn the stone round.; I prefer this side. The cock at least looks as if he knows something.'),
       topic('name|yourself|family', 'Oemar. Baba Oemar, they say here; Sergeant Oemar, once. In Java the name would be longer, and there is nobody now alive who could tell you the rest of it.'),
     ],
     fallback: ['It has not come through this gate. So I have not seen it.', 'Ask the Master Attendant. He has a book for everything; I have only eyes.'],
@@ -943,7 +943,7 @@ export const gallePeople: NpcDef[] = [
       cheroot: { affinity: 3, text: 'Ah. (He rolls it by his ear, as a soldier does.) A sentry’s comfort. Sit; we shall smoke, and you shall tell me about the ships.' },
       coffee: { affinity: 2, text: 'Coffee of Java it is not. But it is coffee. I thank you.' },
     },
-    react: { weapon: 'A good piece. Keep your hand from it under this arch; mine is quicker than it looks.', returning: 'Sit. Ashore again? Or have you not sailed?', friend: 'Sit, sit — here, in the shade, where I can hear you. It is a long time since anyone came through this gate that I was glad to see.' },
+    react: { weapon: 'A good piece. Keep your hand from it under this arch; mine is quicker than it looks.', returning: 'Sit. Ashore again? Or have you not sailed?', friend: 'Sit, sit, here, in the shade, where I can hear you. It is a long time since anyone came through this gate that I was glad to see.' },
     shop: {
       sells: ['sea_boots', 'oilskin_cape', 'shark_tooth_necklace', { item: 'spyglass', stock: 1, restock: 10800, price: 650 }, { item: 'brass_compass', stock: 1, restock: 7200, price: 400 },
         { item: 'naval_hanger', stock: 1, restock: 7200, price: 480 }, { item: 'sea_chest', stock: 1, restock: 7200, price: 210 }, { item: 'sailing_directions', stock: 1, restock: 10800, price: 120 },
@@ -1010,7 +1010,7 @@ export const galleQuests: QuestDef[] = [
     desc: 'Baba Nona of Kalutara says that a stranger going south should break the journey at the Bentota rest-house and then report at the landing-place of Galle, where the Master Attendant is short of people he can trust.',
     offer: 'You are going to Galle and you do not know a soul there. I thought so. Listen: stop at Bentota, eat the sergeant’s fish, and sleep. Then go on to the wall of Galle, and round by the bay to the landing-place, and ask for Mr. Starke, the Master Attendant. Tell him Baba Nona of Kalutara sends you, and that her brother-in-law’s boat is still owed for the pilotage of last March. He will swear. But he will know you are honest, because nobody dishonest would dare bring him that message.',
     progress: 'South by the tappers’ groves to Bentota; then on to the Old Gate of Galle, and east along the bay to the landing-place.',
-    complete: 'Baba Nona’s brother-in-law — ! That account was settled at Easter; I have his mark on the receipt. Infernal woman. — Well. She has never yet sent me a rogue, I will say that for her. You have walked the Galle road with your eyes open, I dare say? Good. I have a use for a pair of eyes that are not known in this town. Here: you will want these, if you are to go where I mean to send you.',
+    complete: 'Baba Nona’s brother-in-law, ! That account was settled at Easter; I have his mark on the receipt. Infernal woman.; Well. She has never yet sent me a rogue, I will say that for her. You have walked the Galle road with your eyes open, I dare say? Good. I have a use for a pair of eyes that are not known in this town. Here: you will want these, if you are to go where I mean to send you.',
     objectives: [
       { id: 'bentota', type: 'visit', target: 'galle_bentota', text: 'Break the journey at the Bentota rest-house' },
       { id: 'gate', type: 'visit', target: 'galle_fort_gate', text: 'Go on to the Old Gate of Galle' },
@@ -1021,9 +1021,9 @@ export const galleQuests: QuestDef[] = [
     id: 'galle_false_lights', name: 'False Lights', giver: 'galle_master_attendant', turnIn: 'galle_master_attendant', level: 12, category: 'main',
     if: { all: [{ questDone: 'galle_arrival' }, { minLevel: 9 }] },
     desc: 'The brig Hopewell of Madras stood straight onto the Rumassala rocks in a squall and was lost with eleven men; her cargo had vanished by morning. Mr. Starke, the Master Attendant, does not believe ships do that by themselves.',
-    offer: 'I will tell you what I think, and you will not repeat it. I think the Hopewell was brought onto those rocks. I think somebody showed her a light. And I can prove nothing: I am known to every soul on this coast, and when I ask a question the whole bay goes deaf. You are a stranger. There is one man who was on her deck and lived: her serang, in the hospital at the fort, under Dr. Cobb. Begin with him. Then go up on Rumassala, and ask whoever lives on that hill what they have seen at night. And then — carefully — find where the cargo went. I want to know who. What is done about it afterwards is, God help me, not my decision.',
+    offer: 'I will tell you what I think, and you will not repeat it. I think the Hopewell was brought onto those rocks. I think somebody showed her a light. And I can prove nothing: I am known to every soul on this coast, and when I ask a question the whole bay goes deaf. You are a stranger. There is one man who was on her deck and lived: her serang, in the hospital at the fort, under Dr. Cobb. Begin with him. Then go up on Rumassala, and ask whoever lives on that hill what they have seen at night. And then (carefully) find where the cargo went. I want to know who. What is done about it afterwards is, God help me, not my decision.',
     progress: 'The serang is in Dr. Cobb’s hospital at the fort. After him, the hill of Rumassala; and after that, wherever the cargo went.',
-    complete: 'So. The Point has been dark three nights running, and I have had three accounts of how it came about — from the fort, from the bazaar, and from the beach — no two alike, and yours is the shortest. I shall not ask you which is true. I asked you to find out who, and you did, and you chose what to do with it, which is more than I could have. Eleven men. I knew Tranter. — Take this. It is the Government’s money and for once it is well spent.',
+    complete: 'So. The Point has been dark three nights running, and I have had three accounts of how it came about (from the fort, from the bazaar, and from the beach) no two alike, and yours is the shortest. I shall not ask you which is true. I asked you to find out who, and you did, and you chose what to do with it, which is more than I could have. Eleven men. I knew Tranter.; Take this. It is the Government’s money and for once it is well spent.',
     objectives: [
       { id: 'serang', type: 'talk', target: 'galle_surgeon', topic: 'serang', text: 'Ask Dr. Cobb at the fort about the SERANG who lived' },
       { id: 'lights', type: 'talk', target: 'galle_vedarala', topic: 'lights', after: 'serang', text: 'Ask the herb-woman on Rumassala about the LIGHTS on the point' },
@@ -1036,9 +1036,9 @@ export const galleQuests: QuestDef[] = [
     id: 'galle_hendrik', name: 'The Man with the Lantern', giver: 'galle_master_attendant', level: 15, category: 'side',
     if: { questDone: 'galle_false_lights' },
     desc: 'Whatever was settled about the false light, the man who swung it is still in his cave under Rumassala: Black Hendrik, once a boatswain of the Dutch Company. Mr. Starke wants him ended.',
-    offer: 'One thing remains, whatever else was arranged. The fellow who stood on that Point and swung the shutter: Hendrik, a boatswain of the old Company, as big as a bullock. He has a cave under Rumassala, off the cove, and half a dozen cut-throats. While he is alive there will be another light, somewhere, some other night; it is the only trade he knows. I cannot send soldiers down a goat-track in the dark. I can send you. Take a light of your own — that cave is black as a boot — and take your time.',
+    offer: 'One thing remains, whatever else was arranged. The fellow who stood on that Point and swung the shutter: Hendrik, a boatswain of the old Company, as big as a bullock. He has a cave under Rumassala, off the cove, and half a dozen cut-throats. While he is alive there will be another light, somewhere, some other night; it is the only trade he knows. I cannot send soldiers down a goat-track in the dark. I can send you. Take a light of your own (that cave is black as a boot) and take your time.',
     progress: 'Black Hendrik keeps to the cave off the cove under Rumassala. You will want a lantern.',
-    complete: 'Dead? You are certain. — By his own lantern. Well, there is a justice in that which I should not have had the wit to arrange. (He takes the telescope from under his arm and looks at it.) I have a list in my desk of eleven names. I shall draw a line under it tonight. Here: this was voted by the underwriters at Madras for whoever brought it off. And the piece is from me.',
+    complete: 'Dead? You are certain.; By his own lantern. Well, there is a justice in that which I should not have had the wit to arrange. (He takes the telescope from under his arm and looks at it.) I have a list in my desk of eleven names. I shall draw a line under it tonight. Here: this was voted by the underwriters at Madras for whoever brought it off. And the piece is from me.',
     objectives: [
       { id: 'kill', type: 'kill', target: 'galle_black_hendrik', qty: 1, text: 'Put an end to Black Hendrik in the wreckers’ cave under Rumassala' },
     ],
@@ -1062,7 +1062,7 @@ export const galleQuests: QuestDef[] = [
     desc: 'Andiris Kimidenna, headman of the divers of Galle, will show a newcomer the old Dutch wreck inside the bar, if the newcomer will go down to it.',
     offer: 'Hire a canoe at the steps and paddle southeast till the reef is loud. When you see a long dark thing on the sand, that is her. Fill your chest three times and let it go; the fourth time, keep it, and go over. Do not swim: let yourself sink. Put a hand in the sand between her ribs and bring up what you find. Six of the Company’s duits, and you may call yourself a diver on this jetty. And if a hole looks back at you, choose another hole.',
     progress: 'The wreck lies southeast of the jetty, inside the bar. Six copper duits from under her ribs. (DIVE WRECK)',
-    complete: 'Six. Let me see your ears. — No blood; good. And your hand: you still have it. Then you are a diver. Take this; it is horn, it pinches, and with it you may keep your wind for the bottom instead of holding your nose like a child. Keep the copper. The Company is past wanting it.',
+    complete: 'Six. Let me see your ears.; No blood; good. And your hand: you still have it. Then you are a diver. Take this; it is horn, it pinches, and with it you may keep your wind for the bottom instead of holding your nose like a child. Keep the copper. The Company is past wanting it.',
     objectives: [
       { id: 'duits', type: 'gather', target: 'voc_duit', qty: 6, text: 'Bring up six Dutch duits from the wreck of the Avondster' },
     ],
@@ -1074,7 +1074,7 @@ export const galleQuests: QuestDef[] = [
     desc: 'For twenty years a great tiger shark with one blind white eye has held the deep water beyond the bar of Galle, and taken four divers. Andiris Kimidenna wants her dead before his sons are old enough to go out.',
     offer: 'You have looked at the deep water; I saw you. Everybody does. She is out there, beyond the gap in the bar, where it drops off blue. Twenty years. Four of my men, and my brother’s leg. I have gone out six times to kill her and come back six times, and I am a better waterman than you. But you fight, and I only dive. Take a canoe out through the gap. You will not need to look for her. Go with friends if you have them. And if you bring me her jaw, I will have something made of it that the Kimidennas will sing about.',
     progress: 'Beyond the bar: south from the wreck, through the gap. She will find you.',
-    complete: '(He takes the great jaw in both hands, and for a time he does not say anything at all.) My brother will want to see this. He will want to spit in it. — I took one tooth to the old Moor in Pedlar Street before I had even washed, and stood over him while he worked. Here. A thing that has been in that mouth knows how to cut. And the deep water is yours, whenever you want it; no diver on this coast will ever take a fee from you.',
+    complete: '(He takes the great jaw in both hands, and for a time he does not say anything at all.) My brother will want to see this. He will want to spit in it.; I took one tooth to the old Moor in Pedlar Street before I had even washed, and stood over him while he worked. Here. A thing that has been in that mouth knows how to cut. And the deep water is yours, whenever you want it; no diver on this coast will ever take a fee from you.',
     objectives: [
       { id: 'kill', type: 'kill', target: 'galle_maha_mora', qty: 1, text: 'Kill Maha Mora, the great shark, in the deep water beyond the bar' },
     ],
@@ -1096,9 +1096,9 @@ export const galleQuests: QuestDef[] = [
   {
     id: 'galle_mask', name: 'The Eighteenth Face', giver: 'galle_dancer', level: 9, category: 'side',
     desc: 'Arnolis Edura, the devil-dancer of Ambalangoda, lent the god-mask of the sanni dance to the garrison surgeon at Galle, who now means to keep it for a museum in London. Without it the dance has no ending.',
-    offer: 'You are going to Galle. Everyone is going to Galle. Then do this for me, and for two sick men who have had their demons danced up and never sent away. Go to the English doctor in the fort — Cobb — and get the Deva Sanniya back. I do not care how. Pay him, if he has a price. Shame him, if you have the tongue. Or give him some other face to hang on his wall, if he must have a face; my brother will teach anybody to carve. But bring me my god. I have been seventeen-eighteenths of a healer for two months, and it is the last part that cures.',
+    offer: 'You are going to Galle. Everyone is going to Galle. Then do this for me, and for two sick men who have had their demons danced up and never sent away. Go to the English doctor in the fort (Cobb) and get the Deva Sanniya back. I do not care how. Pay him, if he has a price. Shame him, if you have the tongue. Or give him some other face to hang on his wall, if he must have a face; my brother will teach anybody to carve. But bring me my god. I have been seventeen-eighteenths of a healer for two months, and it is the last part that cures.',
     progress: 'Dr. Cobb, the garrison surgeon, at Galle Fort. Ask him about the MASK.',
-    complete: '(He takes the mask in both hands and puts his forehead against the inside of it, and stays like that.) …Five generations of my family have breathed into this wood. I thought I should have to tell my son it was in a glass box across the sea. — Tonight I dance. Come if you can. And take these: they were mine when I was learning. You have light feet; they will make them lighter.',
+    complete: '(He takes the mask in both hands and puts his forehead against the inside of it, and stays like that.) …Five generations of my family have breathed into this wood. I thought I should have to tell my son it was in a glass box across the sea.; Tonight I dance. Come if you can. And take these: they were mine when I was learning. You have light feet; they will make them lighter.',
     objectives: [
       { id: 'get', type: 'flag', target: 'get', text: 'Ask Dr. Cobb at Galle Fort about the MASK, and get it from him: PAY his price, PERSUADE him, or TRADE him a mask of your own carving' },
       { id: 'return', type: 'deliver', target: 'galle_deva_mask', to: 'galle_dancer', after: 'get', text: 'Carry the Deva Sanniya mask back to Arnolis at Ambalangoda' },
@@ -1122,7 +1122,7 @@ export const galleQuests: QuestDef[] = [
     desc: 'Samel Galladda of Matara will let a beginner try the spare wheel: one zircon, cut well enough that he can bear to look at it.',
     offer: 'Here are three roughs. Zircon; they cost nothing; you will spoil at least one. Here is a dop to hold them. Sit to the spare wheel. Look at the stone before you touch it to the lead: find where the light wants to come out. Then make it a door there, and another opposite, and so round. Do not hurry. The wheel does not hurry. Bring me one stone that is a Matara diamond and not a piece of gravel with scratches on it. (CUT ZIRCON at the wheel.)',
     progress: 'One rough zircon cut into a Matara diamond at the spare wheel.',
-    complete: '(He holds it six inches from his eye and turns it for a long time.) The table is a little off the square. The girdle wanders. And yet — look — it throws a red and a green. You found the fire. That is not taught; you have it or you have not. Keep the dop, and take this glass: I cannot use one any more, my eyes have gone past it, but it was a good one. Come back when you have cut a hundred.',
+    complete: '(He holds it six inches from his eye and turns it for a long time.) The table is a little off the square. The girdle wanders. And yet (look) it throws a red and a green. You found the fire. That is not taught; you have it or you have not. Keep the dop, and take this glass: I cannot use one any more, my eyes have gone past it, but it was a good one. Come back when you have cut a hundred.',
     grant: [['rough_zircon', 3], ['dop_stick', 1]],
     objectives: [
       { id: 'cut', type: 'craft', target: 'matara_diamond', qty: 1, text: 'Cut a Matara diamond from rough zircon at a lapidary wheel' },
@@ -1133,7 +1133,7 @@ export const galleQuests: QuestDef[] = [
   {
     id: 'galle_rope_dare', name: 'The Upper Road', giver: 'galle_tapper', level: 8, category: 'side',
     desc: 'Sirineris the toddy-tapper does not believe that anyone who walks on the ground can get into the crown of a palm, and has said so.',
-    offer: 'You are looking at the ropes. Everybody looks. Nobody goes. — I will make you a wager, ground-walker. That tall palm by the road, with the ladder of sorts: get up into the crown of it and sit there long enough to see what I see every morning. Only that. You need not walk the ropes; I am not a murderer. If you do it I will give you my spare loop and tell every tapper from here to Bentota. If you fall, I will tell them that too. (Go UP from the groves.)',
+    offer: 'You are looking at the ropes. Everybody looks. Nobody goes.; I will make you a wager, ground-walker. That tall palm by the road, with the ladder of sorts: get up into the crown of it and sit there long enough to see what I see every morning. Only that. You need not walk the ropes; I am not a murderer. If you do it I will give you my spare loop and tell every tapper from here to Bentota. If you fall, I will tell them that too. (Go UP from the groves.)',
     progress: 'Climb UP the tall palm in the groves, into the crown.',
     complete: 'I saw you! I was on the rope two trees along and I nearly dropped my pot. You went up like a sack of rice and came down like a cat down a chimney, but you went, and you sat, and you looked. Here is the loop: round both feet, like this, and the tree does half the work. Now you know why we do not come down.',
     objectives: [
@@ -1144,9 +1144,9 @@ export const galleQuests: QuestDef[] = [
   {
     id: 'galle_sergeants_fish', name: 'Something for the Sergeant’s Pot', giver: 'galle_resthouse_keeper', level: 8, category: 'side',
     desc: 'Sergeant Tuan Saldin of the Bentota rest-house has guests coming and no fish, and will teach the southern fish curry to whoever supplies them.',
-    offer: 'Tuan, I have a Collector, his lady and four servants arriving at dusk, and my fisherman has chosen today to get married. The river mouth is full of fish, and I have one hand. Catch me three — anything with fins — and I will show you what to do with a fish so that it keeps for a week, and you shall have the first of it.',
+    offer: 'Tuan, I have a Collector, his lady and four servants arriving at dusk, and my fisherman has chosen today to get married. The river mouth is full of fish, and I have one hand. Catch me three (anything with fins) and I will show you what to do with a fish so that it keeps for a week, and you shall have the first of it.',
     progress: 'Three fish, of any kind. The river mouth below the rest-house is as good a place as any. (FISH)',
-    complete: 'Three; and fresh. Good. Now watch: clean them, cut them so; pepper, salt, and the black sour rind, a great deal of it; no water, no oil; a slow fire and a closed pot. An hour. — There. That is ambul thiyal. A soldier can march a week on it. Take these for the road, tuan, and remember the pot must be clay.',
+    complete: 'Three; and fresh. Good. Now watch: clean them, cut them so; pepper, salt, and the black sour rind, a great deal of it; no water, no oil; a slow fire and a closed pot. An hour.; There. That is ambul thiyal. A soldier can march a week on it. Take these for the road, tuan, and remember the pot must be clay.',
     objectives: [
       { id: 'fish', type: 'catch', target: 'tag:fish', qty: 3, text: 'Catch three fish' },
       { id: 'bring', type: 'have', target: 'tag:fish', qty: 3, text: 'Bring three fish to the rest-house keeper' },
@@ -1179,7 +1179,7 @@ export const galleQuests: QuestDef[] = [
   {
     id: 'galle_arrack_run', name: 'Sap for the Stills', giver: 'galle_distiller', level: 8, category: 'daily', repeat: 3600,
     desc: 'The arrack stills at Kalutara burn through more toddy than the tappers can bring down.',
-    offer: 'Six stills, and four of them standing cold for want of sap. Bring me four pots of palm sap — tap it, buy it, I do not ask — and you shall have silver and a bottle of what it turns into. The groves south of the town are full of trees. (TAP the toddy palms. You will want a tapping-knife and some head for heights.)',
+    offer: 'Six stills, and four of them standing cold for want of sap. Bring me four pots of palm sap (tap it, buy it, I do not ask) and you shall have silver and a bottle of what it turns into. The groves south of the town are full of trees. (TAP the toddy palms. You will want a tapping-knife and some head for heights.)',
     progress: 'Four pots of palm sap for the stills.',
     complete: 'Four. Sweet, and not yet turned. Into number three with it. Here is your money, and here is a bottle; drink it slowly, and not all tonight.',
     objectives: [
@@ -1190,9 +1190,9 @@ export const galleQuests: QuestDef[] = [
   {
     id: 'galle_coir', name: 'By the Fathom', giver: 'galle_coir_woman', level: 8, category: 'daily', repeat: 3600,
     desc: 'The coir-beaters of Weligama can spin rope faster than the pits can give them fibre.',
-    offer: 'We are short! The pits are not ready and there is a dhony waiting at Galle for forty coils. Bring me eight hanks of coir fibre — pull the husks apart yourself, any palm-garden is full of them — and I will pay you and give you rope besides. And you shall hear the end of the story about my cousin’s goat.',
+    offer: 'We are short! The pits are not ready and there is a dhony waiting at Galle for forty coils. Bring me eight hanks of coir fibre (pull the husks apart yourself, any palm-garden is full of them) and I will pay you and give you rope besides. And you shall hear the end of the story about my cousin’s goat.',
     progress: 'Eight hanks of coir fibre. (GATHER from coconut husks.)',
-    complete: 'Eight! Girls, look; the stranger works. Here is your money, and two coils of the best. Now: where was I? The goat. So my cousin says to the headman —',
+    complete: 'Eight! Girls, look; the stranger works. Here is your money, and two coils of the best. Now: where was I? The goat. So my cousin says to the headman...',
     objectives: [
       { id: 'fibre', type: 'deliver', target: 'coir_fibre', qty: 8, to: 'galle_coir_woman', text: 'Bring eight hanks of coir fibre to Nonnohamy' },
     ],

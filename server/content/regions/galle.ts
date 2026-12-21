@@ -84,9 +84,9 @@ const items: ItemDef[] = [
   wear('galle_blue_lily', 'Blue Water-Lily', 'neck', 0, 0.1, 1400, 'A sapphire the colour of deep water at noon, carved into an eight-petalled water-lily no bigger than a thumbnail and pierced for a cord. It was hidden when the thousand pillars of Dondra fell, by someone who meant to come back for it.', { level: 12, unique: true, article: 'the', bonus: { willpower: 2, luck: 1 }, keywords: ['lily', 'sapphire', 'lotus', 'pendant'] }),
   item('galle_ambergris', 'lump of ambergris', 'treasure', 0.8, 1400, 'A grey, waxy lump veined like marble, light enough to float, with a smell that is at first of the sea-shore at low water and then, unaccountably, of something sweet. The whales cast it up. The perfumers of Europe pay its weight in gold.', { keywords: ['ambergris', 'lump', 'amber'] }),
   item('galle_wreckers_book', 'salt-stained receipt book', 'book', 0.3, 0, 'A narrow chandler’s receipt book in a canvas cover, swollen with damp. It was wedged behind a water-cask in the cove under Rumassala.', { bound: true, keywords: ['book', 'receipt', 'receipts', 'ledger'],
-    read: 'The entries are in a neat, small, commercial hand, in Dutch and English mixed. Most are dull. Three are not. — “Paid the Talpe men, by H., for showing a light on the Point: 6 Rds.” The date is the night the Hopewell was lost. — Two days after: “Recd. by H., ex brig Hopewell of Madras: 14 bales piece-goods, 3 pipes Madeira, 1 chest (broken) — to store.” — And at the foot of the page, initialled as approved: “C. A.” Every shopkeeper in Galle knows whose initials those are.' }),
+    read: 'The entries are in a neat, small, commercial hand, in Dutch and English mixed. Most are dull. Three are not., “Paid the Talpe men, by H., for showing a light on the Point: 6 Rds.” The date is the night the Hopewell was lost.; Two days after: “Recd. by H., ex brig Hopewell of Madras: 14 bales piece-goods, 3 pipes Madeira, 1 chest (broken), to store.”; And at the foot of the page, initialled as approved: “C. A.” Every shopkeeper in Galle knows whose initials those are.' }),
   item('galle_commandants_letter', 'Commandant’s letter', 'book', 0.05, 0, 'A sheet of official foolscap, folded and sealed with the garrison seal.', { bound: true, keywords: ['letter', 'paper'],
-    read: 'Galle. — The bearer has laid before me information touching the loss of the brig Hopewell which no officer of this Government had been at the pains to obtain. All persons in His Majesty’s service on this coast are desired to afford the bearer every assistance. — A. Lyle, Major, Commanding.' }),
+    read: 'Galle.; The bearer has laid before me information touching the loss of the brig Hopewell which no officer of this Government had been at the pains to obtain. All persons in His Majesty’s service on this coast are desired to afford the bearer every assistance.; A. Lyle, Major, Commanding.' }),
   item('galle_deva_mask', 'Deva Sanniya mask', 'misc', 0.9, 0, 'The eighteenth mask of the sanni dance: not a demon’s face but a god’s, calm and golden, with a high crown. The paint is old and the wood is worn silk-smooth at the back by the foreheads of five generations of dancers.', { bound: true, keywords: ['mask', 'deva', 'sanniya', 'eighteenth'] }),
 ];
 
@@ -108,7 +108,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_kalutara_ghat', region: 'galle', title: 'The Arrack Landing', terrain: 'river', flags: ['water'], fish: 'river', stations: ['fire'], xy: [1, 6],
     ambient: ['A cooper drives a hoop down on a new cask with ringing blows.', 'A padda-boat drifts in to the landing, low in the water with pots of toddy.', 'The still-house breathes out a smell that makes your eyes water pleasantly.'],
-    desc: 'A landing of coconut logs on the Black River, stacked with casks. Behind it stands a long shed of mud and thatch from which copper necks and bamboo pipes stick out at every angle: the still-house of the arrack renter, where the toddy of ten thousand palms is boiled down into the spirit that pays for half the government of Ceylon. Flat-bottomed boats lie nosed into the bank, their boatmen asleep under mat roofs. The lane climbs west to the town.',
+    desc: 'A landing of coconut logs on the Black River, stacked with casks. Behind it stands a long shed of mud and thatch from which copper necks and bamboo pipes stick out at every angle: the still-house of the arrack renter, where the toddy of ten thousand palms is boiled down into the spirit that pays for half the government of Ceylon. Flat-bottomed boats lie nosed into the bank, their boatmen asleep under mat roofs. Something turns beneath the surface now and then: good water for a line. The lane climbs west to the town.',
     descNight: 'The still-fires are banked to a red glow. Casks stand along the landing like a row of fat sentries, and the river moves by without a sound. The lane climbs west.',
     exits: { west: 'galle_kalutara' },
     details: {
@@ -158,7 +158,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_bentota', region: 'galle', title: 'The Bentota Rest-House', terrain: 'village', flags: ['safe', 'inn', 'water'], fish: 'lagoon', stations: ['fire'], xy: [0, 4],
     ambient: ['A pot lid lifts in the cook-house and a smell of ginger and frying onion walks out across the veranda.', 'The river and the sea argue quietly over the sand-bar.', 'Someone on the veranda laughs at a throw of the dice.'],
-    desc: 'The road comes down to a river that runs for its last mile side by side with the sea, with only a spit of sand and palms between them. On the bank stands a rest-house the Dutch built for their travelling officers: a long tiled bungalow with a deep veranda, a cook-house behind, and tamarind trees in front. Every traveller on the Galle road stops here, if only for the oysters. A ferry takes the road on across the river to the south; it runs back north through the palms.',
+    desc: 'The road comes down to a river that runs for its last mile side by side with the sea, with only a spit of sand and palms between them. On the bank stands a rest-house the Dutch built for their travelling officers: a long tiled bungalow with a deep veranda, a cook-house behind, and tamarind trees in front. Every traveller on the Galle road stops here, if only for the oysters. Fish rise here through the day, and a line cast from the bank would do well. A ferry takes the road on across the river to the south; it runs back north through the palms.',
     descNight: 'Lamps burn along the rest-house veranda, and the surf shows pale across the spit. The ferryman sleeps in his boat with the rope tied to his foot. The road runs north and south.',
     exits: { north: 'galle_toddy_groves', south: 'galle_ambalangoda' },
     details: {
@@ -188,7 +188,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_hikkaduwa', region: 'galle', title: 'Dodanduwa Beach and the Coral Kilns', terrain: 'beach', flags: ['water'], fish: 'reef', stations: ['kiln', 'workbench', 'fire'], xy: [0, 2],
     ambient: ['A kiln is opened, and a breath of white dust goes down the beach.', 'Men wade in from the reef bent double under baskets of coral.', 'Adzes knock on timber, three or four together, never in time.'],
-    desc: 'A wide beach behind a reef, white with more than sand. All along it stand kilns like squat towers, where coral broken from the reef is burnt with coconut-husk into lime, and the men who tend them are white to the eyebrows. Between the kilns, on a slip of palm logs, the builders of Dodanduwa make the great outrigger ships they call yathra: fifty feet of plank sewn together with coir, without one nail. Rafts lie on the sand for going out to the coral gardens, a short paddle to the west. The road runs north and south.',
+    desc: 'A wide beach behind a reef, white with more than sand. All along it stand kilns like squat towers, where coral broken from the reef is burnt with coconut-husk into lime, and the men who tend them are white to the eyebrows. Between the kilns, on a slip of palm logs, the builders of Dodanduwa make the great outrigger ships they call yathra: fifty feet of plank sewn together with coir, without one nail. Rafts lie on the sand for going out to the coral gardens, a short paddle to the west. A line cast here seldom waits long, for the water is thick with fish. The road runs north and south.',
     descNight: 'The kilns glow from within like lanterns the size of houses, and the reef breaks white under the stars. The road runs north and south; the rafts lie waiting on the sand.',
     exits: {
       north: 'galle_ambalangoda', south: 'galle_gintota',
@@ -220,7 +220,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_gintota', region: 'galle', title: 'The Gin Ganga Ferry', terrain: 'road', flags: ['water'], fish: 'river', xy: [0, 1],
     ambient: ['The ferry-raft creaks over on its rope, loaded with bullocks.', 'A crocodile lies on the mud-bank with its mouth open, like a trap somebody has forgotten.', 'Cinnamon peelers pass in single file, each with a bundle of green sticks on his head.'],
-    desc: 'The road is stopped by a broad, slow river coming down between banks of mangrove: the Gin Ganga, which rises under the Peak and is in no hurry to arrive. A raft on a rope takes carts across. On both banks the Company’s old cinnamon gardens run back from the water, gone half wild now, their red young leaves shining in the scrub. This is a lonely reach, and carters like to cross it in company. The road goes north along the coast and south toward the walls of Galle.',
+    desc: 'The road is stopped by a broad, slow river coming down between banks of mangrove: the Gin Ganga, which rises under the Peak and is in no hurry to arrive. A raft on a rope takes carts across. On both banks the Company’s old cinnamon gardens run back from the water, gone half wild now, their red young leaves shining in the scrub. This is a lonely reach, and carters like to cross it in company. Small fish dimple the surface, and a man with a line could fill a basket. The road goes north along the coast and south toward the walls of Galle.',
     descNight: 'The ferry-raft is tied up on the far side, and the river is a wide dark road with no one on it. Something splashes under the mangroves. The road runs north and south.',
     exits: { north: 'galle_hikkaduwa', south: 'galle_fort_gate' },
     details: {
@@ -245,8 +245,8 @@ const rooms: RoomDef[] = [
     },
     features: [
       { id: 'arms', name: 'carved stone', keywords: ['stone', 'carving', 'arms', 'carved', 'cock', 'lions', 'crest'],
-        desc: 'Over the inner arch, cut in a slab of pale stone, are the arms the Dutch Company gave this place. At the top a COCK stands crowing on a rock — for the Portuguese called the town Galo, and the pun has outlived them. Beneath it two LIONS hold up between them a shield with the great cipher V.O.C. And beneath the lions, on a curling SCROLL, is the date: ANNO MDCLXIX. Top to bottom: the bird, the beasts, the year.',
-        read: 'ANNO MDCLXIX. — Sixteen hundred and sixty-nine. Above it, the lions; above them, the cock.' },
+        desc: 'Over the inner arch, cut in a slab of pale stone, are the arms the Dutch Company gave this place. At the top a COCK stands crowing on a rock, for the Portuguese called the town Galo, and the pun has outlived them. Beneath it two LIONS hold up between them a shield with the great cipher V.O.C. And beneath the lions, on a curling SCROLL, is the date: ANNO MDCLXIX. Top to bottom: the bird, the beasts, the year.',
+        read: 'ANNO MDCLXIX.; Sixteen hundred and sixty-nine. Above it, the lions; above them, the cock.' },
     ],
     discover: ['The Old Gate of Galle', 25],
   },
@@ -263,8 +263,8 @@ const rooms: RoomDef[] = [
     },
     features: [
       { id: 'gravestones', name: 'church floor', keywords: ['floor', 'gravestones', 'stones', 'church', 'kerk', 'graves', 'tombs'],
-        desc: 'The floor of the Groote Kerk is paved from wall to wall with the gravestones of the Company’s dead: skulls, hour-glasses, coats of arms, and long inscriptions worn shallow by the congregation’s shoes. Commandeurs, their wives, their children — a great many children. Near the door is a plainer stone with a ship on it.',
-        read: 'The stone with the ship: “HIER RUST — skipper of the Honourable Company’s yacht AVONDSTER — which broke her cable and was lost upon the bar of this bay, the 2nd of July 1659, with the Company’s plate still in her. He brought his people ashore and went back for his ship.” Somebody has scratched under it, much later and in English: SHE IS STILL THERE.' },
+        desc: 'The floor of the Groote Kerk is paved from wall to wall with the gravestones of the Company’s dead: skulls, hour-glasses, coats of arms, and long inscriptions worn shallow by the congregation’s shoes. Commandeurs, their wives, their children, a great many children. Near the door is a plainer stone with a ship on it.',
+        read: 'The stone with the ship: “HIER RUST (skipper of the Honourable Company’s yacht AVONDSTER) which broke her cable and was lost upon the bar of this bay, the 2nd of July 1659, with the Company’s plate still in her. He brought his people ashore and went back for his ship.” Somebody has scratched under it, much later and in English: SHE IS STILL THERE.' },
     ],
     discover: ['The fort of Galle', 25],
   },
@@ -276,7 +276,7 @@ const rooms: RoomDef[] = [
     exits: { west: 'galle_fort' },
     details: {
       combs: 'Cut from the shell of the hawksbill turtle, mottled gold and brown, and bent in hot water. The low-country gentlemen wear two apiece, one curved and one upright, and would as soon go out without a head as without them.',
-      sign: 'PROVISIEN — TOUWWERK — SCHEEPSBEHOEFTEN. Provisions, cordage, ship’s necessaries. Under it, newer and smaller: C. ANTHONISZ.',
+      sign: 'PROVISIEN (TOUWWERK) SCHEEPSBEHOEFTEN. Provisions, cordage, ship’s necessaries. Under it, newer and smaller: C. ANTHONISZ.',
       'rope walk': 'Leyn Baan: a lane as straight as a ruled line and a furlong long, where the Company’s rope-makers walked backward all day paying out yarn.',
     },
     discover: ['Pedlar Street', 15],
@@ -284,7 +284,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_ramparts', region: 'galle', title: 'The Flag Rock', terrain: 'town', flags: ['safe'], fish: 'reef', xy: [0, -2],
     ambient: ['A swell bursts on the rocks below and throws spray clean over the parapet.', 'The signal flags snap and strain at their halyards.', 'A boy runs along the top of the wall, arms out, for no reason but the wind.'],
-    desc: 'The southernmost bastion of the fort is built out over the sea on a spur of black rock. The Dutch flew their signals from here, to warn ships off the reef that guards the bay, and the flagstaff still stands, with a locker of bunting at its foot and an old iron gun that is fired when a vessel comes too near the breakers. The whole circuit of the walls can be walked from this place. Below you the sea is breaking; behind you the roofs of the town lie red among their trees. Church Street leads back north.',
+    desc: 'The southernmost bastion of the fort is built out over the sea on a spur of black rock. The Dutch flew their signals from here, to warn ships off the reef that guards the bay, and the flagstaff still stands, with a locker of bunting at its foot and an old iron gun that is fired when a vessel comes too near the breakers. The whole circuit of the walls can be walked from this place. Below you the sea is breaking; behind you the roofs of the town lie red among their trees. The water moves with fish, and anyone with a line and patience would find them. Church Street leads back north.',
     descNight: 'The wind comes straight from the south, from nothing: there is no land between this wall and the ice. The reef shows as a line of pale thunder. Church Street leads back north.',
     exits: { north: 'galle_fort' },
     details: {
@@ -302,7 +302,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_quay', region: 'galle', title: 'The Landing-Place of Galle', terrain: 'town', flags: ['safe', 'market', 'water'], fish: 'harbour', xy: [1, 0],
     ambient: ['A lighter bumps alongside and a dozen men begin to shout at once.', 'An outrigger canoe comes in at a run, drops her sail and coasts to the steps.', 'A clerk with a board walks down a row of bales, tapping each one.'],
-    desc: 'Under the eastern wall of the fort a stone jetty runs out into the bay, and here everything that comes to the south of Ceylon by sea is landed: rice from Bengal, cloth from the Coast, and passengers green from the Cape passage. Indiamen lie at anchor out in the roads, inside the reef; dhonies and outrigger canoes crowd the steps. The Master Attendant’s office, a white box with a flagstaff, overlooks it all. Canoes can be had here to go out on the bay, to the southeast. The causeway runs west to the gate, and a road follows the shore east toward the headland of Rumassala.',
+    desc: 'Under the eastern wall of the fort a stone jetty runs out into the bay, and here everything that comes to the south of Ceylon by sea is landed: rice from Bengal, cloth from the Coast, and passengers green from the Cape passage. Indiamen lie at anchor out in the roads, inside the reef; dhonies and outrigger canoes crowd the steps. The Master Attendant’s office, a white box with a flagstaff, overlooks it all. Canoes can be had here to go out on the bay, to the southeast. Something turns beneath the surface now and then: good water for a line. The causeway runs west to the gate, and a road follows the shore east toward the headland of Rumassala.',
     descNight: 'Riding-lights swing out in the roads, and the jetty is a line of bollards against the faintly shining bay. A lamp burns in the Master Attendant’s window. The gate is west; the shore road goes east.',
     exits: {
       west: 'galle_fort_gate', east: 'galle_rumassala',
@@ -353,19 +353,19 @@ const rooms: RoomDef[] = [
     id: 'galle_rumassala', region: 'galle', title: 'Rumassala', terrain: 'jungle', xy: [3, 0],
     ambient: ['Monkeys go crashing through the canopy and then sit very still, pretending they did not.', 'A smell of crushed leaves rises wherever you step: sharp, green and medicinal.', 'Far below, the sea booms in a cleft of the rock.'],
     desc: 'East of the bay a steep green headland stands out into the sea, wooded to the top, unlike anything else on this coast. The people say it is not part of Ceylon at all: when the monkey-god Hanuman was sent to the Himalaya for a healing herb and could not tell which it was, he tore up the whole mountain and carried it south, and here a piece of it fell. Certainly plants grow on this hill that grow nowhere else in the island, and the physicians of the south come here to gather them. At the seaward point an iron fire-basket stands on a pole. A goat-track drops down the cliff from there. The shore road runs west to Galle and east along the coast.',
-    descNight: 'The hill is a black hump against the stars, loud with insects. From the point you can see the riding-lights of the ships in the roads — and a ship out at sea, looking for those lights, would see this point first. The road runs west and east.',
+    descNight: 'The hill is a black hump against the stars, loud with insects. From the point you can see the riding-lights of the ships in the roads, and a ship out at sea, looking for those lights, would see this point first. The road runs west and east.',
     exits: {
       west: 'galle_quay', east: 'galle_talpe',
       down: { to: 'galle_smugglers_cove', stamina: 5, check: { skill: 'climbing', difficulty: 9, fail: 'The track gives out on a slab of wet rock. You try it, slide a yard, and haul yourself back up by a root with your heart going like a drum.', damage: 4 }, msg: 'You go down the goat-track backwards, holding on by roots, until the cliff lets you off onto a scrap of sand walled in by rock.' },
     },
     details: {
-      point: 'A bare shelf of rock above a long drop. From here the whole bay is laid out like a chart: the fort, the roads, the bar — and, to the east of it, the black teeth of the Rumassala rocks, on which no ship has any business.',
+      point: 'A bare shelf of rock above a long drop. From here the whole bay is laid out like a chart: the fort, the roads, the bar, and, to the east of it, the black teeth of the Rumassala rocks, on which no ship has any business.',
       track: 'A hand’s breadth of trodden earth going over the edge. Goats did not make it. Goats do not carry things heavy enough to cut a groove in the rock.',
     },
     features: [
       { id: 'cresset', name: 'iron fire-basket', keywords: ['fire-basket', 'cresset', 'basket', 'pole', 'beacon', 'iron', 'light'],
         desc: [
-          { if: { questActive: 'galle_false_lights' }, text: 'An iron basket on a pole twice the height of a man, set up by the Dutch for a beacon and long out of use — or so the Master Attendant believes. The basket is black with fresh soot. The rock under it is spotted with coconut oil that has not had time to dry, and someone has left a horn shutter hooked on the pole, of the kind used to make a fixed light look like a ship’s lantern, swinging.' },
+          { if: { questActive: 'galle_false_lights' }, text: 'An iron basket on a pole twice the height of a man, set up by the Dutch for a beacon and long out of use, or so the Master Attendant believes. The basket is black with fresh soot. The rock under it is spotted with coconut oil that has not had time to dry, and someone has left a horn shutter hooked on the pole, of the kind used to make a fixed light look like a ship’s lantern, swinging.' },
           { text: 'An iron basket on a pole twice the height of a man, set up by the Dutch for a beacon and long out of use. It is blacker with soot than a thing long out of use ought to be.' },
         ] },
     ],
@@ -376,7 +376,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_smugglers_cove', region: 'galle', title: 'The Cove under Rumassala', terrain: 'beach', flags: ['water'], fish: 'reef', xy: [3, -1],
     ambient: ['The swell sucks back through the cleft with a long, wet breath.', 'A crab the size of a plate walks sideways into a crack and looks out at you.', 'Something clinks, up among the rocks, and is quiet.'],
-    desc: 'A pocket of sand at the foot of the cliff, shut in by walls of black rock and open to the sea only by a crooked cleft just wide enough for a canoe. Nobody would find it who did not know it. People know it: there is a ring-bolt leaded into the rock, the sand is trodden hard, and broken casks and scraps of baling-cloth lie above the tide-line with ship’s timbers that are still yellow where they split. A cave mouth opens in the cliff, with a track of drag-marks leading in. The goat-track climbs the cliff; a canoe could be worked out through the cleft to the northwest.',
+    desc: 'A pocket of sand at the foot of the cliff, shut in by walls of black rock and open to the sea only by a crooked cleft just wide enough for a canoe. Nobody would find it who did not know it. People know it: there is a ring-bolt leaded into the rock, the sand is trodden hard, and broken casks and scraps of baling-cloth lie above the tide-line with ship’s timbers that are still yellow where they split. A cave mouth opens in the cliff, with a track of drag-marks leading in. Fish rise here through the day, and a line cast from the bank would do well. The goat-track climbs the cliff; a canoe could be worked out through the cleft to the northwest.',
     descNight: 'The cove is a well of darkness with a floor of pale sand. A shuttered light shows for a moment at the cave mouth, and is gone. The goat-track climbs the cliff; the cleft leads out to the northwest.',
     exits: {
       up: { to: 'galle_rumassala', stamina: 7, check: { skill: 'climbing', difficulty: 9, fail: 'You get half-way up the cliff, lose the track, and come down again in a small landslide.', damage: 4 }, msg: 'You climb the goat-track by its roots and ledges, and come out panting on the point of Rumassala.' },
@@ -412,11 +412,11 @@ const rooms: RoomDef[] = [
           { if: { flag: 'galle_chest_solved' }, text: 'A chest of black wood bound with green copper, standing open and empty. On the lid five copper bosses stand in a row; three of them are pressed home.' },
           { text: 'A chest of black wood bound with green copper, salt-eaten and very old: it must have come out of the Avondster, a long time ago, in the days when the Company’s own divers worked her. It has no keyhole. On the lid, in a row, are five copper bosses, each cast with a device: an ANCHOR, a LION, a CROWN, a COCK and a SCROLL. Each will sink under a thumb. Somebody has scratched along the edge of the lid, in Dutch, with the point of a knife: ALS BOVEN DE POORT. As above the Gate.' },
         ],
-        read: 'ALS BOVEN DE POORT — “as above the Gate.” Whoever locked this chest set it to something that every man in the Company’s service at Galle saw each time he came home.',
+        read: 'ALS BOVEN DE POORT, “as above the Gate.” Whoever locked this chest set it to something that every man in the Company’s service at Galle saw each time he came home.',
         sequence: {
           verb: 'press', steps: ['cock', 'lion', 'scroll'], decoys: ['anchor', 'crown'], flag: 'galle_chest_solved',
           progress: 'The boss sinks under your thumb with a click, and stays down.',
-          fail: 'The boss sinks — and inside the lid something lets go with a snap. Every boss springs up again, flush. Whatever order the Company had in mind, that was not it.',
+          fail: 'The boss sinks, and inside the lid something lets go with a snap. Every boss springs up again, flush. Whatever order the Company had in mind, that was not it.',
           solved: [
             { msg: 'The scroll goes down last, and a bar slides somewhere inside the wood with a sound like a sigh. The lid comes up as if it had been oiled yesterday. Inside, bedded in rotten baize, lies a broad dish of black silver with the Company’s cipher in the well, and under it a handful of coin that the sea has not managed to reach.',
               giveItem: 'galle_avondster_plate', xp: 320, discover: ['galle_avondster_chest', 'The Company’s chest from the Avondster', 80], rumor: '{name} has opened the old Company chest that Black Hendrik’s men could never break.' },
@@ -448,7 +448,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_koggala', region: 'galle', title: 'Koggala Lake', terrain: 'lake', flags: ['water'], fish: 'lagoon', xy: [5, 0],
     ambient: ['A buffalo lies in the shallows with only its nose and horns showing.', 'A cormorant stands on a stake with its wings hung out to dry.', 'From one of the islands comes a thread of smoke, and the sound of a temple bell.'],
-    desc: 'Behind the coast road, shut off from the sea by a bar of sand, lies a great still lake full of islands. Some are only rocks with a tree on them; some hold a hut and a patch of plantains; on one a small white temple stands among palms. Cinnamon grows wild along the shore, and men pole about among the reeds in dug-outs so narrow that they seem to be standing on the water. The lake is beautiful and not altogether safe: the buffalo are half wild, and they are not the largest things in it. The road runs west and east.',
+    desc: 'Behind the coast road, shut off from the sea by a bar of sand, lies a great still lake full of islands. Some are only rocks with a tree on them; some hold a hut and a patch of plantains; on one a small white temple stands among palms. Cinnamon grows wild along the shore, and men pole about among the reeds in dug-outs so narrow that they seem to be standing on the water. The lake is beautiful and not altogether safe: the buffalo are half wild, and they are not the largest things in it. Small fish dimple the surface, and a man with a line could fill a basket. The road runs west and east.',
     descNight: 'The lake holds the stars without a ripple, and the islands float on it like clouds. Frogs are calling in thousands. Something heavy goes into the water from the bank, and the frogs stop. The road runs west and east.',
     exits: { west: 'galle_talpe', east: 'galle_weligama' },
     details: {
@@ -463,7 +463,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_weligama', region: 'galle', title: 'Weligama Bay', terrain: 'beach', flags: ['water'], fish: 'open_sea', stations: ['fire'], xy: [6, 0],
     ambient: ['Women sit in a row beating soaked husk with mallets, in time, talking the whole while.', 'A catamaran comes in over the surf with its sail down and a seer-fish across the thwarts.', 'Coir yarn hangs drying in long golden skeins between the palms.'],
-    desc: 'The road comes out on a broad, quiet bay, a sickle of sand with a small wooded island in the middle of it close enough to wade to. This is Weligama, the sandy village, and the whole of it smells of wet coconut husk: the husks are buried in pits along the shore to rot for half a year, then dug up and beaten into fibre and spun into the coir that rigs every ship in these seas. A little way inland, beside a spring, a figure twice the height of a man has been cut into the face of a boulder. The road runs west and east.',
+    desc: 'The road comes out on a broad, quiet bay, a sickle of sand with a small wooded island in the middle of it close enough to wade to. This is Weligama, the sandy village, and the whole of it smells of wet coconut husk: the husks are buried in pits along the shore to rot for half a year, then dug up and beaten into fibre and spun into the coir that rigs every ship in these seas. A little way inland, beside a spring, a figure twice the height of a man has been cut into the face of a boulder. The fishing here is spoken well of, and a baited line would prove it. The road runs west and east.',
     descNight: 'The bay is a curve of grey sand under the stars, and the little island a black cut-out. Lights move out on the water where the men are fishing by torch. The road runs west and east.',
     exits: { west: 'galle_koggala', east: 'galle_matara' },
     details: {
@@ -483,7 +483,7 @@ const rooms: RoomDef[] = [
           wrong: 'You say it aloud. The Leper King goes on looking over your head at the sea, as he has for a thousand years.',
           flag: 'galle_king_solved',
           solved: [
-            { msg: 'You say it, and it seems too simple — the commonest thing on the coast. But your fingers are in the groove, and the little slab tilts out on a pivot of stone as sweetly as a drawer. In the hollow behind it stands a cup: half a king-coconut shell, rubbed thin as an eggshell, on a foot of old silver.',
+            { msg: 'You say it, and it seems too simple, the commonest thing on the coast. But your fingers are in the groove, and the little slab tilts out on a pivot of stone as sweetly as a drawer. In the hollow behind it stands a cup: half a king-coconut shell, rubbed thin as an eggshell, on a foot of old silver.',
               giveItem: 'galle_leper_kings_cup', xp: 200, discover: ['galle_leper_king', 'The riddle of the Leper King', 60], rumor: '{name} has told the Leper King of Weligama what cured him.' },
           ],
         } },
@@ -510,7 +510,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_nilwala', region: 'galle', title: 'The Nilwala Bank', terrain: 'river', flags: ['water'], fish: 'river', xy: [7, 1],
     ambient: ['A log drifting by the far bank opens one yellow eye.', 'A kingfisher goes upstream like a thrown jewel.', 'The reeds part and close again, though there is no wind.'],
-    desc: 'North of the town the Nilwala winds through low, drowned country: paddy on one hand, reed-beds on the other, and between them a river the colour of jade that has the worst name in Ceylon. The washermen beat their clothes inside a fence of stakes; the cattle are watered from a trough. Above the bend a bar of gravel has built up where a stream comes in from the gem country of Morawaka, and men who do not mind the risk come here to wash it. The path leads back south to the town.',
+    desc: 'North of the town the Nilwala winds through low, drowned country: paddy on one hand, reed-beds on the other, and between them a river the colour of jade that has the worst name in Ceylon. The washermen beat their clothes inside a fence of stakes; the cattle are watered from a trough. Above the bend a bar of gravel has built up where a stream comes in from the gem country of Morawaka, and men who do not mind the risk come here to wash it. Something turns beneath the surface now and then: good water for a line. The path leads back south to the town.',
     descNight: 'The river is perfectly quiet. Along the far bank, where the starlight catches them, there are a number of small paired reflections, low down on the water, that are not stars. The path leads back south.',
     exits: { south: 'galle_matara' },
     details: {
@@ -523,7 +523,7 @@ const rooms: RoomDef[] = [
   {
     id: 'galle_dondra', region: 'galle', title: 'Dondra Head', terrain: 'ruin', flags: ['safe', 'sacred', 'water'], fish: 'open_sea', xy: [8, 0],
     ambient: ['The wind has come three thousand miles to reach this place and does not stop for it.', 'A pilgrim lays a blue water-lily on a fallen pillar, and stands a moment.', 'The sea breaks on three sides at once.'],
-    desc: 'The island ends here. A low green point runs out into the surf, and beyond its last rock there is no land in all the world to the south. This was Devinuwara, the City of the Gods: a temple of a thousand pillars with a roof of gilded copper that sailors steered by, sacred to Upulvan, the god the colour of the blue water-lily. The Portuguese sacked it in a single day in 1587. What is left is a field of broken granite among the palms — pillars standing, pillars leaning, pillars lying like felled trees — one stone doorway upright among them, and a small new shrine where the lamp has been lit again. The road runs west to Matara and east along the coast.',
+    desc: 'The island ends here. A low green point runs out into the surf, and beyond its last rock there is no land in all the world to the south. This was Devinuwara, the City of the Gods: a temple of a thousand pillars with a roof of gilded copper that sailors steered by, sacred to Upulvan, the god the colour of the blue water-lily. The Portuguese sacked it in a single day in 1587. What is left is a field of broken granite among the palms (pillars standing, pillars leaning, pillars lying like felled trees) one stone doorway upright among them, and a small new shrine where the lamp has been lit again. Something turns beneath the surface now and then: good water for a line. The road runs west to Matara and east along the coast.',
     descNight: 'A single lamp burns in the little shrine, and the broken pillars stand round it in the starlight like a crowd that has come to watch. The sea is very loud. The road runs west and east.',
     exits: { west: 'galle_matara', east: 'galle_dondra_road' },
     details: {
@@ -543,7 +543,7 @@ const rooms: RoomDef[] = [
           wrong: 'You speak a name into the wind. The wind takes it away over the sea, and the doorway stands as it stood.',
           flag: 'galle_lily_solved',
           solved: [
-            { msg: 'You say his name on his own threshold, and stoop, because it seems the thing to do — and the square stone under your hand rocks. It lifts as easily as the lid of a box. Beneath it, in a hollow lined with gold leaf that still shines, a single blue stone lies on a folded cloth: a sapphire, cut by some patient hand into an eight-petalled water-lily. Somebody hid the god’s own jewel under the god’s own door on the morning the Portuguese came, and did not live to fetch it.',
+            { msg: 'You say his name on his own threshold, and stoop, because it seems the thing to do, and the square stone under your hand rocks. It lifts as easily as the lid of a box. Beneath it, in a hollow lined with gold leaf that still shines, a single blue stone lies on a folded cloth: a sapphire, cut by some patient hand into an eight-petalled water-lily. Somebody hid the god’s own jewel under the god’s own door on the morning the Portuguese came, and did not live to fetch it.',
               giveItem: 'galle_blue_lily', xp: 380, discover: ['galle_blue_lily_found', 'The Blue Water-Lily of Dondra', 100], rumor: '{name} has lifted the threshold-stone at Dondra and found what was hidden there when the thousand pillars fell.' },
             { rep: ['sangha', 3] },
           ],

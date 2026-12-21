@@ -42,6 +42,7 @@ body.admin #form-login .btn.primary, body.admin #form-password .btn.primary { ma
 .stat b { display: block; font-size: 1.7rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 0.78rem; color: var(--dim); }
 .stat.warn b { color: var(--red); }
+span.warn { color: var(--red); }
 
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.3em 1.2em; font-size: 0.88rem; }
 .facts dt { color: var(--dim); }

@@ -11,7 +11,7 @@ import { tools } from './items_tools';
  * in which case a teacher, a book or a quest must grant it.
  *
  * Tools listed must be in hand; ingredients need only be carried. Inputs may be an
- * item id or `tag:<tag>` (any item with that tag — the cheapest is used first, and
+ * item id or `tag:<tag>` (any item with that tag, the cheapest is used first, and
  * one-of-a-kind things are never used up by a tag).
  */
 
@@ -308,7 +308,7 @@ const gunsmithing: RecipeDef[] = [
   powder('paper_cartridge', 0, [['gunpowder', 1], ['lead_balls', 1], ['cartridge_paper', 1]], { qty: 12 }),
   powder('lead_balls', 3, [['lead_bar', 1]], { qty: 3, station: 'fire' }),
   powder('gun_kit', 8, [['iron_ingot', 1], ['cotton_cloth', 1], ['coconut_oil', 1]]),
-  powder('gunpowder', 10, [['saltpetre', 3], ['sulphur', 1], ['charcoal', 1]], { qty: 2, tools: ['mortar'], desc: 'Three parts nitre, one of brimstone, one of charcoal — ground wet, and nowhere near a pipe.' }),
+  powder('gunpowder', 10, [['saltpetre', 3], ['sulphur', 1], ['charcoal', 1]], { qty: 2, tools: ['mortar'], desc: 'Three parts nitre, one of brimstone, one of charcoal, ground wet, and nowhere near a pipe.' }),
   powder('fine_cartridge', 30, [['gunpowder', 2], ['lead_balls', 1], ['cartridge_paper', 1], ['tallow', 1]], { qty: 12 }),
   gun('flintlock_pistol', 25, [['gun_lock', 1], ['gun_barrel', 1], ['plank', 1]], { time: 6 }),
   gun('fowling_piece', 28, [['gun_lock', 1], ['gun_barrel', 1], ['plank', 2]], { time: 6 }),

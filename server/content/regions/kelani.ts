@@ -74,9 +74,9 @@ const items: ItemDef[] = [
   // Things carried for other people
   item('kelani_lancet_case', 'surgeon’s lancet case', 'misc', 0.4, 0, 'A flat case of worn green leather holding two lancets, a square of lint and a dozen ivory points, each tipped with a dried brown speck and wrapped in a twist of paper. Mr. Lourensz handles it as if it held the Regalia.', { bound: true, keywords: ['case', 'lancet', 'lancets'] }),
   item('kelani_areca_tally', 'carriers’ tally-cord', 'book', 0.1, 0, 'A length of coir cord knotted at intervals, with a strip of palm-leaf tied to it, scratched over in a carrier’s rough hand. It was lying among the gunny sacks in the ruins of Sitawaka.', { bound: true, keywords: ['tally', 'cord', 'tally-cord'],
-    read: 'The knots are easy to count. Forty: “taken up at Ruwanwella, forty amunams, for Cassim Lebbe of Hanwella.” Then four, set apart, with a mark pressed into a dab of clay — a flat cap and a staff: “paid at the thorn-gate, the King’s tenth.” Then thirty-six: “passed the gate.” The Kandyans took their duty and let the load go by. Whoever emptied these sacks, it was done on this side of the frontier.' }),
+    read: 'The knots are easy to count. Forty: “taken up at Ruwanwella, forty amunams, for Cassim Lebbe of Hanwella.” Then four, set apart, with a mark pressed into a dab of clay, a flat cap and a staff: “paid at the thorn-gate, the King’s tenth.” Then thirty-six: “passed the gate.” The Kandyans took their duty and let the load go by. Whoever emptied these sacks, it was done on this side of the frontier.' }),
   item('kelani_ensigns_chit', 'Ensign’s chit', 'book', 0.05, 0, 'A page torn from an order-book and signed with a flourish that has not quite made up its mind.', { bound: true, article: 'an', keywords: ['chit', 'paper'],
-    read: 'Hanwella Post. — The bearer has brought in intelligence of the first consequence respecting the frontier, at some hazard, and is to be assisted by all persons in the pay of Government. — H. Fenwick, Ensign, 51st Regt.' }),
+    read: 'Hanwella Post.; The bearer has brought in intelligence of the first consequence respecting the frontier, at some hazard, and is to be assisted by all persons in the pay of Government.; H. Fenwick, Ensign, 51st Regt.' }),
   item('kelani_gate_leave', 'talipot leaf of leave', 'book', 0.05, 0, 'A strip of talipot palm-leaf, written on with a stylus and rubbed with lamp-black, and tied with a thread of the King’s colours.', { bound: true, keywords: ['leaf', 'leave', 'talipot', 'pass'],
     read: 'In round Sinhala letters: “By the word of the Disawa of the Three Korales, given at the thorn-gate of Sitawaka. The bearer told the truth when a lie would have paid better. Let the watchers at the gates of the King’s country look at this face and remember it.”' }),
   // Things found only here
@@ -91,7 +91,7 @@ const rooms: RoomDef[] = [
   {
     id: 'kelani_ferry', region: 'kelani', title: 'The Kelani Ferry', terrain: 'road', flags: ['water'], fish: 'river', xy: [0, 0],
     ambient: ['The ferry creaks out along its hawser, loaded to the planks with pilgrims and one unwilling bullock.', 'Washerwomen slap wet cloth on the river stones, in a rhythm like slow applause.', 'A kingfisher goes down the bank, a streak of blue too bright to be a real colour.'],
-    desc: 'The road from Colombo comes down through plantain gardens to the bank of the Kelani, here two hundred yards wide, brown, and sliding seaward with deceptive calm. A ferry of two canoes lashed under a deck of planks plies across on a coir hawser to the north bank, where the white dome of the great temple shows above the palms. Bullock carts wait their turn in the shade; women beat washing on the stones. The road to Colombo runs west, the ferry crosses north, and a cart-track follows the south bank east, up-river.',
+    desc: 'The road from Colombo comes down through plantain gardens to the bank of the Kelani, here two hundred yards wide, brown, and sliding seaward with deceptive calm. A ferry of two canoes lashed under a deck of planks plies across on a coir hawser to the north bank, where the white dome of the great temple shows above the palms. Bullock carts wait their turn in the shade; women beat washing on the stones. The fishing here is spoken well of, and a baited line would prove it. The road to Colombo runs west, the ferry crosses north, and a cart-track follows the south bank east, up-river.',
     descNight: 'The river is a wide darkness with a sound in it. A lantern swings on the ferry, moored for the night against the bank, and across the water a single lamp burns high up where the temple must be. The road runs west to Colombo; the cart-track follows the bank east.',
     exits: {
       north: { to: 'kelani_temple', msg: 'You step onto the ferry among the pilgrims. The ferryman leans on the hawser, hand over hand, and the double canoe crabs out across the brown water. Half-way over, the whole white temple stands up out of the palms at once.' },
@@ -137,7 +137,7 @@ const rooms: RoomDef[] = [
           ],
         } },
       { id: 'murals', name: 'new murals', keywords: ['murals', 'mural', 'paintings', 'painting', 'wall', 'walls'],
-        desc: 'Along the image-house wall the story is half painted. Two kings with cobra-hoods rising behind their heads face each other across a river, their armies drawn up in rows like beads; between them stands a throne crusted with painted gems, and above it — only sketched as yet, in a thin red line — a seated figure coming down through the air. The painter has got as far as the left-hand king’s moustache.' },
+        desc: 'Along the image-house wall the story is half painted. Two kings with cobra-hoods rising behind their heads face each other across a river, their armies drawn up in rows like beads; between them stands a throne crusted with painted gems, and above it (only sketched as yet, in a thin red line) a seated figure coming down through the air. The painter has got as far as the left-hand king’s moustache.' },
     ],
   },
   // ─────────────────────────────── The river road ───────────────────────────────
@@ -185,7 +185,7 @@ const rooms: RoomDef[] = [
   {
     id: 'kelani_kaduwela', region: 'kelani', title: 'Kaduwela Ferry and Rest-House', terrain: 'village', flags: ['safe', 'inn', 'water'], fish: 'river', stations: ['fire'], xy: [2, 0],
     ambient: ['A carter backs his bullocks into the shade, talking to them like a disappointed uncle.', 'The smell of frying onions and curry-leaf drifts out of the rest-house kitchen.', 'Somewhere behind the rest-house a rice-pounder thumps, steady as a heart.'],
-    desc: 'A village strung along the river road where a second ferry crosses to the north bank. Its heart is a long, low rest-house with a veranda on three sides, where carters, pilgrims and pedlars eat off plantain leaves and sleep in rows. Beside it stand the four carved pillars and fallen roof of a much older wayside hall, an ambalama, with a jak tree growing up through the middle. The road runs west toward Colombo and east toward Hanwella; a path goes north along the bank to the timber-men’s reach, and another south to the devale.',
+    desc: 'A village strung along the river road where a second ferry crosses to the north bank. Its heart is a long, low rest-house with a veranda on three sides, where carters, pilgrims and pedlars eat off plantain leaves and sleep in rows. Beside it stand the four carved pillars and fallen roof of a much older wayside hall, an ambalama, with a jak tree growing up through the middle. Fish rise here through the day, and a line cast from the bank would do well. The road runs west toward Colombo and east toward Hanwella; a path goes north along the bank to the timber-men’s reach, and another south to the devale.',
     descNight: 'The rest-house veranda is a row of sleepers rolled in their cloths, with one lamp left burning for late comers. The river slides by below. The road runs west and east; paths go north and south.',
     exits: { west: 'kelani_river_road', east: 'kelani_hanwella_road', north: 'kelani_timber_reach', south: 'kelani_devale' },
     details: {
@@ -219,7 +219,7 @@ const rooms: RoomDef[] = [
   {
     id: 'kelani_timber_reach', region: 'kelani', title: 'The Timber Reach', terrain: 'river', flags: ['water'], fish: 'river', stations: ['workbench'], xy: [2, 1],
     ambient: ['A raftsman walks a floating log from end to end without looking down.', 'Two logs grind together in the eddy with a groan like a door in a ruined house.', 'An axe is ringing somewhere back in the trees, two strokes and a pause, two strokes and a pause.'],
-    desc: 'Below a bend the river slackens into a long brown pool, and here the timber of the upper valley is gathered: whole trunks of halmilla, jak and nadun, branded with their owners’ marks and lashed with jungle-creeper into rafts a hundred feet long. The raftsmen live on them, in huts of leaf, and cook on hearths of clay. On the bank is a saw-pit and a rough bench; behind it the forest comes down to the water, already thinned by the axe. The path goes back south to Kaduwela.',
+    desc: 'Below a bend the river slackens into a long brown pool, and here the timber of the upper valley is gathered: whole trunks of halmilla, jak and nadun, branded with their owners’ marks and lashed with jungle-creeper into rafts a hundred feet long. The raftsmen live on them, in huts of leaf, and cook on hearths of clay. On the bank is a saw-pit and a rough bench; behind it the forest comes down to the water, already thinned by the axe. The water here is good fishing, and a patient hand with a line would not wait long. The path goes back south to Kaduwela.',
     descNight: 'The rafts lie along the bank like sleeping cattle, each with a spark of fire on it. The river is very quiet here at night; a careful man listens for paddles. The path goes back south.',
     exits: { south: 'kelani_kaduwela' },
     details: {
@@ -307,14 +307,14 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'stone_seat', name: 'stone seat', keywords: ['seat', 'bench', 'stone'],
         desc: 'A bench of dressed stone under the tamarind, worn into two comfortable hollows and facing the finest view of the river in the low country.',
-        read: 'Cut along the back, in letters filled with moss: “HIER RUST IK. I. G. VAN ANGELBEEK 1794.” — Here I rest. The last Dutch Governor liked the view. Two years later he signed the island away.' },
+        read: 'Cut along the back, in letters filled with moss: “HIER RUST IK. I. G. VAN ANGELBEEK 1794.”; Here I rest. The last Dutch Governor liked the view. Two years later he signed the island away.' },
     ],
     discover: ['Hanwella Fort', 20],
   },
   {
     id: 'kelani_hanwella_bazaar', region: 'kelani', title: 'Hanwella Bazaar and Landing', terrain: 'town', flags: ['safe', 'market', 'water'], fish: 'river', stations: ['forge', 'fire', 'workbench'], xy: [4, -1],
     ambient: ['A smith’s hammer rings three times and stops while he looks at what he has done.', 'A string of pingo-bearers comes down to the landing at a jog, baskets swinging.', 'A clerk reads a deed aloud, very fast, to a man who cannot read and is not listening.'],
-    desc: 'Under the fort bluff a single street runs down to a landing-place of logs, where padda-boats load for Colombo. It is a market for everything the frontier sends down: areca in mountains of gunny sacks, jaggery in leaf-wrapped cakes, wild honey, beeswax, deer-horn, and now and then something small and bright that changes hands under a cloth. A smithy stands open to the street, breathing heat. At the top of the street is the Mudaliyar’s walauwa, a deep veranda behind a white wall. Steps climb north to the fort; a path leads east up to the kitul slopes.',
+    desc: 'Under the fort bluff a single street runs down to a landing-place of logs, where padda-boats load for Colombo. It is a market for everything the frontier sends down: areca in mountains of gunny sacks, jaggery in leaf-wrapped cakes, wild honey, beeswax, deer-horn, and now and then something small and bright that changes hands under a cloth. A smithy stands open to the street, breathing heat. At the top of the street is the Mudaliyar’s walauwa, a deep veranda behind a white wall. Fish shoal in the shallows, easy work for a line. Steps climb north to the fort; a path leads east up to the kitul slopes.',
     descNight: 'The street is shuttered, the smithy fire banked to a red eye. Boats knock gently together at the landing. Steps climb north to the fort; a path leads east.',
     exits: { north: 'kelani_hanwella', east: 'kelani_kitul_hills' },
     details: {
@@ -346,7 +346,7 @@ const rooms: RoomDef[] = [
   {
     id: 'kelani_elephant_ford', region: 'kelani', title: 'The Elephant Ford', terrain: 'plain', flags: ['water'], fish: 'river', xy: [4, 1],
     ambient: ['A fish-eagle calls from a dead tree, a wild laughing yelp.', 'Deer come down to the far bank, drink with their ears turning, and are gone.', 'The river chuckles over the shingle, shallow and bright.'],
-    desc: 'North of the fort the river spreads thin over a bar of shingle, and the bank on both sides is trodden into a broad road of mud. It was not made by people. Every footprint in it is the size of a winnowing-basket, and the trees on either hand are rubbed smooth and grey to twice the height of a man. A huge old kumbuk leans over the water, its roots standing out of the bank like a cage. The herds cross here at dusk, from the forest to the river meadows and back. The path climbs south to the fort.',
+    desc: 'North of the fort the river spreads thin over a bar of shingle, and the bank on both sides is trodden into a broad road of mud. It was not made by people. Every footprint in it is the size of a winnowing-basket, and the trees on either hand are rubbed smooth and grey to twice the height of a man. A huge old kumbuk leans over the water, its roots standing out of the bank like a cage. The herds cross here at dusk, from the forest to the river meadows and back. The water moves with fish, and anyone with a line and patience would find them. The path climbs south to the fort.',
     descNight: 'The ford is a sheet of broken moonlight. Out in the middle of it something enormous is standing perfectly still. The path climbs south to the fort.',
     exits: { south: 'kelani_hanwella' },
     details: {
@@ -371,7 +371,7 @@ const rooms: RoomDef[] = [
   {
     id: 'kelani_river_gorge', region: 'kelani', title: 'The Rapids below Sitawaka', terrain: 'river', flags: ['water'], fish: 'hill_stream', xy: [5, 0],
     ambient: ['Spray drifts off the rapid and hangs in the sun, with a piece of rainbow in it.', 'A man stands in the eddy up to his thighs, turning a basket round and round, round and round.', 'A mahseer rolls in the tail of the pool, bronze and as long as an arm.'],
-    desc: 'Here the Kelani stops being a low-country river. It comes down between black rocks in a slope of white water, and below the rapid it has thrown up a long bar of gravel, grey and rust and wine-red, where every flood leaves something new. Men have been washing this gravel since before there were kings to take a share of what they found. The frontier road climbs the bank above the noise. Hanwella is west; the road goes on east toward Sitawaka; a path climbs south into the kitul hills.',
+    desc: 'Here the Kelani stops being a low-country river. It comes down between black rocks in a slope of white water, and below the rapid it has thrown up a long bar of gravel, grey and rust and wine-red, where every flood leaves something new. Men have been washing this gravel since before there were kings to take a share of what they found. The frontier road climbs the bank above the noise. The water moves with fish, and anyone with a line and patience would find them. Hanwella is west; the road goes on east toward Sitawaka; a path climbs south into the kitul hills.',
     descNight: 'The rapid is a long pale roar in the dark. The gravel bar shows grey beside it. The road runs west and east above the bank; a path climbs south.',
     exits: { west: 'kelani_hanwella', east: 'kelani_sitawaka_road', south: 'kelani_kitul_hills' },
     details: {
@@ -393,7 +393,7 @@ const rooms: RoomDef[] = [
     features: [
       { id: 'boundary_stone', name: 'boundary stone', keywords: ['stone', 'boundary', 'marks', 'squared'],
         desc: 'A squared block set upright at the roadside. On the western face is cut the monogram of the Dutch Company; on the eastern, a sun and a moon.',
-        read: 'West face: “VOC — 1766 — GRENS.” The frontier, as the Dutch agreed it after their war. East face: a sun and a moon, the King’s mark, which means: as long as these endure. Neither party asked the people who live between.' },
+        read: 'West face: “VOC (1766) GRENS.” The frontier, as the Dutch agreed it after their war. East face: a sun and a moon, the King’s mark, which means: as long as these endure. Neither party asked the people who live between.' },
     ],
     nodes: ['wood_apple_trees', 'areca_palms', 'deadfall'],
     spawns: [
@@ -404,7 +404,7 @@ const rooms: RoomDef[] = [
   {
     id: 'kelani_berendi', region: 'kelani', title: 'Berendi Kovil', terrain: 'ruin', flags: ['sacred', 'water'], fish: 'hill_stream', xy: [6, 1],
     ambient: ['The stream slides past the plinth with a sound like someone turning pages.', 'A peacock walks the length of the unfinished wall, trailing its train over the carvings.', 'A leaf comes down, turning, and settles on the bare stone where a god should be.'],
-    desc: 'Beside a clear stream stands the most beautiful ruin in the low country, and it was never anything else. A king began this temple to the god Bhairava two hundred years ago, in black stone cut as crisply as wood: a moulded plinth, a flight of steps, the first courses of a wall — and there the work stops, the chisel-marks still sharp, the blocks for the next course still lying numbered in the grass. Three carved bosses stand out from the face of the plinth. Fresh ash and a few red flowers show that somebody still comes. The path runs back south to the road.',
+    desc: 'Beside a clear stream stands the most beautiful ruin in the low country, and it was never anything else. A king began this temple to the god Bhairava two hundred years ago, in black stone cut as crisply as wood: a moulded plinth, a flight of steps, the first courses of a wall, and there the work stops, the chisel-marks still sharp, the blocks for the next course still lying numbered in the grass. Three carved bosses stand out from the face of the plinth. Fresh ash and a few red flowers show that somebody still comes. Something turns beneath the surface now and then: good water for a line. The path runs back south to the road.',
     descNight: 'The black plinth drinks the starlight. The stream talks to itself. Whatever was meant to live here has had two hundred years to arrive, and you find you do not want to be standing on its steps when it does. The path runs south.',
     exits: { south: 'kelani_sitawaka_road' },
     details: {
@@ -422,7 +422,7 @@ const rooms: RoomDef[] = [
         sequence: {
           verb: 'press', steps: ['bull', 'serpent', 'lion'], flag: 'kelani_kovil_solved',
           progress: 'The boss sinks a finger’s depth into its socket with a sound of stone on stone, and stays there.',
-          fail: 'The boss sinks — and somewhere inside the plinth a weight drops. All three spring out again, flush. The god has not been addressed correctly.',
+          fail: 'The boss sinks, and somewhere inside the plinth a weight drops. All three spring out again, flush. The god has not been addressed correctly.',
           solved: [
             { msg: 'The lion goes in last, and something that has waited two hundred years to move, moves. A slab in the face of the plinth turns on a pivot, and behind it is a hollow lined with copper, dry as a bone. In it, on a folded cloth that falls to dust as the air reaches it, lies a small trident of dark silver: the god’s own weapon, sent ahead to wait for him.',
               giveItem: 'kelani_silver_trident', xp: 240, discover: ['kelani_kovil_hollow', 'The hollow in the plinth of Berendi Kovil', 70], rumor: '{name} has found what the Lion King left under the plinth of Berendi Kovil.' },
@@ -450,7 +450,7 @@ const rooms: RoomDef[] = [
     },
     onEnter: [
       { if: { objectiveOpen: ['kelani_areca', 'tally'] },
-        do: [{ msg: 'The sacks under the lean-to are stencilled C. L. — Cassim Lebbe. You turn one over, and something falls out of its folds: a knotted cord with a strip of palm-leaf tied to it. A carriers’ tally. Whoever robbed them did not think it worth burning. (READ it.)',
+        do: [{ msg: 'The sacks under the lean-to are stencilled C. L.; Cassim Lebbe. You turn one over, and something falls out of its folds: a knotted cord with a strip of palm-leaf tied to it. A carriers’ tally. Whoever robbed them did not think it worth burning. (READ it.)',
           giveItem: 'kelani_areca_tally', setFlag: 'kelani_found_tally', questProgress: ['kelani_areca', 'tally'] }] },
     ],
     nodes: ['vine_tangle', { node: 'stone_quarry', desc: 'Behind the ramparts stands the face of banded grey gneiss the city was cut from, still scored by the wedges.' }],
@@ -490,7 +490,7 @@ const rooms: RoomDef[] = [
           wrong: 'You speak, and your voice goes down the stair and comes back unchanged. The lion looks through you.',
           flag: 'kelani_lion_door',
           solved: [
-            { msg: 'You say the name of a rice-field. For a moment nothing happens; then, with a long grinding sigh, the lion turns away from you on its pivots — and you understand that a counterweight has been hanging in the dark for two hundred years, waiting for a hand on the slab and a push in the one place a man would push who had been told what to say. The stair goes on down.',
+            { msg: 'You say the name of a rice-field. For a moment nothing happens; then, with a long grinding sigh, the lion turns away from you on its pivots, and you understand that a counterweight has been hanging in the dark for two hundred years, waiting for a hand on the slab and a push in the one place a man would push who had been told what to say. The stair goes on down.',
               xp: 200, discover: ['kelani_lion_door', 'The Lion’s Door at Sitawaka', 60] },
           ],
         } },
@@ -591,7 +591,7 @@ export const pack: ContentPack = {
   projects: [
     {
       id: 'kelani_ambalama', name: 'The Ambalama at Kaduwela', room: 'kelani_kaduwela',
-      desc: 'The old wayside hall at Kaduwela, where any traveller might sleep for nothing under a carved roof, has been a ruin for sixty years. Engeltina Hamine at the rest-house wants it raised again on its four old pillars, for the pilgrims who cannot pay her — which, she says, is most of them.',
+      desc: 'The old wayside hall at Kaduwela, where any traveller might sleep for nothing under a carved roof, has been a ruin for sixty years. Engeltina Hamine at the rest-house wants it raised again on its four old pillars, for the pilgrims who cannot pay her, which, she says, is most of them.',
       needs: [{ item: 'plank', qty: 30 }, { item: 'cut_stone', qty: 16 }, { item: 'roof_tiles', qty: 30 }, { item: 'lime_mortar', qty: 10 }, { item: 'rough_timber', qty: 10 }],
       labor: 240, flag: 'kelani_ambalama_built',
       site: 'Four carved pillars stand in the weeds beside the rest-house, with the fallen roof-timbers of the old ambalama rotting between them. (PROJECTS)',
