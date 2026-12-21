@@ -627,10 +627,31 @@
           node.append(d);
           return;
         }
+        // The company line: each soul coloured by kind — player, islander or creature.
+        const also = /^Also here: (.*)\.$/.exec(line);
+        if (also) {
+          const d = el('div', 'ln');
+          d.append(el('b', '', 'Also here:'), ' ');
+          also[1].split(', ').forEach((e, j) => {
+            if (j) d.append(', ');
+            const m = /^(.*?)(?:\s*\*\*(\[[!?]\])\*\*)?(\s*\(.*\))?$/.exec(e) || [e, e];
+            const base = m[1];
+            const low = base.toLowerCase();
+            let cls = 'name-mob';
+            if (names.players.has(base) || names.players.has(base.split(' (')[0])) cls = 'name-pc';
+            else if (names.npcs.some(n => n && n.toLowerCase() === low)) cls = 'name-npc';
+            d.append(el('span', cls, base));
+            if (m[2]) d.append(' ', el('b', '', m[2]));
+            if (m[3]) d.append(m[3]);
+          });
+          d.append('.');
+          node.append(d);
+          return;
+        }
         let cls = 'ln';
-        if (/^(Of note here:|Standing here:)/.test(line)) cls += ' ln-items';
+        if (/^Items:/.test(line)) cls += ' ln-items';
         else if (/^\(.*\)$/.test(line) || /\([A-Z][A-Z0-9 <>:,.''-]*\)[.!]?\s*$/.test(line)) cls += ' ln-act';
-        else if (i === 0) cls += ' ln-desc';
+        else if (i === 0 || (i === 1 && lines[0].startsWith('**'))) cls += ' ln-desc';
         const d = el('div', cls);
         inline(line, d);
         node.append(d);

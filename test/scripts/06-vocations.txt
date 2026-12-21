@@ -69,6 +69,7 @@ make polos curry
 !expect You need your cooking pot in hand for that. The jackfruit can lie at your feet while you work: DROP it here.
 drop jackfruit
 hold cooking pot
+get coconut
 !random 0.01
 make polos curry
 !expect You have made 3 bowls of polos curry.

@@ -78,4 +78,4 @@ balance
 withdraw rope
 !expect coil of coir rope
 !goto colombo_wharf
-!expect Pieter Jansz is checking bales
+!expect Also here: Pieter Jansz

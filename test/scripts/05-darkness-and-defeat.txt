@@ -20,7 +20,7 @@ hands
 !expect Left hand: a torch (lit).
 go cellar
 !expect The Cinnamon Godown Cellar
-!expect great rat-nest
+!expect Also here: a wharf rat
 look in chest
 !expect In the gnawed tea-chest
 search nest

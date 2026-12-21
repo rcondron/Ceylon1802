@@ -8,7 +8,7 @@ import * as items from '../items';
 import * as npcs from '../npcs';
 import * as quests from '../quests';
 import { mobs, mobsInRoom, players, playersInRoom, toRoom, type Mob, type Player } from '../state';
-import { bareAll, cap, chance, findMatch, fold, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pick, pluralize } from '../text';
+import { bareAll, cap, findMatch, fold, listJoin, matchesWholeWords, matchesWords, money, parseTarget, pluralize } from '../text';
 import { SLOT_LABEL, WEAR_SLOTS, type ExitDef, type RoomDef, type WearSlot } from '../types';
 import * as voc from '../vocations';
 import { exitOf, world } from '../world';
@@ -19,38 +19,18 @@ import { attrCheck, conditionOf, findNpc, findPlayerHere, splitOn, stowedItems, 
 
 /** Seeing the world: rooms, people, creatures and things. */
 
-const NUMBER_WORDS = ['no', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-
-function mobLines(p: Player, here: Mob[]): string[] {
-  const groups = new Map<string, Mob[]>();
-  for (const m of here) {
-    const fighting = m.targetId ? players.get(m.targetId) : undefined;
-    const key = `${m.def.id}|${fighting && fighting.roomId === m.roomId ? fighting.id : ''}`;
-    const g = groups.get(key);
-    if (g) g.push(m); else groups.set(key, [m]);
-  }
-  const out: string[] = [];
-  for (const g of groups.values()) {
-    const m = g[0];
-    const foe = m.targetId ? players.get(m.targetId) : undefined;
-    const fight = foe && foe.roomId === m.roomId ? `, fighting ${foe === p ? 'YOU' : foe.name}` : '';
-    if (g.length === 1) out.push(`${cap(combat.mobName(m, 'a'))} is here${fight}.`);
-    else out.push(`${cap(NUMBER_WORDS[g.length] ?? String(g.length))} ${pluralize(m.def.name)} are here${fight}.`);
-  }
-  return out;
-}
-
-function playerLine(o: Player): string {
+/** A player's entry in the room's "Also here" list. */
+function playerListing(o: Player): string {
   const title = o.title ? ` (${o.title})` : '';
-  let doing = 'is here';
-  if (o.isDown) doing = 'lies here unconscious';
-  else if (o.target) doing = 'is here, fighting';
-  else if (o.pose === 'sleeping') doing = 'is asleep here';
-  else if (o.pose === 'resting') doing = 'is resting here';
-  else if (o.pose === 'sitting') doing = 'is sitting here';
-  else if (o.session.fishing) doing = 'is fishing here';
-  else if (o.session.game) doing = 'is here, absorbed in a game';
-  return `${o.name}${title} ${doing}.`;
+  let state = '';
+  if (o.isDown) state = ' (unconscious)';
+  else if (o.target) state = ' (fighting)';
+  else if (o.pose === 'sleeping') state = ' (asleep)';
+  else if (o.pose === 'resting') state = ' (resting)';
+  else if (o.pose === 'sitting') state = ' (sitting)';
+  else if (o.session.fishing) state = ' (fishing)';
+  else if (o.session.game) state = ' (at a game)';
+  return `${o.name}${title}${state}`;
 }
 
 function exitsLine(p: Player, room: RoomDef): string {
@@ -86,20 +66,6 @@ export function roomData(p: Player, room: RoomDef): unknown {
 }
 
 /** Describe the room a player stands in. `full` forces the long description even in brief mode. */
-/** What each kind of workplace is for, as shown in a room. */
-const STATION_USE: Record<string, string> = {
-  fire: 'cook or brew at the fire',
-  forge: 'smelt and forge at the forge',
-  workbench: 'build at the workbench',
-  gunbench: 'work on firearms at the bench',
-  lapidary_wheel: 'CUT and POLISH gems at the wheel',
-  loom: 'weave at the loom',
-  still: 'distil at the still',
-  kiln: 'fire clay in the kiln',
-  tanning_vat: 'tan hides in the vat',
-  well: 'FILL a vessel at the well',
-};
-
 export function showRoom(p: Player, full = false): void {
   const room = world.rooms.get(p.roomId);
   if (!room) { p.send('error', 'You are nowhere. (Tell an admin!)'); return; }
@@ -124,36 +90,32 @@ export function showRoom(p: Player, full = false): void {
   if (full && isOutdoors(room)) {
     const region = world.regions.get(room.region);
     if (region) lines.push(`*${weatherText(weatherNow(region.climate), t)}*`);
-  } else if (!full && chance(0.22)) {
-    const pool = [...(room.ambient ?? []), ...(isOutdoors(room) ? world.regions.get(room.region)?.ambient ?? [] : [])];
-    if (pool.length) lines.push(`*${pick(pool)}*`);
   }
 
-  const feats = visibleFeatures(p, room);
-  if (feats.length) lines.push(`Of note here: ${listJoin(feats.map(f => `**${f.name}**`))}.`);
-  // A carcass cannot be carried off, but it lies where it fell rather than standing about like furniture.
-  const fixed = visibleFixtures(p);
-  const fixtures = fixed.filter(f => !f.state.creature);
-  const carcasses = fixed.filter(f => f.state.creature);
-  if (fixtures.length) lines.push(`Standing here: ${listJoin(fixtures.map(f => items.nameOf(f, { notes: true })))}.`);
-  const uses = [...voc.stationsHere(room.id)].map(s => STATION_USE[s]).filter(Boolean);
-  if (uses.length) lines.push(`Here you could ${listJoin(uses, 'or')}.`);
   lines.push(...voc.nodeLines(p, room));
   if (room.fish) lines.push('The water here looks worth fishing. (FISH)');
   lines.push(...voc.plotLines(p, room));
   lines.push(...voc.projectLines(p, room));
   lines.push(...voc.structureLines(p, room.id));
 
-  const loose = [...carcasses, ...items.looseInRoom(room.id)];
-  if (loose.length) lines.push(`Lying here: ${listJoin(loose.slice(0, 14).map(i => items.nameOf(i, { notes: true })))}${loose.length > 14 ? ', and more besides' : ''}.`);
-  for (const npc of npcs.npcsInRoom(room.id)) {
-    const doing = npcs.npcActivity(npc, p);
-    const work = quests.readyFor(p, npc.id).length ? ' **[?]**' : quests.availableFrom(p, npc.id).length ? ' **[!]**' : '';
-    lines.push(`${cap(npcs.npcLabel(p, npc))} ${doing ?? 'is here'}.${work}`);
-  }
-  lines.push(...mobLines(p, here));
-  for (const o of others) lines.push(playerLine(o));
+  // Everything on the ground or standing about, in one compact line.
+  const stuff = [...visibleFixtures(p), ...items.looseInRoom(room.id)];
+  if (stuff.length) lines.push(`Items: ${stuff.slice(0, 14).map(i => items.nameOf(i, { notes: true })).join(', ')}${stuff.length > 14 ? ', and more besides' : ''}.`);
   lines.push(exitsLine(p, room));
+
+  // Everyone present, in one line; what they are doing waits for a closer LOOK.
+  const folk: string[] = [];
+  for (const o of others) folk.push(playerListing(o));
+  for (const npc of npcs.npcsInRoom(room.id)) {
+    const work = quests.readyFor(p, npc.id).length ? ' **[?]**' : quests.availableFrom(p, npc.id).length ? ' **[!]**' : '';
+    folk.push(`${cap(npcs.npcLabel(p, npc))}${work}`);
+  }
+  for (const m of here) {
+    const foe = m.targetId ? players.get(m.targetId) : undefined;
+    const fight = foe && foe.roomId === m.roomId ? ` (fighting ${foe === p ? 'YOU' : foe.name})` : '';
+    folk.push(`${combat.mobName(m, 'a')}${fight}`);
+  }
+  if (folk.length) lines.push(`Also here: ${folk.join(', ')}.`);
   p.send('room', lines.join('\n'), roomData(p, room));
 }
 

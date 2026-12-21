@@ -4,7 +4,7 @@
 !spawn Kumara former_soldier
 !as Anula
 look
-!expect Kumara is here.
+!expect Also here: Kumara
 look kumara
 !expect Kumara has the look of a former soldier
 say Good morning to you. New off the boat?

@@ -31,7 +31,7 @@ accept mongooses
 bounties
 !expect (taken)
 !goto colombo_gardens
-!expect A mongoose is here.
+!expect a mongoose
 attack mongoose
 !fight
 !expect Put down 4 mongooses (1/4)

@@ -18,6 +18,7 @@
   --plum: #c59bd1;
   --pc: #6fd6e6;      /* players' names */
   --npc: #e597b6;     /* the names of the island's people */
+  --mob: #d98f5a;     /* the island's creatures */
   --hp: #c8503c;
   --sp: #c9a33f;
   --fp: #4f93b8;
@@ -47,6 +48,7 @@
   --plum: #7a4a8a;
   --pc: #0b6b7a;
   --npc: #94305a;
+  --mob: #9c5a22;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]):not([data-theme="light"]) {
@@ -66,6 +68,7 @@
     --plum: #7a4a8a;
     --pc: #0b6b7a;
     --npc: #94305a;
+    --mob: #9c5a22;
   }
 }
 
@@ -388,6 +391,7 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .m-echo::before { content: "› "; }
 .name-pc { color: var(--pc); font-weight: 600; }
 .name-npc { color: var(--npc); }
+.name-mob { color: var(--mob); }
 .m-note { color: var(--faint); font-family: var(--ui); font-size: 0.82em; text-align: center; }
 
 .more {
