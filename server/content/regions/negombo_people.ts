@@ -9,7 +9,7 @@ const deciding: Cond = { all: [{ objectiveOpen: ['negombo_night_boats', 'decide'
 export const negomboPeople: NpcDef[] = [
   // ─────────────────────────────── The canal ───────────────────────────────
   {
-    id: 'negombo_lockkeeper', name: 'Hendrik Toussaint', short: 'a stooped old Burgher with a pipe and a boat-hook', pronoun: 'he', keywords: ['lock-keeper', 'lockkeeper', 'keeper', 'hendrik', 'toussaint', 'burgher'],
+    id: 'negombo_lockkeeper', name: 'Hendrik Toussaint', short: 'a stooped old Burgher', pronoun: 'he', keywords: ['lock-keeper', 'lockkeeper', 'keeper', 'hendrik', 'toussaint', 'burgher'],
     desc: 'A long, stooped, weathered man in a faded blue coat with brass buttons that have outlasted two governments. He works the lock-gates with a boat-hook and an economy of movement that suggests he has done it thirty thousand times, which he has.',
     room: 'negombo_towpath', doing: 'is leaning on the lock-beam, smoking and watching the water', faction: 'merchants',
     schedule: [
@@ -57,7 +57,7 @@ export const negomboPeople: NpcDef[] = [
     secrets: ['He knows cinnamon is carried round his lock through the marsh at night, and says nothing because the peelers are his neighbours.'],
   },
   {
-    id: 'negombo_prawn_woman', name: 'Maria Kurera', short: 'a wiry, sun-blackened woman with her cloth kilted to the thigh', pronoun: 'she', keywords: ['prawn', 'woman', 'maria', 'kurera', 'fisher'],
+    id: 'negombo_prawn_woman', name: 'Maria Kurera', short: 'a wiry, sun-blackened woman', pronoun: 'she', keywords: ['prawn', 'woman', 'maria', 'kurera', 'fisher'],
     desc: 'A small, wiry, sun-blackened woman with her cloth kilted to the thigh and a rosary of lagoon-shell round her neck. She owns three kraals, eleven children and the loudest laugh on the lagoon.',
     room: 'negombo_prawn_kraals', doing: 'is wading the kraal fences with a scoop-net and a basket', faction: 'fishers',
     greeting: [
@@ -128,7 +128,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['An oruwa is a dug-out hull with sewn washstrakes and an outrigger; no nails are used.', 'Timber for planks grows along the stream on the red road east of the canal head.', 'The parish wants a great seine-boat built for the widows’ share.'],
   },
   {
-    id: 'negombo_patabendi', name: 'Dom Lourenço Pieris', short: 'a grave, grey-moustached man with a silver-headed cane', pronoun: 'he', keywords: ['patabendi', 'headman', 'dom', 'lourenco', 'lourenço', 'pieris'],
+    id: 'negombo_patabendi', name: 'Dom Lourenço Pieris', short: 'a grave, grey-moustached man', pronoun: 'he', keywords: ['patabendi', 'headman', 'dom', 'lourenco', 'lourenço', 'pieris'],
     desc: 'A tall, spare, grey-moustached man in a white cloth and a black coat a century out of fashion, carrying a cane with a silver fish for a handle. He is the Patabendi — hereditary headman of the Negombo fishers — and he stands on the beach at dawn the way a judge sits on a bench.',
     room: 'negombo_fish_beach', doing: 'stands on the auction stone, watching the catch come up the beach', faction: 'fishers',
     schedule: [
@@ -168,7 +168,7 @@ export const negomboPeople: NpcDef[] = [
     secrets: ['He will never name Kalu Juwan or any fisherman who paddles the night boats.'],
   },
   {
-    id: 'negombo_netmender', name: 'Achchi Anastasia', short: 'a tiny, ancient woman with a bone netting-needle', pronoun: 'she', keywords: ['achchi', 'anastasia', 'net-mender', 'netmender', 'old', 'woman', 'grandmother'],
+    id: 'negombo_netmender', name: 'Achchi Anastasia', short: 'a tiny, ancient woman', pronoun: 'she', keywords: ['achchi', 'anastasia', 'net-mender', 'netmender', 'old', 'woman', 'grandmother'],
     desc: 'A very small, very old woman sitting in the shade of a beached canoe with a drag-net spread over her knees. She holds the mesh taut with her toes and knots with a bone needle faster than you can follow, and has not looked at her hands since about 1760.',
     room: 'negombo_fish_beach', doing: 'sits in the shade of a hull, mending a net with fingers and toes', faction: 'fishers',
     greeting: [
@@ -195,7 +195,7 @@ export const negomboPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The bazaar, tavern and fort ───────────────────────────────
   {
-    id: 'negombo_trader', name: 'Uduma Lebbe Marikar', short: 'a stout trader in a white skull-cap', pronoun: 'he', keywords: ['trader', 'shopkeeper', 'moor', 'uduma', 'lebbe', 'marikar', 'merchant'],
+    id: 'negombo_trader', name: 'Uduma Lebbe Marikar', short: 'a stout trader', pronoun: 'he', keywords: ['trader', 'shopkeeper', 'moor', 'uduma', 'lebbe', 'marikar', 'merchant'],
     desc: 'A stout, soft-spoken Moorman in a white skull-cap and a checked sarong, with a pair of spectacles pushed up on his forehead and an abacus never far from his right hand. His shop goes back farther than seems possible and contains, as far as anyone has found, everything.',
     room: 'negombo_market', doing: 'is weighing something small and valuable on a brass scale', faction: 'merchants',
     schedule: [
@@ -241,7 +241,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['Mr. Quint at Kadirana is the only lawful buyer of cinnamon in the district.', 'The Dutch barred Moors from owning land.'],
   },
   {
-    id: 'negombo_landlord', name: 'Coenraad Schokman', short: 'a ramrod-straight old man with a white queue', pronoun: 'he', keywords: ['landlord', 'innkeeper', 'sergeant', 'coenraad', 'schokman', 'tavern-keeper'],
+    id: 'negombo_landlord', name: 'Coenraad Schokman', short: 'a ramrod-straight old man', pronoun: 'he', keywords: ['landlord', 'innkeeper', 'sergeant', 'coenraad', 'schokman', 'tavern-keeper'],
     desc: 'A ramrod-straight old man with a white pigtail tied in black ribbon and a face like a clenched fist. He was Sergeant-Major of the Company’s garrison at Negombo for twenty-two years and has kept its tavern for six, and wipes his counter as though it had insulted him.',
     room: 'negombo_tavern', doing: 'is polishing a pewter measure behind the counter', faction: 'merchants',
     greeting: [
@@ -275,7 +275,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['Negombo fort surrendered to Colonel Stuart on 9 February 1796 without a shot.', 'The paymaster hid the Company’s chest in the powder magazine and locked it “with the fort’s birthday”.', 'The date of the fort is carved over its gate.'],
   },
   {
-    id: 'negombo_commandant', name: 'Lieutenant Peverell', short: 'a sunburnt young officer with ink on his cuffs', pronoun: 'he', keywords: ['lieutenant', 'commandant', 'officer', 'peverell', 'james'],
+    id: 'negombo_commandant', name: 'Lieutenant Peverell', short: 'a sunburnt young officer', pronoun: 'he', keywords: ['lieutenant', 'commandant', 'officer', 'peverell', 'james'],
     desc: 'A sunburnt, fair-haired officer of perhaps twenty-three, in a red coat faded to the colour of brick and cuffs stained with ink. He commands the fort, the district and half a company of Malays, and has the look of a young man who was promised a war and given a ledger.',
     room: 'negombo_fort', doing: 'is writing at a camp-table in the shade of the guard-room veranda', faction: 'crown',
     schedule: [
@@ -313,7 +313,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['Cinnamon is the main revenue of the colony and a Government monopoly.', 'He has too few men to guard the lagoon mouth at night.', 'There is a reward of one rix-dollar for the marsh crocodile.'],
   },
   {
-    id: 'negombo_jemadar', name: 'Jemadar Drahman', short: 'a compact Malay officer with a kris in his sash', pronoun: 'he', keywords: ['jemadar', 'drahman', 'malay', 'soldier', 'sergeant'],
+    id: 'negombo_jemadar', name: 'Jemadar Drahman', short: 'a compact Malay officer', pronoun: 'he', keywords: ['jemadar', 'drahman', 'malay', 'soldier', 'sergeant'],
     desc: 'A compact, grizzled Malay native officer in a green jacket, with a wavy-bladed kris thrust through his sash and the stillness of a man who has nothing left to prove. A long scar runs from his ear into his collar.',
     room: 'negombo_fort', doing: 'is drilling a squad of Malays with a few quiet words', faction: 'crown',
     schedule: [
@@ -342,7 +342,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['The Ceylon Malays descend from soldiers and exiles brought from Java by the Dutch.'],
   },
   {
-    id: 'negombo_priest', name: 'Father Caetano', short: 'a lean brown priest in a patched cassock', pronoun: 'he', keywords: ['father', 'priest', 'caetano', 'rozario', 'padre'],
+    id: 'negombo_priest', name: 'Father Caetano', short: 'a lean brown priest', pronoun: 'he', keywords: ['father', 'priest', 'caetano', 'rozario', 'padre'],
     desc: 'A lean, brown, quick-moving Goan priest of the Oratory, in a cassock patched at both elbows and a pair of fisherman’s sandals. He has a surgeon’s hands and a preacher’s eyebrows, and is usually using one or the other.',
     room: 'negombo_church', doing: 'is changing a dressing on a fisherman’s gashed foot, talking the whole time', faction: 'fishers',
     greeting: [
@@ -371,7 +371,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['Catholic worship was banned under the Dutch and restored in 1796.', 'Oratorian priests from Goa, beginning with Joseph Vaz, kept the faith alive in secret.', 'Father Jacome Gonsalvez wrote the Passion play performed on Duwa.'],
   },
   {
-    id: 'negombo_carver', name: 'Juse Mendis', short: 'a bent old man with a chisel-scarred thumb', pronoun: 'he', keywords: ['carver', 'juse', 'mendis', 'old', 'man'],
+    id: 'negombo_carver', name: 'Juse Mendis', short: 'a bent old man', pronoun: 'he', keywords: ['carver', 'juse', 'mendis', 'old', 'man'],
     desc: 'A bent old man with a white stubble and a chisel-scarred thumb, sitting astride a bench in a shed full of wooden saints. He talks to the figures as he works, and now and then stops as if one had answered.',
     room: 'negombo_duwa', doing: 'is carving the fingers of a wooden hand, one curl at a time', faction: 'fishers',
     greeting: [
@@ -397,7 +397,7 @@ export const negomboPeople: NpcDef[] = [
   },
   // ─────────────────────────────── Kadirana ───────────────────────────────
   {
-    id: 'negombo_peeler_headman', name: 'Juanis de Zoysa', short: 'a lean man with a peeler’s knife at his waist', pronoun: 'he', keywords: ['headman', 'duraya', 'peeler', 'juanis', 'zoysa', 'de'],
+    id: 'negombo_peeler_headman', name: 'Juanis de Zoysa', short: 'a lean man', pronoun: 'he', keywords: ['headman', 'duraya', 'peeler', 'juanis', 'zoysa', 'de'],
     desc: 'A lean, upright, watchful man of fifty with a brass-handled peeling knife tucked into his waist-cloth and hands stained brown to the wrist. He is the Duraya — headman of the Kadirana peelers — answerable to the Government for every bush and to his people for every blow.',
     room: 'negombo_kadirana', doing: 'is walking the rows, testing a shoot here and there between finger and thumb', faction: 'cinnamon',
     schedule: [
@@ -437,7 +437,7 @@ export const negomboPeople: NpcDef[] = [
     secrets: ['He organises the night boats with Kalu Juwan and will admit it only to someone who has already heard it from Juwan.'],
   },
   {
-    id: 'negombo_overseer', name: 'Mr. Quint', short: 'a perspiring clerk under a green umbrella', pronoun: 'he', keywords: ['quint', 'overseer', 'clerk', 'assistant', 'superintendent', 'adrian'],
+    id: 'negombo_overseer', name: 'Mr. Quint', short: 'a perspiring clerk', pronoun: 'he', keywords: ['quint', 'overseer', 'clerk', 'assistant', 'superintendent', 'adrian'],
     desc: 'A plump, perspiring, anxious civilian in nankeen breeches and a broad hat, sitting at a folding table under a green umbrella with a pair of scales, a ledger and a bottle of ink that the heat keeps drying up. He is the Assistant to the Superintendent of Cinnamon, and looks as if the cinnamon were winning.',
     room: 'negombo_kadirana', doing: 'is weighing bark on a pair of scales and writing every weight in a ledger', faction: 'crown',
     schedule: [
@@ -468,7 +468,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['All cinnamon in Ceylon is a Government monopoly; about 400,000 pounds a year are shipped.', 'Surplus cinnamon is burned to keep the price up.', 'His ledgers show less bark than the gardens should yield.'],
   },
   {
-    id: 'negombo_widow', name: 'Podi Nona', short: 'a thin, tired young woman with a baby on her hip', pronoun: 'she', keywords: ['podi', 'nona', 'widow', 'woman', 'mother'],
+    id: 'negombo_widow', name: 'Podi Nona', short: 'a thin, tired young woman', pronoun: 'she', keywords: ['podi', 'nona', 'widow', 'woman', 'mother'],
     desc: 'A thin young woman with shadows under her eyes, working a scraping-blade one-handed over a length of bark while she jogs a baby on her hip with the other arm. Behind her, in the shed, an older child lies on a mat under a cloth, very still.',
     room: 'negombo_peelers_village', doing: 'is scraping a length of bark one-handed', faction: 'cinnamon',
     greeting: [
@@ -499,7 +499,7 @@ export const negomboPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The toddy gardens ───────────────────────────────
   {
-    id: 'negombo_tapper', name: 'Girigoris', short: 'a sinewy man with a rope round his ankles and a gourd at his hip', pronoun: 'he', keywords: ['tapper', 'girigoris', 'toddy', 'climber'],
+    id: 'negombo_tapper', name: 'Girigoris', short: 'a sinewy man', pronoun: 'he', keywords: ['tapper', 'girigoris', 'toddy', 'climber'],
     desc: 'A small, sinewy man made of rope and leather, with a loop of coir round his ankles, a broad knife in a wooden sheath at the small of his back and a gourd swinging at his hip. The soles of his feet are as hard as hoof.',
     room: 'negombo_coconut_estate', doing: 'is coming down a palm trunk like a man walking down stairs', faction: 'fishers',
     schedule: [
@@ -532,7 +532,7 @@ export const negomboPeople: NpcDef[] = [
     knowledge: ['Toddy is tapped from the unopened coconut flower, which is beaten daily and sliced.', 'Tappers cross between palm crowns on paired coir ropes.'],
   },
   {
-    id: 'negombo_distiller', name: 'Bastiana Rodrigo', short: 'a big, calm woman with a cloth tied over her hair', pronoun: 'she', keywords: ['distiller', 'bastiana', 'rodrigo', 'arrack', 'woman'],
+    id: 'negombo_distiller', name: 'Bastiana Rodrigo', short: 'a big, calm woman', pronoun: 'she', keywords: ['distiller', 'bastiana', 'rodrigo', 'arrack', 'woman'],
     desc: 'A big, calm, heavy-armed woman with a cloth tied over her hair against the smoke, feeding coconut husks to a fire with one hand and testing the drip from a bamboo pipe on the back of the other.',
     room: 'negombo_coconut_estate', doing: 'is tending a pot-still, tasting the drip from time to time', faction: 'merchants',
     greeting: [
@@ -560,7 +560,7 @@ export const negomboPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The night side ───────────────────────────────
   {
-    id: 'negombo_juwan', name: 'Kalu Juwan', short: 'a broad, very dark man with a paddle across his shoulders', pronoun: 'he', keywords: ['juwan', 'kalu', 'smuggler', 'man', 'boatman'],
+    id: 'negombo_juwan', name: 'Kalu Juwan', short: 'a broad, very dark man', pronoun: 'he', keywords: ['juwan', 'kalu', 'smuggler', 'man', 'boatman'],
     desc: 'A broad, very dark man in a fisherman’s loin-cloth, with a paddle across his shoulders and his hair tied in a knot. He stands so still against the bridge-stakes that you saw the stakes first. His eyes move, and nothing else does.',
     room: 'negombo_lagoon_mouth', doing: 'stands in the shadow at the bridge-foot, watching the channel', faction: 'smugglers',
     schedule: [
@@ -610,7 +610,7 @@ export const negomboPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The Lombard, and the Chilaw road ───────────────────────────────
   {
-    id: 'negombo_pawnbroker', name: 'Aletta Toussaint', short: 'a stout Burgher widow in a starched cap', pronoun: 'she',
+    id: 'negombo_pawnbroker', name: 'Aletta Toussaint', short: 'a stout Burgher widow', pronoun: 'she',
     keywords: ['widow', 'toussaint', 'aletta', 'pawnbroker', 'lombard', 'banker', 'mevrouw', 'broker'],
     desc: 'A stout, upright Dutch Burgher widow of fifty-odd, in a starched cap and a black gown twenty years out of fashion in Amsterdam, who keeps a counting-desk in the open front room of the tall house at the canal head. Her late husband was a clerk in the Company’s loan bank; when the Company went, she kept the ledgers, the iron chest and the habit. A brass-bound rule lies across her desk like a sceptre. The boatmen call her house the Lombard, and take their head-cloths off in it.',
     room: 'negombo_town_gate', doing: 'sits at a counting-desk in an open doorway, ruling a ledger with a brass-bound rule', faction: 'merchants',
@@ -657,7 +657,7 @@ export const negomboPeople: NpcDef[] = [
     secrets: ['Never says who has borrowed from her, least of all the Commandant.'],
   },
   {
-    id: 'negombo_tavalam_master', name: 'Meera Saibo', short: 'a lean, road-burnt Moorman among hobbled pack-bullocks', pronoun: 'he',
+    id: 'negombo_tavalam_master', name: 'Meera Saibo', short: 'a lean, road-burnt Moorman', pronoun: 'he',
     keywords: ['tavalam', 'caravan', 'trader', 'meera', 'saibo', 'moorman', 'bullocks', 'outpost', 'post'],
     desc: 'A lean Moorman of forty, burnt nearly black by the road, in a checked sarong and a skull-cap gone grey with dust. Around him a dozen small pack-bullocks stand hobbled under the trees with their wooden saddles stacked beside them, and bales, salt-bags, bundled hides and strings of deer-horn are piled on mats under a palm-leaf awning: a tavalam halt, the nearest thing to a shop between Negombo and the Deduru river.',
     room: 'negombo_chilaw_road', doing: 'is checking the hooves of a pack-bullock, with one eye on the road', faction: 'merchants',

@@ -7,7 +7,7 @@ go customs
 !expect The Customs House
 talk searcher
 !expect Josiah Tench says
-!expect You now know a red-faced Englishman in a snuff-coloured coat as Josiah Tench.
+!expect You now know a red-faced Englishman as Josiah Tench.
 go wharf
 south
 !expect The Water Gate

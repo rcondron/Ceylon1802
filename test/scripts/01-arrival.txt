@@ -33,7 +33,7 @@ look clerk
 !expect A thin young clerk
 talk clerk
 !expect Pieter Jansz says
-!expect You now know a thin young clerk with ink on his cuffs as Pieter Jansz.
+!expect You now know a thin young clerk as Pieter Jansz.
 !expect Work on offer: Come Ashore
 topics
 !expect You could ask about:

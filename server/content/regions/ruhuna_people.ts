@@ -11,7 +11,7 @@ const seeking: Cond = { any: [{ questActive: 'ruhuna_silver' }, { questDone: 'ru
 export const ruhunaPeople: NpcDef[] = [
   // ─────────────────────────────── Tangalle and the western road ───────────────────────────────
   {
-    id: 'ruhuna_kangany', name: 'Siyadoris Kangany', short: 'a bandy-legged, grey-whiskered man with a brass badge on a strap and a staff hung with bells', pronoun: 'he', keywords: ['siyadoris', 'kangany', 'tappal', 'overseer', 'postman', 'runner', 'man'],
+    id: 'ruhuna_kangany', name: 'Siyadoris Kangany', short: 'a bandy-legged, grey-whiskered man', pronoun: 'he', keywords: ['siyadoris', 'kangany', 'tappal', 'overseer', 'postman', 'runner', 'man'],
     desc: 'A small, bandy, grey-whiskered man of fifty-odd with calves like knotted rope and a brass plate on a strap across his chest, stamped with a crown and the word TAPPAL. He ran the Government’s letters for twenty years, and now sees that younger men run them. A staff with a bunch of iron bells at its head lies across his knees; the leather bag beside him is sealed with red wax, and he keeps one foot on it.',
     room: 'ruhuna_tangalle_road', doing: 'is sitting under the tamarind with a sealed leather bag under his foot, looking up the road', faction: 'crown',
     greeting: [
@@ -39,7 +39,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['Tappal runners carry the Government mail in eight-mile stages; the bells and torches are to warn bears and elephants.', 'East of his tree lie Tangalle, the chena lands, the Walawe ferry, the dunes and Hambantota.', 'All salt is a Government monopoly; smugglers carry it off the pans at night across the dunes.'],
   },
   {
-    id: 'ruhuna_commandant', name: 'Lieutenant Jasper Whitlock', short: 'a sunburnt, long-jawed young officer in a faded red coat', pronoun: 'he', keywords: ['whitlock', 'jasper', 'lieutenant', 'officer', 'commandant', 'subaltern', 'englishman'],
+    id: 'ruhuna_commandant', name: 'Lieutenant Jasper Whitlock', short: 'a sunburnt, long-jawed young officer', pronoun: 'he', keywords: ['whitlock', 'jasper', 'lieutenant', 'officer', 'commandant', 'subaltern', 'englishman'],
     desc: 'A long-jawed young man of five-and-twenty, burned the colour of a saddle, in a red coat faded to the pink of a prawn and nankeen trousers patched at the knee. He commands the fort of Tangalle, which is to say thirty Malay soldiers, two guns, and a flagstaff that he has had painted twice for want of other employment. A fowling-piece leans against his chair. There is a game-book open on the table, and it is a good deal fuller than the orderly-book beside it.',
     room: 'ruhuna_tangalle', doing: 'is sitting on the fort’s shady side with his boots on the wall, oiling the lock of a fowling-piece', faction: 'crown',
     greeting: [
@@ -73,7 +73,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['The fort of Tangalle has two guns and thirty Malay soldiers.', 'Salt-runners work the dunes of Karagan and the red ground of Ussangoda by night.', 'The hunters’ camp at Palatupana, east of Kirinda, is kept by a discharged serjeant.', 'Mr. Thwaite is the Agent of Revenue at Hambantota.'],
   },
   {
-    id: 'ruhuna_rest_keeper', name: 'Podi Singho Appu', short: 'a round, bustling man in a white jacket buttoned to the throat, with a ladle thrust through his belt like a sword', pronoun: 'he', keywords: ['podi', 'singho', 'appu', 'keeper', 'cook', 'resthouse', 'butler'],
+    id: 'ruhuna_rest_keeper', name: 'Podi Singho Appu', short: 'a round, bustling man', pronoun: 'he', keywords: ['podi', 'singho', 'appu', 'keeper', 'cook', 'resthouse', 'butler'],
     desc: 'A round, quick man of fifty in a white jacket buttoned to the throat and a tortoise-shell comb in his knot of hair, who moves about the long verandah of the rest-house as if it were the deck of a ship of which he was captain. He was head cook to the last Dutch commandeur of Matara, and the keeping of the Government rest-house at Tangalle is, in his view, a come-down that he bears for the sake of the kitchen. A ladle hangs through his belt. He has been known to draw it.',
     room: 'ruhuna_tangalle', doing: 'is driving a boy with a broom along the rest-house verandah, a yard at a time', faction: 'crown',
     greeting: [
@@ -104,7 +104,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['The rest-house was built by the Dutch Company in 1774; a bed is sixteen challis.', 'The best buffalo curd comes from Ukku Amma at Ambalantota, at the Walawe ferry.', 'B. de Zilva next door is vendue-master and lends money on pledges.'],
   },
   {
-    id: 'ruhuna_vendue_master', name: 'Bartholomeus de Zilva', short: 'a neat, sallow little Burgher in a rusty black coat, with an ivory hammer in his breast pocket', pronoun: 'he', keywords: ['zilva', 'de zilva', 'bartholomeus', 'vendue', 'vendue-master', 'auctioneer', 'burgher', 'pawnbroker'],
+    id: 'ruhuna_vendue_master', name: 'Bartholomeus de Zilva', short: 'a neat, sallow little Burgher', pronoun: 'he', keywords: ['zilva', 'de zilva', 'bartholomeus', 'vendue', 'vendue-master', 'auctioneer', 'burgher', 'pawnbroker'],
     desc: 'A small, sallow, exact man of sixty in a black coat gone green at the seams, with steel spectacles and an ivory hammer no longer than a spoon sticking out of his breast pocket. His room is a museum of other people’s misfortunes: a dead major’s camp-bed, a writer’s flute, a cocked hat on a nail, six pairs of boots in a row with a ticket on each. He knows to a duit what each fetched, what it was pledged for, and what its owner said on parting with it.',
     room: 'ruhuna_tangalle', doing: 'is writing tickets in a tiny hand and tying them to a row of boots', faction: 'merchants',
     greeting: [
@@ -144,7 +144,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['He lends three parts in ten on a pledge and holds it seven days; redemption costs a quarter more.', 'By law all wreck belongs to the Crown and must be declared to the Agent of Revenue at Hambantota.', 'A cabinet behind his curtain holds rare arms and jewels for old customers.'],
   },
   {
-    id: 'ruhuna_bazaar_trader', name: 'Engo Nona', short: 'a gaunt, brisk, betel-chewing woman with a bunch of keys at her waist', pronoun: 'she', keywords: ['engo', 'nona', 'trader', 'booth', 'shopkeeper', 'woman', 'bazaar'],
+    id: 'ruhuna_bazaar_trader', name: 'Engo Nona', short: 'a gaunt, brisk, betel-chewing woman', pronoun: 'she', keywords: ['engo', 'nona', 'trader', 'booth', 'shopkeeper', 'woman', 'bazaar'],
     desc: 'A gaunt, upright woman of fifty with red lips, a jacket fastened with a row of gold buttons that are her bank, and a cubit-rod tucked under her arm like an officer’s cane. Hers is the longest booth in the bazaar of Tangalle, and it holds the answer to the question every traveller is about to ask: what does a person need, east of here? She has been answering it for thirty years, and has it by heart.',
     room: 'ruhuna_tangalle', doing: 'is measuring cloth against a cubit-rod and talking to three customers at once', faction: 'merchants',
     greeting: [
@@ -171,7 +171,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['A traveller going east needs water, a chopper for thorn, a mammoty and rope.', 'Salt is a Government monopoly sold at Hambantota; smuggled salt is sold at night.', 'A Moor merchant at Hambantota keeps travellers’ money.'],
   },
   {
-    id: 'ruhuna_fish_woman', name: 'Sopi Nona', short: 'a big, hoarse-voiced woman with fish-scales to the elbow and a brass steelyard', pronoun: 'she', keywords: ['sopi', 'nona', 'fish-woman', 'auctioneer', 'fishwife', 'woman', 'steelyard'],
+    id: 'ruhuna_fish_woman', name: 'Sopi Nona', short: 'a big, hoarse-voiced woman', pronoun: 'she', keywords: ['sopi', 'nona', 'fish-woman', 'auctioneer', 'fishwife', 'woman', 'steelyard'],
     desc: 'A big woman of forty-five with a voice worn hoarse by twenty years of auctions held against the surf, sitting on a mat at the head of the strand as on a throne. A brass steelyard lies across her knees; a boy with a slate squats behind her; and the sand before her is laid out with the night’s catch in heaps, each of which she sells in the time it takes to draw a breath. The men catch the fish. It is perfectly understood on this beach that what happens to a fish afterwards is not their affair.',
     room: 'ruhuna_rekawa', doing: 'is selling a heap of seer-fish by auction in a voice like a saw, without rising from her mat', faction: 'fishers',
     greeting: [
@@ -198,7 +198,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['She buys fish at half its worth and sells tackle and bait.', 'Jamis Appu, once the best collector of turtle eggs on the coast, has for twelve years hidden the nests instead.', 'The lagoon behind the strand holds prawns and crocodiles.'],
   },
   {
-    id: 'ruhuna_watcher', name: 'Jamis Appu', short: 'a very old, very thin man the colour of driftwood, with a rag round his head', pronoun: 'he', keywords: ['jamis', 'appu', 'watcher', 'old man', 'old', 'turtle-man', 'seeya'],
+    id: 'ruhuna_watcher', name: 'Jamis Appu', short: 'a very old, very thin man', pronoun: 'he', keywords: ['jamis', 'appu', 'watcher', 'old man', 'old', 'turtle-man', 'seeya'],
     desc: 'A man so old and so dried by wind that he seems to be made of the same stuff as his hut: grey, salt-bleached, light enough to blow away. He wears a rag round his head and another round his loins, and carries a broom of twigs wherever he goes. By day he appears to be asleep. By night he is the only thing on three miles of beach that is entirely awake; and the fishers’ children believe that he can see in the dark, which, after twelve years of practice, is very nearly true.',
     room: 'ruhuna_rekawa', faction: 'fishers',
     doing: [
@@ -235,7 +235,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['Five kinds of sea-turtle nest on the strand south of Tangalle, on the rising tide, mostly on dark nights.', 'A light or a noise will turn a nesting turtle back to the sea.', 'He sweeps out each turtle’s track and plants marker-sticks in the wrong places to mislead egg-thieves.'],
   },
   {
-    id: 'ruhuna_librarian', name: 'the Venerable Indasara', short: 'a stout, short-sighted monk of fifty with ink on his thumb and a key on a cord round his wrist', pronoun: 'he', keywords: ['indasara', 'venerable', 'librarian', 'monk', 'keeper', 'bhikkhu'],
+    id: 'ruhuna_librarian', name: 'the Venerable Indasara', short: 'a stout, short-sighted monk of fifty', pronoun: 'he', keywords: ['indasara', 'venerable', 'librarian', 'monk', 'keeper', 'bhikkhu'],
     desc: 'A stout, placid monk with a round shaven head, eyes that he screws up at anything more than an arm’s length away, and a thumb permanently blackened with the lamp-soot that is rubbed into palm-leaf to make the letters show. The key of the library hangs on a cord round his wrist, and has worn a groove there. He has charge of four hundred books, some of them older than the oldest wall on the rock; he has read every one of them twice, and a few of them he suspects that nobody else alive has read at all.',
     room: 'ruhuna_mulkirigala', doing: 'is sitting before the library door with a palm-leaf book across his knees, rubbing soot into the letters with his thumb', faction: 'sangha',
     greeting: [
@@ -265,7 +265,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['The library of Mulkirigala holds some four hundred palm-leaf books, including the commentary without which the Great Chronicle cannot be understood.', 'A builders’ book in the press describes how the platform of the Yatala dagoba at Tissa may be opened.', 'The Venerable Kassapa, his fellow-novice, is clearing the great dagoba of Tissa by hand.'],
   },
   {
-    id: 'ruhuna_curd_woman', name: 'Ukku Amma', short: 'a broad, calm woman with forearms like a wrestler’s', pronoun: 'she', keywords: ['ukku', 'amma', 'curd-woman', 'curd woman', 'woman', 'dairy'],
+    id: 'ruhuna_curd_woman', name: 'Ukku Amma', short: 'a broad, calm woman', pronoun: 'she', keywords: ['ukku', 'amma', 'curd-woman', 'curd woman', 'woman', 'dairy'],
     desc: 'A broad, slow, comfortable woman of fifty with forearms like a wrestler’s and a white cloth bound round her hair. Her shed at the ferry is floored with red pots as a pond is floored with lily-leaves: two hundred of them, each with its disc of curd setting under a square of plantain leaf. She moves among them with a ladle and an expression of great peace, lifting a leaf here and there to look, and has never in her life been seen to hurry. Curd, she says, can tell.',
     room: 'ruhuna_ambalantota', doing: 'is ladling warm milk into a row of new red pots, one unhurried ladle to each', faction: 'merchants',
     greeting: [
@@ -322,7 +322,7 @@ export const ruhunaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── Hambantota and the salt ───────────────────────────────
   {
-    id: 'ruhuna_agent', name: 'Mr. Marmaduke Thwaite', short: 'a long, stooped, yellow-faced civilian in a green eye-shade, with a pen behind each ear', pronoun: 'he', keywords: ['thwaite', 'marmaduke', 'agent', 'collector', 'revenue', 'civilian', 'englishman'],
+    id: 'ruhuna_agent', name: 'Mr. Marmaduke Thwaite', short: 'a long, stooped, yellow-faced civilian', pronoun: 'he', keywords: ['thwaite', 'marmaduke', 'agent', 'collector', 'revenue', 'civilian', 'englishman'],
     desc: 'A long, stooped man of forty with a face the colour of old paper, a green shade over his eyes against the glare of the pan, and a pen behind each ear: one, his clerks say, for what is, and one for what ought to be. He is Agent of Revenue for the whole of the Magampattu, which is a district the size of an English county containing nine thousand people, six hundred thousand flamingos and all the salt in the south of Ceylon. He governs it from a cane chair on a verandah, by arithmetic. Nobody has seen him angry. Several people have seen him add.',
     room: 'ruhuna_hambantota', doing: 'is sitting in a cane chair on the cutcherry verandah, casting up a column of figures with his lips moving', faction: 'crown',
     greeting: [
@@ -375,7 +375,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['All salt is bought by Government at the pan and sold as a monopoly; it is the district’s only revenue.', 'By law all wreck is a droit of the Crown and must be declared to him; the salvor is allowed a third.', 'The drought is in its second year and the inland villages are starving.', 'The King of Kandy’s country begins at Kataragama.'],
   },
   {
-    id: 'ruhuna_storekeeper', name: 'Don Lourens Abeywardena', short: 'a sleek, anxious man in a blue coat with silver buttons over a white cloth, with a bunch of seals at his waist', pronoun: 'he', keywords: ['lourens', 'abeywardena', 'don', 'storekeeper', 'store-keeper', 'clerk', 'keeper'],
+    id: 'ruhuna_storekeeper', name: 'Don Lourens Abeywardena', short: 'a sleek, anxious man', pronoun: 'he', keywords: ['lourens', 'abeywardena', 'don', 'storekeeper', 'store-keeper', 'clerk', 'keeper'],
     desc: 'A smooth, soft, well-kept man of forty-five in the dress of a low-country gentleman in the Government’s service: a blue cloth coat with silver buttons, worn over a white pleated cloth, a comb in his hair, and at his waist a ring of brass seals with which every heap in the sheds is stamped. He writes a hand that the Agent himself has praised. He has a habit of patting the seals, as if to be sure of them; and since last week he has not been sleeping.',
     room: 'ruhuna_hambantota', doing: 'is standing at the door of the first salt-shed with a tally-board, watching the measures go in', faction: 'crown',
     greeting: [
@@ -408,7 +408,7 @@ export const ruhunaPeople: NpcDef[] = [
     secrets: ['Unless confronted during "The Short Measure", he will not admit that any salt is missing.'],
   },
   {
-    id: 'ruhuna_kris_smith', name: 'Mas Karto', short: 'a small, grave, deep-chested Malay smith with a white cloth bound round his brow and scars of fire on both forearms', pronoun: 'he', keywords: ['karto', 'mas', 'empu', 'smith', 'bladesmith', 'malay', 'armourer'],
+    id: 'ruhuna_kris_smith', name: 'Mas Karto', short: 'a small, grave, deep-chested Malay smith', pronoun: 'he', keywords: ['karto', 'mas', 'empu', 'smith', 'bladesmith', 'malay', 'armourer'],
     desc: 'A small man of sixty, very upright, with a white cloth bound round his brow, a chest like a barrel, and forearms cross-hatched with old burns. His people call him Empu, which is the title of a maker of krises and is not given for mending ploughshares. His smithy among the Malay lines is swept like a prayer-room. He works with a boy at the bellows and says nothing while the iron is in the fire; and before he draws a new blade from the quench he is seen to wash his hands, and to wait a moment, as for leave.',
     room: 'ruhuna_hambantota', doing: 'is folding a glowing bar upon itself at the anvil with short, exact blows, while a boy works the bellows', faction: 'merchants',
     greeting: [
@@ -454,7 +454,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['A kris is forged of two irons folded many times; the pattern raised in it is called pamor.', 'The finest pamor is made with iron that fell from the sky; his grandfather spoke of such a stone on the red ground of Ussangoda.', 'The Ceylon Malays descend from soldiers brought by the Dutch from Java and the islands.'],
   },
   {
-    id: 'ruhuna_banker', name: 'Ahamadu Lebbe Hadjiar', short: 'a tall, spare, white-bearded Moor in a green turban', pronoun: 'he', keywords: ['ahamadu', 'lebbe', 'hadjiar', 'banker', 'merchant', 'moor', 'moorman', 'trader'],
+    id: 'ruhuna_banker', name: 'Ahamadu Lebbe Hadjiar', short: 'a tall, spare, white-bearded Moor', pronoun: 'he', keywords: ['ahamadu', 'lebbe', 'hadjiar', 'banker', 'merchant', 'moor', 'moorman', 'trader'],
     desc: 'A tall, spare, handsome old man with a beard as white as his own salt and the green turban of one who has made the pilgrimage to Mecca. He owns three hundred pack-bullocks, the salt contract for the King’s country, and the deepest booth in the bazaar, which is at once a shop, a counting-house and the place where everything in Hambantota is known an hour before it happens. A frame of beads lies under his right hand. He moves them without looking, as other men breathe.',
     room: 'ruhuna_hambantota', doing: 'is sitting cross-legged on a white cushion at the mouth of his booth, flicking the beads of a counting-frame', faction: 'merchants',
     greeting: [
@@ -500,7 +500,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['He keeps travellers’ money; his credit is honoured by Sulaiman Lebbe at Habarana and the Chetty at Trincomalee.', 'His tavalams carry salt by Tissa, Kataragama and the thorn-gate to Buttala and Badulla in twelve days.', 'Moors visit the spring of the Green One beside the god’s house at Kataragama.'],
   },
   {
-    id: 'ruhuna_subedar', name: 'Subedar Raden Sukma', short: 'a square, grizzled old Malay officer with a moustache waxed to points and a kris in the back of his sash', pronoun: 'he', keywords: ['sukma', 'raden', 'subedar', 'innkeeper', 'malay', 'officer', 'old soldier'],
+    id: 'ruhuna_subedar', name: 'Subedar Raden Sukma', short: 'a square, grizzled old Malay officer', pronoun: 'he', keywords: ['sukma', 'raden', 'subedar', 'innkeeper', 'malay', 'officer', 'old soldier'],
     desc: 'A square, compact old soldier with a grey moustache waxed to two points, a batik head-cloth folded with great exactness, and a kris worn in the small of his back, where a gentleman of his people wears it. He served thirty years, under two flags, and retired a subedar; and he now keeps the coffee-house of the Malay lines, which is also the lodging, the gaming-room and the court of honour of Hambantota. He stands very straight. When he sits, he sits on the floor, and is still straight.',
     room: 'ruhuna_hambantota', doing: 'is turning skewers of meat over a trough of coals with one hand and a game-board’s cowries with the other', faction: 'crown',
     greeting: [
@@ -528,7 +528,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['A bed in his house is eighteen challis.', 'Hambantota is named for the sampans of the Malay seafarers.', 'The Ceylon Malays passed from Dutch to British service when Colombo capitulated in 1796.'],
   },
   {
-    id: 'ruhuna_healer', name: 'Hakim Uduman', short: 'a spare, grave man in a long white shirt, with a brass physician’s box and very clean hands', pronoun: 'he', keywords: ['uduman', 'hakim', 'healer', 'physician', 'doctor', 'bone-setter', 'bonesetter'],
+    id: 'ruhuna_healer', name: 'Hakim Uduman', short: 'a spare, grave man', pronoun: 'he', keywords: ['uduman', 'hakim', 'healer', 'physician', 'doctor', 'bone-setter', 'bonesetter'],
     desc: 'A spare, grave, grey-bearded man in a long shirt of white cotton and a round cap, whose hands are the cleanest things in Hambantota. He practises the medicine of the Greeks, as it came to the Moors through Arabia and to this coast with their ships: he feels the pulse at three places, looks at the tongue, asks what a man dreamed, and only then opens the brass box. He is also the one person between Galle and Batticaloa who can set a thigh so that it will bear weight again, which in a country of bears and buffalo is a living in itself.',
     room: 'ruhuna_hambantota', doing: 'is grinding something dark in a small stone mortar, counting the turns', faction: 'merchants',
     greeting: [
@@ -556,7 +556,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['He treats by the four humours and sets bones; a consultation is seven challis.', 'Trackers’ liniment is bear fat rendered with neem; he teaches the recipe.', 'In a drought the shrunken tanks spread sickness; water should be boiled.'],
   },
   {
-    id: 'ruhuna_raker', name: 'Sudu Etana', short: 'a lean woman wrapped to the eyes in grey rags, with her feet bound in hide', pronoun: 'she', keywords: ['sudu', 'etana', 'raker', 'headwoman', 'woman', 'salt-raker'],
+    id: 'ruhuna_raker', name: 'Sudu Etana', short: 'a lean woman', pronoun: 'she', keywords: ['sudu', 'etana', 'raker', 'headwoman', 'woman', 'salt-raker'],
     desc: 'A lean, long-armed woman of forty, wrapped from crown to ankle in rags that the salt has turned grey and stiff, so that only her eyes show, narrowed against the glare, and her hands, which are cracked like the floor of the pan. Her feet are bound in strips of buffalo-hide. She is the headwoman of the rakers of the Great Lewaya, which means that she settles who rakes where, counts the heaps before the storekeeper does, and has the first and last word in any quarrel conducted at the top of the voice across half a mile of salt.',
     room: 'ruhuna_maha_lewaya', doing: 'is drawing a long wooden rake through the crust, leaving a windrow of salt as straight as a ruled line', faction: 'fishers',
     greeting: [
@@ -587,7 +587,7 @@ export const ruhunaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The tanks, Tissa and the coast ───────────────────────────────
   {
-    id: 'ruhuna_snake_charmer', name: 'Masanna', short: 'a lean, laughing man with a monkey on his shoulder', pronoun: 'he', keywords: ['masanna', 'charmer', 'snake-charmer', 'snake charmer', 'wanderer', 'gypsy', 'man'],
+    id: 'ruhuna_snake_charmer', name: 'Masanna', short: 'a lean, laughing man', pronoun: 'he', keywords: ['masanna', 'charmer', 'snake-charmer', 'snake charmer', 'wanderer', 'gypsy', 'man'],
     desc: 'A lean, dark, quick man with a red cloth tied round his head, rings in both ears, and the easy stance of somebody who has never slept two months in one place. A pipe made of a gourd is stuck through his sash. A small grey monkey in a jacket sits on his shoulder, picking at his hair, and at his feet are three flat round baskets with the lids tied down. He belongs to the wandering people, who came from the Telugu country nobody knows how long ago, and who still speak its language among themselves when the villagers are not meant to understand.',
     room: 'ruhuna_wirawila', doing: 'is squatting beside three round baskets under the trees, tuning a gourd pipe with a splinter', faction: 'merchants',
     greeting: [
@@ -615,7 +615,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['A cobra sways to the movement of the pipe, not its sound; his people release their snakes after a season.', 'Of the seven rock wells on the pilgrim road north of Tissa only the deepest held water, and it is now choked.', 'False pilgrims rob travellers on the pilgrim road.'],
   },
   {
-    id: 'ruhuna_tissa_monk', name: 'the Venerable Kassapa', short: 'a gaunt, sinewy old monk with brick-dust to the elbows', pronoun: 'he', keywords: ['kassapa', 'venerable', 'monk', 'old monk', 'bhikkhu', 'priest'],
+    id: 'ruhuna_tissa_monk', name: 'the Venerable Kassapa', short: 'a gaunt, sinewy old monk', pronoun: 'he', keywords: ['kassapa', 'venerable', 'monk', 'old monk', 'bhikkhu', 'priest'],
     desc: 'A gaunt, restless, sinewy monk of seventy, burned nearly black, with his robe kilted to the knee and brick-dust red to both elbows. For thirty years he has lived in a hut of leaves at the foot of the great dagoba of Magama and pulled trees out of it, alone, one root at a time: he has cleared perhaps a tenth. He talks while he works and works while he talks, and looks at a visitor as he looks at a fig-root, to see which way it will be easiest to shift.',
     room: 'ruhuna_tissa', doing: 'is levering a fig-root out of the brickwork of the great dagoba with the blade of a mammoty', faction: 'sangha',
     greeting: [
@@ -667,7 +667,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['The bund of the Tissa tank is breached near its eastern end; closing it needs stone, clay, timber, lime and much labour.', 'Tissa is the ancient Magama, capital of the kings of Ruhuna.', 'A lone hermit lives on the hill of Sithulpawwa beyond the Yala plain; the elephant herd blocks the path by night.'],
   },
   {
-    id: 'ruhuna_vidane', name: 'Tikiri Appu Vidane', short: 'a square, sun-blackened farmer with dried mud to the knee', pronoun: 'he', keywords: ['tikiri', 'appu', 'vidane', 'headman', 'farmer', 'gamarala'],
+    id: 'ruhuna_vidane', name: 'Tikiri Appu Vidane', short: 'a square, sun-blackened farmer', pronoun: 'he', keywords: ['tikiri', 'appu', 'vidane', 'headman', 'farmer', 'gamarala'],
     desc: 'A square, slow, sun-blackened man of fifty, with a mammoty over his shoulder and mud dried grey on his shins. He is Vidane of Tissa: headman of twenty houses and, in name, of two hundred fields, of which eleven have water. A silver-headed cane of office hangs from his wrist by a thong, because he has never had a hand free to carry it. He looks at the sky a great deal, without hope and without reproach, as one looks at a neighbour who has always been unreliable.',
     room: 'ruhuna_tissa', doing: 'is turning water from a trickle of channel into one small field with the blade of his mammoty', faction: 'crown',
     greeting: [
@@ -705,7 +705,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['Six plots under the village channel can still be planted; millet grows even in drought.', 'The Tissa tank empties each year through the breach in its bund.', 'Crocodiles crowd the shrunken tanks and lagoons and have grown bold.'],
   },
   {
-    id: 'ruhuna_potter', name: 'Sediris the potter', short: 'a stooped, clay-grey man with a thumb flattened like a spoon', pronoun: 'he', keywords: ['sediris', 'potter', 'kumbal', 'man', 'wheel'],
+    id: 'ruhuna_potter', name: 'Sediris the potter', short: 'a stooped, clay-grey man', pronoun: 'he', keywords: ['sediris', 'potter', 'kumbal', 'man', 'wheel'],
     desc: 'A stooped man of forty, grey with dried slip to the eyebrows, with the flattened right thumb of his trade. He squats at a wheel that his wife spins with a stick, and the pots rise under his hands as if he were only persuading them: forty an hour, each the twin of the last. Behind him the kiln, a beehive of mud, breathes a thread of smoke. He fires with thorn and dung, because wood is too dear, and says that it gives the red a better colour.',
     room: 'ruhuna_tissa', doing: 'is drawing a curd-pot up out of a lump of clay on the wheel, and cutting it off with a thread', faction: 'merchants',
     greeting: [
@@ -730,7 +730,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['The best clay is dug from the bed of the Tissa tank, under the bund.', 'Curd pots must be thin and soft-fired so that they absorb water.', 'He teaches the throwing of curd pots for a fee.'],
   },
   {
-    id: 'ruhuna_headman', name: 'Harmanis Marakkalahe', short: 'a grey, barrel-chested fisherman with a diver’s red-rimmed eyes, who holds down a cough with his fist', pronoun: 'he', keywords: ['harmanis', 'marakkalahe', 'headman', 'fisherman', 'fisher', 'diver', 'boat-master'],
+    id: 'ruhuna_headman', name: 'Harmanis Marakkalahe', short: 'a grey, barrel-chested fisherman', pronoun: 'he', keywords: ['harmanis', 'marakkalahe', 'headman', 'fisherman', 'fisher', 'diver', 'boat-master'],
     desc: 'A grey man of sixty with a chest like a cask, shoulders that have hauled nets for fifty years, and the red-rimmed, salt-scalded eyes of somebody who has spent a good part of his life looking at things under water. He was the best diver between Dondra and Batticaloa. Now there is a cough in the cask, which he holds down with his fist as one holds a lid on a pot, and he does not go below a fathom. He is headman of the fishers of Kirinda, and his word launches the boats or keeps them on the sand.',
     room: 'ruhuna_kirinda', doing: 'is sitting on an upturned canoe under the rock, mending a net and looking out to sea', faction: 'fishers',
     greeting: [
@@ -776,7 +776,7 @@ export const ruhunaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The game country ───────────────────────────────
   {
-    id: 'ruhuna_tracker', name: 'Punchirala', short: 'a small, dried, noiseless man in a loincloth, with four white claw-scars across one shoulder', pronoun: 'he', keywords: ['punchirala', 'tracker', 'hunter', 'guide', 'man', 'shikari'],
+    id: 'ruhuna_tracker', name: 'Punchirala', short: 'a small, dried, noiseless man', pronoun: 'he', keywords: ['punchirala', 'tracker', 'hunter', 'guide', 'man', 'shikari'],
     desc: 'A small man, dried and darkened like a strip of meat on the rack, who can cross a floor of dead leaves without a sound and has no notion that this is remarkable. Four scars, white and puckered, run from his left shoulder to his breast. He squats on his heels by the fire for hours, looking at nothing, and will then remark that a leopard crossed the lagoon path a little before dawn, a female, favouring her off fore. The officers who hire him think that he reads it from the ground. He does, partly.',
     room: 'ruhuna_palatupana', doing: 'is squatting on his heels by the camp fire, scraping a strip of hide with the edge of a shell',
     greeting: [
@@ -813,7 +813,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['A one-eyed bear, wounded years ago by a careless shot, kills pilgrims at the pool under the hermitage of Sithulpawwa.', 'The elephant herd lies across the path to the hermitage at night; it can be passed only by day.', 'A thorn boma is a ring of cut thorn hurdles with the spikes outward.'],
   },
   {
-    id: 'ruhuna_serjeant', name: 'Serjeant Barnaby Crouch', short: 'a thick, bald, brick-red old soldier with a wooden leg', pronoun: 'he', keywords: ['crouch', 'barnaby', 'serjeant', 'sergeant', 'storekeeper', 'soldier', 'englishman'],
+    id: 'ruhuna_serjeant', name: 'Serjeant Barnaby Crouch', short: 'a thick, bald, brick-red old soldier', pronoun: 'he', keywords: ['crouch', 'barnaby', 'serjeant', 'sergeant', 'storekeeper', 'soldier', 'englishman'],
     desc: 'A thick, short, bald man the colour of a new brick, with a neck that goes straight up into his head and a wooden leg below the left knee, shod with iron against the sand. He was a serjeant of the 19th Foot, and left the leg at Seringapatam. The Government gave him a pension of ninepence a day; a colonel with a taste for shooting gave him the keeping of this store; and he has built it out of salt-sacks into something between a sutler’s booth, a tannery and a fortress. A spring-balance hangs at his belt. Everything that comes out of the jungle with a skin on it is hooked on that, and paid for by the pound.',
     room: 'ruhuna_palatupana', doing: 'is weighing a green hide on a spring-balance and calling the figure to nobody in particular', faction: 'crown',
     greeting: [
@@ -862,7 +862,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['He buys hides, horn, teeth, meat, gems and curios at half value.', 'Rock leopards have taken children at the wells in the drought.', 'He lost his leg at the storming of Seringapatam in 1799.'],
   },
   {
-    id: 'ruhuna_hermit', name: 'the hermit of Sithulpawwa', short: 'a tiny, weightless old monk in a robe the colour of the rock', pronoun: 'he', keywords: ['hermit', 'monk', 'old monk', 'recluse', 'bhikkhu', 'sweeper'],
+    id: 'ruhuna_hermit', name: 'the hermit of Sithulpawwa', short: 'a tiny, weightless old monk', pronoun: 'he', keywords: ['hermit', 'monk', 'old monk', 'recluse', 'bhikkhu', 'sweeper'],
     desc: 'A very small, very old man, so thin that the wind seems to go through him, in a robe that has been washed and patched until it is exactly the colour of the rock he sits on. He has lived alone on this hill for twenty years. He sweeps the stair each morning; he eats, when there is anything, once, before noon; and for the rest of the day he sits at the mouth of a cave with his eyes half shut, so still that the lizards run over his feet. When he does look at you, it is with a pleasant, unhurried attention, as at weather.',
     room: 'ruhuna_sithulpawwa', doing: 'is sitting at the mouth of a cave with his eyes half closed, a twig broom across his knees', faction: 'sangha',
     greeting: [
@@ -893,7 +893,7 @@ export const ruhunaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── Kataragama ───────────────────────────────
   {
-    id: 'ruhuna_kapurala', name: 'Menikrala Kapurala', short: 'a tall, light-footed priest in white, with a white cloth bound across his mouth', pronoun: 'he', keywords: ['menikrala', 'kapurala', 'priest', 'kapua', 'servant'],
+    id: 'ruhuna_kapurala', name: 'Menikrala Kapurala', short: 'a tall, light-footed priest', pronoun: 'he', keywords: ['menikrala', 'kapurala', 'priest', 'kapua', 'servant'],
     desc: 'A tall man of fifty, bare to the waist, in a white cloth to the ankle, who moves about the god’s courtyard on the balls of his feet as if the sand were asleep. A band of white cotton is tied across his mouth and nose, so that his breath shall not touch what he carries; above it his eyes are calm, attentive and a little amused. He is of the family that has served behind the curtain since the god came down from the hill, and that claims descent from the brothers of the Vedda girl the god married. When he speaks, he first draws the cloth down with one finger; and when he has done, he puts it back.',
     room: 'ruhuna_kataragama', doing: 'is carrying a covered tray across the courtyard on the balls of his feet', faction: 'kandy',
     greeting: [
@@ -936,7 +936,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['The god of Kataragama is revered by Sinhalese, Tamils, Veddas and Moors under different names; no image is shown, only a casket behind seven curtains.', 'To worship: bathe in the Menik river, break a coconut at the gate-stone, burn camphor at the lamp, then circle the white dagoba.', 'The diver Babun-appu of Kirinda vowed the silver of the Basses wreck to the god and left a clump of coin as earnest.', 'The Veddas of Sella bring the first honey each year as kin of the god’s bride Valli.'],
   },
   {
-    id: 'ruhuna_basnayake', name: 'Talawinne Basnayake Nilame', short: 'a stout, slow, dignified chief in a white hat like a cake and a jacket with puffed sleeves', pronoun: 'he', keywords: ['talawinne', 'basnayake', 'nilame', 'chief', 'lord', 'officer', 'hat'],
+    id: 'ruhuna_basnayake', name: 'Talawinne Basnayake Nilame', short: 'a stout, slow, dignified chief', pronoun: 'he', keywords: ['talawinne', 'basnayake', 'nilame', 'chief', 'lord', 'officer', 'hat'],
     desc: 'A stout, slow, majestic personage of sixty, in the full dress of a chief of the King’s court: a flat white hat like a cake, a jacket with sleeves puffed to the elbow, and forty yards of white muslin wound about his middle, so that he must sit as a ship lies at anchor. He is lay lord of the god’s lands, by the King’s appointment: he collects the god’s rice, keeps the god’s elephants, judges the god’s tenants, and is answerable for all three at Kandy. A boy fans him. A writer squats at his elbow with a stylus. He has not hurried since his investiture.',
     room: 'ruhuna_kataragama', doing: 'is sitting on the verandah of the god’s storehouse, hearing a dispute between two farmers while a boy fans him', faction: 'kandy',
     greeting: [
@@ -970,7 +970,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['Kataragama lies in the King of Kandy’s territory; he holds it for King Sri Vikrama Rajasinha.', 'Fifty-one villages hold land of the god and pay in rice and service.', 'False pilgrims rob the bands between Tissa and the seven wells.', 'North of the white dagoba a thorn-gate guards the road to Buttala and Badulla in Uva.'],
   },
   {
-    id: 'ruhuna_bawa', name: 'Ismail Bawa', short: 'a thin, bright-eyed old fakir in a patched green cloak, with a begging-bowl of polished coconut shell', pronoun: 'he', keywords: ['ismail', 'bawa', 'fakir', 'dervish', 'old man', 'mendicant'],
+    id: 'ruhuna_bawa', name: 'Ismail Bawa', short: 'a thin, bright-eyed old fakir', pronoun: 'he', keywords: ['ismail', 'bawa', 'fakir', 'dervish', 'old man', 'mendicant'],
     desc: 'A thin old man, as brown and light as a dry leaf, in a cloak made of a hundred patches, of which the greater number are green. He has a white beard, a string of wooden beads, a bowl made of half a sea-coconut polished black with handling, and eyes of a quite unreasonable cheerfulness. He sweeps the little mosque by the spring, fills its lamp, and sleeps across its doorway. He owns the bowl and the cloak. He will tell you that it is a great deal to look after.',
     room: 'ruhuna_kataragama', doing: 'is sweeping the step of the little white mosque by the spring with a bunch of twigs', faction: 'merchants',
     greeting: [
@@ -997,7 +997,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['Muslims honour al-Khidr, the Green One, at the spring beside the Kataragama shrine.', 'The seventh and deepest of the rock wells on the pilgrim road is choked with a fallen slab and sand; it needs a mammoty and a rope to clear.', 'False pilgrims lurk at the wells, and a leopard comes there at dusk.'],
   },
   {
-    id: 'ruhuna_kavadi_maker', name: 'Kathiran', short: 'a lame, cheerful craftsman with peacock feathers stuck behind both ears and red dye to the wrists', pronoun: 'he', keywords: ['kathiran', 'kavadi-maker', 'kavadi maker', 'maker', 'craftsman', 'stall', 'booth'],
+    id: 'ruhuna_kavadi_maker', name: 'Kathiran', short: 'a lame, cheerful craftsman', pronoun: 'he', keywords: ['kathiran', 'kavadi-maker', 'kavadi maker', 'maker', 'craftsman', 'stall', 'booth'],
     desc: 'A wiry Tamil of forty-five with a withered left leg, which he manages with a crutch and complete indifference, peacock feathers stuck behind both ears for want of a third hand, and arms dyed red to the wrist. His booth at the head of the god’s street is a thicket of half-made arches: bent bamboo, red cloth, bells, and bundle upon bundle of eyed feathers that turn green and bronze as the wind moves them. He sings as he works, the same eight words, over and over; it is the god’s name, he says, and it keeps the glue from setting crooked.',
     room: 'ruhuna_kataragama', doing: 'is binding eyed peacock feathers along an arch of bent bamboo, singing eight words under his breath', faction: 'jaffna',
     greeting: [
@@ -1030,7 +1030,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['A kavadi is a feathered arch carried on the shoulder in fulfilment of a vow and dedicated at the lance on Vedihitikanda.', 'The pilgrim bathes in the river first; the hill stair is steep.', 'He sells camphor, coconuts and kavadis, and teaches the making of a kavadi.'],
   },
   {
-    id: 'ruhuna_madam_keeper', name: 'Ran Etana', short: 'a brisk, grey woman with a winnowing-fan under one arm', pronoun: 'she', keywords: ['ran', 'etana', 'keeper', 'woman', 'cook', 'rest-keeper', 'madam'],
+    id: 'ruhuna_madam_keeper', name: 'Ran Etana', short: 'a brisk, grey woman', pronoun: 'she', keywords: ['ran', 'etana', 'keeper', 'woman', 'cook', 'rest-keeper', 'madam'],
     desc: 'A brisk, grey, wiry woman of sixty with a winnowing-fan under one arm, who is feeding forty people out of one pot and counting them as she does it. She keeps the pilgrims’ rest, a long open shed on the river side of the street, where anybody may sleep for a few coppers and where the very poor sleep for nothing and are not told so. She came here as a pilgrim, thirty years ago, with a husband who died on the road home; she walked back, and has not left since.',
     room: 'ruhuna_kataragama', doing: 'is ladling rice from a pot the size of a well-head onto a long row of plantain leaves', faction: 'kandy',
     greeting: [
@@ -1057,7 +1057,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['A mat in the pilgrims’ rest is twelve challis; the destitute are fed and lodged free.', 'Pilgrims travel in bands under a leader, calling "Haro hara".', 'Bathing is below the ford; cooking water is drawn above it.'],
   },
   {
-    id: 'ruhuna_vedda_elder', name: 'Handuna', short: 'a small, grey, very upright old man with an axe hooked over his shoulder', pronoun: 'he', keywords: ['handuna', 'vedda', 'elder', 'old man', 'hunter', 'forest man'],
+    id: 'ruhuna_vedda_elder', name: 'Handuna', short: 'a small, grey, very upright old man', pronoun: 'he', keywords: ['handuna', 'vedda', 'elder', 'old man', 'hunter', 'forest man'],
     desc: 'A small old man, grey-bearded, bare but for a strip of cloth, who stands as straight as the bow he leans on; and the bow is a hand taller than he is. A little axe hangs by its hook from his shoulder. He has the stillness of people who have spent their lives listening for things that do not wish to be heard, and a slow, direct, unembarrassed way of looking that the townspeople mistake for rudeness. His people have lived by these pools since before the god came down the hill. They are, he will tell you, the god’s wife’s family, and should be treated accordingly.',
     room: 'ruhuna_sella', doing: 'is leaning on a bow taller than himself, watching the river as other men watch a fire', faction: 'vedda',
     greeting: [
@@ -1089,7 +1089,7 @@ export const ruhunaPeople: NpcDef[] = [
     knowledge: ['Valli, the god’s bride, was a Vedda girl who guarded millet at Sella; her kin bring the first honey to the shrine each year.', 'Bees nest in the dead tree at Sella, on the rock of the seven wells, and on the hermit’s hill; a smoke-pot is needed.', 'Gems lie in the river gravel at Sella.'],
   },
   {
-    id: 'ruhuna_gate_watcher', name: 'Heen Banda', short: 'a lean, incurious watchman in the King’s white cloth', pronoun: 'he', keywords: ['heen', 'banda', 'watcher', 'guard', 'gatekeeper', 'gate-keeper', 'man'],
+    id: 'ruhuna_gate_watcher', name: 'Heen Banda', short: 'a lean, incurious watchman', pronoun: 'he', keywords: ['heen', 'banda', 'watcher', 'guard', 'gatekeeper', 'gate-keeper', 'man'],
     desc: 'A lean hill-man with his hair in a knot, a cloth to the knee, a spear across his knees and a long cord in his fingers, in which he ties a knot for every loaded bullock that goes through the thorn-gate and another kind of knot for every man. He sits on the step of the watch-hut, chewing, and appears to notice nothing. The cord says otherwise. Once a month it goes up to the Disava at Badulla, who reads it as a clerk reads a ledger.',
     room: 'ruhuna_buttala_track', doing: 'is sitting on the step of the watch-hut with a spear across his knees, tying a knot in a long cord', faction: 'kandy',
     greeting: [

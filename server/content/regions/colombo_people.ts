@@ -12,7 +12,7 @@ import { topic } from '../kit';
 export const colomboPeople: NpcDef[] = [
   // ─────────────────────────────── The wharf ───────────────────────────────
   {
-    id: 'colombo_clerk', name: 'Pieter Jansz', short: 'a thin young clerk with ink on his cuffs', pronoun: 'he', keywords: ['clerk', 'pieter', 'jansz', 'burgher', 'tally'],
+    id: 'colombo_clerk', name: 'Pieter Jansz', short: 'a thin young clerk', pronoun: 'he', keywords: ['clerk', 'pieter', 'jansz', 'burgher', 'tally'],
     desc: 'A Burgher of five-and-twenty, thin as a quill, in a coat that was his father’s and has been turned twice. He has ink on his cuffs, a pencil behind each ear and a dry little cough. He counts everything that passes — bales, casks, people — with his lips moving.',
     room: 'colombo_wharf', doing: 'is checking bales off a tally sheet as the coolies trot past', faction: 'crown',
     schedule: [
@@ -74,7 +74,7 @@ export const colomboPeople: NpcDef[] = [
     secrets: ['Never admit to falsifying the tally books, to knowing Kalu Rodrigo, or to the tunnel under the godowns, unless the player is holding the torn ledger page.'],
   },
   {
-    id: 'colombo_boatman', name: 'Siman Tindal', short: 'a grizzled boat-master with forearms like anchor cable', pronoun: 'he', keywords: ['boatman', 'siman', 'tindal', 'master', 'boat'],
+    id: 'colombo_boatman', name: 'Siman Tindal', short: 'a grizzled boat-master', pronoun: 'he', keywords: ['boatman', 'siman', 'tindal', 'master', 'boat'],
     desc: 'The tindal — master — of the biggest lighter on the wharf: a Karava fisherman’s son of fifty, burned black by the sea, with a silver ring in one ear, a saint’s medal round his neck and a voice trained on thirty years of shouting over surf.',
     room: 'colombo_wharf', doing: 'is roaring instructions at eight oarsmen, none of whom appear to be listening', faction: 'fishers',
     schedule: [
@@ -125,7 +125,7 @@ export const colomboPeople: NpcDef[] = [
     secrets: ['Will not name the smugglers or say where their canoe lands.'],
   },
   {
-    id: 'colombo_searcher', name: 'Josiah Tench', short: 'a red-faced Englishman in a snuff-coloured coat', pronoun: 'he', keywords: ['searcher', 'tench', 'josiah', 'customs', 'englishman', 'officer'],
+    id: 'colombo_searcher', name: 'Josiah Tench', short: 'a red-faced Englishman', pronoun: 'he', keywords: ['searcher', 'tench', 'josiah', 'customs', 'englishman', 'officer'],
     desc: 'The Searcher of His Majesty’s Customs: a thick-set, red-faced man of fifty in a snuff-coloured coat, who was a purser in the Navy for twenty years and has carried the manner ashore with him. He has small sharp eyes, a large flat voice, and a ledger that he handles like a weapon.',
     room: 'colombo_customs', doing: 'is glaring at a manifest as though it had personally lied to him', faction: 'crown',
     schedule: [
@@ -180,7 +180,7 @@ export const colomboPeople: NpcDef[] = [
 
   // ─────────────────────────────── The godowns ───────────────────────────────
   {
-    id: 'colombo_storekeeper', name: 'Don Bastian Wijesekera', short: 'a stout gentleman in a Dutch coat with a tortoiseshell comb in his hair', pronoun: 'he', keywords: ['storekeeper', 'bastian', 'don', 'wijesekera', 'gentleman'],
+    id: 'colombo_storekeeper', name: 'Don Bastian Wijesekera', short: 'a stout gentleman', pronoun: 'he', keywords: ['storekeeper', 'bastian', 'don', 'wijesekera', 'gentleman'],
     desc: 'A stout low-country Sinhalese gentleman of sixty, in a long-skirted Dutch coat over a white cloth, his grey hair drawn back under a curved tortoiseshell comb in the old fashion. He carries a ring of keys the size of a horse-shoe, an enormous ledger, and a permanent grievance.',
     room: 'colombo_godowns', doing: 'is shouting at a line of coolies and making furious notes in a ledger', faction: 'crown',
     schedule: [
@@ -288,7 +288,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_aide', name: 'Captain Lucius Harcourt', short: 'a lean officer in a staff coat', pronoun: 'he', keywords: ['captain', 'harcourt', 'lucius', 'aide', 'officer', 'adc'],
+    id: 'colombo_aide', name: 'Captain Lucius Harcourt', short: 'a lean officer', pronoun: 'he', keywords: ['captain', 'harcourt', 'lucius', 'aide', 'officer', 'adc'],
     desc: 'The Governor’s aide-de-camp: a lean, sunburnt man of thirty in a staff coat that has been to India and back, with tired, intelligent eyes and the manners of somebody who was taught them young and has needed every one since. A leather dispatch case never leaves his hand.',
     room: 'colombo_kings_house', doing: 'stands in the shade of the colonnade, reading dispatches', faction: 'crown',
     schedule: [
@@ -341,7 +341,7 @@ export const colomboPeople: NpcDef[] = [
     secrets: ['Never reveals the contents of dispatches or the Governor’s private intentions toward Kandy.'],
   },
   {
-    id: 'colombo_surgeon', name: 'Dr Ewart Loudon', short: 'a sandy-haired surgeon in a stained apron', pronoun: 'he', keywords: ['surgeon', 'doctor', 'loudon', 'ewart', 'physician', 'scot'],
+    id: 'colombo_surgeon', name: 'Dr Ewart Loudon', short: 'a sandy-haired surgeon', pronoun: 'he', keywords: ['surgeon', 'doctor', 'loudon', 'ewart', 'physician', 'scot'],
     desc: 'Surgeon to the garrison: a sandy, freckled Scot of forty with rolled sleeves, a stained apron and the quick, unsentimental hands of someone who learned his trade aboard a ship of the line. He smells of vinegar and tobacco, and looks at you as though estimating your chances.',
     room: 'colombo_hospital', doing: 'is going from cot to cot with a lamp and a bottle', faction: 'crown',
     greeting: [
@@ -389,7 +389,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_sergeant', name: 'Sergeant Amos Kettle', short: 'a square, brick-red sergeant with a pace-stick', pronoun: 'he', keywords: ['sergeant', 'kettle', 'amos', 'drill'],
+    id: 'colombo_sergeant', name: 'Sergeant Amos Kettle', short: 'a square, brick-red sergeant', pronoun: 'he', keywords: ['sergeant', 'kettle', 'amos', 'drill'],
     desc: 'A square, brick-red man with a pace-stick under his arm, a chest like a rum-cask and a voice that has been known to stop bullock carts in the Pettah. Twenty-two years a soldier; every one of them is written on his face.',
     room: 'colombo_parade', doing: 'is drilling a sweating squad up and down the parade', faction: 'crown',
     schedule: [
@@ -437,7 +437,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_gunsmith', name: 'Jurgen Vandersmagt', short: 'a grey old armourer in a leather apron', pronoun: 'he', keywords: ['armourer', 'gunsmith', 'jurgen', 'vandersmagt', 'smith'],
+    id: 'colombo_gunsmith', name: 'Jurgen Vandersmagt', short: 'a grey old armourer', pronoun: 'he', keywords: ['armourer', 'gunsmith', 'jurgen', 'vandersmagt', 'smith'],
     desc: 'The garrison armourer: a grey, stooped, immensely neat old Hollander in a leather apron, with spectacles pushed up on his forehead and a file behind his ear. He was armourer to the Dutch Company in this same casemate, and when the fort changed hands he simply went on working.',
     room: 'colombo_armoury', doing: 'is fitting a new mainspring to a musket lock, humming a psalm', faction: 'crown',
     greeting: [
@@ -494,7 +494,7 @@ export const colomboPeople: NpcDef[] = [
 
   // ─────────────────────────────── Main Street, the Pettah ───────────────────────────────
   {
-    id: 'colombo_outfitter', name: 'Ismail Lebbe Marikar', short: 'a portly merchant in a tall embroidered cap', pronoun: 'he', keywords: ['outfitter', 'merchant', 'marikar', 'ismail', 'lebbe', 'moor', 'dealer'],
+    id: 'colombo_outfitter', name: 'Ismail Lebbe Marikar', short: 'a portly merchant', pronoun: 'he', keywords: ['outfitter', 'merchant', 'marikar', 'ismail', 'lebbe', 'moor', 'dealer'],
     desc: 'A portly, grey-bearded Moorman in a tall embroidered cap and a spotless white camboy, seated on a mat at the mouth of a shop so full of goods that it appears to have been packed by a flood. He knows where everything in it is, what it cost, and what you can afford.',
     room: 'colombo_pettah', doing: 'sits at the mouth of his shop, fanning himself and missing nothing', faction: 'merchants',
     schedule: [
@@ -558,7 +558,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_hopper_woman', name: 'Podi Menike', short: 'a small, quick woman with her hair in a tight knot', pronoun: 'she', keywords: ['woman', 'hopper', 'podi', 'menike', 'cook', 'vendor'],
+    id: 'colombo_hopper_woman', name: 'Podi Menike', short: 'a small, quick woman', pronoun: 'she', keywords: ['woman', 'hopper', 'podi', 'menike', 'cook', 'vendor'],
     desc: 'A small, quick, cheerful woman of forty with her hair in a tight knot and her cloth tucked up, squatting behind a clay stove on which three little round pans are going at once. She can flip a hopper, take a coin, slap a child and carry on two conversations without looking at any of them.',
     room: 'colombo_pettah', doing: 'is frying hoppers three at a time and scolding everyone within reach', faction: 'merchants',
     schedule: [
@@ -606,7 +606,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_landlady', name: 'Anna de Waas', short: 'a straight-backed woman in widow’s black', pronoun: 'she', keywords: ['landlady', 'widow', 'anna', 'waas', 'de waas', 'hostess'],
+    id: 'colombo_landlady', name: 'Anna de Waas', short: 'a straight-backed woman', pronoun: 'she', keywords: ['landlady', 'widow', 'anna', 'waas', 'de waas', 'hostess'],
     desc: 'The widow de Waas: a straight-backed Burgher woman of fifty in rusty black, with a ring of keys at her waist, iron-grey hair under a lace cap, and a pair of pale eyes that have seen every kind of customer and been surprised by none of them. She runs the Blue Anchor the way her late husband ran a battery of guns.',
     room: 'colombo_tavern', doing: 'presides behind the counter, ladling punch and keeping a tally in chalk', faction: 'merchants',
     schedule: [
@@ -671,7 +671,7 @@ export const colomboPeople: NpcDef[] = [
     secrets: ['Only mentions the stranger called Kalu to someone already investigating the missing cinnamon.'],
   },
   {
-    id: 'colombo_gambler', name: 'Corporal Dollah', short: 'a neat Malay corporal with a gambler’s easy smile', pronoun: 'he', keywords: ['corporal', 'dollah', 'malay', 'gambler', 'player'],
+    id: 'colombo_gambler', name: 'Corporal Dollah', short: 'a neat Malay corporal', pronoun: 'he', keywords: ['corporal', 'dollah', 'malay', 'gambler', 'player'],
     desc: 'A small, neat, smiling corporal of the Malay Regiment, his green jacket unbuttoned, a batik cloth knotted round his head and a kris with a worn ivory hilt lying beside him on the mat. He rattles six cowrie shells in a coconut cup with the wrist of an artist.',
     room: 'colombo_tavern', doing: 'sits cross-legged on a mat in the corner, rattling cowries in a coconut shell', faction: 'crown',
     schedule: [

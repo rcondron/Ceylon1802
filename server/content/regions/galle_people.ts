@@ -12,7 +12,7 @@ const lightsAsked: Cond = { any: [{ questActive: 'galle_false_lights' }, { quest
 export const gallePeople: NpcDef[] = [
   // ─────────────────────────────── Kalutara and the road south ───────────────────────────────
   {
-    id: 'galle_basketwoman', name: 'Baba Nona', short: 'a plump, sharp-eyed woman among towers of palm-leaf baskets', pronoun: 'she', keywords: ['basket-seller', 'basketwoman', 'weaver', 'baba', 'nona', 'woman', 'seller'],
+    id: 'galle_basketwoman', name: 'Baba Nona', short: 'a plump, sharp-eyed woman', pronoun: 'she', keywords: ['basket-seller', 'basketwoman', 'weaver', 'baba', 'nona', 'woman', 'seller'],
     desc: 'A plump woman of forty with a red-and-black basket half made in her lap and her fingers going at it without any help from her eyes, which are on the road. She knows every cart that passes and what is in it, and has an opinion on the driver.',
     room: 'galle_kalutara', doing: 'is plaiting dyed palm-leaf into a basket without once looking at her hands', faction: 'merchants',
     schedule: [
@@ -51,7 +51,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_distiller', name: 'Bastian Renda-rala', short: 'a heavy, slow-moving arrack renter with a silver-topped cane', pronoun: 'he', keywords: ['renter', 'distiller', 'bastian', 'renda-rala', 'rendarala', 'arrack'],
+    id: 'galle_distiller', name: 'Bastian Renda-rala', short: 'a heavy, slow-moving arrack renter', pronoun: 'he', keywords: ['renter', 'distiller', 'bastian', 'renda-rala', 'rendarala', 'arrack'],
     desc: 'A heavy man in a white cloth and a broadcloth coat, with a tortoise-shell comb in his knot of grey hair and a silver-topped cane with which he taps each cask as he passes it, listening. He moves slowly and misses nothing. He has bought from the Government the right to distil every drop of arrack in the district, and looks like a man who has not yet finished counting what it cost him.',
     room: 'galle_kalutara_ghat', doing: 'is walking down a row of casks, rapping each with his cane and listening to the note', faction: 'merchants',
     schedule: [
@@ -91,7 +91,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_tapper', name: 'Sirineris', short: 'a wiry young tapper with a pot at his hip and a knife in his hair-knot', pronoun: 'he', keywords: ['tapper', 'sirineris', 'climber', 'young', 'man'],
+    id: 'galle_tapper', name: 'Sirineris', short: 'a wiry young tapper', pronoun: 'he', keywords: ['tapper', 'sirineris', 'climber', 'young', 'man'],
     desc: 'A wiry young man, all sinew, in a loincloth with a clay pot slung at one hip, a wooden mallet at the other and a broad knife stuck through his knot of hair. The soles of his feet are as hard as hooves. He looks at the ground the way a sailor looks at the land: as a place one visits.',
     room: 'galle_toddy_groves', doing: 'is coming down a notched trunk backwards, as casually as a man coming downstairs', faction: 'fishers',
     schedule: [
@@ -127,7 +127,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_resthouse_keeper', name: 'Sergeant Tuan Saldin', short: 'a spare, upright old Malay with one sleeve pinned up', pronoun: 'he', keywords: ['keeper', 'sergeant', 'tuan', 'saldin', 'malay', 'host', 'old'],
+    id: 'galle_resthouse_keeper', name: 'Sergeant Tuan Saldin', short: 'a spare, upright old Malay', pronoun: 'he', keywords: ['keeper', 'sergeant', 'tuan', 'saldin', 'malay', 'host', 'old'],
     desc: 'A spare, upright man of sixty with a clipped grey moustache, a neat checked sarong and a white jacket whose left sleeve is pinned up empty at the elbow. He served the Dutch Company for thirty years in its Malay regiment, and keeps the Bentota rest-house as he kept his company’s barrack-room: to the inch.',
     room: 'galle_bentota', doing: 'is inspecting a row of plates laid along the veranda table, moving one of them the width of a finger', faction: 'crown',
     greeting: [
@@ -160,7 +160,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_carver', name: 'Juanis Gurunnanse', short: 'a bald, calm mask-carver with wood-shavings in his lap', pronoun: 'he', keywords: ['carver', 'mask-maker', 'juanis', 'gurunnanse', 'master', 'bald'],
+    id: 'galle_carver', name: 'Juanis Gurunnanse', short: 'a bald, calm mask-carver', pronoun: 'he', keywords: ['carver', 'mask-maker', 'juanis', 'gurunnanse', 'master', 'bald'],
     desc: 'A bald, calm man of fifty with heavy shoulders and delicate hands, sitting cross-legged with a block of white wood gripped between his feet. He carves toward himself with a chisel and a little mallet, turning the block now and then to look the emerging face in the eye, as if to ask whether it agrees.',
     room: 'galle_ambalangoda', doing: 'is cutting the curl of a demon’s lip out of a block of white wood held between his feet', faction: 'merchants',
     schedule: [
@@ -200,7 +200,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_dancer', name: 'Arnolis Edura', short: 'a lean, restless man with a dancer’s walk and red-rimmed eyes', pronoun: 'he', keywords: ['dancer', 'edura', 'arnolis', 'exorcist', 'devil-dancer', 'yakadura'],
+    id: 'galle_dancer', name: 'Arnolis Edura', short: 'a lean, restless man', pronoun: 'he', keywords: ['dancer', 'edura', 'arnolis', 'exorcist', 'devil-dancer', 'yakadura'],
     desc: 'A lean man of forty-five who cannot sit still: his heels drum, his fingers count. He has the flat stomach and corded calves of someone who dances from dusk to dawn several nights a month, and the red-rimmed eyes of someone who has not slept well for longer than that. A drum hangs on the wall behind him, and seventeen masks.',
     room: 'galle_ambalangoda', doing: [
       { if: { all: [{ event: 'galle_devil_dance' }, { time: ['night', 'dusk'] }] }, text: 'is the figure in the mask: he spins and stamps in the torch-smoke with bells at his ankles, and between two dances he lifts the mask to drink, and is only a tired man again' },
@@ -241,7 +241,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_shipwright', name: 'Odiris Baas', short: 'a grizzled shipwright white to the eyebrows with lime dust', pronoun: 'he', keywords: ['shipwright', 'builder', 'odiris', 'baas', 'boat-builder', 'carpenter'],
+    id: 'galle_shipwright', name: 'Odiris Baas', short: 'a grizzled shipwright', pronoun: 'he', keywords: ['shipwright', 'builder', 'odiris', 'baas', 'boat-builder', 'carpenter'],
     desc: 'A grizzled, barrel-chested man dusted white from the kilns, with an adze over his shoulder and a coil of coir yarn round his waist like a sash. He walks round the keel on the slip as other men walk round a horse they are thinking of buying, and talks to it.',
     room: 'galle_hikkaduwa', doing: [
       { if: { worldFlag: 'galle_yathra_built' }, text: 'is standing with his arms folded, looking out at the ship at her moorings as if he still could not quite account for her' },
@@ -283,7 +283,7 @@ export const gallePeople: NpcDef[] = [
   },
   // ─────────────────────────────── The fort of Galle ───────────────────────────────
   {
-    id: 'galle_commandant', name: 'Major Ambrose Lyle', short: 'a tall, yellow-faced major in a coat too heavy for the climate', pronoun: 'he', keywords: ['commandant', 'major', 'lyle', 'ambrose', 'officer'],
+    id: 'galle_commandant', name: 'Major Ambrose Lyle', short: 'a tall, yellow-faced major', pronoun: 'he', keywords: ['commandant', 'major', 'lyle', 'ambrose', 'officer'],
     desc: 'A tall, stooping officer of fifty, yellow from years of fever and bark, buttoned to the chin in scarlet broadcloth on principle. He has the tired courtesy of a man who has commanded small garrisons in hot places for a long time and expects no one to notice. He notices everything himself, and writes it down.',
     room: 'galle_fort', doing: 'is reading a returns-sheet on the veranda of the Commandeur’s house, a pen behind his ear', faction: 'crown',
     schedule: [
@@ -330,7 +330,7 @@ export const gallePeople: NpcDef[] = [
     secrets: ['He suspects that influential townsmen profit from wrecking but knows he could never convict one on a villager’s word.'],
   },
   {
-    id: 'galle_surgeon', name: 'Dr. Ephraim Cobb', short: 'a round, pink, enthusiastic surgeon in spectacles', pronoun: 'he', keywords: ['surgeon', 'doctor', 'cobb', 'ephraim', 'physician'],
+    id: 'galle_surgeon', name: 'Dr. Ephraim Cobb', short: 'a round, pink, enthusiastic surgeon', pronoun: 'he', keywords: ['surgeon', 'doctor', 'cobb', 'ephraim', 'physician'],
     desc: 'A round, pink, bustling little man in spectacles and a linen jacket with the pockets full of specimens. He is the garrison surgeon, and the best doctor south of Colombo; he is also a Fellow of something, and his dispensary is hung to the ceiling with shells, snakes in spirits, stuffed birds, spears, and a row of native masks, each with a neat paper ticket.',
     room: 'galle_fort', doing: 'is pinning a very large moth to a board in the door of his dispensary, with his tongue between his teeth', faction: 'crown',
     schedule: [
@@ -384,7 +384,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_chandler', name: 'Cornelis Anthonisz', short: 'a sleek, soft-spoken Burgher ship-chandler in a snuff-coloured coat', pronoun: 'he', keywords: ['chandler', 'anthonisz', 'cornelis', 'burgher', 'storekeeper', 'merchant', 'shopkeeper'],
+    id: 'galle_chandler', name: 'Cornelis Anthonisz', short: 'a sleek, soft-spoken Burgher ship-chandler', pronoun: 'he', keywords: ['chandler', 'anthonisz', 'cornelis', 'burgher', 'storekeeper', 'merchant', 'shopkeeper'],
     desc: 'A sleek, grey, soft-spoken man of fifty-five in a snuff-coloured coat of old-fashioned cut, with silver buckles and a ring of keys. He sat on the Dutch council of Galle; he victuals the English ships; he would, you feel, victual the French with equal civility if they came. His store is the best in the south, and his prices are a little lower than they ought to be.',
     room: 'galle_pedlar_street', doing: 'is entering figures in a ledger at a high desk in the door of his store, without hurry', faction: 'merchants',
     schedule: [
@@ -452,7 +452,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_lacemaker', name: 'Petronella Nona', short: 'a tiny, straight-backed old woman with a high comb in her hair', pronoun: 'she', keywords: ['lacemaker', 'lace-maker', 'petronella', 'nona', 'old', 'woman'],
+    id: 'galle_lacemaker', name: 'Petronella Nona', short: 'a tiny, straight-backed old woman', pronoun: 'she', keywords: ['lacemaker', 'lace-maker', 'petronella', 'nona', 'old', 'woman'],
     desc: 'A tiny, straight-backed old woman in a white jacket with a high comb in her hair, sitting in a doorway with a hard round cushion on her knees. On the cushion is a forest of pins and a fan of forty little wooden bobbins, which her fingers throw over and under one another faster than you can follow, with a sound like dry rain. She does not look at them. She looks at the street.',
     room: 'galle_pedlar_street', doing: 'is throwing forty bobbins over a lace pillow with a sound like dry rain, watching the street the while', faction: 'merchants',
     schedule: [
@@ -491,7 +491,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_jeweller', name: 'Sinne Lebbe Marikar', short: 'a gentle, grey-bearded gem-dealer with a square of folded paper in his palm', pronoun: 'he', keywords: ['jeweller', 'gem-dealer', 'dealer', 'sinne', 'lebbe', 'marikar', 'moor', 'shroff', 'banker'],
+    id: 'galle_jeweller', name: 'Sinne Lebbe Marikar', short: 'a gentle, grey-bearded gem-dealer', pronoun: 'he', keywords: ['jeweller', 'gem-dealer', 'dealer', 'sinne', 'lebbe', 'marikar', 'moor', 'shroff', 'banker'],
     desc: 'A gentle, grey-bearded man in a white cap and a long striped coat, sitting cross-legged on a mat on his veranda with a small brass balance beside him and a square of folded paper in his palm. When he opens the paper, slowly, like a man showing you a sleeping bird, there is a little heap of coloured light in it.',
     room: 'galle_pedlar_street', doing: 'is weighing a single blue stone on a brass balance no bigger than his hand, against seeds', faction: 'merchants',
     schedule: [
@@ -540,7 +540,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_master_attendant', name: 'Mr. Gideon Starke', short: 'a brown, square, short-tempered sea-officer in a blue coat', pronoun: 'he', keywords: ['master', 'attendant', 'starke', 'gideon', 'harbour-master', 'officer'],
+    id: 'galle_master_attendant', name: 'Mr. Gideon Starke', short: 'a brown, square, short-tempered sea-officer', pronoun: 'he', keywords: ['master', 'attendant', 'starke', 'gideon', 'harbour-master', 'officer'],
     desc: 'A brown, square man of fifty in a blue coat with tarnished anchor buttons, who walks his jetty as he once walked the quarterdeck of an Indiaman: six paces and turn. He is the Master Attendant of Galle, answerable for every ship that enters the bay and every one that does not, and he carries a telescope under his arm as other men carry a stick.',
     room: 'galle_quay', doing: 'is pacing the head of the jetty, six steps and turn, with a telescope under his arm', faction: 'crown',
     schedule: [
@@ -582,7 +582,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_skipper', name: 'Nakhoda Seyadu', short: 'a stout sea-captain in a green turban, smelling of tar and cardamom', pronoun: 'he', keywords: ['skipper', 'nakhoda', 'seyadu', 'captain', 'boatman', 'dhony'],
+    id: 'galle_skipper', name: 'Nakhoda Seyadu', short: 'a stout sea-captain', pronoun: 'he', keywords: ['skipper', 'nakhoda', 'seyadu', 'captain', 'boatman', 'dhony'],
     desc: 'A stout, weathered man in a green turban and a long shirt, with a rosary of dark wood wound round one wrist and eyes creased from forty years of looking into wind. He is nakhoda, master and part-owner, of a two-masted dhony that lies off the jetty, and he sits on a bollard watching her as a man watches a child playing near a road.',
     room: 'galle_quay', doing: 'is sitting on a bollard with his rosary, never taking his eyes off a dhony at anchor', faction: 'merchants',
     greeting: [
@@ -617,7 +617,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_diver', name: 'Andiris Kimidenna', short: 'a deep-chested diver with a scarred forearm and eyes reddened by salt', pronoun: 'he', keywords: ['diver', 'andiris', 'kimidenna', 'headman', 'swimmer'],
+    id: 'galle_diver', name: 'Andiris Kimidenna', short: 'a deep-chested diver', pronoun: 'he', keywords: ['diver', 'andiris', 'kimidenna', 'headman', 'swimmer'],
     desc: 'A deep-chested, bandy-legged man of forty with a chest like a cask and eyes permanently reddened by salt water. His left forearm is one long silver scar, in a pattern of teeth. He is headman of the divers of Galle bay, and he squats on the jetty steps dripping, with a net bag between his feet and a lump of granite on a rope beside him.',
     room: 'galle_quay', doing: 'is squatting on the jetty steps, dripping, sorting through a net bag of weed-grown odds and ends', faction: 'fishers',
     schedule: [
@@ -658,7 +658,7 @@ export const gallePeople: NpcDef[] = [
   },
   // ─────────────────────────────── Rumassala and the coast east ───────────────────────────────
   {
-    id: 'galle_vedarala', name: 'Selohamy', short: 'a small, brown, bright-eyed herb-woman with a digging-stick', pronoun: 'she', keywords: ['herb-woman', 'vedarala', 'veda', 'selohamy', 'physician', 'woman', 'herbalist'],
+    id: 'galle_vedarala', name: 'Selohamy', short: 'a small, brown, bright-eyed herb-woman', pronoun: 'she', keywords: ['herb-woman', 'vedarala', 'veda', 'selohamy', 'physician', 'woman', 'herbalist'],
     desc: 'A small, brown, bright-eyed woman of sixty in a faded cloth and jacket, with a flat basket on her arm and a digging-stick in her hand. She goes over the hill of Rumassala as a housewife goes over her own garden, pinching a leaf here, loosening a root there, and scolding the monkeys.',
     room: 'galle_rumassala', doing: 'is going from plant to plant with a flat basket, pinching leaves and smelling her fingers', faction: 'sangha',
     schedule: [
@@ -750,7 +750,7 @@ export const gallePeople: NpcDef[] = [
     secrets: ['His men, starving, were paid six rix-dollars by Black Hendrik to keep a fire on Rumassala point, and were told it was only to guide a smugglers’ boat.'],
   },
   {
-    id: 'galle_coir_woman', name: 'Nonnohamy', short: 'a broad, loud, laughing woman, gold to the elbows with coir dust', pronoun: 'she', keywords: ['coir-woman', 'spinner', 'nonnohamy', 'forewoman', 'woman', 'beater'],
+    id: 'galle_coir_woman', name: 'Nonnohamy', short: 'a broad, loud, laughing woman', pronoun: 'she', keywords: ['coir-woman', 'spinner', 'nonnohamy', 'forewoman', 'woman', 'beater'],
     desc: 'A broad, loud woman of forty-five with her cloth kilted to the knee and her forearms golden with coir dust, sitting at the head of a row of women who are beating soaked husk on blocks of wood. She sets the time with her own mallet and the conversation with her own voice, and neither ever stops.',
     room: 'galle_weligama', doing: 'is beating a soaked husk into golden fibre with a mallet, in time with a dozen others, talking over the noise', faction: 'fishers',
     schedule: [
@@ -828,7 +828,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_swordsmith', name: 'Carolis Achari', short: 'a huge, soft-spoken sword-cutler with a leather apron and singed eyebrows', pronoun: 'he', keywords: ['smith', 'swordsmith', 'cutler', 'carolis', 'achari', 'armourer'],
+    id: 'galle_swordsmith', name: 'Carolis Achari', short: 'a huge, soft-spoken sword-cutler', pronoun: 'he', keywords: ['smith', 'swordsmith', 'cutler', 'carolis', 'achari', 'armourer'],
     desc: 'A huge, soft-spoken man in a leather apron, with singed eyebrows and forearms like a wrestler’s, whose hammer comes down as lightly and exactly as a clerk’s pen. He makes the kastane, the short curved sword of the low-country chiefs, with its lion-headed hilt; and since chiefs are few and soldiers many, he makes a good deal else besides.',
     room: 'galle_matara', doing: 'is drawing a glowing blade along the horn of an anvil with light, exact blows', faction: 'merchants',
     schedule: [
@@ -877,7 +877,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_kapurala', name: 'Mathes Kapurala', short: 'a white-haired kapurala with a blue lily tucked behind his ear', pronoun: 'he', keywords: ['kapurala', 'priest', 'mathes', 'keeper', 'old', 'man'],
+    id: 'galle_kapurala', name: 'Mathes Kapurala', short: 'a white-haired kapurala', pronoun: 'he', keywords: ['kapurala', 'priest', 'mathes', 'keeper', 'old', 'man'],
     desc: 'A white-haired, straight-backed old man in a white cloth with a blue water-lily tucked behind one ear, who keeps the lamp in the little shrine among the ruins. He is not a monk; he is the god’s servant, as his fathers were when the god had a thousand pillars and a roof of gold. He sweeps round the fallen stones each morning with as much care as if they were still standing.',
     room: 'galle_dondra', doing: 'is sweeping fallen leaves from round a toppled pillar with a broom of ekel, as carefully as if it still stood', faction: 'sangha',
     greeting: [
@@ -913,7 +913,7 @@ export const gallePeople: NpcDef[] = [
   },
   // ─────────────────────────────── The Old Gate, and the road east ───────────────────────────────
   {
-    id: 'galle_pawnbroker', name: 'Baba Oemar', short: 'an old Malay in a batik head-cloth, cross-legged under the arch', pronoun: 'he',
+    id: 'galle_pawnbroker', name: 'Baba Oemar', short: 'an old Malay', pronoun: 'he',
     keywords: ['pawnbroker', 'broker', 'oemar', 'baba', 'malay', 'sergeant', 'moneylender'],
     desc: 'A lean old Malay of seventy with a straight back, a white moustache, and a batik head-cloth folded in the fashion of the Dutch Company’s Malay regiment, in which he was a sergeant for thirty years. He sits cross-legged on a mat in a recess under the arch of the Old Gate, beside an ironbound sea-chest with a padlock the size of a fist. A kris with a worn ivory hilt is pushed through his sash, and every sailor who comes ashore at Galle passes within a yard of him, twice.',
     room: 'galle_fort_gate', doing: 'sits beside an ironbound chest, watching everyone who goes through the gate', faction: 'merchants',
@@ -960,7 +960,7 @@ export const gallePeople: NpcDef[] = [
     ],
   },
   {
-    id: 'galle_road_trader', name: 'Lokuhamy', short: 'a one-armed old elephant-catcher on the step of a wayside rest-shed', pronoun: 'he',
+    id: 'galle_road_trader', name: 'Lokuhamy', short: 'a one-armed old elephant-catcher', pronoun: 'he',
     keywords: ['trader', 'lokuhamy', 'elephant-catcher', 'panikkiya', 'catcher', 'old man', 'outpost', 'post', 'ambalama'],
     desc: 'A big, slow old man with a white beard and one arm; the other ends above the elbow in a knot of scar. He was a panikkiya, a nooser of wild elephants for the Dutch hunt, until a cow elephant settled the account, and now he keeps the ambalama where the coast road turns east into the dry country: a tiled rest-shed with a well, where stacked hides, deer-horn, peacock feathers and bags of salt show what the road is for.',
     room: 'galle_dondra_road', doing: 'is turning a deer-hide over with his one hand to look at the flesh side', faction: 'merchants',

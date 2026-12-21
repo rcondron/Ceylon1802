@@ -11,7 +11,7 @@ const seeking: Cond = { any: [{ questActive: 'ratnapura_blue' }, { questDone: 'r
 export const ratnapuraPeople: NpcDef[] = [
   // ─────────────────────────────── The hill road and Kuruwita ───────────────────────────────
   {
-    id: 'ratnapura_gatekeeper', name: 'Dingirala', short: 'a grizzled watcher with a staff taller than himself', pronoun: 'he', keywords: ['watcher', 'gatekeeper', 'dingirala', 'guard', 'man'],
+    id: 'ratnapura_gatekeeper', name: 'Dingirala', short: 'a grizzled watcher', pronoun: 'he', keywords: ['watcher', 'gatekeeper', 'dingirala', 'guard', 'man'],
     desc: 'A spare, grey man in a waistcloth and a turban of faded red, with a staff taller than himself and the stillness of someone who has sat by the same gap in the same hedge for thirty years. He looks at feet first: the feet, he says, cannot lie about where they have been.',
     room: 'ratnapura_kuruwita_road', doing: 'is squatting by the hurdle with his staff across his knees, counting pilgrims on his fingers', faction: 'kandy',
     greeting: [
@@ -32,7 +32,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['Pilgrims and traders may pass the thorn-gate into the King of Kandy’s province of Sabaragamuwa; soldiers and surveyors may not.', 'The road south runs to Kuruwita, the gem fields of Weralupe, and Ratnapura.'],
   },
   {
-    id: 'ratnapura_tapper', name: 'Pinhamy', short: 'a sinewy tapper with a bamboo of sap slung at his hip', pronoun: 'he', keywords: ['tapper', 'pinhamy', 'man', 'treacle-maker'],
+    id: 'ratnapura_tapper', name: 'Pinhamy', short: 'a sinewy tapper', pronoun: 'he', keywords: ['tapper', 'pinhamy', 'man', 'treacle-maker'],
     desc: 'A small man made entirely of cord, with feet that grip like hands and a scar across his chest where a bamboo ladder once gave way. He talks to his palms by name, and of them as a man talks of cows: this one generous, that one sulking.',
     room: 'ratnapura_kuruwita', doing: 'is skimming a pan of boiling sap with a coconut-shell ladle', faction: 'gemmers',
     schedule: [
@@ -60,7 +60,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['Kitul sap is tapped from the bound flower of the fishtail palm and boiled to treacle and jaggery.', 'The Bo-Leaf Falls lie west of Kuruwita; the Cave of the Lamp is up the hill to the east and is dark.'],
   },
   {
-    id: 'ratnapura_vedarala', name: 'Mudiyanse Vedarala', short: 'an old physician with spectacles of horn tied on with thread', pronoun: 'he', keywords: ['physician', 'vedarala', 'mudiyanse', 'doctor', 'old man', 'healer'],
+    id: 'ratnapura_vedarala', name: 'Mudiyanse Vedarala', short: 'an old physician', pronoun: 'he', keywords: ['physician', 'vedarala', 'mudiyanse', 'doctor', 'old man', 'healer'],
     desc: 'A tall, stooped old man in a white cloth, with a pair of Dutch horn spectacles held on by a loop of thread round each ear, through which he looks at a leaf, a tongue or a stranger with the same patient attention. His fingers are stained three colours.',
     room: 'ratnapura_kuruwita', doing: 'is going along a row of small plants with a watering-gourd, speaking to each', faction: 'sangha',
     schedule: [
@@ -106,7 +106,7 @@ export const ratnapuraPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The gem fields ───────────────────────────────
   {
-    id: 'ratnapura_pit_owner', name: 'Punchirala Gammahe', short: 'a broad man with clay to the elbows and a ring of keys at his waist', pronoun: 'he', keywords: ['pit-owner', 'owner', 'punchirala', 'gammahe', 'headman', 'gemmer'],
+    id: 'ratnapura_pit_owner', name: 'Punchirala Gammahe', short: 'a broad man', pronoun: 'he', keywords: ['pit-owner', 'owner', 'punchirala', 'gammahe', 'headman', 'gemmer'],
     desc: 'A broad, slow, worried man of fifty, headman of Weralupe and holder of its largest pit, grey with dried clay to the elbows because he cannot watch other men dig without going down himself. He looks at the sky a good deal: at the rain, which fills his shaft, and at heaven, which has so far not filled his basket.',
     room: 'ratnapura_gem_fields', doing: 'is standing at the lip of the great pit, shouting something down it and listening for the answer', faction: 'gemmers',
     schedule: [
@@ -143,7 +143,7 @@ export const ratnapuraPeople: NpcDef[] = [
     secrets: ['He would much rather his washer Hapuwa were never found by the King’s officer at all, and will not say so in plain words.'],
   },
   {
-    id: 'ratnapura_washer', name: 'Heen Menika', short: 'a slight, straight-backed woman with her cloth kilted to the thigh', pronoun: 'she', keywords: ['washer', 'woman', 'heen', 'menika', 'wife'],
+    id: 'ratnapura_washer', name: 'Heen Menika', short: 'a slight, straight-backed woman', pronoun: 'she', keywords: ['washer', 'woman', 'heen', 'menika', 'wife'],
     desc: 'A slight, straight-backed woman with her cloth kilted to the thigh and a washing-basket a yard across turning under her hands as if it turned itself. She sings while she works, under her breath, the same few lines over and over; it keeps the stroke. Her eyes are red, and not from the water.',
     room: 'ratnapura_gem_fields', doing: 'is spinning a basket of gravel just under the water of the pond, singing under her breath', faction: 'gemmers',
     schedule: [
@@ -177,7 +177,7 @@ export const ratnapuraPeople: NpcDef[] = [
     secrets: ['She will not tell the King’s officers anything at all about her husband.'],
   },
   {
-    id: 'ratnapura_hapuwa', name: 'Hapuwa', short: 'a gaunt man with a washer’s water-wrinkled hands', pronoun: 'he', keywords: ['hapuwa', 'man', 'washer', 'pilgrim', 'gaunt'],
+    id: 'ratnapura_hapuwa', name: 'Hapuwa', short: 'a gaunt man', pronoun: 'he', keywords: ['hapuwa', 'man', 'washer', 'pilgrim', 'gaunt'],
     desc: 'A thin, strongly made man, grey with tiredness, sitting on the hermits’ ledge with his knees drawn up, beside a lamp that has burned dry. He has not slept for some time. One of his cheeks is a little swollen, and he keeps one hand shut.',
     room: 'ratnapura_diva_inner', doing: [
       { if: { questDone: 'ratnapura_blue' }, text: 'is filling the little clay lamp with oil, slowly, like a man doing a thing he has promised to do' },
@@ -211,7 +211,7 @@ export const ratnapuraPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The bazaar ───────────────────────────────
   {
-    id: 'ratnapura_gem_officer', name: 'Talgaspitiye Mohottala', short: 'a spare official in a white jacket and a flat round hat', pronoun: 'he', keywords: ['mohottala', 'officer', 'talgaspitiye', 'official', 'secretary', 'gem-officer'],
+    id: 'ratnapura_gem_officer', name: 'Talgaspitiye Mohottala', short: 'a spare official', pronoun: 'he', keywords: ['mohottala', 'officer', 'talgaspitiye', 'official', 'secretary', 'gem-officer'],
     desc: 'A spare, upright man in the full dress of a Kandyan officer of the second rank: a white jacket with puffed sleeves, forty yards of muslin wound about the waist, and a flat round hat. He has a stylus behind one ear and a pair of brass scales before him, and he weighs people in much the same way as stones, without touching them more than he need.',
     room: 'ratnapura_bazaar', doing: 'is writing on a strip of palm-leaf with a stylus, without once looking up at the bazaar he is watching', faction: 'kandy',
     schedule: [
@@ -252,7 +252,7 @@ export const ratnapuraPeople: NpcDef[] = [
     secrets: ['He would rather record a willing gift than uncover a theft, and will bend the date in his register to do it.'],
   },
   {
-    id: 'ratnapura_hadjiar', name: 'Cader Meera Hadjiar', short: 'a portly, henna-bearded dealer in a tall white cap', pronoun: 'he', keywords: ['hadjiar', 'dealer', 'cader', 'meera', 'moor', 'merchant', 'gem-dealer'],
+    id: 'ratnapura_hadjiar', name: 'Cader Meera Hadjiar', short: 'a portly, henna-bearded dealer', pronoun: 'he', keywords: ['hadjiar', 'dealer', 'cader', 'meera', 'moor', 'merchant', 'gem-dealer'],
     desc: 'A large, soft-spoken, beautifully clean old man with a hennaed beard, a tall cap of white cloth and a rosary of amber beads round one wrist. He has made the pilgrimage to Mecca and is called Hadjiar for it. His hands are small for his size and never still: they fold and unfold a square of white paper, in which, at any given moment, there may be nothing, or a fortune.',
     room: 'ratnapura_bazaar', doing: 'is sitting under the banyan with a stone on his open palm, turning his hand a little to the light', faction: 'merchants',
     schedule: [
@@ -309,7 +309,7 @@ export const ratnapuraPeople: NpcDef[] = [
     secrets: ['He sends stones the King never saw down the river in sacks of areca, and will not say so to anyone he does not trust.'],
   },
   {
-    id: 'ratnapura_storekeeper', name: 'Ran Etana', short: 'a brisk, loud woman with a knotted string at her waist', pronoun: 'she', keywords: ['storekeeper', 'shopkeeper', 'ran', 'etana', 'woman'],
+    id: 'ratnapura_storekeeper', name: 'Ran Etana', short: 'a brisk, loud woman', pronoun: 'she', keywords: ['storekeeper', 'shopkeeper', 'ran', 'etana', 'woman'],
     desc: 'A brisk, loud, good-humoured woman who keeps the one shop in the bazaar that sells things you can see: iron, rope, baskets, lamps, rice, salt. Every pit in the valley is in her debt and she knows to a challi how much.',
     room: 'ratnapura_bazaar', doing: 'is knocking the rust off a stack of mammoty blades and calling prices to nobody in particular', faction: 'merchants',
     schedule: [
@@ -340,7 +340,7 @@ export const ratnapuraPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The Lane of the Wheel ───────────────────────────────
   {
-    id: 'ratnapura_cutter', name: 'Kuppa Tamby', short: 'a hollow-chested old cutter with one arm thicker than the other', pronoun: 'he', keywords: ['cutter', 'kuppa', 'tamby', 'lapidary', 'master'],
+    id: 'ratnapura_cutter', name: 'Kuppa Tamby', short: 'a hollow-chested old cutter', pronoun: 'he', keywords: ['cutter', 'kuppa', 'tamby', 'lapidary', 'master'],
     desc: 'A thin, hollow-chested Moorman of sixty with a wisp of white beard and eyes permanently narrowed, as if against a bright light. His right arm, which has driven a bow back and forth since he was seven, is twice the thickness of his left. He holds a stone to the wheel for a few strokes, lifts it, looks, and returns it, and seems to do nothing else; and at the end of a morning there is a thing in his palm that was not in the world before.',
     room: 'ratnapura_cutters_lane', doing: 'is leaning a stone to his wheel, a few strokes at a time, and lifting it to look', faction: 'merchants',
     schedule: [
@@ -381,7 +381,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['A stone is cut on the back-stroke of the bow-driven wheel; styles are cabochon, facet and brilliant.', 'Milky geuda stones sometimes hide a thread of good blue.', 'The dealers hold a cutting competition, the Trial of the Wheel, in the lane.'],
   },
   {
-    id: 'ratnapura_goldsmith', name: 'Badalge Sirimala', short: 'a neat, small-boned goldsmith with a blow-pipe behind his ear', pronoun: 'he', keywords: ['goldsmith', 'badalge', 'sirimala', 'jeweller', 'smith'],
+    id: 'ratnapura_goldsmith', name: 'Badalge Sirimala', short: 'a neat, small-boned goldsmith', pronoun: 'he', keywords: ['goldsmith', 'badalge', 'sirimala', 'jeweller', 'smith'],
     desc: 'A neat, small-boned man with a blow-pipe behind his ear and a tray of tiny tools at his knee, none of them longer than a finger. He is of the goldsmiths’ people, whose fathers made the regalia of kings, and he sets a pilgrim’s crystal in copper with exactly the care his grandfather gave to a crown.',
     room: 'ratnapura_cutters_lane', doing: 'is blowing a thin flame through a pipe onto something too small to see', faction: 'gemmers',
     schedule: [
@@ -415,7 +415,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['The navaratna ring carries nine stones for the nine planets, with a ruby at the centre.', 'Pilgrims buy a crystal pendant capped in copper before climbing the Peak.'],
   },
   {
-    id: 'ratnapura_pawnbroker', name: 'Arunasalam Chetty', short: 'a stout, shaven-headed moneylender with ash on his forehead', pronoun: 'he', keywords: ['pawnbroker', 'moneylender', 'chetty', 'arunasalam', 'lender'],
+    id: 'ratnapura_pawnbroker', name: 'Arunasalam Chetty', short: 'a stout, shaven-headed moneylender', pronoun: 'he', keywords: ['pawnbroker', 'moneylender', 'chetty', 'arunasalam', 'lender'],
     desc: 'A stout, shaven-headed Tamil in a spotless white cloth, with three lines of ash across his forehead and an account-book of palm-leaf as thick as a brick open before him. He sits behind a brass grille and has done so for so long that the bars have left him with a habit of looking at people in strips.',
     room: 'ratnapura_cutters_lane', doing: 'is casting up a column in a palm-leaf account-book, moving his lips', faction: 'merchants',
     schedule: [
@@ -444,7 +444,7 @@ export const ratnapuraPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The devale and the fields ───────────────────────────────
   {
-    id: 'ratnapura_kapurala', name: 'Siyatu Kapurala', short: 'a white-clad priest with a strip of cloth tied across his mouth', pronoun: 'he', keywords: ['kapurala', 'priest', 'siyatu', 'kapua', 'custodian'],
+    id: 'ratnapura_kapurala', name: 'Siyatu Kapurala', short: 'a white-clad priest', pronoun: 'he', keywords: ['kapurala', 'priest', 'siyatu', 'kapua', 'custodian'],
     desc: 'An old man dressed entirely in white, with a strip of white cloth across his mouth that he pushes down to speak and pulls up again when he goes in to the god, so that his breath shall not touch what he carries. He has served this door for fifty years and his father for fifty before him. He walks as though the floor might be listening.',
     room: 'ratnapura_devale', doing: [
       { if: { event: 'ratnapura_perahera' }, text: 'is walking backward down the steps before the casket, a white cloth held across his mouth' },
@@ -491,7 +491,7 @@ export const ratnapuraPeople: NpcDef[] = [
     secrets: ['He sent the frightened washer Hapuwa to the hermits’ cell behind the Cave of the Lamp, and tells only someone the man’s wife has sent.'],
   },
   {
-    id: 'ratnapura_farmer', name: 'Kirihamy', short: 'a stocky cultivator plastered to the knee in grey mud', pronoun: 'he', keywords: ['farmer', 'cultivator', 'kirihamy', 'tenant', 'man'],
+    id: 'ratnapura_farmer', name: 'Kirihamy', short: 'a stocky cultivator', pronoun: 'he', keywords: ['farmer', 'cultivator', 'kirihamy', 'tenant', 'man'],
     desc: 'A stocky man plastered to the knee in grey mud, with a mammoty over his shoulder and a wad of betel in his cheek. He holds three plots of the god’s land and washes the temple elephant on the first day of every month, and considers that he has the better of the bargain.',
     room: 'ratnapura_devale_fields', doing: 'is treading the bund of a flooded plot, stopping a leak with his heel', faction: 'sangha',
     schedule: [
@@ -514,7 +514,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['The devale’s lands are held for service (drumming, torch-bearing, washing the elephant), not rent.', 'Strangers may plant a spare plot for a one-sixth share to the god.'],
   },
   {
-    id: 'ratnapura_innkeeper', name: 'Bandara Menike', short: 'a stately grey-haired woman with a bunch of keys at her waist', pronoun: 'she', keywords: ['innkeeper', 'keeper', 'bandara', 'menike', 'woman', 'cook'],
+    id: 'ratnapura_innkeeper', name: 'Bandara Menike', short: 'a stately grey-haired woman', pronoun: 'she', keywords: ['innkeeper', 'keeper', 'bandara', 'menike', 'woman', 'cook'],
     desc: 'A tall, grey-haired woman of good family and reduced means, who keeps the rest-house as her mother did and rules it with a ladle. She can tell from the way a traveller sits down whether he is going up the mountain or into the bazaar, and adjusts the portion accordingly: pilgrims need feeding; gem-buyers need watching.',
     room: 'ratnapura_madama', doing: 'is going down the hall with a pot and a ladle, filling every leaf that is held up to her', faction: 'gemmers',
     greeting: [
@@ -546,7 +546,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['The pilgrim road runs from the devale east by the cutters’ lane to Gilimale, then by forest, the Cold Stream and the iron chains to the summit.', 'Boats go down the Kalu Ganga from the landing to Kalutara in two days.', 'Street sellers pass off bottle-glass as sapphire; the Hadjiar is dear but honest.'],
   },
   {
-    id: 'ratnapura_boatman', name: 'Sedris Tandale', short: 'a barrel-chested boatman burnt nearly black', pronoun: 'he', keywords: ['boatman', 'tandale', 'sedris', 'tindal', 'man'],
+    id: 'ratnapura_boatman', name: 'Sedris Tandale', short: 'a barrel-chested boatman', pronoun: 'he', keywords: ['boatman', 'tandale', 'sedris', 'tindal', 'man'],
     desc: 'A barrel-chested low-country man burnt nearly black, with shoulders like a bullock’s from twenty years of poling a loaded boat upstream. He has the calm of someone whose whole trade is letting a river do what it was going to do anyway, and steering a little.',
     room: 'ratnapura_ghat', doing: 'is sitting on the bow of a padda-boat, splicing a pole-shoe with tarred twine', faction: 'fishers',
     greeting: [{ text: 'Ho. Going down? I cast off when she is loaded, and she is nearly loaded. Two days to Kalutara, sleeping on the areca; you bring your own rice. Or are you only looking at the river? Everybody looks at the river. She likes it.' }],
@@ -577,7 +577,7 @@ export const ratnapuraPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The road to the east ───────────────────────────────
   {
-    id: 'ratnapura_blacksmith', name: 'Galabada Achari', short: 'a huge smith with a leather apron and singed eyebrows', pronoun: 'he', keywords: ['smith', 'blacksmith', 'galabada', 'achari', 'ironworker'],
+    id: 'ratnapura_blacksmith', name: 'Galabada Achari', short: 'a huge smith', pronoun: 'he', keywords: ['smith', 'blacksmith', 'galabada', 'achari', 'ironworker'],
     desc: 'A huge, quiet man with forearms like yokes, a leather apron scorched black, and almost no eyebrows. He makes the iron for every pit in the gem country and speaks of it the way the cutters speak of stones: this bar was sweet, that one sullen. Somewhere at the back of his shed, under sacking, are things he does not make for diggers.',
     room: 'ratnapura_pelmadulla', doing: 'is drawing out a bar of red iron on the anvil, three light strokes and one heavy', faction: 'gemmers',
     schedule: [
@@ -616,7 +616,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['Plumbago (black-lead) from the hill west of the devale is used for crucibles and for dressing moulds.', 'He smelts his own steel in a small clay furnace; Kandyan smiths owe the King iron as service.', 'The road east runs up the Weganga to Balangoda and the pass into Uva.'],
   },
   {
-    id: 'ratnapura_outpost_trader', name: 'Pakeer Tamby', short: 'a lean caravan-man with a bullock-goad through his belt', pronoun: 'he', keywords: ['trader', 'pakeer', 'tamby', 'tavalam', 'caravan-man', 'moor', 'outpost', 'post'],
+    id: 'ratnapura_outpost_trader', name: 'Pakeer Tamby', short: 'a lean caravan-man', pronoun: 'he', keywords: ['trader', 'pakeer', 'tamby', 'tavalam', 'caravan-man', 'moor', 'outpost', 'post'],
     desc: 'A lean, sun-dried Moorman in a blue check cloth and a skull-cap, with a bullock-goad stuck through his belt like a sword. He is the valley end of a tavalam, a pack-bullock caravan: his brothers take the salt up the pass to Uva and bring down what Uva sells, and he sits under this lean-to between two piles of saddles and buys and sells in both directions.',
     room: 'ratnapura_balangoda_pass', doing: 'is sewing up a split pack-saddle with a needle as long as his hand', faction: 'merchants',
     greeting: [{ text: 'Peace. Going up, or come down? If up: buy salt, it is worth double beyond the pass. If down: show me what the hills gave you. I buy hide, horn, wax, stones, anything a bullock can carry, and I pay very nearly bazaar price, without the walk.' }],
@@ -646,7 +646,7 @@ export const ratnapuraPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The pilgrim road ───────────────────────────────
   {
-    id: 'ratnapura_guide', name: 'Lokubanda', short: 'a white-haired band-leader with a staff worn to the shape of his hand', pronoun: 'he', keywords: ['guide', 'lokubanda', 'leader', 'nade-gura', 'gura', 'old man'],
+    id: 'ratnapura_guide', name: 'Lokubanda', short: 'a white-haired band-leader', pronoun: 'he', keywords: ['guide', 'lokubanda', 'leader', 'nade-gura', 'gura', 'old man'],
     desc: 'A straight, white-haired old man in pilgrim’s white, with calves like knotted rope and a staff of black kitul. He is a nade-gura, the leader of a pilgrim band: he has been up the mountain a hundred and thirty times, knows every verse that is sung at every turn of the path, and has brought down everyone he ever took up, including two who were born on the way.',
     room: 'ratnapura_gilimale', doing: [
       { if: { worldFlag: 'ratnapura_bridge_built' }, text: 'is standing at the end of the new bridge, counting a band across it and smiling' },
@@ -685,7 +685,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['The pilgrim stages from Ratnapura: Gilimale, the ford, Palabaddala, the Peak forest, Seetha Gangula (the Cold Stream), the iron chains, the summit.', 'At sunrise the mountain throws a sharp three-cornered dark shape on the clouds to the west, which most pilgrims never turn to see.', 'The chains need a free hand.', 'A black leopard has taken a pilgrim on the side-track above Palabaddala.'],
   },
   {
-    id: 'ratnapura_tracker', name: 'Hinni Appu', short: 'a small, still hunter with a bow', pronoun: 'he', keywords: ['tracker', 'hunter', 'hinni', 'appu', 'man'],
+    id: 'ratnapura_tracker', name: 'Hinni Appu', short: 'a small, still hunter', pronoun: 'he', keywords: ['tracker', 'hunter', 'hinni', 'appu', 'man'],
     desc: 'A small, dark, very still man with a bow across his knees and a way of looking past you at whatever is behind you. He hunts the forest below the god’s boundary and has done since he could walk. For a month now he has done nothing but sit on this platform above the pilgrim path, by day and by night, waiting for one animal.',
     room: 'ratnapura_palabaddala', doing: 'is sitting on his platform in the tree with a bow across his knees, watching the slope above the path', faction: 'gemmers',
     greeting: [
@@ -714,7 +714,7 @@ export const ratnapuraPeople: NpcDef[] = [
     knowledge: ['A great black leopard called Kalu Kotiya has taken four pilgrims this season and lies up under a black rock east of the path above Palabaddala.', 'No one hunts in the Peak Wilderness, which belongs to the god Saman; he hunts the valley woods below.', 'Green pit vipers lie on branches at hand height; the Kuruwita physician buys their fangs.'],
   },
   {
-    id: 'ratnapura_summit_monk', name: 'the Venerable Indajoti', short: 'a weathered monk wrapped in three robes against the wind', pronoun: 'he', keywords: ['monk', 'indajoti', 'venerable', 'bhikkhu', 'priest', 'hamuduruwo'],
+    id: 'ratnapura_summit_monk', name: 'the Venerable Indajoti', short: 'a weathered monk', pronoun: 'he', keywords: ['monk', 'indajoti', 'venerable', 'bhikkhu', 'priest', 'hamuduruwo'],
     desc: 'A small, wind-burnt monk of middle age with a face like a walnut, wrapped in every robe he owns and still cold. He lives on the summit through the season, sleeping in a hut the size of a cupboard, and keeps the lamp at the Footprint alight in winds that would put out a forge.',
     room: 'ratnapura_summit', doing: 'is shielding the lamp at the Footprint with his body while he trims it', faction: 'sangha',
     greeting: [

@@ -11,7 +11,7 @@ const seeking: Cond = { any: [{ questActive: 'rajarata_lion_seal' }, { questDone
 export const rajarataPeople: NpcDef[] = [
   // ─────────────────────────────── Dambulla and the road north ───────────────────────────────
   {
-    id: 'rajarata_guide', name: 'Kapuruhamy Nade-gura', short: 'a stringy old man in pilgrim white, with a staff as tall as himself and a brass pot slung at his hip', pronoun: 'he', keywords: ['kapuruhamy', 'nade-gura', 'guide', 'leader', 'pilgrim', 'old man'],
+    id: 'rajarata_guide', name: 'Kapuruhamy Nade-gura', short: 'a stringy old man', pronoun: 'he', keywords: ['kapuruhamy', 'nade-gura', 'guide', 'leader', 'pilgrim', 'old man'],
     desc: 'A stringy, sun-dried old man of seventy in clean white cloth, with a staff as tall as himself and a small brass pot slung at his hip on a cord. His feet are as broad as paddles and the colour of the road. He is a nade-gura: the leader of a pilgrim band, who knows the way, the verses and the price of rice at every halt, and he looks at each of his thirty-one charges in turn every few minutes, as a hen looks at chicks.',
     room: 'rajarata_dambulla_road', doing: 'is counting his band of pilgrims for the third time, and arriving at a third number', faction: 'sangha',
     greeting: [
@@ -39,7 +39,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['From Dambulla the road goes north to Habarana, where five roads meet: north-west to the tank villages and the Sacred City, east to Minneriya and the ruined second city, north to Ritigala, north-east to Trincomalee.', 'The Lion Rock, Sigiriya, lies east of Dambulla and is infested with rock bees by day and treasure-diggers by night.', 'Punchi Menika keeps the rest-house at Habarana.'],
   },
   {
-    id: 'rajarata_stall_keeper', name: 'Menik Etana', short: 'a plump, quick-eyed woman with a ring of keys at her waist and oil-stains down the front of her white jacket', pronoun: 'she', keywords: ['menik', 'etana', 'stall', 'stall-keeper', 'woman', 'seller'],
+    id: 'rajarata_stall_keeper', name: 'Menik Etana', short: 'a plump, quick-eyed woman', pronoun: 'she', keywords: ['menik', 'etana', 'stall', 'stall-keeper', 'woman', 'seller'],
     desc: 'A plump, quick-eyed woman of fifty with a ring of keys at her waist, oil-stains down her jacket and the manner of somebody who has watched ten thousand pilgrims go up a rock and can tell from the feet which ones will come down again wanting a mat. Her stall is the nearest to the stair, and she did not get it by being slow.',
     room: 'rajarata_dambulla', doing: 'is filling small clay lamps from a spouted pot, and not spilling a drop', faction: 'merchants',
     greeting: [
@@ -66,7 +66,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['Pilgrims carry oil up to the lamps of the Dambulla cave temple.', 'The rock bees of Sigiriya attack by day; a smoke pot quiets them, or one may pass at dusk, night or dawn.', 'Sealed letters for travellers on this road are left with the astrologer Dunuwila Nekatrala.'],
   },
   {
-    id: 'rajarata_astrologer', name: 'Dunuwila Nekatrala', short: 'a lean, long-fingered man with ash on his forehead, a bundle of palm-leaves under his arm and an iron style behind his ear', pronoun: 'he', keywords: ['dunuwila', 'nekatrala', 'astrologer', 'scribe', 'man'],
+    id: 'rajarata_astrologer', name: 'Dunuwila Nekatrala', short: 'a lean, long-fingered man', pronoun: 'he', keywords: ['dunuwila', 'nekatrala', 'astrologer', 'scribe', 'man'],
     desc: 'A lean, long-fingered man of sixty with three lines of ash across his forehead and an iron writing-style tucked behind one ear. He sits cross-legged on a mat under a square of thatch, with a bundle of blank palm-leaves on one side of him and a bundle of written ones on the other. He reads stars for pilgrims, writes letters for carriers, and is the nearest thing to a notary in forty miles. He has the air of a man who knows more than he is paid to say.',
     room: 'rajarata_dambulla', doing: 'is scratching a horoscope into a strip of palm-leaf, and tutting at what he finds there', faction: 'kandy',
     greeting: [
@@ -103,7 +103,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['Seven years ago a dying nurse left with him an old verse and a pedigree concerning a boy who is now a novice at Mihintale.', 'The verse says the lion-king’s seal lies on the summit of Sigiriya in “the water that has no stream”.', 'King Kasyapa killed his father, built the palace on Sigiriya, and died by his own hand when his brother returned.'],
   },
   {
-    id: 'rajarata_cave_monk', name: 'the Venerable Vipassi', short: 'a small, very old monk with a face like a dried fig and an unexpectedly loud laugh', pronoun: 'he', keywords: ['vipassi', 'venerable', 'monk', 'bhikkhu', 'priest', 'old monk'],
+    id: 'rajarata_cave_monk', name: 'the Venerable Vipassi', short: 'a small, very old monk', pronoun: 'he', keywords: ['vipassi', 'venerable', 'monk', 'bhikkhu', 'priest', 'old monk'],
     desc: 'A small, bent monk of perhaps eighty-five, in a robe that has been washed to the colour of weak tea, with a face creased like a dried fig and bright black eyes in it. He has kept the lamps of these caves for fifty years, and moves among the images in the dark as a man moves about his own kitchen. When he laughs, which is often, the sound comes back off the rock roof from five directions.',
     room: 'rajarata_rock_temple', doing: 'is trimming the wicks of a long row of lamps with a pair of iron snuffers', faction: 'sangha',
     greeting: [
@@ -136,7 +136,7 @@ export const rajarataPeople: NpcDef[] = [
 
   // ─────────────────────────────── Habarana, Ritigala and Minneriya ───────────────────────────────
   {
-    id: 'rajarata_trader', name: 'Sulaiman Lebbe', short: 'a broad, soft-spoken Moor with a clipped grey beard, a ledger under his arm and a ring of keys on his thumb', pronoun: 'he', keywords: ['sulaiman', 'lebbe', 'trader', 'moor', 'moorman', 'merchant', 'banker', 'changer'],
+    id: 'rajarata_trader', name: 'Sulaiman Lebbe', short: 'a broad, soft-spoken Moor', pronoun: 'he', keywords: ['sulaiman', 'lebbe', 'trader', 'moor', 'moorman', 'merchant', 'banker', 'changer'],
     desc: 'A broad, deliberate man of sixty with a clipped grey beard, a white skull-cap and a ledger bound in red cloth that never leaves his arm. His booth at the crossways is built like a small fort: a plank counter, a cash-chest chained to the centre-post, sacks to the roof behind. Every tavalam that passes on any of five roads stops at it, to sell or to settle; he knows to a challi what salt fetched last week in six towns.',
     room: 'rajarata_habarana', doing: 'is weighing silver against a row of brass weights, one coin at a time', faction: 'merchants',
     greeting: [
@@ -174,7 +174,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['He buys forest produce at half its worth and keeps travellers’ money; his credit is good with Vaithilingam Chetty at Trincomalee.', 'Five roads meet at Habarana: to Dambulla, Minneriya, Ritigala, the Sacred City, and Trincomalee by Kantale.', 'The frontier between the King’s country and the English is at Kantale, and is unguarded.'],
   },
   {
-    id: 'rajarata_rest_keeper', name: 'Punchi Menika', short: 'a tall, raw-boned woman of forty with a ladle in her fist and a voice that carries down five roads', pronoun: 'she', keywords: ['punchi', 'menika', 'keeper', 'woman', 'cook', 'hostess'],
+    id: 'rajarata_rest_keeper', name: 'Punchi Menika', short: 'a tall, raw-boned woman of forty', pronoun: 'she', keywords: ['punchi', 'menika', 'keeper', 'woman', 'cook', 'hostess'],
     desc: 'A tall, raw-boned woman of forty with her cloth kilted to the knee, a brass ladle in her fist and forearms scarred by thirty years of spitting oil. She keeps the rest-house at the crossways, feeds the pilgrims’ shed beside it at cost, and conducts both in a voice that the bullock-drivers swear they can hear at Dambulla. Nothing in her kitchen has ever been burned, or dared to be.',
     room: 'rajarata_habarana', doing: 'is feeding the fire under three pots at once, and tasting from each in turn', faction: 'merchants',
     greeting: [
@@ -208,7 +208,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['Lotus root grows in the corner of the bund at Minneriya and in the moats at Sigiriya.', 'Something in the breach of the Kala bund has taken buffalo and a woman from Kimbulwewa.', 'The physician Yasohamy lives under Ritigala, a stage north, and is always glad of honey.'],
   },
   {
-    id: 'rajarata_herbalist', name: 'Yasohamy Veda-hamine', short: 'a spare, grey-haired woman with stained fingers, a string of dried roots round her neck and eyes that take a pulse from across a clearing', pronoun: 'she', keywords: ['yasohamy', 'veda-hamine', 'physician', 'herbalist', 'healer', 'woman', 'veda'],
+    id: 'rajarata_herbalist', name: 'Yasohamy Veda-hamine', short: 'a spare, grey-haired woman', pronoun: 'she', keywords: ['yasohamy', 'veda-hamine', 'physician', 'herbalist', 'healer', 'woman', 'veda'],
     desc: 'A spare, upright woman of sixty with iron-grey hair knotted hard at the back of her head, fingers stained brown to the second joint, and a necklace that turns out on inspection to be dried roots on a thread. She looks at a visitor’s eyes, tongue and finger-nails before she looks at the face. Her father was physician to a Disawa and had no sons; she learned the three hundred verses of his book by heart at nine, and has been adding to them ever since.',
     room: 'rajarata_ritigala', doing: 'is turning sliced roots on a drying-rack, one at a time, with bamboo tongs', faction: 'sangha',
     greeting: [
@@ -252,7 +252,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['A herb grows on the wet ledges near the top of Ritigala and nowhere else in the low country; she makes the Ritigala draught from it with iramusu root and honey.', 'A bear, a leopard and hump-nosed vipers live on the upper mountain.', 'Ritigala was a monastery of the rag-robe brethren, who refused carved images.'],
   },
   {
-    id: 'rajarata_nooser', name: 'Abubakkar Panikkan', short: 'a thick-set Moor with rope-scarred hands, a grizzled moustache and a long blade worn across the small of his back', pronoun: 'he', keywords: ['abubakkar', 'panikkan', 'nooser', 'catcher', 'moor', 'elephant-catcher'],
+    id: 'rajarata_nooser', name: 'Abubakkar Panikkan', short: 'a thick-set Moor', pronoun: 'he', keywords: ['abubakkar', 'panikkan', 'nooser', 'catcher', 'moor', 'elephant-catcher'],
     desc: 'A thick-set, bow-legged man of fifty with a grizzled moustache and hands so scarred across the palms by running rope that the lines a fortune-teller would look for are gone. He wears a short jacket, a checked cloth kilted high, and a broad blade across the small of his back where it will not catch. He is a Panikkan: one of the Moorish elephant-catchers of the east, who go in on foot behind a wild herd with a noose of hide and nothing else, and who are the only men in the island the King must ask rather than command.',
     room: 'rajarata_minneriya', doing: 'is working oil into a hide rope, a yard at a time', faction: 'kandy',
     greeting: [
@@ -285,7 +285,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['Panikkans noose wild elephants on foot with hide ropes, using two tame decoy cows named Valli and Sundari.', 'Every elephant belongs to the King; none may be killed, and no tusker touched without his order.', 'Wild buffalo bulls on the tank-bed are more dangerous to the catchers than the elephants.'],
   },
   {
-    id: 'rajarata_fisher', name: 'Bandiya', short: 'a thin, weather-blackened man with a cast-net over one shoulder and legs like a wading bird’s', pronoun: 'he', keywords: ['bandiya', 'fisher', 'fisherman', 'man', 'netter'],
+    id: 'rajarata_fisher', name: 'Bandiya', short: 'a thin, weather-blackened man', pronoun: 'he', keywords: ['bandiya', 'fisher', 'fisherman', 'man', 'netter'],
     desc: 'A thin man of no particular age, burnt nearly black, with a cast-net folded over his shoulder and long shanks that have spent most of their life knee-deep in water. He fishes the great tank from a log canoe, sells his catch dried to the tavalams, and talks to the water more easily than to people.',
     room: 'rajarata_minneriya', doing: 'is picking weed out of the meshes of a cast-net with his teeth and fingers', faction: 'kandy',
     greeting: [
@@ -312,7 +312,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['The tank holds lula, walaya and small fish; in drought the pools are fished out by hand with baskets.', 'Minneriya tank is lower this year than he has ever seen it.', 'The Moorish elephant-catchers pay for fish in salt.'],
   },
   {
-    id: 'rajarata_sweeper', name: 'Mutuwa', short: 'a bow-legged old herdsman with a twig broom, a rag round his head and one milky eye', pronoun: 'he', keywords: ['mutuwa', 'sweeper', 'herdsman', 'old man', 'herd'],
+    id: 'rajarata_sweeper', name: 'Mutuwa', short: 'a bow-legged old herdsman', pronoun: 'he', keywords: ['mutuwa', 'sweeper', 'herdsman', 'old man', 'herd'],
     desc: 'A bow-legged, leathery old man in a loin-cloth and a head-rag, with one eye gone milk-white and the other very sharp. He is a herdsman of the tank villages, too old now for the buffalo, who has taken it on himself to keep the leaves off the four images. Nobody asked him to. Nobody pays him. He has done it every day for eleven years.',
     room: 'rajarata_gal_vihara', doing: 'is sweeping leaves away from the feet of the standing figure with a broom of twigs', faction: 'kandy',
     greeting: [
@@ -342,7 +342,7 @@ export const rajarataPeople: NpcDef[] = [
 
   // ─────────────────────────────── The tank country and the Sacred City ───────────────────────────────
   {
-    id: 'rajarata_gamarala', name: 'Kimbulwewe Gamarala', short: 'a broad, slow-spoken farmer with dried mud to the knees and a betel-bag hung from one shoulder', pronoun: 'he', keywords: ['gamarala', 'kimbulwewe', 'farmer', 'cultivator', 'elder'],
+    id: 'rajarata_gamarala', name: 'Kimbulwewe Gamarala', short: 'a broad, slow-spoken farmer', pronoun: 'he', keywords: ['gamarala', 'kimbulwewe', 'farmer', 'cultivator', 'elder'],
     desc: 'A broad, heavy-shouldered man of fifty-five with dried mud to the knees, a betel-bag on a cord and a face that has never been hurried by anything except a failing sky. He is the gamarala: the head cultivator of the village, who keeps the seed, opens the sowing, and is the first to go hungry in a bad year, by custom.',
     room: 'rajarata_tank_village', doing: 'is sorting seed-paddy on a mat, grain by grain, and flicking the light ones to the hens', faction: 'kandy',
     greeting: [
@@ -371,7 +371,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['In a dry year the village sows only the upper half of its fields and shares that half among all families.', 'A great crocodile in the breach of the Kala bund has taken four buffalo and a woman named Kiri Etana.', 'A tenth of the paddy goes to the Vanni chief at Ihalagama.'],
   },
   {
-    id: 'rajarata_vel_vidane', name: 'Naidehamy Vel-Vidane', short: 'a wiry, grey-headed man with a notched measuring-staff and the patient look of somebody who settles other people’s arguments', pronoun: 'he', keywords: ['naidehamy', 'vel-vidane', 'vidane', 'headman', 'irrigation', 'elder'],
+    id: 'rajarata_vel_vidane', name: 'Naidehamy Vel-Vidane', short: 'a wiry, grey-headed man', pronoun: 'he', keywords: ['naidehamy', 'vel-vidane', 'vidane', 'headman', 'irrigation', 'elder'],
     desc: 'A wiry, grey-headed man of sixty with a staff of black wood, notched along its whole length, laid across his knees. He is the Vel-Vidane: the officer of the field, who measures every family’s turn of water by the shadow of that staff and from whose ruling there is no appeal to anybody. He has the worn, patient, slightly deaf look of a man who has been shouted at from two sides for thirty years, and has never once raised his voice.',
     room: 'rajarata_tank_village', doing: 'is sitting under the tamarind with a notched staff across his knees, hearing two cultivators at once', faction: 'kandy',
     greeting: [
@@ -403,7 +403,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['He divides the tank water by the shadow of a notched staff.', 'The sluice of the Kala bund is a silted valve-pit with three gates; a fallen slab beside it gives the order of opening.', 'The great crocodile of the breach has a brass anklet grown into its left foreleg and took a woman named Kiri Etana.'],
   },
   {
-    id: 'rajarata_bo_monk', name: 'the Venerable Upatissa', short: 'a tall, grave monk of middle age with ink on his fingers and a long palm-leaf register under his arm', pronoun: 'he', keywords: ['upatissa', 'venerable', 'monk', 'bhikkhu', 'priest', 'registrar'],
+    id: 'rajarata_bo_monk', name: 'the Venerable Upatissa', short: 'a tall, grave monk of middle age', pronoun: 'he', keywords: ['upatissa', 'venerable', 'monk', 'bhikkhu', 'priest', 'registrar'],
     desc: 'A tall, spare monk of fifty with a scholar’s stoop, ink-black finger-tips, and under his arm a palm-leaf book as long as a man’s forearm and three hands thick. He is the keeper of the register of the Bo-Tree, in which the gifts of kings and of beggars have been entered, one after another, for longer than most nations have existed. He looks tired, as a man might who has charge of the oldest living thing in the world and thirty spearmen to guard it.',
     room: 'rajarata_bo_tree', doing: 'is writing the name of a pilgrim band into a long palm-leaf register', faction: 'sangha',
     greeting: [
@@ -437,7 +437,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['The Bo-Tree was grown from a branch of the tree of the Buddha’s enlightenment, brought by the nun Sanghamitta, and has been guarded continuously ever since.', 'The rings of a moonstone are crossed from the outside in: flames, the four beasts, the creeper, the geese, the lotus.', 'The Vanni chief at Ihalagama is the hereditary lay guardian of the tree.'],
   },
   {
-    id: 'rajarata_mason', name: 'Menikhamy Galwaduwa', short: 'a square, dusty man with a chisel-scarred left thumb and chips of stone in his hair', pronoun: 'he', keywords: ['menikhamy', 'galwaduwa', 'mason', 'stone-cutter', 'stonecutter', 'man'],
+    id: 'rajarata_mason', name: 'Menikhamy Galwaduwa', short: 'a square, dusty man', pronoun: 'he', keywords: ['menikhamy', 'galwaduwa', 'mason', 'stone-cutter', 'stonecutter', 'man'],
     desc: 'A square, short-necked man of forty-five, grey from head to foot with stone-dust, with a left thumb like a knot of old rope from thirty years of holding the chisel. He is a galwaduwa, a worker in stone, of a family that claims to have cut pillars for the kings. He looks at every old wall he passes as a musician listens to another man’s playing: with his head a little on one side, and envy.',
     room: 'rajarata_bo_tree', doing: 'is squaring a block of gneiss with a mallet and a point, one chip at a time', faction: 'kandy',
     greeting: [
@@ -474,7 +474,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['Gneiss is split with rows of wooden wedges wetted overnight; the village quarry at Kimbulwewa gives good building stone.', 'Lime mortar is three measures of chunam to a pan, mixed with a trowel.', 'Leopards den among the thousand pillars and in the ruins of Topare, and have taken one of his carriers.'],
   },
   {
-    id: 'rajarata_offering_seller', name: 'Bisso Menika', short: 'a slight, bright-eyed girl of seventeen with jasmine in her hair and a flat tray balanced on one hip', pronoun: 'she', keywords: ['bisso', 'menika', 'girl', 'flower-seller', 'seller', 'offerings'],
+    id: 'rajarata_offering_seller', name: 'Bisso Menika', short: 'a slight, bright-eyed girl of seventeen', pronoun: 'she', keywords: ['bisso', 'menika', 'girl', 'flower-seller', 'seller', 'offerings'],
     desc: 'A slight girl of seventeen with jasmine in her hair, a tray of flowers and small lamps balanced on one hip, and the quick, unimpressed eyes of somebody who was born in the holiest place in the island and has had to dust it. Her family are tenants of the temple: they supply the oil, the flowers and the firewood, and have done so for longer than anybody has troubled to count.',
     room: 'rajarata_bo_tree', doing: 'is threading jasmine buds on a fibre, faster than the eye can follow', faction: 'sangha',
     greeting: [
@@ -505,7 +505,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['No leaf may be picked from the Bo-Tree; fallen leaves may be taken up by whoever is nearest.', 'Wild elephants come over the broken wall of the court at night for the fallen leaves.', 'Her family supplies the temple’s flowers, oil and firewood.'],
   },
   {
-    id: 'rajarata_abbot', name: 'the Venerable Dhammadinna', short: 'a very old, very upright monk with a head like polished wood and eyes that seem to rest on something just behind you', pronoun: 'he', keywords: ['dhammadinna', 'abbot', 'venerable', 'monk', 'elder', 'bhikkhu'],
+    id: 'rajarata_abbot', name: 'the Venerable Dhammadinna', short: 'a very old, very upright monk', pronoun: 'he', keywords: ['dhammadinna', 'abbot', 'venerable', 'monk', 'elder', 'bhikkhu'],
     desc: 'A monk of ninety or near it, as thin as a staff and as straight, with a shaven head the colour and polish of old wood and long quiet hands. He sits in the shade of the refectory wall as if he had been set down there with the stones. His eyes are pale with age, and rest on a visitor mildly, and a little past him, as on somebody he has been expecting for some time without impatience. The novices lower their voices near him. Nobody has asked them to.',
     room: 'rajarata_mihintale', doing: 'is sitting in the shade of the refectory wall with his hands in his lap, perfectly still', faction: 'sangha',
     greeting: [
@@ -546,7 +546,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['A signet of the old Sinhala kings was hidden on Sigiriya when King Kasyapa fell; the verse telling where is kept by the astrologer at Dambulla.', 'The novice Sobhita is said to descend from the old royal line; treasure-diggers are hunting the seal that would prove it.', 'The faith came to the island at Mihintale, when the elder Mahinda met the king out hunting and tested him with the riddle of the mango tree.'],
   },
   {
-    id: 'rajarata_novice', name: 'Sobhita', short: 'a thin, long-necked novice of fifteen in a robe too large for him, with a broom in one hand and a strip of palm-leaf in the other', pronoun: 'he', keywords: ['sobhita', 'novice', 'boy', 'samanera', 'sweeper'],
+    id: 'rajarata_novice', name: 'Sobhita', short: 'a thin, long-necked novice of fifteen', pronoun: 'he', keywords: ['sobhita', 'novice', 'boy', 'samanera', 'sweeper'],
     desc: 'A thin, long-necked boy of fifteen with a newly shaven head, ears that he has not yet grown into, and a yellow robe that was plainly made for somebody broader. He has a broom of coconut ribs in one hand and a strip of palm-leaf in the other, and divides his attention between them without doing full justice to either. There is nothing at all remarkable about him, unless it is a way of holding his head when he thinks nobody is looking.',
     room: 'rajarata_mihintale', doing: 'is sweeping fallen flowers off the top steps of the stair, and learning a verse from a leaf as he goes', faction: 'sangha',
     greeting: [
@@ -587,7 +587,7 @@ export const rajarataPeople: NpcDef[] = [
 
   // ─────────────────────────────── The chief’s house and the Vanni ───────────────────────────────
   {
-    id: 'rajarata_chief', name: 'Ihalagama Vanni Unnehe', short: 'a heavy, hawk-faced nobleman in a pleated white cloth and a jacket with silver buttons, who sits a chair as if it were a horse', pronoun: 'he', keywords: ['ihalagama', 'vanni', 'unnehe', 'chief', 'lord', 'nobleman'],
+    id: 'rajarata_chief', name: 'Ihalagama Vanni Unnehe', short: 'a heavy, hawk-faced nobleman', pronoun: 'he', keywords: ['ihalagama', 'vanni', 'unnehe', 'chief', 'lord', 'nobleman'],
     desc: 'A heavy, deep-chested man of fifty-five with a hawk’s nose, a grey moustache brushed upward, and a white cloth pleated into forty folds at the waist under a short jacket with buttons of silver. A boy stands behind his chair with a fan; a writer sits at his feet with a style. He is the Vanni Unnehe: lord of four hundred square miles of forest and forty tanks, by a right older than the present line of kings. He listens with his chin on his fist, without moving, and one has the sense that he has already heard the end of what is being said.',
     room: 'rajarata_walauwa', doing: 'is hearing a tenant’s petition from a carved chair on the verandah, with his chin on his fist', faction: 'kandy',
     greeting: [
@@ -634,7 +634,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['His family has guarded the Bo-Tree since the kings left Anuradhapura.', 'He knows a signet of the old Sinhala kings is said to exist and holds that it belongs to the King at Kandy.', 'A forest west of the village of the clay horses lies between Kandyan and British jurisdiction and shelters outlaws, some of them former chiefs.'],
   },
   {
-    id: 'rajarata_armourer', name: 'Wannihamy Achari', short: 'a lean, sooty smith with burn-scars to the elbows and a spear-blade thrust through his belt like a pen', pronoun: 'he', keywords: ['wannihamy', 'achari', 'armourer', 'smith', 'blacksmith'],
+    id: 'rajarata_armourer', name: 'Wannihamy Achari', short: 'a lean, sooty smith', pronoun: 'he', keywords: ['wannihamy', 'achari', 'armourer', 'smith', 'blacksmith'],
     desc: 'A lean, stooping man of fifty, soot-grey, scarred to the elbows with old burns, with a finished spear-blade stuck through his belt as a clerk carries a pen. He is the chief’s armourer. His forge is a hole in the ground and his bellows the skin of a goat; and from between them, in thirty years, has come every spear-head, arrow-blade and mail-ring in the province.',
     room: 'rajarata_walauwa', doing: 'is drawing a spear-blade out thin on the anvil, three strokes and a pause', faction: 'kandy',
     greeting: [
@@ -672,7 +672,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['The spear is the weapon of the Vanni; shafts are of halmilla wood seasoned in smoke.', 'Local steel is smelted from black stream-sand in small clay furnaces.', 'Some of the outlaws of the western forest carry spears he made when they were the chief’s tenants.'],
   },
   {
-    id: 'rajarata_pusari', name: 'Velan Pusari', short: 'a small, wiry man spattered with clay, with a streak of saffron on his forehead and a sacred cord gone grey with kiln-smoke', pronoun: 'he', keywords: ['velan', 'pusari', 'potter', 'priest', 'man'],
+    id: 'rajarata_pusari', name: 'Velan Pusari', short: 'a small, wiry man spattered', pronoun: 'he', keywords: ['velan', 'pusari', 'potter', 'priest', 'man'],
     desc: 'A small, wiry, quick-handed man of fifty, spattered to the eyebrows with red clay, with a streak of saffron on his forehead and a cord across his chest that kiln-smoke has turned the colour of ash. He is the village potter, and therefore, by a logic that nobody here has ever questioned, the priest of its god: for it is he who makes the god’s horses, and so he who knows how many the god has.',
     room: 'rajarata_vanni_track', doing: 'is pinching ears on to a row of wet clay horses, two to each', faction: 'jaffna',
     greeting: [
@@ -708,7 +708,7 @@ export const rajarataPeople: NpcDef[] = [
 
   // ─────────────────────────────── Trincomalee ───────────────────────────────
   {
-    id: 'rajarata_chetty', name: 'Vaithilingam Chetty', short: 'a stout, smooth, unhurried man in white muslin, with three stripes of ash on his brow and a diamond in one ear', pronoun: 'he', keywords: ['vaithilingam', 'chetty', 'banker', 'jeweller', 'pawnbroker', 'lender', 'shroff'],
+    id: 'rajarata_chetty', name: 'Vaithilingam Chetty', short: 'a stout, smooth, unhurried man', pronoun: 'he', keywords: ['vaithilingam', 'chetty', 'banker', 'jeweller', 'pawnbroker', 'lender', 'shroff'],
     desc: 'A stout, smooth-skinned man of fifty in a cloth of white muslin, with three stripes of sacred ash across his forehead, a diamond in his left ear and a string of rudraksha beads lost in the folds of his neck. He sits on a raised floor behind an iron grating, with a cash-chest at his elbow and a small god in a niche above it; and through that grating pass the pay of the garrison, the debts of its officers, and most of the pearls that leave the eastern coast.',
     room: 'rajarata_trinco_pettah', doing: 'is telling a string of pearls through his fingers, one by one, as another man would tell beads', faction: 'merchants',
     greeting: [
@@ -747,7 +747,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['Money deposited with him can be drawn from Sulaiman Lebbe at Habarana, and the reverse.', 'His family’s last temple account-book records five bronze standing lamps with peacocks in the sanctuary of the temple that the Portuguese threw into the sea.', 'Chank shells dived under the Swami Rock are sawn into wedding bangles for Bengal.'],
   },
   {
-    id: 'rajarata_punch_keeper', name: 'Peg Dowsett', short: 'a big, red-armed Englishwoman in a mob-cap, with an anchor tattooed on one forearm and a voice like a boatswain’s', pronoun: 'she', keywords: ['peg', 'dowsett', 'landlady', 'keeper', 'woman', 'hostess', 'englishwoman'],
+    id: 'rajarata_punch_keeper', name: 'Peg Dowsett', short: 'a big, red-armed Englishwoman', pronoun: 'she', keywords: ['peg', 'dowsett', 'landlady', 'keeper', 'woman', 'hostess', 'englishwoman'],
     desc: 'A big, red-armed woman of forty-five in a mob-cap and a print gown with the sleeves rolled, with a blue anchor pricked into one forearm and the initials of a man beneath it. She came out in a seventy-four as a gunner’s wife, buried him on the glacis in his second month ashore, and, having no reason to go home and the price of a cask of arrack, stayed. Her punch-house is the only one in the town; she keeps order in it with a ladle, and credit in it with a piece of chalk.',
     room: 'rajarata_trinco_pettah', doing: 'is ladling punch from a wash-tub into tin cans, and keeping the tally in chalk on the door', faction: 'crown',
     greeting: [
@@ -779,7 +779,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['The eastern squadron lies in Trincomalee harbour during the change of the monsoon.', 'Fever has killed a great part of the European garrison; the dead are buried on the glacis.', 'The Agent, Mr. Cardew, takes one glass of punch and writes while he drinks it.'],
   },
   {
-    id: 'rajarata_agent', name: 'Mr. Horatio Cardew', short: 'a pale, fine-boned gentleman in a nankeen coat, with ink on his cuff and the careful courtesy of a man whose letters are read by his superiors', pronoun: 'he', keywords: ['cardew', 'horatio', 'agent', 'gentleman', 'collector', 'englishman', 'mr'],
+    id: 'rajarata_agent', name: 'Mr. Horatio Cardew', short: 'a pale, fine-boned gentleman', pronoun: 'he', keywords: ['cardew', 'horatio', 'agent', 'gentleman', 'collector', 'englishman', 'mr'],
     desc: 'A pale, fine-boned Englishman of thirty-five in a coat of yellow nankeen, with ink on his right cuff, quinine-coloured eyes and the careful, level courtesy of a man who knows that everything he writes will be read in Colombo, and afterwards in London. He is the Agent of Revenue and Commerce for the district: which is to say that he collects the salt-tax, pays the garrison, hears the suits of forty thousand people in three languages, and writes, every week, a letter about the Kingdom of Kandy to somebody who wishes to know more about it.',
     room: 'rajarata_fort', doing: 'is writing a despatch at a table on the verandah, with a peon fanning the flies from the ink', faction: 'crown',
     greeting: [
@@ -821,7 +821,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['The British hold Trincomalee harbour and a day’s march of shore; the frontier with Kandy is at Kantale and unguarded.', 'A British embassy to Kandy two years earlier obtained nothing; some at Colombo think the King’s title weak.', 'Fever killed over a hundred Europeans of the garrison last year.'],
   },
   {
-    id: 'rajarata_serjeant', name: 'Serjeant Ezekiel Mott', short: 'a square, mahogany-faced serjeant with a powder-burn across one cheek and pipe-clay under his finger-nails', pronoun: 'he', keywords: ['mott', 'ezekiel', 'serjeant', 'sergeant', 'storekeeper', 'soldier', 'gunner'],
+    id: 'rajarata_serjeant', name: 'Serjeant Ezekiel Mott', short: 'a square, mahogany-faced serjeant', pronoun: 'he', keywords: ['mott', 'ezekiel', 'serjeant', 'sergeant', 'storekeeper', 'soldier', 'gunner'],
     desc: 'A square, short-legged man of fifty, burnt to the colour of a mahogany table, with a blue powder-burn across one cheek-bone and pipe-clay ground permanently under his nails. He wears the blue jacket of the Coast Artillery, faded nearly white on the shoulders, and has charge of the garrison store: which contains everything a soldier is issued, and a number of things he is not.',
     room: 'rajarata_fort', doing: 'is checking muskets back into a rack, snapping each lock and squinting down each barrel', faction: 'crown',
     greeting: [
@@ -860,7 +860,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['He sells surplus muskets, pistols, cartridges and boarding axes from the garrison store by the Agent’s order.', 'Some of the outlaws in the forest are deserters who know British drill.', 'He served a gun in the breaching battery at Seringapatam.'],
   },
   {
-    id: 'rajarata_kurukkal', name: 'Visvanatha Kurukkal', short: 'a slender old priest, bare to the waist, with the sacred cord across his chest and ash on his arms and brow', pronoun: 'he', keywords: ['visvanatha', 'kurukkal', 'priest', 'brahmin', 'old man'],
+    id: 'rajarata_kurukkal', name: 'Visvanatha Kurukkal', short: 'a slender old priest', pronoun: 'he', keywords: ['visvanatha', 'kurukkal', 'priest', 'brahmin', 'old man'],
     desc: 'A slender, erect old man of seventy, bare to the waist, with the triple cord across his chest, three bars of ash on his brow and upper arms, and his white hair knotted at the side of his head. His family were priests of the Temple of the Thousand Pillars when it stood; for a hundred and eighty years, father and son, they have come out to this bare rock every evening to serve a sanctuary that is forty fathoms under water.',
     room: 'rajarata_swami_rock', doing: 'is sitting cross-legged near the brink, with his eyes half shut and his lips moving', faction: 'jaffna',
     greeting: [
@@ -894,7 +894,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['The Portuguese entered the temple disguised as worshippers at the new year and over a year threw it into the sea to build their fort.', 'A bronze standing lamp with a peacock fell whole between the crossed door-pillars and lies on a shelf thirty feet down under the cliff.', 'The pillar on the rock commemorates a Dutch lady who, according to the church book, did not die there but married afterwards.'],
   },
   {
-    id: 'rajarata_chandler', name: 'Mevrouw Adriana Koch', short: 'a tall, spare Dutch widow in black bombazine and a starched cap, with a bunch of keys and a slate hung at her waist', pronoun: 'she', keywords: ['koch', 'adriana', 'mevrouw', 'chandler', 'widow', 'dutchwoman', 'storekeeper'],
+    id: 'rajarata_chandler', name: 'Mevrouw Adriana Koch', short: 'a tall, spare Dutch widow', pronoun: 'she', keywords: ['koch', 'adriana', 'mevrouw', 'chandler', 'widow', 'dutchwoman', 'storekeeper'],
     desc: 'A tall, spare woman of fifty-five in a gown of black bombazine that has been turned once and will be turned again, a cap starched as stiff as a sail, and at her waist a ring of keys on one side and a slate on the other. Her husband was the Dutch Company’s warehouse-master at this quay; he died of the siege, or of grief at the capitulation, opinions differ; and she has carried on the business in the same warehouse, under a new flag, without altering a single price in the English direction.',
     room: 'rajarata_trinco_quay', doing: 'is measuring a coil of rope against a slate, fathom by fathom, across her outstretched arms', faction: 'merchants',
     greeting: [
@@ -933,7 +933,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['She sells ship’s stores and buys country produce by weight at half value.', 'Coasting boats from the quay go north to Jaffna and south about to Galle when the wind serves.', 'Mr. Fenn, the sailmaker over the boat-shed, makes tents for the garrison.'],
   },
   {
-    id: 'rajarata_sailmaker', name: 'Mr. Obadiah Fenn', short: 'a bald, leathery old seaman with a sailmaker’s palm strapped to one hand and a row of needles stuck in his waistcoat', pronoun: 'he', keywords: ['fenn', 'obadiah', 'sailmaker', 'seaman', 'old man', 'mr'],
+    id: 'rajarata_sailmaker', name: 'Mr. Obadiah Fenn', short: 'a bald, leathery old seaman', pronoun: 'he', keywords: ['fenn', 'obadiah', 'sailmaker', 'seaman', 'old man', 'mr'],
     desc: 'A bald, bandy, leathery man of sixty-five, with a fringe of white hair, a sailmaker’s palm of rawhide strapped to his right hand, and a row of three-cornered needles stuck through the breast of a canvas waistcoat. He was forty years a sailmaker in the King’s ships. A fall from the main-yard ended that; the Commodore set him up in this loft to keep the squadron’s canvas, and he has since discovered that soldiers will pay for a tent what the dockyard never paid for a topsail.',
     room: 'rajarata_trinco_quay', doing: 'is seaming two cloths of canvas together on a bench, with stitches as even as print', faction: 'crown',
     greeting: [
@@ -971,7 +971,7 @@ export const rajarataPeople: NpcDef[] = [
     knowledge: ['A picket tent takes two cloths of canvas, two bamboo poles and a coil of rope; a bell tent is cut in twelve tapered gores round a single pole.', 'The squadron’s sails are overhauled in his loft when the ships come in for the monsoon.', 'He buys his canvas from Mevrouw Koch on the quay.'],
   },
   {
-    id: 'rajarata_headman', name: 'Sinnathamby Pattangatti', short: 'a stout, grizzled fisherman with a silver ring in each ear and a steelyard hooked over one shoulder', pronoun: 'he', keywords: ['sinnathamby', 'pattangatti', 'headman', 'fisherman', 'fisher'],
+    id: 'rajarata_headman', name: 'Sinnathamby Pattangatti', short: 'a stout, grizzled fisherman', pronoun: 'he', keywords: ['sinnathamby', 'pattangatti', 'headman', 'fisherman', 'fisher'],
     desc: 'A stout, bow-chested man of fifty-five, grizzled, salt-cracked, with a ring of silver in each ear and an iron steelyard hooked over his shoulder like a badge of office; which it is. He is the Pattangatti: headman of the fisher caste on this beach, who settles their quarrels, leads their prayers at the little church behind the palmyras, answers for them to the Agent, and buys every fish they land.',
     room: 'rajarata_nilaveli', doing: 'is weighing a basket of fish on a steelyard hung from a branch, with one thumb not far from the beam', faction: 'fishers',
     greeting: [

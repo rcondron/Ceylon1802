@@ -9,7 +9,7 @@ import { topic } from '../kit';
 export const colomboFolk: NpcDef[] = [
   // ─────────────────────────────── The bazaar ───────────────────────────────
   {
-    id: 'colombo_fishmonger', name: 'Selestina Nonis', short: 'a broad fishwife with a knife like a small sword', pronoun: 'she', keywords: ['fishwife', 'fishmonger', 'selestina', 'nonis', 'woman'],
+    id: 'colombo_fishmonger', name: 'Selestina Nonis', short: 'a broad fishwife', pronoun: 'she', keywords: ['fishwife', 'fishmonger', 'selestina', 'nonis', 'woman'],
     desc: 'A broad, brown, bare-armed woman of Mutwal with a rosary knotted round her wrist, a cloth tucked up for work, and a gutting knife she uses the way other people use a forefinger — to point, to count, and to make herself understood.',
     room: 'colombo_bazaar', doing: 'is gutting fish at a speed that blurs, crying her wares between strokes', faction: 'fishers',
     schedule: [
@@ -63,7 +63,7 @@ export const colomboFolk: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_spicer', name: 'Uduma Lebbe', short: 'a lean, grave spice merchant with a hennaed beard', pronoun: 'he', keywords: ['spice', 'spicer', 'uduma', 'lebbe', 'merchant', 'moorman'],
+    id: 'colombo_spicer', name: 'Uduma Lebbe', short: 'a lean, grave spice merchant', pronoun: 'he', keywords: ['spice', 'spicer', 'uduma', 'lebbe', 'merchant', 'moorman'],
     desc: 'A lean, grave Moorman with a hennaed beard, seated cross-legged on a platform among open sacks — black pepper, green cardamom, turmeric like powdered sunlight. A pair of brass scales hangs before him, polished by forty years of thumbs. The air around his stall can be tasted.',
     room: 'colombo_bazaar', doing: 'sits among open sacks of spice, weighing pepper on brass scales', faction: 'merchants',
     schedule: [{ from: 20, to: 5, room: 'colombo_bazaar', doing: 'sits by his shuttered stall with a lamp and a book, guarding his sacks' }],
@@ -166,7 +166,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── Sea Street ───────────────────────────────
   {
-    id: 'colombo_shroff', name: 'Muttiah Chetty', short: 'a spare, still man in spotless white', pronoun: 'he', keywords: ['chetty', 'shroff', 'muttiah', 'banker', 'money', 'changer'],
+    id: 'colombo_shroff', name: 'Muttiah Chetty', short: 'a spare, still man', pronoun: 'he', keywords: ['chetty', 'shroff', 'muttiah', 'banker', 'money', 'changer'],
     desc: 'A spare, still man in a white cloth with three lines of ash across his forehead, seated on a mat behind a sloping desk no higher than his knee. A touchstone, a pair of jeweller’s scales and a ledger bound in red cloth lie exactly square before him. He seems never to hurry, and never to blink.',
     room: 'colombo_shroff', doing: 'sits behind a low desk, ringing coins one by one on a slab of black stone', faction: 'merchants',
     greeting: [
@@ -216,7 +216,7 @@ export const colomboFolk: NpcDef[] = [
     secrets: ['Will only hint at the Jansz family’s debt, and only to someone investigating the missing cinnamon.'],
   },
   {
-    id: 'colombo_goldsmith', name: 'Ponnambalam Asari', short: 'an old goldsmith with a lens strapped to his brow', pronoun: 'he', keywords: ['goldsmith', 'asari', 'ponnambalam', 'jeweller', 'jeweler', 'cutter', 'lapidary'],
+    id: 'colombo_goldsmith', name: 'Ponnambalam Asari', short: 'an old goldsmith', pronoun: 'he', keywords: ['goldsmith', 'asari', 'ponnambalam', 'jeweller', 'jeweler', 'cutter', 'lapidary'],
     desc: 'An old Tamil goldsmith, bare to the waist, with a sacred thread over one shoulder and a lens on a leather strap pushed up on his forehead. His fingertips are scarred smooth by fifty years of small flames. He works cross-legged at a block the size of a hat, with tools a child could lose.',
     room: 'colombo_goldsmith', doing: 'is bent over a charcoal pan with a blowpipe, coaxing a bead of gold round a setting', faction: 'gemmers',
     greeting: [
@@ -274,7 +274,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── The Artisans’ Yard ───────────────────────────────
   {
-    id: 'colombo_smith', name: 'Marthelis Baas', short: 'a huge, soot-black smith with one burned eyebrow', pronoun: 'he', keywords: ['smith', 'blacksmith', 'marthelis', 'baas', 'ironworker'],
+    id: 'colombo_smith', name: 'Marthelis Baas', short: 'a huge, soot-black smith', pronoun: 'he', keywords: ['smith', 'blacksmith', 'marthelis', 'baas', 'ironworker'],
     desc: 'A huge man, black with soot to the elbows, with forearms like ships’ knees and one eyebrow that was burned off some years ago and has declined to return. He wears a leather apron and nothing else above the waist. “Baas” — master — is what the yard calls him, and nobody has ever argued.',
     room: 'colombo_yard', doing: 'is beating a mammoty blade out of a white-hot bar, a boy pumping the bellows beside him', faction: 'merchants',
     schedule: [{ from: 20, to: 5, room: 'colombo_yard', doing: 'sits by the banked forge with a pot of toddy, his hammer across his knees' }],
@@ -332,7 +332,7 @@ export const colomboFolk: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_carpenter', name: 'Juwanis Appu', short: 'a wiry carpenter with a pencil in his hair-knot', pronoun: 'he', keywords: ['carpenter', 'juwanis', 'appu', 'joiner', 'builder', 'woodworker'],
+    id: 'colombo_carpenter', name: 'Juwanis Appu', short: 'a wiry carpenter', pronoun: 'he', keywords: ['carpenter', 'juwanis', 'appu', 'joiner', 'builder', 'woodworker'],
     desc: 'A wiry, grizzled man with a carpenter’s pencil stuck through the knot of his hair and the top joint of his left thumb missing. He looks at everything — a plank, a doorway, a person — as though estimating whether it is square.',
     room: 'colombo_yard', doing: 'is planing a long board, shavings curling to his knees', faction: 'merchants',
     schedule: [{ from: 19, to: 5, room: '', leave: 'Juwanis Appu oils his plane, hangs it on its peg, and goes home.', arrive: 'Juwanis Appu arrives, takes down his plane, and tries its edge on his thumbnail.' }],
@@ -385,7 +385,7 @@ export const colomboFolk: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_tailor', name: 'Bastiana Perera', short: 'a quick-fingered seamstress with pins in her collar', pronoun: 'she', keywords: ['tailor', 'seamstress', 'bastiana', 'perera', 'weaver'],
+    id: 'colombo_tailor', name: 'Bastiana Perera', short: 'a quick-fingered seamstress', pronoun: 'she', keywords: ['tailor', 'seamstress', 'bastiana', 'perera', 'weaver'],
     desc: 'A quick, plump, talkative woman of the Portuguese-descended “mechanic” community, with a row of pins in her collar, a thimble on every other finger and a length of red cloth round her neck for a measure. She can talk, cut, thread a needle and watch the yard gate all at once.',
     room: 'colombo_yard', doing: 'is stitching canvas with a sailmaker’s palm, talking to anyone in earshot', faction: 'merchants',
     schedule: [{ from: 20, to: 5, room: '', leave: 'Bastiana Perera folds her work into a basket, counts her needles twice, and goes home.', arrive: 'Bastiana Perera bustles in with a basket of cloth and is talking before she has put it down.' }],
@@ -445,7 +445,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── The lake shore ───────────────────────────────
   {
-    id: 'colombo_cobbler', name: 'Kadirvel', short: 'a stooped leatherworker with dye-stained hands', pronoun: 'he', keywords: ['cobbler', 'kadirvel', 'tanner', 'leatherworker', 'shoemaker'],
+    id: 'colombo_cobbler', name: 'Kadirvel', short: 'a stooped leatherworker', pronoun: 'he', keywords: ['cobbler', 'kadirvel', 'tanner', 'leatherworker', 'shoemaker'],
     desc: 'A stooped, sinewy Tamil leatherworker whose hands are stained the colour of tea to the wrists. He works at the lake’s edge, where the wind carries the smell of the vats away from the town — most days. His eyes are patient and miss very little.',
     room: 'colombo_lake', doing: 'is scraping a hide stretched on a frame, down by the tanning vats', faction: 'merchants',
     schedule: [{ from: 19, to: 5, room: '', leave: 'Kadirvel weights down the vat-covers with stones, washes his arms in the lake, and goes home.', arrive: 'Kadirvel comes down to the shore, lifts the vat-covers one by one, and sniffs each like a cook.' }],
@@ -500,7 +500,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── Wolvendaal ───────────────────────────────
   {
-    id: 'colombo_sexton', name: 'Hendrik Kriekenbeek', short: 'a frail old sexton in a rusty black coat', pronoun: 'he', keywords: ['sexton', 'hendrik', 'kriekenbeek', 'koster', 'old', 'man'],
+    id: 'colombo_sexton', name: 'Hendrik Kriekenbeek', short: 'a frail old sexton', pronoun: 'he', keywords: ['sexton', 'hendrik', 'kriekenbeek', 'koster', 'old', 'man'],
     desc: 'The koster — sexton — of Wolvendaal: a frail, courteous Burgher of seventy in a rusty black coat and steel spectacles mended with thread. He carries the church keys on a ring at his belt and a duster in his hand, and wages a gentle, losing war against the damp.',
     room: 'colombo_wolvendaal', doing: 'moves slowly along the pews with a duster, reading the floor-slabs as he goes', faction: 'merchants',
     greeting: [
@@ -546,7 +546,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── The back lanes ───────────────────────────────
   {
-    id: 'colombo_beggar', name: 'Old Kiri Banda', short: 'a one-legged old man with a white beard and a soldier’s back', pronoun: 'he', keywords: ['beggar', 'kiri', 'banda', 'old', 'man', 'lascarin'],
+    id: 'colombo_beggar', name: 'Old Kiri Banda', short: 'a one-legged old man', pronoun: 'he', keywords: ['beggar', 'kiri', 'banda', 'old', 'man', 'lascarin'],
     desc: 'An old man with a white beard and a soldier’s straight back, propped in a doorway on a folded mat with a coconut-shell bowl before him. One leg ends at the knee. His eyes are half shut, like a cat’s in the sun, and like a cat’s they follow everything.',
     room: 'colombo_lanes', doing: 'sits propped in a doorway, a coconut-shell bowl before him, apparently asleep', faction: 'kandy',
     greeting: [
@@ -600,7 +600,7 @@ export const colomboFolk: NpcDef[] = [
   },
   // ─────────────────────────────── Sea Street ───────────────────────────────
   {
-    id: 'colombo_pawnbroker', name: 'Philip Candappa', short: 'a spare, grey Colombo Chetty in a white jacket, behind an iron grating', pronoun: 'he',
+    id: 'colombo_pawnbroker', name: 'Philip Candappa', short: 'a spare, grey Colombo Chetty', pronoun: 'he',
     keywords: ['pawnbroker', 'broker', 'candappa', 'philip', 'chetty', 'moneylender', 'grating'],
     desc: 'A spare, grey man of sixty in the white jacket, comb and gold ear-studs of the Colombo Chetties, who sits behind an iron grating let into the front of a narrow house in Sea Street. Behind him, on numbered shelves that go up into the dark, is a quarter of the town’s property: brass lamps, wedding jackets, a fiddle, a sextant, a great many umbrellas. He has a touchstone, a pair of scales no bigger than a hand, and the expression of a man who has heard every story there is and lent on most of them.',
     room: 'colombo_sea_street', doing: 'is weighing a pair of gold ear-studs against a row of tiny brass weights', faction: 'merchants',

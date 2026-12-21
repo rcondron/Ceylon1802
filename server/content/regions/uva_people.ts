@@ -13,7 +13,7 @@ const commissioned: Cond = { any: [{ questActive: 'uva_demon' }, { questDone: 'u
 export const uvaPeople: NpcDef[] = [
   // ─────────────────────────────── The pass and the roof of the island ───────────────────────────────
   {
-    id: 'uva_arachchi', name: 'Sudu Banda Arachchi', short: 'a lean weathered man in a red cap and a white cloth tucked up to the knee', pronoun: 'he', keywords: ['sudu', 'banda', 'arachchi', 'gate-keeper', 'gatekeeper', 'guard', 'headman', 'watchman'],
+    id: 'uva_arachchi', name: 'Sudu Banda Arachchi', short: 'a lean weathered man', pronoun: 'he', keywords: ['sudu', 'banda', 'arachchi', 'gate-keeper', 'gatekeeper', 'guard', 'headman', 'watchman'],
     desc: 'A lean man of fifty with a face like a walnut and the calves of somebody who has walked uphill all his life. He wears the flat red cap of a petty chief, a white cloth tucked up for the wind, and a short jacket that was a better jacket once. He keeps the King’s thorn gate at the head of the Haputale pass, with nine men and four long guns, and the knotted cord that hangs from the watch-hut is his to tie and nobody else’s. He looks at every traveller’s feet first, then at the load, and at the face last.',
     room: 'uva_haputale_pass', doing: 'is sitting on the ladder of the watch-hut with a long gun across his knees, tying a knot in the cord that hangs from the eave', faction: 'kandy',
     greeting: [
@@ -48,7 +48,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['Every load that crosses the pass is tied as a knot on a tally cord, which goes to the Disava at Badulla each new moon.', 'The road runs east over the grass hills to Dowa and the Gap of Ella, then north by Bogoda to Badulla.', 'Deserters live in the gold-washers’ gully south of the grass hills and rob the road at dusk.', 'An Englishman with a tin box came through a month ago with a pass, looking for flowers.'],
   },
   {
-    id: 'uva_blanket_woman', name: 'Loku Amma', short: 'a tiny old woman wrapped to the eyes in a black blanket', pronoun: 'she', keywords: ['loku', 'amma', 'mother', 'blanket', 'blankets', 'cumbly', 'seller'],
+    id: 'uva_blanket_woman', name: 'Loku Amma', short: 'a tiny old woman', pronoun: 'she', keywords: ['loku', 'amma', 'mother', 'blanket', 'blankets', 'cumbly', 'seller'],
     desc: 'So small, and so wrapped up, that at first you take her for one more bundle beside the fire. Then the bundle moves, and there are two very bright eyes in a face the colour and texture of a dried date, and a hand that shoots out to turn a log exactly when it wants turning. Everybody on the pass calls her Loku Amma, the big mother. Folded beside her is a stack of coarse dark blankets as high as she is, and she sits with her back against it like a queen against a cushion.',
     room: 'uva_haputale_pass', doing: 'is pushing the logs of the fire inward with her foot and keeping one eye on a stack of folded blankets',
     greeting: [
@@ -81,7 +81,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['The highland cold at night, with mist, kills travellers in thin clothing; a cumbly, a fire and a hot drink prevent it.', 'Cumblies are woollen blankets brought from the Indian coast by Moor traders.', 'Her husband died of cold on the Great Plain forty years ago.'],
   },
   {
-    id: 'uva_huntsman', name: 'Ratranhamy Vidane', short: 'a grizzled barrel-chested man in a deerskin jacket', pronoun: 'he', keywords: ['ratranhamy', 'vidane', 'huntsman', 'hunter', 'chief', 'tracker'],
+    id: 'uva_huntsman', name: 'Ratranhamy Vidane', short: 'a grizzled barrel-chested man', pronoun: 'he', keywords: ['ratranhamy', 'vidane', 'huntsman', 'hunter', 'chief', 'tracker'],
     desc: 'A broad, short, grizzled man built like a cask, in a jacket of deerskin worn black at the cuffs, with a scar that begins under his left ear and goes down inside the collar farther than you care to follow it. He is Vidane of the Disava’s huntsmen: forty men who come up to the Great Plain by turns to take venison for the King’s storehouses. He has spent more nights on this plain than under a roof, he speaks slowly, and he never once looks at the fire, as if it might spoil his eyes for the dark.',
     room: 'uva_camp', doing: 'is scraping the fat from a pegged hide with the back of a knife, in long even strokes', faction: 'kandy',
     greeting: [
@@ -138,7 +138,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['The huntsmen take stags and old hinds on the Great Plain and smoke the venison for the King.', 'At the western edge of the plain a precipice falls thousands of feet; it is clear only at first light.', 'A pale old leopard called the Ghost lives among the nine peaks of Namunukula, east of Bogoda; her left ear is split by his arrow.', 'He teaches the making of bear-hide leggings and the horn bow.'],
   },
   {
-    id: 'uva_smith', name: 'Loku Naide', short: 'a huge slow old man with forearms seamed white by burns', pronoun: 'he', keywords: ['loku', 'naide', 'smith', 'blacksmith', 'master', 'ironmaster', 'smelter'],
+    id: 'uva_smith', name: 'Loku Naide', short: 'a huge slow old man', pronoun: 'he', keywords: ['loku', 'naide', 'smith', 'blacksmith', 'master', 'ironmaster', 'smelter'],
     desc: 'An old man on a very large scale, with a chest like a rice-bin and forearms so crossed with old burns that they look woven. His hair is a white knot, his eyebrows are singed away for good, and he moves as slowly as if he were wading; but everything he reaches for is exactly where his hand arrives. He is headman of the smiths of the ridge, and the King’s dues of the village go down to Kandy under his mark: a small crescent, struck near the tang. He seems to be listening to something all the time, and after a while you understand that it is the wind.',
     room: 'uva_yakadagama', doing: 'is squatting before the mouth of a furnace with his head on one side, listening to it', faction: 'kandy',
     greeting: [
@@ -189,7 +189,7 @@ export const uvaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── Dowa and the Gap ───────────────────────────────
   {
-    id: 'uva_painter_monk', name: 'the Venerable Devamitta', short: 'a wiry old monk with paint to the elbows', pronoun: 'he', keywords: ['devamitta', 'venerable', 'monk', 'painter', 'painter-monk', 'priest', 'hamuduruwo'],
+    id: 'uva_painter_monk', name: 'the Venerable Devamitta', short: 'a wiry old monk', pronoun: 'he', keywords: ['devamitta', 'venerable', 'monk', 'painter', 'painter-monk', 'priest', 'hamuduruwo'],
     desc: 'A small wiry monk of seventy, his robe kilted up and spotted with every colour on the wall, his arms red to the elbow and yellow above it. One eye is cloudy; with the other he looks at you much as he looks at a patch of plaster, to see whether it is dry enough to work on. He has been repainting the shrine of Dowa for thirty years, a cubit at a time, exactly as it was painted before; and by the time he reaches the end, the beginning will want doing again. This does not appear to trouble him in the least.',
     room: 'uva_dowa', doing: 'is standing on a bamboo scaffold inside the shrine, drawing a red line along the hem of a painted robe', faction: 'sangha',
     greeting: [
@@ -228,7 +228,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['The tall Buddha of Dowa was left unfinished when the hidden king returned to his throne two thousand years ago.', 'Four lines over the low doorway say the king went out by the naga’s mouth and name three hoods to be touched in order.', 'The drum of the "yakkas" in Ravana’s rock is loudest when salt caravans climb the pass.'],
   },
   {
-    id: 'uva_botanist', name: 'Mr. Tobias Fennimore', short: 'a sunburnt Englishman in a straw hat and a green coat full of pockets', pronoun: 'he', keywords: ['fennimore', 'tobias', 'englishman', 'botanist', 'naturalist', 'gentleman', 'collector'],
+    id: 'uva_botanist', name: 'Mr. Tobias Fennimore', short: 'a sunburnt Englishman', pronoun: 'he', keywords: ['fennimore', 'tobias', 'englishman', 'botanist', 'naturalist', 'gentleman', 'collector'],
     desc: 'A spare, sunburnt, sandy-haired Englishman of thirty-five in a straw hat, a green shooting-coat with an astonishing number of pockets, and boots that have been resoled in three countries. A japanned tin box hangs at his hip on a strap; a press of boards and blotting-paper lies beside him, buckled tight. He draws with a hard pencil, very fast and very neatly, and holds the pencil out at arm’s length now and then with one eye shut, as artists do. He has a pleasant, open, rather foolish face, and remarkably attentive eyes.',
     room: 'uva_ella_gap', doing: 'is sitting on the step of the rest-shed with a board on his knee, drawing the mountains', faction: 'crown',
     greeting: [
@@ -266,7 +266,7 @@ export const uvaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── Wellawaya and the rice country ───────────────────────────────
   {
-    id: 'uva_carver', name: 'Siriya Gurunnanse', short: 'a spare grey man with wood-shavings in his hair', pronoun: 'he', keywords: ['siriya', 'gurunnanse', 'carver', 'mask-carver', 'maskmaker', 'exorcist', 'dancer', 'yakadura'],
+    id: 'uva_carver', name: 'Siriya Gurunnanse', short: 'a spare grey man', pronoun: 'he', keywords: ['siriya', 'gurunnanse', 'carver', 'mask-carver', 'maskmaker', 'exorcist', 'dancer', 'yakadura'],
     desc: 'A spare, straight, grey man of sixty with the long hands of a maker and the light way of sitting of somebody who has danced all night more often than he has slept through it. Shavings of pale wood lie in his hair and in his lap. Behind him, on the wall of the hut, hang faces: red ones with tusks, black ones crowned with cobras, a blue one with its mouth wrenched round under its ear, a yellow one that is weeping. He carves the masks of the eighteen sicknesses, and dances in them, when a household sends for him, from dusk until the patient laughs.',
     room: 'uva_wellawaya', doing: 'is sitting in the doorway of the carved hut, cutting the eye-holes of a mask with a small hooked knife',
     greeting: [
@@ -308,7 +308,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['A yakka casts no shadow at noon, eats no cooked food, cannot bear laughter and leaves no track.', 'His father’s set of eighteen masks was stolen thirty-odd years ago by a tall straw-haired man in boots who smelled of gun-smoke; soon afterwards "yakkas" began robbing the pass.', 'Treasure-diggers with a false chart are digging at the Rock of the Seven Figures, an hour west of Wellawaya.', 'The Bahirawa is the demon-guardian of buried treasure.'],
   },
   {
-    id: 'uva_halt_keeper', name: 'Kader Saibo', short: 'a stout brisk Moor in a checked sarong with a steelyard hooked in his belt', pronoun: 'he', keywords: ['kader', 'saibo', 'moor', 'moorman', 'halt-keeper', 'keeper', 'trader', 'merchant'],
+    id: 'uva_halt_keeper', name: 'Kader Saibo', short: 'a stout brisk Moor', pronoun: 'he', keywords: ['kader', 'saibo', 'moor', 'moorman', 'halt-keeper', 'keeper', 'trader', 'merchant'],
     desc: 'A stout, brisk, pock-marked Moor of forty-five in a checked sarong and a white skull-cap, with a brass steelyard hooked in his belt as another man might carry a knife. He keeps the halting-ground of Wellawaya: he waters three hundred bullocks a night, lodges their drivers, and buys whatever the hills send down, by weight, at a price that he names once. He does everything quickly except decide whether he likes you, and over that he takes his time.',
     room: 'uva_wellawaya', doing: 'is weighing yellow cakes of wax under the long shed and calling the figures to a boy with a slate', faction: 'merchants',
     greeting: [
@@ -348,7 +348,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['Salt caravans take twelve days from Hambantota and rest a night at Wellawaya before climbing the pass to the Gap of Ella.', 'For thirty years every caravan has left one pannier in twenty at the pool below the fall as "the demon’s share".', 'He buys wax, hides, horns, gems, old gold and trophies at half their worth.', 'Yusuf Lebbe Marikar of Badulla is his uncle.'],
   },
   {
-    id: 'uva_gamarala', name: 'Muthubanda Gamarala', short: 'a stooped sun-blackened farmer with a mammoty over his shoulder', pronoun: 'he', keywords: ['muthubanda', 'gamarala', 'farmer', 'headman', 'cultivator'],
+    id: 'uva_gamarala', name: 'Muthubanda Gamarala', short: 'a stooped sun-blackened farmer', pronoun: 'he', keywords: ['muthubanda', 'gamarala', 'farmer', 'headman', 'cultivator'],
     desc: 'A stooped, sinewy man of sixty, burned almost black, with mud dried grey to his knees and a mammoty carried over one shoulder as if it grew there. He is Gamarala of Buttala: the head of the village’s cultivators, who settles the turns of the water, measures the King’s share on the threshing-floor, and is blamed for the weather. His eyes are creased up small from a lifetime of looking across wet fields into the sun, and they miss nothing that moves in the paddy.',
     room: 'uva_buttala', doing: 'is standing on the bund beside the weir, watching the water run into a neighbour’s field', faction: 'kandy',
     greeting: [
@@ -386,7 +386,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['He apportions the water of the old stone weir by turns and takes the last turn himself.', 'At threshing the grain is divided between the King, the temple and craftsmen, and the grower.', 'Hill boars come down at night from the grass hills and from Namunukula to wreck the paddy.', 'Treasure-diggers are living in the ruin of Maligawila, east of Buttala, where a colossal Buddha lies fallen.', 'Families fleeing the drought in the south come up the bullock-road.'],
   },
   {
-    id: 'uva_bridgewright', name: 'Kalu Naide', short: 'a small dark quick man with a charcoal string looped round his wrist', pronoun: 'he', keywords: ['kalu', 'naide', 'carpenter', 'bridgewright', 'bridge-wright', 'master-carpenter', 'wright', 'builder'],
+    id: 'uva_bridgewright', name: 'Kalu Naide', short: 'a small dark quick man', pronoun: 'he', keywords: ['kalu', 'naide', 'carpenter', 'bridgewright', 'bridge-wright', 'master-carpenter', 'wright', 'builder'],
     desc: 'A small, dark, quick man of fifty with a carpenter’s cubit-rod thrust through his belt and a string, black with charcoal, looped round his left wrist. He is the Disava’s master-carpenter, and the roofed bridge of Bogoda has been in his family’s care for seven generations. He talks to it. Not in any foolish way: he merely mentions things to it as he passes, as one does to an old relation who is a little deaf.',
     room: 'uva_bogoda', doing: 'is pacing the length of the bridge with his head back, counting rafters under his breath', faction: 'kandy',
     greeting: [
@@ -428,7 +428,7 @@ export const uvaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── Badulla ───────────────────────────────
   {
-    id: 'uva_tavalam_master', name: 'Yusuf Lebbe Marikar', short: 'a portly grey-bearded Moor in a white turban and a long striped coat', pronoun: 'he', keywords: ['yusuf', 'lebbe', 'marikar', 'moor', 'moorman', 'tavalam-master', 'banker', 'merchant'],
+    id: 'uva_tavalam_master', name: 'Yusuf Lebbe Marikar', short: 'a portly grey-bearded Moor', pronoun: 'he', keywords: ['yusuf', 'lebbe', 'marikar', 'moor', 'moorman', 'tavalam-master', 'banker', 'merchant'],
     desc: 'A portly, grey-bearded, slow-smiling Moor of sixty in a long coat of striped cotton and a turban as white as salt, seated cross-legged on a platform among sacks. He owns four hundred pack-bullocks and has, at any hour, a hundred of them on some pass or other; he knows the price of salt at Hambantota, of areca at Batticaloa and of a favour at Kandy, and adjusts each to the others daily. A ledger bound in red cloth lies open on his knee. He does not appear to look at it, and he is never wrong about what it says.',
     room: 'uva_badulla', doing: 'is sitting cross-legged on a platform among sacks, dictating figures to a clerk without looking at his ledger', faction: 'merchants',
     greeting: [
@@ -478,7 +478,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['Everything enters and leaves Uva on pack-bullocks: salt, cloth and dried fish up; areca, wax, coffee, cardamom and steel down.', 'He keeps deposits free of charge; his credit is honoured by the Hadjiar at Hambantota.', 'Kader Saibo at Wellawaya is his nephew.', 'He forwards packets of "dried flowers" for the Englishman at the Gap of Ella and does not open them.', 'One pannier in twenty has been left for the "demon" below the fall for thirty years.'],
   },
   {
-    id: 'uva_pawnbroker', name: 'Periyatamby Chetty', short: 'a thin precise man with three stripes of ash on his forehead', pronoun: 'he', keywords: ['periyatamby', 'chetty', 'chettiar', 'pawnbroker', 'lender', 'money-lender', 'moneylender', 'jeweller'],
+    id: 'uva_pawnbroker', name: 'Periyatamby Chetty', short: 'a thin precise man', pronoun: 'he', keywords: ['periyatamby', 'chetty', 'chettiar', 'pawnbroker', 'lender', 'money-lender', 'moneylender', 'jeweller'],
     desc: 'A thin, precise, light-voiced man of fifty in a spotless white cloth, bare to the waist, with three stripes of sacred ash across his forehead and a diamond in each ear that he has plainly never been tempted to sell. He sits behind a grating of wooden bars with a black touchstone, a pair of small brass scales, and a row of little bottles. His house has lent money in Badulla for three generations, upon gold, gems and the word of chiefs; and he has a way of looking at an object, and then at its owner, as if weighing which of the two is the better security.',
     room: 'uva_badulla', doing: 'is sitting behind a wooden grating, rubbing a gold bangle on a black touchstone and studying the streak', faction: 'merchants',
     greeting: [
@@ -525,7 +525,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['He lends three parts in ten on a pledge and holds it seven days; redemption costs a quarter more.', 'The streams of Uva carry sapphire, spinel and cat’s-eye; the gullies of the grass hills carry gold.', 'Many of the great families’ jewels are pledged with him between festivals.', 'He teaches the setting of the navaratna, the nine-gem ring, to accomplished jewellers.'],
   },
   {
-    id: 'uva_rest_keeper', name: 'Kiri Etana', short: 'a broad laughing woman with her sleeves rolled above the elbow', pronoun: 'she', keywords: ['kiri', 'etana', 'keeper', 'cook', 'hostess', 'landlady'],
+    id: 'uva_rest_keeper', name: 'Kiri Etana', short: 'a broad laughing woman', pronoun: 'she', keywords: ['kiri', 'etana', 'keeper', 'cook', 'hostess', 'landlady'],
     desc: 'A broad, strong, laughing woman of forty-five with flour to the elbows and a voice that reaches both ends of the rest-hall without being raised. She cooks for sixty drivers a night over a hearth as long as a boat, knows every one of them by his village, and can tell from the way a man sits down whether he has been robbed, jilted or merely rained on. A game-board of fourteen holes is set at the end of her bench, polished by use, and she is said to be the second-best player in Uva. She will not say who is the first.',
     room: 'uva_badulla', doing: 'is stirring a blackened pot at the long hearth of the rest-hall with a ladle as long as her arm',
     greeting: [
@@ -568,7 +568,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['A mat by the fire and a meal cost twenty challis.', 'Her black curry is venison cooked dry with roasted pepper, onions and something sour.', 'The drivers say that the English are measuring the roads and that the King has asked for a count of the guns of Uva.', 'A pale leopard on Namunukula took a calf from Bogoda in daylight.'],
   },
   {
-    id: 'uva_vedarala', name: 'Hapuhamy Vedarala', short: 'a very old upright man with a forked white beard', pronoun: 'he', keywords: ['hapuhamy', 'vedarala', 'physician', 'doctor', 'healer', 'vedamahattaya'],
+    id: 'uva_vedarala', name: 'Hapuhamy Vedarala', short: 'a very old upright man', pronoun: 'he', keywords: ['hapuhamy', 'vedarala', 'physician', 'doctor', 'healer', 'vedamahattaya'],
     desc: 'A very old, very upright man in a clean white cloth, with a white beard that parts in two over his chest and hands as brown, dry and steady as roots. His verandah is a pharmacy turned inside out: bunches of leaves hang from every rafter, bark lies in flat baskets, and a row of clay pots simmers along one wall with a smell that is bitter, sweet and green by turns. He is the hereditary physician of the Disava’s household and of anybody else who comes; and before he says a word to a patient he takes the wrist in three fingers and listens, for some time, to things that the patient did not know he was saying.',
     room: 'uva_badulla', doing: 'is sorting dried roots into heaps on the physician’s verandah and naming each aloud to a yawning pupil',
     greeting: [
@@ -613,7 +613,7 @@ export const uvaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The walauwa and the dagoba ───────────────────────────────
   {
-    id: 'uva_disava', name: 'Meegahawela Disava', short: 'a heavy still man in a white jacket with puffed sleeves and a four-cornered hat', pronoun: 'he', keywords: ['meegahawela', 'disava', 'dissava', 'chief', 'lord', 'governor', 'nilame'],
+    id: 'uva_disava', name: 'Meegahawela Disava', short: 'a heavy still man', pronoun: 'he', keywords: ['meegahawela', 'disava', 'dissava', 'chief', 'lord', 'governor', 'nilame'],
     desc: 'A heavy, still, deliberate man of fifty-five, dressed as a great chief of the King: a four-cornered hat of white and gold, a jacket of white muslin with sleeves puffed like gourds, and so many yards of fine cloth wound about his middle that he sits as broad as two men. His eyes are half shut, and remain so. He governs the province of Uva for the King of Kandy: he has the power of life and death over forty thousand people, an enemy at court for every one of his virtues, and the manner of a man who was woken an hour ago and has not yet decided whether to forgive it.',
     room: 'uva_walauwa', doing: 'is sitting on the raised seat of the audience-verandah, hearing a petition with his eyes half shut', faction: 'kandy',
     greeting: [
@@ -694,7 +694,7 @@ export const uvaPeople: NpcDef[] = [
     secrets: ['He is quietly moving rice to Buttala for the starving without the King’s leave, under cover of mending a granary roof.'],
   },
   {
-    id: 'uva_chief_monk', name: 'the Venerable Ratanajoti', short: 'a tall vigorous monk with lime-dust on the hem of his robe', pronoun: 'he', keywords: ['ratanajoti', 'venerable', 'monk', 'chief monk', 'priest', 'abbot', 'hamuduruwo'],
+    id: 'uva_chief_monk', name: 'the Venerable Ratanajoti', short: 'a tall vigorous monk', pronoun: 'he', keywords: ['ratanajoti', 'venerable', 'monk', 'chief monk', 'priest', 'abbot', 'hamuduruwo'],
     desc: 'A tall, lean, vigorous monk of fifty with a shaven head as brown as a nut and a stride too long for his robe. He carries a rod of dark wood, notched in cubits, as other monks carry a fan; and he has a way of stopping in the middle of a sentence to measure something by eye. He is chief monk of Muthiyangana, and has in him, quite plainly, a master-builder who took the wrong turning at nine years old and has been making the best of it ever since.',
     room: 'uva_muthiyangana', doing: 'is striding about the courtyard with a builder’s cubit-rod, measuring the ground for something that is not there yet', faction: 'sangha',
     greeting: [
@@ -748,7 +748,7 @@ export const uvaPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The north road and the Smoking Water ───────────────────────────────
   {
-    id: 'uva_malay_captain', name: 'Kapitan Weerabangsa', short: 'a small erect grey man with a wave-bladed dagger in his sash', pronoun: 'he', keywords: ['weerabangsa', 'kapitan', 'captain', 'malay', 'officer', 'soldier', 'gunsmith'],
+    id: 'uva_malay_captain', name: 'Kapitan Weerabangsa', short: 'a small erect grey man', pronoun: 'he', keywords: ['weerabangsa', 'kapitan', 'captain', 'malay', 'officer', 'soldier', 'gunsmith'],
     desc: 'A small, erect, grey-haired Malay of sixty with a face like polished teak and the unhurried neatness of a man who has cleaned his own weapons every day for forty-five years. He wears a tight jacket, a checked sarong kilted to the knee, a folded head-cloth, and in his sash a kris whose sheath is worn pale where his hand rests. He commands the King’s Malays in Uva. His father came to the island in the Dutch Company’s ranks; he himself has served only the King, and he speaks of both services without heat, as a craftsman speaks of two workshops.',
     room: 'uva_badulla_road', doing: 'is walking down a row of long guns laid on a bench, lifting each to look into its lock', faction: 'kandy',
     greeting: [
@@ -795,7 +795,7 @@ export const uvaPeople: NpcDef[] = [
     knowledge: ['His sixty Malays hold the Bintenne road north of Badulla and guard the King’s granaries.', 'As a boy drummer he was on the Dutch retreat from Kandy in February 1765, when men deserted nightly.', 'Corporal Joost Lammers of Rotterdam, a grenadier and gifted gunsmith, vanished on that retreat with powder and four hill boys.', 'He can make a grooved English rifle and teaches it only to master gunsmiths.', 'The palisade under the cave above the Gap has a firing-step.'],
   },
   {
-    id: 'uva_guardian', name: 'Bandara Menika', short: 'a tall white-haired woman with a very straight back', pronoun: 'she', keywords: ['bandara', 'menika', 'guardian', 'keeper', 'milk-woman', 'milkwoman', 'lady', 'woman'],
+    id: 'uva_guardian', name: 'Bandara Menika', short: 'a tall white-haired woman', pronoun: 'she', keywords: ['bandara', 'menika', 'guardian', 'keeper', 'milk-woman', 'milkwoman', 'lady', 'woman'],
     desc: 'A tall woman of seventy, white-haired, straight as a spear, in a plain white cloth and jacket that are damp at the hem, as everything is damp here. Her face is long and fine-boned, and it is the face of somebody who has never in her life been in a hurry or in doubt as to what came next. Her feet are bare, and the soles of them are as hard and pale as horn. She lives alone in the house by the fall, with one old cow; and every morning of her life she has carried a bowl of milk somewhere, and come back with it empty.',
     room: 'uva_dunhinda', doing: 'is setting a small brass bowl on the flat stone that faces the fall, and turning it until it stands as she likes',
     greeting: [

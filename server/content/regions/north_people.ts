@@ -11,7 +11,7 @@ const seeking: Cond = { any: [{ questActive: 'north_closed_bank' }, { questDone:
 export const northPeople: NpcDef[] = [
   // ─────────────────────────────── Puttalam and the lagoon ───────────────────────────────
   {
-    id: 'north_tide_waiter', name: 'Gerrit de Vos', short: 'a stooped, sandy-haired clerk with ink to the elbows and salt in his eyebrows', pronoun: 'he', keywords: ['gerrit', 'vos', 'de vos', 'clerk', 'tide-waiter', 'waiter', 'burgher', 'postmaster'],
+    id: 'north_tide_waiter', name: 'Gerrit de Vos', short: 'a stooped, sandy-haired clerk', pronoun: 'he', keywords: ['gerrit', 'vos', 'de vos', 'clerk', 'tide-waiter', 'waiter', 'burgher', 'postmaster'],
     desc: 'A stooped man of sixty in a nankeen coat gone white at the seams, with sandy hair tied in a queue, spectacles mended with thread, and the fingers of a person who has ruled columns for forty years. He was a book-keeper of the Dutch Company at this station, and when the Company went away he stayed with the books, there being nobody else in Puttalam who could read them.',
     room: 'north_puttalam', doing: 'is checking a column of figures against a row of sealed salt-bags, touching each bag with his pen', faction: 'crown',
     schedule: [
@@ -42,7 +42,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['Salt is a Government monopoly, raked at the leways west of Puttalam and sold from the sealed store.', 'The Kandyan kingdom gets its salt through Puttalam by pack-bullock.', 'The road north: Pomparippu lakes (one day), the coast track (two days), the pearl camp at Silavatturai, then Aripo.', 'The Superintendent of the Pearl Fishery, Mr. Rudd, lives at Aripo.'],
   },
   {
-    id: 'north_puttalam_trader', name: 'Mohideen Bawa', short: 'a stout, bright-eyed Moor in a white skull-cap, with a string of amber beads round one wrist', pronoun: 'he', keywords: ['mohideen', 'bawa', 'trader', 'moor', 'moorman', 'merchant', 'outfitter'],
+    id: 'north_puttalam_trader', name: 'Mohideen Bawa', short: 'a stout, bright-eyed Moor', pronoun: 'he', keywords: ['mohideen', 'bawa', 'trader', 'moor', 'moorman', 'merchant', 'outfitter'],
     desc: 'A stout man of fifty with a clipped grey beard, a white skull-cap and a checked cloth, who sits cross-legged on the raised floor of an open shop with a beam-scale hanging at his elbow and a string of amber beads going steadily through the fingers of his left hand. He outfits the carriers for the hills, buys what the jungle people bring in, and keeps an iron box that half the town’s money sleeps in.',
     room: 'north_puttalam', doing: 'is weighing a hide against a row of brass weights, with the amber beads still going through his other hand', faction: 'merchants',
     greeting: [
@@ -77,7 +77,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['He buys hides, horn, shells, stones and jungle produce at half their worth, and keeps deposits in a strong-box (bank).', 'The hunter Mudalihamy lives at the lakes of Pomparippu, a day north.', 'He does not deal in pearls; the Chetties and Marakkayars at the camp do.'],
   },
   {
-    id: 'north_puttalam_innkeeper', name: 'Saveriamma', short: 'a broad, brisk widow in a blue cloth, with a silver cross at her neck and a ladle in her hand', pronoun: 'she', keywords: ['saveriamma', 'innkeeper', 'widow', 'cook', 'woman', 'keeper'],
+    id: 'north_puttalam_innkeeper', name: 'Saveriamma', short: 'a broad, brisk widow', pronoun: 'she', keywords: ['saveriamma', 'innkeeper', 'widow', 'cook', 'woman', 'keeper'],
     desc: 'A broad, quick-moving woman of forty-five in a blue cotton cloth, with her hair oiled back into a knot, a small silver cross on a black thread, and forearms like a boatman’s. She keeps the rest-house at the north end of the street, as her husband did before the fever had him, and it is the only house in Puttalam where a carrier, a clerk and a pearl-buyer will be found eating out of the same pot.',
     room: 'north_puttalam', doing: 'is stirring a pot nearly as wide as the hearth, and directing two girls with her chin', faction: 'fishers',
     greeting: [
@@ -101,7 +101,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['A bed at the rest-house costs ten challis.', 'The shrine of Saint Anne at Talawila is south down the Calpentyn spit; pilgrims light candles there.', 'Her eldest son dives at the pearl banks under the headman Mariyadas.', 'Gossip: the Vanni tank people cannot open the old sluice; divers speak of a shark no charmer can bind.'],
   },
   {
-    id: 'north_salt_overseer', name: 'Asiya Umma', short: 'a tall, sun-blackened woman with a wooden rake on her shoulder and a cloth bound low over her brow', pronoun: 'she', keywords: ['asiya', 'umma', 'overseer', 'raker', 'woman', 'kangany', 'headwoman'],
+    id: 'north_salt_overseer', name: 'Asiya Umma', short: 'a tall, sun-blackened woman', pronoun: 'she', keywords: ['asiya', 'umma', 'overseer', 'raker', 'woman', 'kangany', 'headwoman'],
     desc: 'A tall, spare woman of fifty, burned as dark as a tamarind pod, with a cloth bound low over her brow against the glare, bare feet cracked white with brine, and a long wooden rake carried on her shoulder like a pike. She is head of a gang of forty rakers, most of them her relations, and has brought in the salt of these pans since she was a girl carrying one basket.',
     room: 'north_salt_pans', doing: 'is walking a bund between two pans, testing the crust with the heel of her rake', faction: 'merchants',
     schedule: [
@@ -128,7 +128,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['Salt is raked from the pans in dry weather only; rain ruins it.', 'Every heap bears the Government’s stamp; the salt is a Crown monopoly.', 'A flat boat crosses from the pans to Calpentyn.'],
   },
   {
-    id: 'north_fish_curer', name: 'Anthony Pulle', short: 'a barrel-chested fisherman with a grey moustache and a rosary of fish-bone knotted at his waist', pronoun: 'he', keywords: ['anthony', 'pulle', 'curer', 'fisherman', 'headman', 'patangatin'],
+    id: 'north_fish_curer', name: 'Anthony Pulle', short: 'a barrel-chested fisherman', pronoun: 'he', keywords: ['anthony', 'pulle', 'curer', 'fisherman', 'headman', 'patangatin'],
     desc: 'A barrel-chested man of fifty-five with a grey moustache, a cloth tucked up above the knee, and hands so scarred by lines and fins that they close like two halves of a shell. A rosary carved from the back-bones of fish is knotted at his waist. He is the head of the fishers of Calpentyn, owns the longest row of drying-racks on the beach, and is consulted on every matter from marriages to the weather.',
     room: 'north_kalpitiya', doing: 'is going along a rack of split fish, turning each one over with a flick of two fingers', faction: 'fishers',
     greeting: [
@@ -156,7 +156,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['Saw-scaled vipers under the drying racks have bitten three of his people; the earth of the Madhu shrine is the cure the coast trusts.', 'The shrine of Saint Anne at Talawila is half a day south; pilgrims light candles there.', 'The old pulavar at Nallur knows the ballad of the queen of Kudiramalai.', 'Fishers will not harm the dugong.'],
   },
   {
-    id: 'north_villu_vidane', name: 'Mudalihamy', short: 'a small, leathery hunter with a long gun as tall as himself and a wad of betel in his cheek', pronoun: 'he', keywords: ['mudalihamy', 'hunter', 'vidane', 'headman', 'shikari', 'villager'],
+    id: 'north_villu_vidane', name: 'Mudalihamy', short: 'a small, leathery hunter', pronoun: 'he', keywords: ['mudalihamy', 'hunter', 'vidane', 'headman', 'shikari', 'villager'],
     desc: 'A small, leathery man of no particular age in a cloth the colour of the ground, with a wad of betel in one cheek, a horn of powder at his hip, and a long-barrelled gun whose stock has been mended with brass wire and deer-hide. His eyes never rest on you for more than a moment; they go on working the edge of the forest while he talks. He is called the vidane of this place, and pays its whole tax himself, in wax and horn.',
     room: 'north_pomparippu', doing: 'is squatting before his hut, scraping a pegged-out deer-skin with the edge of a shell', faction: 'crown',
     schedule: [
@@ -190,7 +190,7 @@ export const northPeople: NpcDef[] = [
 
   // ─────────────────────────────── The pearl coast ───────────────────────────────
   {
-    id: 'north_superintendent', name: 'Mr. Septimus Rudd', short: 'a lean, fever-yellowed Englishman in a faded blue coat, with a quill behind each ear', pronoun: 'he', keywords: ['rudd', 'septimus', 'superintendent', 'englishman', 'officer', 'collector', 'mr'],
+    id: 'north_superintendent', name: 'Mr. Septimus Rudd', short: 'a lean, fever-yellowed Englishman', pronoun: 'he', keywords: ['rudd', 'septimus', 'superintendent', 'englishman', 'officer', 'collector', 'mr'],
     desc: 'A lean man of forty in a blue coat faded to the colour of slate, with a face yellowed by ten years of Madras fever, a quill behind each ear, and a third in his hand. He was lent to this Government from the Coast establishment because he understands pearls and cannot be bribed, and he has the look of a man who has found that the second quality makes the first a great deal of trouble.',
     room: 'north_aripo', doing: 'is counting oysters out of a basket on to a table, by tens, and calling each ten to a clerk', faction: 'crown',
     schedule: [
@@ -244,7 +244,7 @@ export const northPeople: NpcDef[] = [
     secrets: ['He will never take a bribe or overlook evidence put formally before him.'],
   },
   {
-    id: 'north_boat_owner', name: 'Habib Marakkayar', short: 'a heavy, soft-voiced man in a shirt of white muslin, with rings on three fingers', pronoun: 'he', keywords: ['habib', 'marakkayar', 'owner', 'boat-owner', 'merchant', 'sammatti'],
+    id: 'north_boat_owner', name: 'Habib Marakkayar', short: 'a heavy, soft-voiced man', pronoun: 'he', keywords: ['habib', 'marakkayar', 'owner', 'boat-owner', 'merchant', 'sammatti'],
     desc: 'A heavy, slow-moving man of fifty in a shirt of white muslin so fine that the red sash under it shows through, with a trimmed beard dyed at the tip with henna and rings on three fingers. His voice never rises. He owns six boats at this fishery and others on the Madura coast, where his people have fitted out divers since before the Portuguese; and on the beach he keeps a shed of gear that every boat must come to sooner or later.',
     room: 'north_silavatturai', doing: 'is sitting on a carpet in the mouth of his gear-shed, listening to a boatman and looking at something else', faction: 'merchants',
     greeting: [
@@ -292,7 +292,7 @@ export const northPeople: NpcDef[] = [
     secrets: ['Unless the player holds the poachers’ tally, he never admits that his men fish the closed Modragam bank.'],
   },
   {
-    id: 'north_diver_headman', name: 'Mariyadas', short: 'a deep-chested, grey-headed diver with bloodshot eyes and a white scar ringing one ankle', pronoun: 'he', keywords: ['mariyadas', 'headman', 'diver', 'parava', 'adappan', 'tindal'],
+    id: 'north_diver_headman', name: 'Mariyadas', short: 'a deep-chested, grey-headed diver', pronoun: 'he', keywords: ['mariyadas', 'headman', 'diver', 'parava', 'adappan', 'tindal'],
     desc: 'A deep-chested man of fifty with a grey head, eyes reddened for life by salt water, and a ring of white scar round his left ankle where something once had him and let go. He wears a loincloth, a crucifix of black coral, and nothing else. He has been down, by his own reckoning, a hundred thousand times; he is headman of the Parava divers at this fishery, and no man of them goes over a boat’s side without his word.',
     room: 'north_silavatturai', doing: 'is sitting on an upturned canoe, oiling a coil of diving-rope a fathom at a time', faction: 'pearlers',
     schedule: [
@@ -341,7 +341,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['How to dive with a sink-stone and how oysters are opened and washed.', 'Poachers from the other coast fish the closed Modragam bank at dusk and by night, from the creek below Aripo.', 'A great grey shark at the edge of Modragam took his nephew Soosai; the shark-binder cannot hold her.', 'Divers are paid in oysters, a share of one-third of the catch.'],
   },
   {
-    id: 'north_shark_charmer', name: 'Seeni Kadalkatti', short: 'a gaunt old man in a single white cloth, with matted grey hair and a black cord wound round one fist', pronoun: 'he', keywords: ['seeni', 'kadalkatti', 'kadal-katti', 'binder', 'charmer', 'shark-binder', 'conjuror', 'old man'],
+    id: 'north_shark_charmer', name: 'Seeni Kadalkatti', short: 'a gaunt old man', pronoun: 'he', keywords: ['seeni', 'kadalkatti', 'kadal-katti', 'binder', 'charmer', 'shark-binder', 'conjuror', 'old man'],
     desc: 'A gaunt old man, nothing but sinew and eyes, in one white cloth, with grey hair matted into ropes and a cord of black thread wound round his left fist. He stands, or sits on his heels, at the very edge of the water, facing the banks, and his lips move. His family have bound the sharks of this coast for eleven generations, under every government and every religion it has had; the divers will not go down unless he is there, and so the Government pays him to be.',
     room: 'north_silavatturai', doing: 'is standing at the edge of the surf with his face to the banks, tying and untying a knot in a black cord', faction: 'pearlers',
     greeting: [
@@ -374,7 +374,7 @@ export const northPeople: NpcDef[] = [
     secrets: ['He never admits before the divers that he cannot bind the Grey Widow.'],
   },
   {
-    id: 'north_pearl_dealer', name: 'Annamalai Chetty', short: 'a slight, grave merchant with three stripes of ash on his forehead and a nest of brass sieves in his lap', pronoun: 'he', keywords: ['annamalai', 'chetty', 'dealer', 'merchant', 'pearl-dealer', 'banker', 'chettiar'],
+    id: 'north_pearl_dealer', name: 'Annamalai Chetty', short: 'a slight, grave merchant', pronoun: 'he', keywords: ['annamalai', 'chetty', 'dealer', 'merchant', 'pearl-dealer', 'banker', 'chettiar'],
     desc: 'A slight, grave man of forty-five, bare to the waist, with three stripes of ash across his forehead, a gold stud in each ear and a nest of ten brass sieves in his lap, each pierced with holes a little smaller than the last. A square of dark blue cloth is spread before him, for it is on blue that a pearl shows its colour. He buys from anybody, lends to nearly everybody, and has never been seen to hurry or to smile at a pearl.',
     room: 'north_silavatturai', doing: 'is rolling a pinch of pearls about on a square of blue cloth with one finger-tip', faction: 'merchants',
     greeting: [
@@ -414,7 +414,7 @@ export const northPeople: NpcDef[] = [
 
   // ─────────────────────────────── Mannar and the Vanni ───────────────────────────────
   {
-    id: 'north_chank_merchant', name: 'Sego Dawood', short: 'a quick, narrow-shouldered Moor with shell-dust whitening his forearms to the elbow', pronoun: 'he', keywords: ['sego', 'dawood', 'merchant', 'chank', 'chank-merchant', 'moor', 'shell-cutter'],
+    id: 'north_chank_merchant', name: 'Sego Dawood', short: 'a quick, narrow-shouldered Moor', pronoun: 'he', keywords: ['sego', 'dawood', 'merchant', 'chank', 'chank-merchant', 'moor', 'shell-cutter'],
     desc: 'A quick, narrow-shouldered man of forty with a wisp of beard, a red cap, and forearms powdered white to the elbow with the dust of sawn shell. An old cut runs across the ball of one thumb. He rents the chank fishery of the strait from the Government, keeps eight divers and four sawyers, and ships his bangles to Calcutta, where no Hindu bride may be married without a pair.',
     room: 'north_mannar', doing: 'is holding a chank shell to the light and turning it slowly by the point', faction: 'merchants',
     greeting: [
@@ -442,7 +442,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['Chank shells are sawn into bangles for Hindu brides of Bengal.', 'A right-whorled chank (valampuri) is immensely rare; legend puts one in the wrecked dhoni in the dune at Talaimannar (EXCAVATE THE WRECK, with a mammoty).', 'Wreckers hang false lanterns at Talaimannar and Point Pedro by night.', 'The baobab and the donkeys of Mannar were brought by Arab traders.'],
   },
   {
-    id: 'north_madhu_keeper', name: 'Arulamma', short: 'a tiny, bent old woman in white, with a twist of lamp-wick tucked behind one ear', pronoun: 'she', keywords: ['arulamma', 'keeper', 'old woman', 'woman', 'lamp-keeper', 'grandmother'],
+    id: 'north_madhu_keeper', name: 'Arulamma', short: 'a tiny, bent old woman', pronoun: 'she', keywords: ['arulamma', 'keeper', 'old woman', 'woman', 'lamp-keeper', 'grandmother'],
     desc: 'A tiny old woman, bent nearly double, in a white cloth washed thin, with a twist of cotton lamp-wick tucked behind one ear and a bunch of keys at her waist that fit nothing, there being no lock in the place. Her family carried the statue into this forest in the Hollanders’ time, and one of them has kept the lamp before it ever since. She sweeps the red floor every morning, fills the hollow by the altar, and trims the wick.',
     room: 'north_madhu', doing: 'is sweeping the red earth floor of the church with a bundle of twigs, in small exact strokes', faction: 'fishers',
     greeting: [
@@ -469,7 +469,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['The statue was carried from Mantota into the forest about 1670 to escape the Dutch; her family has kept the lamp ever since.', 'A pinch of the shrine’s earth is carried against snakebite by people of every religion; it is never sold.', 'The lamp burns coconut oil, which pilgrims must bring.', 'The cart-track goes west to Aripo and east to the Giant’s Tank.'],
   },
   {
-    id: 'north_tank_headman', name: 'Kanapathipillai Udaiyar', short: 'a tall, hollow-cheeked villager with a white cloth over one shoulder and an iron stylus through his hair-knot', pronoun: 'he', keywords: ['kanapathipillai', 'udaiyar', 'headman', 'villager', 'farmer', 'elder'],
+    id: 'north_tank_headman', name: 'Kanapathipillai Udaiyar', short: 'a tall, hollow-cheeked villager', pronoun: 'he', keywords: ['kanapathipillai', 'udaiyar', 'headman', 'villager', 'farmer', 'elder'],
     desc: 'A tall, hollow-cheeked man of fifty, yellow at the eyes with the yearly fever, in a white cloth with a second folded over his shoulder, a smear of ash on his forehead, and an iron stylus thrust through the knot of his hair. He is Udaiyar of the villages under the great bank: forty families, a few fields, and the wreck of an inland sea. He carries a measuring-cord of knotted fibre coiled over one arm, and uses it on everything.',
     room: 'north_vanni_road', doing: 'is pacing along the foot of the old bank with a knotted measuring-cord, stopping to drive a peg', faction: 'jaffna',
     schedule: [
@@ -501,7 +501,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['The Giant’s Tank has a bank fifteen miles long, breached centuries ago.', 'The tradition of the sluice: elephant (east, morning), horse (south, noon), bull (west, evening), lion (north) — and the lion is woken last.', 'A gate of stone and timber would close the breach (community project).', 'Dacoits stop pilgrims on the Vanni road after dark; the serjeant at Elephant Pass pays a bounty.'],
   },
   {
-    id: 'north_pass_sergeant', name: 'Serjeant Noah Gudgeon', short: 'a brick-red, bow-legged soldier with a grizzled pigtail and a short pipe held upside-down in his teeth', pronoun: 'he', keywords: ['gudgeon', 'noah', 'serjeant', 'sergeant', 'soldier', 'englishman'],
+    id: 'north_pass_sergeant', name: 'Serjeant Noah Gudgeon', short: 'a brick-red, bow-legged soldier', pronoun: 'he', keywords: ['gudgeon', 'noah', 'serjeant', 'sergeant', 'soldier', 'englishman'],
     desc: 'A brick-red, bow-legged man of fifty in a red coat with the facings worn pale, a grizzled pigtail stiff with pipe-clay, and a short black pipe that he smokes bowl-downward, as men learn to do in rain. Two fingers of his left hand are gone at the middle joint. He commands the post at the Pass: twenty sepoys, four guns that came with the fort, and a toll-book.',
     room: 'north_elephant_pass', doing: 'is leaning in the gate of the little fort with a toll-book under his arm, counting bullocks through the ford', faction: 'crown',
     schedule: [
@@ -539,7 +539,7 @@ export const northPeople: NpcDef[] = [
 
   // ─────────────────────────────── Jaffnapatam ───────────────────────────────
   {
-    id: 'north_jaffna_chetty', name: 'Sabapathy Chetty', short: 'a plump, smooth-faced broker with sandal-paste on his chest and a reed pen behind one ear', pronoun: 'he', keywords: ['sabapathy', 'chetty', 'broker', 'banker', 'merchant', 'tobacco-broker'],
+    id: 'north_jaffna_chetty', name: 'Sabapathy Chetty', short: 'a plump, smooth-faced broker', pronoun: 'he', keywords: ['sabapathy', 'chetty', 'broker', 'banker', 'merchant', 'tobacco-broker'],
     desc: 'A plump, smooth-faced man of fifty, bare to the waist, with a daub of sandal-paste on his chest, a reed pen behind his ear, and before him on the verandah mat a heap of tobacco leaves, each from a different garden. He is the Raja of Travancore’s broker for the leaf of the whole peninsula, the largest dealer in Jaffna cloth, and keeper of the counting-house where the Pettah’s money is banked, lent and gone to law about.',
     room: 'north_jaffna_pettah', doing: 'is drawing a tobacco leaf slowly under his nose, with his eyes shut', faction: 'merchants',
     greeting: [
@@ -565,7 +565,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['The whole Jaffna tobacco crop goes to the Raja of Travancore by treaty, through him.', 'He keeps deposits payable at any Chetty counting-house (bank).', 'Jaffna cloth dyed red with chaya root is exported to Java.', 'The Thesavalamai is the customary law of Jaffna, written down under the Dutch.'],
   },
   {
-    id: 'north_goldsmith', name: 'Thambiah Pathar', short: 'a small, stooped craftsman with a blowpipe on a cord round his neck and burn-scars speckling both hands', pronoun: 'he', keywords: ['thambiah', 'pathar', 'goldsmith', 'jeweller', 'jeweler', 'smith', 'tattan'],
+    id: 'north_goldsmith', name: 'Thambiah Pathar', short: 'a small, stooped craftsman', pronoun: 'he', keywords: ['thambiah', 'pathar', 'goldsmith', 'jeweller', 'jeweler', 'smith', 'tattan'],
     desc: 'A small, stooped man of sixty with spectacles of Dutch make, a brass blowpipe hung round his neck, and hands speckled all over with tiny burns. He works on the ground, behind a wooden lattice, at a clay fire-pot no bigger than a rice-bowl; and with that, a block, and half a dozen punches he makes the marriage-necklaces of every family in the peninsula that can afford not to go elsewhere.',
     room: 'north_jaffna_pettah', doing: 'is blowing a thread of flame across a bead of gold through a brass pipe, with his cheeks round and his eyes nearly shut', faction: 'jaffna',
     greeting: [
@@ -599,7 +599,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['The tali, tied by the bridegroom, is the essential act of a Tamil marriage.', 'He tests gold on a touchstone and appraises jewellery.', 'A Jaffna daughter’s dowry of land and jewels is her own by customary law.', 'He is always short of good round pearls.'],
   },
   {
-    id: 'north_dyer', name: 'Valliammai', short: 'a strong, square woman with both arms stained brick-red to the shoulder', pronoun: 'she', keywords: ['valliammai', 'dyer', 'woman', 'dye-woman'],
+    id: 'north_dyer', name: 'Valliammai', short: 'a strong, square woman', pronoun: 'she', keywords: ['valliammai', 'dyer', 'woman', 'dye-woman'],
     desc: 'A strong, square woman of forty with her cloth kilted to the knee and both arms dyed to the shoulder a deep brick red that no washing will now move. She keeps six sunk vats in a yard behind the street, a drying-ground strung with ropes, and a stone on which the root is pounded; and she can tell by putting her tongue to a thread how many times it has been boiled.',
     room: 'north_jaffna_pettah', doing: 'is hauling a length of wet red cloth out of a sunk vat, hand over hand', faction: 'jaffna',
     greeting: [
@@ -622,7 +622,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['Chaya root gives a red that washing brightens; the cloth is boiled in it many times.', 'The root grows in the dunes of Kayts and at the end of Mannar island (DIG CHAYA, with a mammoty).', 'She buys chaya root at a better price than any trader.'],
   },
   {
-    id: 'north_pettah_innkeeper', name: 'Rasamma', short: 'a round, loud, laughing woman with flour to the wrists and a gold stud in the side of her nose', pronoun: 'she', keywords: ['rasamma', 'innkeeper', 'cook', 'woman', 'hostess', 'eating-house'],
+    id: 'north_pettah_innkeeper', name: 'Rasamma', short: 'a round, loud, laughing woman', pronoun: 'she', keywords: ['rasamma', 'innkeeper', 'cook', 'woman', 'hostess', 'eating-house'],
     desc: 'A round, loud woman of fifty with a gold stud in the side of her nose, flour to the wrists, and a laugh that carries across the street. She keeps the eating-house at the corner of the Pettah under a roof of palmyra leaf: one long room with a pot at the end of it that has not been empty or off the fire, she says, since her mother lit it.',
     room: 'north_jaffna_pettah', doing: 'is ladling something red and steaming out of a great pot into cups made of folded leaves', faction: 'jaffna',
     greeting: [
@@ -648,7 +648,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['A bed in the loft costs twelve challis.', 'Gossip: a Dutch riddle over a door in the sea-fort off Kayts; a smugglers’ case buried under a catamaran on the beach at Point Pedro (SEARCH); the old pulavar at Nallur plays at riddles.', 'The palmyra palm supplies the north with drink, sugar, flour, thatch, timber and writing-leaf.'],
   },
   {
-    id: 'north_pawnbroker', name: 'Ponnusamy', short: 'a thin, stooping man with a cast in one eye and a single iron key on a cord round his neck', pronoun: 'he', keywords: ['ponnusamy', 'pawnbroker', 'broker', 'lender', 'money-lender'],
+    id: 'north_pawnbroker', name: 'Ponnusamy', short: 'a thin, stooping man', pronoun: 'he', keywords: ['ponnusamy', 'pawnbroker', 'broker', 'lender', 'money-lender'],
     desc: 'A thin, stooping man of fifty-five with a cast in one eye, so that he seems to look at you and at your bundle together, and a single iron key on a greasy cord round his neck. He sits in a doorway no wider than his shoulders. Behind him a passage runs back into the dark, shelved to the roof, and on every shelf is somebody’s lawsuit: brass lamps, nose-jewels, deeds to palmyras, a Dutch clock, a wedding-cloth.',
     room: 'north_jaffna_pettah', doing: 'is sitting in a narrow doorway, turning a brass lamp over and over in his hands', faction: 'jaffna',
     greeting: [
@@ -669,7 +669,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['He lends on pledges (PAWN, REDEEM) and buys goods outright at a low price.', 'Jaffna families ruin themselves in long lawsuits over land and palmyras.'],
   },
   {
-    id: 'north_fort_armourer', name: 'Conductor Elias Varney', short: 'a spare, upright man in a plain blue coat, with powder-blue scars across one cheek and a ring of keys at his belt', pronoun: 'he', keywords: ['varney', 'elias', 'conductor', 'armourer', 'storekeeper', 'ordnance'],
+    id: 'north_fort_armourer', name: 'Conductor Elias Varney', short: 'a spare, upright man', pronoun: 'he', keywords: ['varney', 'elias', 'conductor', 'armourer', 'storekeeper', 'ordnance'],
     desc: 'A spare, upright man of forty-five in the plain blue coat of the Ordnance, with a spatter of blue-black powder scars across his left cheek and a ring of keys that he never puts down. He is Conductor of Stores at Jaffnapatam: every musket, flint, pike and barrel of powder in the northern command is on his charge, and he has the look of a man who counts them in his sleep.',
     room: 'north_jaffna_fort', doing: 'is going along a rack of muskets in the vaulted armoury, drawing each ramrod and listening to it ring', faction: 'crown',
     greeting: [
@@ -703,7 +703,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['He sells surplus and condemned arms, British and Dutch, and buys sound weapons and metal.', 'Jaffna fort surrendered to Colonel Stuart in September 1795 without a shot.', 'The sea-fort of Hammenhiel off Kayts has a cistern door with a Dutch rhyme nobody can read.', 'The Kruys Kerk is paved with Dutch gravestones.'],
   },
   {
-    id: 'north_shipwright', name: 'Soosai Odavi', short: 'a knotty, grey-chested boat-builder with an adze on his shoulder and shavings in his hair', pronoun: 'he', keywords: ['soosai', 'odavi', 'shipwright', 'builder', 'boat-builder', 'carpenter', 'master'],
+    id: 'north_shipwright', name: 'Soosai Odavi', short: 'a knotty, grey-chested boat-builder', pronoun: 'he', keywords: ['soosai', 'odavi', 'shipwright', 'builder', 'boat-builder', 'carpenter', 'master'],
     desc: 'A knotty man of sixty with a chest furred grey, shavings in his hair, and an adze laid over one shoulder as other men carry a towel. He has built dhonis on this beach for forty-five years, as his fathers did, by eye and by a notched stick, and has never in his life looked at a drawing. A boat of his building is known across the Gulf by the lift of her bow.',
     room: 'north_kayts', doing: 'is walking round a half-planked hull, sighting along it with one eye shut', faction: 'jaffna',
     greeting: [
@@ -727,7 +727,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['Jaffna dhonis are sewn with coir, shell first and ribs after.', 'The Dutch said Ceylon was shaped like a smoked ham, and called the sea-fort on the rock Hammenhiel: the heel of the ham.', 'Chaya root grows in the dunes south of his beach.', 'Wild horses left by the Dutch run on the island of Delft.'],
   },
   {
-    id: 'north_pandit', name: 'Kumaraswamy Pulavar', short: 'a frail, very upright old scholar with a white beard, a rosary of brown seeds and lamp-black under his nails', pronoun: 'he', keywords: ['kumaraswamy', 'pulavar', 'pandit', 'scholar', 'teacher', 'poet', 'old man'],
+    id: 'north_pandit', name: 'Kumaraswamy Pulavar', short: 'a frail, very upright old scholar', pronoun: 'he', keywords: ['kumaraswamy', 'pulavar', 'pandit', 'scholar', 'teacher', 'poet', 'old man'],
     desc: 'A frail old man, upright as a lamp-stand, with a white beard, three lines of ash on his forehead, a rosary of brown rudraksha seeds and a rim of lamp-black under every fingernail. He sits cross-legged on a deer-skin beneath the margosa tree by the temple tank with a dozen boys before him in the sand. He is held to be the first scholar of the peninsula, has six thousand verses by heart, and corrects the grammar of the temple priests to their faces.',
     room: 'north_nallur', doing: 'is listening to a boy chant a verse, with his eyes closed and one finger raised to mark the metre', faction: 'jaffna',
     schedule: [
@@ -756,7 +756,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['The ballad of Queen Alli of Kudiramalai keeps this order: pearl, ship, horse, crown; the fish and the sun are later additions.', 'The kings of Jaffna (Arya Chakravarti) ruled four centuries until the Portuguese took the last, Sankili, to Goa.', 'The Nallur temple of Murugan was rebuilt under the Dutch.', 'Books are written on palmyra leaves with an iron stylus; he calculates the yearly almanac.'],
   },
   {
-    id: 'north_farmer', name: 'Velupillai', short: 'a lean, sun-dried cultivator with a towel wound round his head and palms stained the brown of tobacco', pronoun: 'he', keywords: ['velupillai', 'farmer', 'gardener', 'cultivator', 'grower'],
+    id: 'north_farmer', name: 'Velupillai', short: 'a lean, sun-dried cultivator', pronoun: 'he', keywords: ['velupillai', 'farmer', 'gardener', 'cultivator', 'grower'],
     desc: 'A lean man of fifty, dried by the sun to the colour and texture of his own leaf, with a towel wound round his head, a cloth girt high, and palms stained permanently brown. He owns six plots, a well, forty palmyras and a curing-shed, all of them fenced; he has watered them every day of his life from the top of a well-sweep, and he does not regard this as a hardship but as a reason for other people to be ashamed.',
     room: 'north_kopay', doing: 'is leading a trickle of water from bed to bed with his foot, opening one little bank and closing another', faction: 'jaffna',
     schedule: [
@@ -789,7 +789,7 @@ export const northPeople: NpcDef[] = [
     knowledge: ['Jaffna gardens are watered from wells by a well-sweep; the red sand must be manured by hand.', 'How to cure tobacco and roll a Jaffna cheroot.', 'By treaty all tobacco must be sold to the Raja of Travancore’s broker in the Pettah; smugglers at Point Pedro pay double.'],
   },
   {
-    id: 'north_smuggler', name: 'Periya Sellappa', short: 'a huge, slow, white-moustached seaman with one milky eye and a marlinspike on a lanyard', pronoun: 'he', keywords: ['sellappa', 'periya', 'pilot', 'seaman', 'smuggler', 'old man', 'tindal'],
+    id: 'north_smuggler', name: 'Periya Sellappa', short: 'a huge, slow, white-moustached seaman', pronoun: 'he', keywords: ['sellappa', 'periya', 'pilot', 'seaman', 'smuggler', 'old man', 'tindal'],
     desc: 'A huge, slow man of sixty-five with a white moustache, one eye gone milky, and a marlinspike hanging on a lanyard against a chest like a cask. He sits on a coil of rope before the largest godown, splicing, and has done so every day for ten years; and in that time, it is said, no bale has left this beach by night or come to it without passing, in some sense, through those hands. He was a pilot. He describes himself as retired.',
     room: 'north_point_pedro', doing: 'is sitting on a coil of rope before the largest godown, working a splice with a marlinspike', faction: 'smugglers',
     greeting: [

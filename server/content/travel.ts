@@ -180,7 +180,7 @@ export const links: Link[] = [
  */
 const travellers: NpcDef[] = [
   {
-    id: 'travel_kalu_boatman', name: 'Elaris Tandale', short: 'a rangy boatman with a cloth tied round his head', pronoun: 'he', keywords: ['boatman', 'tandale', 'elaris', 'poler', 'man'],
+    id: 'travel_kalu_boatman', name: 'Elaris Tandale', short: 'a rangy boatman', pronoun: 'he', keywords: ['boatman', 'tandale', 'elaris', 'poler', 'man'],
     desc: 'A rangy, loose-jointed man with a cloth tied round his head and palms like the soles of feet. He is master of a padda-boat that goes up the Black River to the gem country, which is to say that he walks from Kalutara to Ratnapura once a month, backward, pushing a boat.',
     room: 'galle_kalutara_ghat', doing: 'is rubbing coconut oil into a boat-pole as long as a palm trunk', faction: 'fishers',
     schedule: [
@@ -214,7 +214,7 @@ const travellers: NpcDef[] = [
   // by sea (Nakhoda Seyadu, who is of Galle and lives in the Galle file, has the leg from Galle to Colombo).
   // A port is as hard to reach by water as it is by road: every passage asks what the road into that country asks.
   {
-    id: 'travel_colombo_mestre', name: 'Mestre Jacinto Rozairo', short: 'a spry grey-whiskered seaman in a tarred straw hat', pronoun: 'he',
+    id: 'travel_colombo_mestre', name: 'Mestre Jacinto Rozairo', short: 'a spry grey-whiskered seaman', pronoun: 'he',
     keywords: ['mestre', 'jacinto', 'rozairo', 'skipper', 'captain', 'seaman', 'sloop'],
     desc: 'A spry little man of sixty, as brown as a nut and as dry, with grey whiskers, a tarred straw hat and a brass spy-glass stuck in his sash. He has the rolling walk of somebody who has not stood on anything level since he was a boy. His sloop lies out in the roads among the Indiamen like a duckling among swans, and he looks at her whenever he comes to the end of a sentence.',
     room: 'colombo_wharf', doing: 'is sitting on an upturned cask at the head of the jetty, splicing an eye into a rope without looking at it', faction: 'merchants',
@@ -269,7 +269,7 @@ const travellers: NpcDef[] = [
     ],
   },
   {
-    id: 'travel_galle_juragan', name: 'Juragan Amat', short: 'a lean quiet seaman in a faded red head-cloth', pronoun: 'he',
+    id: 'travel_galle_juragan', name: 'Juragan Amat', short: 'a lean quiet seaman', pronoun: 'he',
     keywords: ['juragan', 'amat', 'skipper', 'malay', 'master', 'seaman', 'sampan'],
     desc: 'A lean, quiet man of forty with a faded red cloth bound round his head, a checked sarong kilted to the knee, and the wide, splayed feet of somebody who has gripped wet decks with them since childhood. He is juragan, master, of a Hambantota sampan that lies at the steps with salt-crust on her gunwales and an eye painted on either side of her bow. He speaks seldom, and looks at the sky first.',
     room: 'galle_quay', doing: 'is sitting cross-legged on the stern of a high-ended boat with painted eyes, mending a mat sail with a bone needle', faction: 'merchants',
@@ -318,7 +318,7 @@ const travellers: NpcDef[] = [
     ],
   },
   {
-    id: 'travel_hambantota_patabendi', name: 'Davith Patabendi', short: 'a broad sun-blackened skipper with a tortoiseshell comb in his knot of grey hair', pronoun: 'he',
+    id: 'travel_hambantota_patabendi', name: 'Davith Patabendi', short: 'a broad sun-blackened skipper', pronoun: 'he',
     keywords: ['davith', 'patabendi', 'skipper', 'master', 'boatman', 'dhoney', 'seaman'],
     desc: 'A broad, bow-legged man of fifty with a chest like a rice-mortar, burned nearly black, his grey hair drawn back in a knot and held with a comb of tortoiseshell. He is owner and master of a two-masted dhoney that lies with her stern to the beach, and he squats in the shade of her hull with his back against the planking, as if to feel through it whether she is content.',
     room: 'ruhuna_hambantota_quay', doing: 'is squatting in the shade of a dhoney’s hull, chewing betel and watching the salt go aboard sack by sack', faction: 'fishers',
@@ -369,7 +369,7 @@ const travellers: NpcDef[] = [
     ],
   },
   {
-    id: 'travel_trinco_tandel', name: 'Tandel Sinnathamby', short: 'a tall spare boat-master with gold studs in his ears', pronoun: 'he',
+    id: 'travel_trinco_tandel', name: 'Tandel Sinnathamby', short: 'a tall spare boat-master', pronoun: 'he',
     keywords: ['tandel', 'sinnathamby', 'skipper', 'master', 'boat-master', 'boatman', 'thoni'],
     desc: 'A tall, spare man of forty-five, very upright, with three lines of ash across his forehead, gold studs in both ears and a white cloth girt up for work. He is tandel of a thoni from Valvettithurai in the north, a deep, sewn, two-masted vessel that makes the frigate’s boats look like toys, and he stands on the quay beside her watching his crew sleep, with an expression of settled disappointment.',
     room: 'rajarata_trinco_quay', doing: 'is standing on the quay with his arms folded, looking down at a crew asleep under their own boom', faction: 'jaffna',
@@ -422,7 +422,7 @@ const travellers: NpcDef[] = [
     ],
   },
   {
-    id: 'travel_jaffna_owner', name: 'Sivakami Ammal', short: 'a small upright old woman in the plain white of a widow', pronoun: 'she',
+    id: 'travel_jaffna_owner', name: 'Sivakami Ammal', short: 'a small upright old woman', pronoun: 'she',
     keywords: ['sivakami', 'ammal', 'owner', 'widow', 'woman', 'lady', 'shipowner'],
     desc: 'A small, very upright woman of sixty in the plain white cloth of a widow, without one ornament, her white hair drawn tightly back. She sits on a folding stool at the head of the jetty, under a palm-leaf umbrella held by a grandson, with a bundle of ola accounts in her lap and an iron style in her fingers. Two of the dhonis lying off the jetty are hers. So, it is understood, are the men in them.',
     room: 'north_jaffna_quay', doing: 'is sitting on a stool at the head of the jetty under a palm-leaf umbrella, scratching figures on a strip of ola with an iron style', faction: 'jaffna',
@@ -473,7 +473,7 @@ const travellers: NpcDef[] = [
     ],
   },
   {
-    id: 'travel_mannar_skipper', name: 'Muttu Karuppan', short: 'a wiry bright-eyed skipper with sandal-paste on his forehead', pronoun: 'he',
+    id: 'travel_mannar_skipper', name: 'Muttu Karuppan', short: 'a wiry bright-eyed skipper', pronoun: 'he',
     keywords: ['muttu', 'karuppan', 'skipper', 'master', 'boatman', 'pilot', 'pamban'],
     desc: 'A wiry, quick, bright-eyed man of forty, bare to the waist, with a smear of sandal-paste on his forehead and the thick, scarred shins of one who has spent his life climbing in and out of boats. He is master of a square-sterned craft from the Coromandel side, with a shrine no bigger than a bird-cage in her stern-sheets, where a lamp burns before a small black image and a scrap of green cloth. He talks fast, and laughs before he has finished.',
     room: 'north_mannar_quay', doing: 'is sitting on the square stern of a Coromandel boat, trimming the wick of a little lamp in her stern-shrine', faction: 'merchants',
@@ -527,7 +527,7 @@ const travellers: NpcDef[] = [
 
   // ── The yathra of Dodanduwa: once the coast has built her (the project galle_yathra), she calls at every port in the ring ──
   {
-    id: 'travel_yathra_malimi', name: 'Abaran Malimi', short: 'a long-limbed weathered man with pale far-sighted eyes', pronoun: 'he',
+    id: 'travel_yathra_malimi', name: 'Abaran Malimi', short: 'a long-limbed weathered man', pronoun: 'he',
     keywords: ['abaran', 'malimi', 'pilot', 'navigator', 'master', 'captain', 'seaman'],
     desc: 'A long-limbed, weathered man of fifty with pale, far-sighted eyes that never quite settle on anything nearer than a mile. He has taken other men’s ships to the Maldives and the Coromandel by the stars, the swell and the flight of birds, and has brought every one of them home. He is to have the yathra of Dodanduwa, by the word of the man who builds her; and whether she is on the slip or on the water, he is never far from her.',
     room: 'galle_hikkaduwa', doing: [
