@@ -47,14 +47,10 @@ stance defensive
 attack boar
 !fight
 !expect The wild boar collapses and lies still.
-# A carcass wants a knife in the hand.
-skin boar
-!expect You need a knife in hand to skin and butcher a carcass.
-stow left
-!give skinning_knife
+# A carcass wants an edge in the hand; the kris serves as well as a knife.
 !random 0.01
 skin boar
-!expect You kneel and set to work on the wild boar with your skinning knife...
+!expect You kneel and set to work on the wild boar with your Malay kris...
 !expect You make a clean job of it: a boar hide
 !random off
 !wait 6

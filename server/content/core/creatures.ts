@@ -108,7 +108,7 @@ export const creatures: CreatureDef[] = [
 
   // ───────────── Jungle and scrub ─────────────
   creature('jackal', 'jackal', 4, 'pack', 'A rangy golden jackal with black-tipped ears. Where there is one there are five.',
-    { damageType: 'bite', tags: beast, flee: 0.25 }),
+    { damageType: 'bite', tags: beast, flee: 0.25, skin: [{ item: 'jackal_pelt' }] }),
   creature('water_monitor', 'water monitor', 4, 'territorial', 'A kabaragoya: a six-foot lizard with a forked blue tongue and a tail like a carter’s whip.',
     { damageType: 'claw', tags: beast, attacks: [{ name: 'bite', dmg: [2, 6], type: 'bite' }, { name: 'tail lash', dmg: [3, 8], type: 'crush' }], skin: [{ item: 'monitor_skin' }] }),
   creature('porcupine', 'porcupine', 5, 'territorial', 'A rattling ball of black-and-white quills that runs at you backwards.',

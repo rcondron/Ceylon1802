@@ -456,7 +456,8 @@ HELP alone lists every topic. Good fortune go with you, ayubowan.`),
   help('hunting', 'Hunting, tracking and trapping', ['hunt', 'track', 'snare', 'trap', 'skin', 'bow', 'game'],
     `TRACK, read the ground for sign of game in the country around you.
   HIDE, then ATTACK from hiding, and your first blow or shot tells heavily. AIM steadies a shot.
-  SKIN <carcass>, with a knife in hand, take the hide, meat and trophies. A proper skinning knife and a practised hand spoil less.
+  SKIN <carcass>, with a knife or any blade in hand, take the hide, meat and trophies. A proper skinning knife and a practised hand spoil less; bare hands only ruin the carcass.
+  Common hides (snake, monitor, jackal, boar, deer) the traders take only in tied bundles of ten: BUNDLE 10 <hides>, then SELL BUNDLE. Rare skins — python, crocodile, leopard, bear — sell well by the piece.
   SNARE, set a snare on a game trail (jungle, forest, plain, field, swamp or hill). Fruit or grain in your pack baits it. CHECK it after a while. Snares can be made from vine and bamboo.
   Hides are tanned into leather at a tanning vat; sinew, horn, claw and tusk all have their uses.
   **Elephants belong to the Crown and the King**, and killing one is a hanging matter on both sides of the border. Tuskers are also considerably better at killing than you are.

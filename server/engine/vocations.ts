@@ -742,8 +742,14 @@ export function skin(p: Player, arg: string): void {
   if (!carcass) { p.send('error', 'There is no carcass here to skin.'); return; }
   const def = world.creatures.get(carcass.state.creature as string);
   if (!def?.skin?.length) { p.send('text', 'There is nothing on that worth taking.'); return; }
-  const knife = items.heldTool(p.id, 'skinning_knife') ?? items.heldTool(p.id, 'knife');
-  if (!knife) { p.send('error', 'You need a knife in hand to skin and butcher a carcass.'); return; }
+  const knife = items.heldTool(p.id, 'skinning_knife') ?? items.heldTool(p.id, 'knife')
+    ?? items.heldBy(p.id).find(i => i.def.weapon?.skill === 'blades');
+  if (!knife) {
+    p.send('text', `You fail to skin ${combatMod().mobName(def)} — bare hands tear what a blade would save. What is left spoils at once and sinks into the earth.`);
+    toRoom(p.roomId, 'text', `${p.name} worries at a carcass to no purpose, and spoils it.`, p);
+    items.destroyItem(carcass);
+    return;
+  }
   const proper = (knife.def.tool ?? []).includes('skinning_knife');
   p.send('text', `You kneel and set to work on ${combatMod().mobName(def)} with your ${items.bareName(knife)}...`);
   toRoom(p.roomId, 'text', `${p.name} begins skinning a carcass.`, p);

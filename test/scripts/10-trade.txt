@@ -146,11 +146,15 @@ withdraw 400
 !goto negombo_chilaw_road
 talk meera
 !expect Meera Saibo says
-!give deer_hide 3
+!give deer_hide 10
 value hide
-!expect Meera Saibo would give you 51 duits for the lot.
+!expect buys these only by the tied bundle of 10
 sell all hide
-!expect You sell 3 deer hides to Meera Saibo for 51 duits.
+!expect Deer hides I do not buy by the piece. Tie them in bundles of 10
+bundle
+!expect A full lot of 10: the count traders buy by.
+sell bundle
+!expect You sell a bundle of 10 deer hides to Meera Saibo for
 !give fowl_feather 20
 sell feathers
 !expect Jungle-fowl feathers I do not buy by the piece. Tie them in bundles of 20

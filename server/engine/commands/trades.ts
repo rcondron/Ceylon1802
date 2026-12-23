@@ -125,7 +125,7 @@ register(['check'], (p, arg) => {
   if (!arg.trim() || /snare|trap/i.test(arg)) { voc.checkSnare(p); return; }
   if (!tryFeatureAction(p, 'check', arg)) p.send('text', 'Check what? (CHECK SNARE)');
 }, { cat: WORK, usage: 'CHECK [SNARE] — see whether your snare has caught anything.' });
-register(['skin', 'butcher', 'flay'], (p, arg) => { if (!notWhileFighting(p)) voc.skin(p, arg); }, { cat: WORK, usage: 'SKIN <carcass> — take hide, meat and trophies (knife in hand).' });
+register(['skin', 'butcher', 'flay'], (p, arg) => { if (!notWhileFighting(p)) voc.skin(p, arg); }, { cat: WORK, usage: 'SKIN <carcass> — take hide, meat and trophies (knife or blade in hand; bare hands spoil it).' });
 register(['wash', 'sift', 'sieve'], (p, arg) => {
   if (notWhileFighting(p)) return;
   if (arg.trim() && !/gravel|illam|basket|gem/i.test(arg) && tryFeatureAction(p, 'wash', arg)) return;
