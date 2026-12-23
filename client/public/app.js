@@ -818,36 +818,48 @@
     const v = state.vitals;
     const box = $('hud-details');
     if (!v || box.hidden) return;
-    const out = [];
-    // A gauge row: the bar on top and its number beneath.
+    // Small gauge cards in a wrapping grid: label, a short bar, and its number beneath.
+    const gauges = el('div', 'hd-gauges');
     const gauge = (label, cls, value, max, text) => {
       const meter = el('span', `meter ${cls}`);
       const fill = document.createElement('i');
       fill.style.width = pct(value, max);
       meter.append(fill);
-      const cell = el('span', 'v v-gauge');
-      cell.append(meter, el('span', 'num', text));
-      out.push(el('span', 'k', label), cell);
+      const card = el('div', 'hd-g');
+      card.append(el('span', 'hd-lab', label), meter, el('span', 'hd-num', text));
+      gauges.append(card);
     };
     gauge('Health', 'hp', v.hp, v.hpMax, `${v.hp} of ${v.hpMax}`);
     gauge('Stamina', 'sp', v.sp, v.spMax, `${v.sp} of ${v.spMax}`);
     gauge('Focus', 'fp', v.fp, v.fpMax, `${v.fp} of ${v.fpMax}`);
-    gauge('Level', 'xp', v.xp, v.xpNext, `level ${v.level} \u00b7 ${v.xp} of ${v.xpNext} experience`);
+    gauge(`Level ${v.level}`, 'xp', v.xp, v.xpNext, `${v.xp} of ${v.xpNext} xp`);
     gauge('Carrying', 'wt', v.weight, v.cap, `${v.weight} of ${v.cap} lb`);
-    const rows = [
-      ['Purse', `\u{1FA99} ${v.purse}`],
-    ];
-    if (v.down) rows.push(['State', 'senseless']);
-    else if (v.hidden) rows.push(['State', 'hidden']);
-    else if (v.pose && v.pose !== 'standing') rows.push(['State', v.pose]);
-    for (const s of v.statuses ?? []) rows.push([`${s.icon || (s.good ? '\u2728' : '\u26a0\ufe0f')} ${s.name}`, s.desc || '']);
+    // The ledger beneath: purse, condition, company.
+    const info = el('div', 'hd-info');
+    const row = (k, val) => info.append(el('span', 'k', k), el('span', 'v', String(val)));
+    row('Purse', `\u{1FA99} ${v.purse}`);
+    if (v.down) row('State', 'senseless');
+    else if (v.hidden) row('State', 'hidden');
+    else if (v.pose && v.pose !== 'standing') row('State', v.pose);
+    for (const s of v.statuses ?? []) row(`${s.icon || (s.good ? '\u2728' : '\u26a0\ufe0f')} ${s.name}`, s.desc || '');
     const party = v.party ?? [];
-    if (party.length) rows.push(['Company', party.map(m => `${m.name} (${Math.max(0, Math.min(100, m.pct))}% health)`).join(', ')]);
+    if (party.length) row('Company', party.map(m => `${m.name} (${Math.max(0, Math.min(100, m.pct))}% health)`).join(', '));
+    box.replaceChildren(gauges, info);
+    // Skills as a wrapping shelf of tokens; a tap opens the skill's help page.
     const skills = v.skills ?? [];
-    if (skills.length) rows.push(['Skills', skills.map(s => `${s.name} ${s.rank}`).join(' \u00b7 ')]);
-    if (v.points > 0) rows.push(['Training', `${v.points} point${v.points === 1 ? '' : 's'} to spend with a teacher (HELP TRAIN)`]);
-    out.push(...rows.flatMap(([k, val]) => [el('span', 'k', k), el('span', 'v', String(val))]));
-    box.replaceChildren(...out);
+    if (skills.length || v.points > 0) {
+      const shelf = el('div', 'hd-skills');
+      shelf.append(el('span', 'hd-lab', 'Skills'));
+      for (const s of skills) {
+        const pill = el('span', 'hd-skill', `${s.name} `);
+        pill.append(el('b', '', String(s.rank)));
+        pill.dataset.cmd = `help train ${s.name.toLowerCase()}`;
+        pill.title = `Help on ${s.name}`;
+        shelf.append(pill);
+      }
+      if (v.points > 0) shelf.append(el('div', 'hd-train', `${v.points} training point${v.points === 1 ? '' : 's'} to spend with a teacher (HELP TRAIN)`));
+      box.append(shelf);
+    }
   }
 
   $('hud').addEventListener('click', (e) => {
