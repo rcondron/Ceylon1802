@@ -332,23 +332,14 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .hd-train { color: var(--jade); font-style: italic; font-size: 0.78rem; margin-top: 0.2rem; }
 
 /* The recovery countdown: a strip over the foot of the story while a blow or a failed run is paid for. */
-.cooldown {
-  position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.45rem;
-  display: flex; align-items: center; gap: 0.55rem;
-  background: color-mix(in srgb, var(--panel) 90%, transparent);
-  border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 0.3rem 0.65rem; pointer-events: none;
-}
-.cooldown[hidden] { display: none; }
-.cooldown-lab {
-  font-family: var(--ui); font-size: 0.66rem; letter-spacing: 0.09em; text-transform: uppercase;
-  color: var(--red); white-space: nowrap;
-}
-.cooldown-track {
-  flex: 1; height: 6px; border-radius: 4px; overflow: hidden;
+.hud-cd { display: inline-flex; align-items: center; gap: 0.3rem; flex: none; }
+.hud-cd[hidden] { display: none; }
+.hud-cd-track {
+  width: 40px; height: 6px; border-radius: 4px; overflow: hidden;
   background: color-mix(in srgb, var(--text) 13%, transparent);
 }
 #cooldown-fill { display: block; height: 100%; border-radius: inherit; background: var(--red); }
+#cooldown-secs { font-family: var(--ui); font-size: 0.72rem; font-weight: 600; color: var(--red); min-width: 2.2ch; text-align: left; }
 .meter.wt i { background: var(--brass); }
 .conditions { display: flex; gap: 0.1rem; align-items: center; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .conditions::-webkit-scrollbar { display: none; }

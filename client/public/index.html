@@ -221,6 +221,7 @@
       <span class="meter hp" id="hud-hp-m" title="Health"><i id="hud-hp"></i></span>
       <span class="meter sp" id="hud-sp-m" title="Stamina"><i id="hud-sp"></i></span>
       <span class="meter fp" id="hud-fp-m" title="Focus"><i id="hud-fp"></i></span>
+      <span class="hud-cd" id="cooldown" hidden title="Recovering"><span class="hud-cd-track"><i id="cooldown-fill"></i></span><b id="cooldown-secs">0s</b></span>
       <ul class="conditions" id="statuses" aria-label="Conditions"></ul>
       <span class="hud-text" id="hud-text"></span>
       <div class="hud-details" id="hud-details" hidden></div>
@@ -234,7 +235,6 @@
     <main class="log-wrap">
       <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
       <button type="button" class="more" id="btn-more" hidden>New lines below ↓</button>
-      <div id="cooldown" class="cooldown" hidden aria-hidden="true"><span class="cooldown-lab">recovering</span><span class="cooldown-track"><i id="cooldown-fill"></i></span></div>
     </main>
 
     <div class="dock">

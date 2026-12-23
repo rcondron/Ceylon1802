@@ -840,15 +840,18 @@
   function showCooldown(ms) {
     const wrap = $('cooldown');
     const fill = $('cooldown-fill');
+    const secs = $('cooldown-secs');
     const until = Date.now() + ms;
-    wrap.hidden = false;
-    fill.style.width = '100%';
-    clearInterval(cooldownTimer);
-    cooldownTimer = setInterval(() => {
+    const paint = () => {
       const left = until - Date.now();
       if (left <= 0) { wrap.hidden = true; clearInterval(cooldownTimer); cooldownTimer = null; return; }
       fill.style.width = `${Math.max(0, Math.min(100, (left / ms) * 100))}%`;
-    }, 80);
+      secs.textContent = `${Math.ceil(left / 1000)}s`;
+    };
+    wrap.hidden = false;
+    clearInterval(cooldownTimer);
+    paint();
+    cooldownTimer = setInterval(paint, 80);
   }
 
   /** The full account of the player's condition, shown when the bar above the story is tapped. */
