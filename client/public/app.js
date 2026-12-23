@@ -646,7 +646,12 @@
             let cls = 'name-mob';
             if (names.players.has(base) || names.players.has(base.split(' (')[0])) cls = 'name-pc';
             else if (names.npcs.some(n => n && n.toLowerCase() === low)) cls = 'name-npc';
-            d.append(el('span', cls, base));
+            const who = el('span', cls, base);
+            // A tap on a name: creatures are squared up to, corpses searched, people readied for a question.
+            const plain = base.replace(/^(a|an|the) /i, '');
+            if (cls === 'name-mob') who.dataset.cmd = /^dead /i.test(plain) ? `search ${plain}` : `attack ${plain}`;
+            else who.dataset.fill = `ask ${base} `;
+            d.append(who);
             if (m[2]) d.append(' ', el('b', '', m[2]));
             if (m[3]) d.append(m[3]);
           });
@@ -780,6 +785,7 @@
       return;
     }
     if (msg.type === 'vitals') { if (data) showVitals(data); return; }
+    if (msg.type === 'cooldown') { if (data?.ms) showCooldown(data.ms); return; }
     if (data?.names) { learnNames(data.names); return; }
     if (data?.commands) {
       const seen = new Set();
@@ -812,6 +818,22 @@
   // ─────────────────────────────── What the server tells us about ───────────────────────────────
 
   const pct = (value, max) => `${max > 0 ? Math.max(0, Math.min(100, Math.round((value / max) * 100))) : 0}%`;
+
+  // The recovery strip: a countdown bar over the foot of the story that empties and disappears.
+  let cooldownTimer = null;
+  function showCooldown(ms) {
+    const wrap = $('cooldown');
+    const fill = $('cooldown-fill');
+    const until = Date.now() + ms;
+    wrap.hidden = false;
+    fill.style.width = '100%';
+    clearInterval(cooldownTimer);
+    cooldownTimer = setInterval(() => {
+      const left = until - Date.now();
+      if (left <= 0) { wrap.hidden = true; clearInterval(cooldownTimer); cooldownTimer = null; return; }
+      fill.style.width = `${Math.max(0, Math.min(100, (left / ms) * 100))}%`;
+    }, 80);
+  }
 
   /** The full account of the player's condition, shown when the bar above the story is tapped. */
   function renderHudDetails() {
@@ -976,9 +998,13 @@
 
   // Any button carrying data-cmd types that command for you.
   $('view-game').addEventListener('click', ev => {
-    const button = ev.target instanceof Element ? ev.target.closest('[data-cmd]') : null;
-    if (!button) return;
-    send(button.dataset.cmd);
+    const hit = ev.target instanceof Element ? ev.target.closest('[data-cmd], [data-fill]') : null;
+    if (!hit) return;
+    if (hit.dataset.cmd) { send(hit.dataset.cmd); return; }
+    // data-fill starts a command for the player to finish: "ask Kumara ".
+    cmd.value = hit.dataset.fill;
+    cmd.focus();
+    cmd.setSelectionRange(cmd.value.length, cmd.value.length);
   });
 
   // Start typing anywhere and the words go to the command line.

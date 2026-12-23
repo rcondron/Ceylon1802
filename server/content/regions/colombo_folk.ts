@@ -63,7 +63,7 @@ export const colomboFolk: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_spicer', name: 'Uduma Lebbe', short: 'a lean, grave spice merchant', pronoun: 'he', keywords: ['spice', 'spicer', 'uduma', 'lebbe', 'merchant', 'moorman'],
+    id: 'colombo_spicer', name: 'Uduma Lebbe', short: 'a lean grave spice merchant', pronoun: 'he', keywords: ['spice', 'spicer', 'uduma', 'lebbe', 'merchant', 'moorman'],
     desc: 'A lean, grave Moorman with a hennaed beard, seated cross-legged on a platform among open sacks, black pepper, green cardamom, turmeric like powdered sunlight. A pair of brass scales hangs before him, polished by forty years of thumbs. The air around his stall can be tasted.',
     room: 'colombo_bazaar', doing: 'sits among open sacks of spice, weighing pepper on brass scales', faction: 'merchants',
     schedule: [{ from: 20, to: 5, room: 'colombo_bazaar', doing: 'sits by his shuttered stall with a lamp and a book, guarding his sacks' }],
@@ -118,7 +118,7 @@ export const colomboFolk: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_seedseller', name: 'Babahami', short: 'a tiny, bright-eyed, toothless old woman', pronoun: 'she', keywords: ['seed', 'seller', 'babahami', 'old', 'woman', 'granny'],
+    id: 'colombo_seedseller', name: 'Babahami', short: 'a tiny bright-eyed toothless old woman', pronoun: 'she', keywords: ['seed', 'seller', 'babahami', 'old', 'woman', 'granny'],
     desc: 'A tiny, bright-eyed, toothless old woman from Kelaniya, almost hidden among flat baskets of seed (paddy, millet, chilli, gourd) each with a twist of leaf to mark it. She sorts seed with one hand while she talks, never looking, never wrong.',
     room: 'colombo_bazaar', doing: 'sits among flat baskets, sorting seed with one hand', faction: 'merchants',
     schedule: [{ from: 18, to: 5, room: '', leave: 'Babahami ties up her baskets, loads them on a grandson, and goes home to Kelaniya.', arrive: 'Babahami arrives behind a grandson loaded with baskets, and sets out her seed.' }],
@@ -166,7 +166,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── Sea Street ───────────────────────────────
   {
-    id: 'colombo_shroff', name: 'Muttiah Chetty', short: 'a spare, still man', pronoun: 'he', keywords: ['chetty', 'shroff', 'muttiah', 'banker', 'money', 'changer'],
+    id: 'colombo_shroff', name: 'Muttiah Chetty', short: 'a spare still man', pronoun: 'he', keywords: ['chetty', 'shroff', 'muttiah', 'banker', 'money', 'changer'],
     desc: 'A spare, still man in a white cloth with three lines of ash across his forehead, seated on a mat behind a sloping desk no higher than his knee. A touchstone, a pair of jeweller’s scales and a ledger bound in red cloth lie exactly square before him. He seems never to hurry, and never to blink.',
     room: 'colombo_shroff', doing: 'sits behind a low desk, ringing coins one by one on a slab of black stone', faction: 'merchants',
     greeting: [
@@ -274,7 +274,7 @@ export const colomboFolk: NpcDef[] = [
 
   // ─────────────────────────────── The Artisans’ Yard ───────────────────────────────
   {
-    id: 'colombo_smith', name: 'Marthelis Baas', short: 'a huge, soot-black smith', pronoun: 'he', keywords: ['smith', 'blacksmith', 'marthelis', 'baas', 'ironworker'],
+    id: 'colombo_smith', name: 'Marthelis Baas', short: 'a huge soot-black smith', pronoun: 'he', keywords: ['smith', 'blacksmith', 'marthelis', 'baas', 'ironworker'],
     desc: 'A huge man, black with soot to the elbows, with forearms like ships’ knees and one eyebrow that was burned off some years ago and has declined to return. He wears a leather apron and nothing else above the waist. “Baas” (master) is what the yard calls him, and nobody has ever argued.',
     room: 'colombo_yard', doing: 'is beating a mammoty blade out of a white-hot bar, a boy pumping the bellows beside him', faction: 'merchants',
     schedule: [{ from: 20, to: 5, room: 'colombo_yard', doing: 'sits by the banked forge with a pot of toddy, his hammer across his knees' }],
@@ -600,7 +600,7 @@ export const colomboFolk: NpcDef[] = [
   },
   // ─────────────────────────────── Sea Street ───────────────────────────────
   {
-    id: 'colombo_pawnbroker', name: 'Philip Candappa', short: 'a spare, grey Colombo Chetty', pronoun: 'he',
+    id: 'colombo_pawnbroker', name: 'Philip Candappa', short: 'a spare grey Colombo Chetty', pronoun: 'he',
     keywords: ['pawnbroker', 'broker', 'candappa', 'philip', 'chetty', 'moneylender', 'grating'],
     desc: 'A spare, grey man of sixty in the white jacket, comb and gold ear-studs of the Colombo Chetties, who sits behind an iron grating let into the front of a narrow house in Sea Street. Behind him, on numbered shelves that go up into the dark, is a quarter of the town’s property: brass lamps, wedding jackets, a fiddle, a sextant, a great many umbrellas. He has a touchstone, a pair of scales no bigger than a hand, and the expression of a man who has heard every story there is and lent on most of them.',
     room: 'colombo_sea_street', doing: 'is weighing a pair of gold ear-studs against a row of tiny brass weights', faction: 'merchants',

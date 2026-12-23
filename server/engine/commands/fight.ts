@@ -141,6 +141,11 @@ function retreat(p: Player): void {
     const foe = players.get(p.duel.opponentId);
     if (foe) { p.send('text', 'You step back and lower your guard — the duel is forfeit.'); combat.endDuel(foe, p, 'forfeit'); return; }
   }
+  if (Date.now() < p.nextAttackAt) {
+    p.send('combat', `You look for your moment, but you are still recovering — ${combat.cooldownLeft(p)}s before your next move.`);
+    combat.sendCooldown(p);
+    return;
+  }
   let foeLevel = 1;
   if (p.target?.kind === 'mob') foeLevel = mobs.get(p.target.uid)?.def.level ?? 1;
   else if (p.target?.kind === 'player') foeLevel = players.get(p.target.id)?.level ?? 1;
@@ -150,6 +155,7 @@ function retreat(p: Player): void {
     p.send('combat', 'You try to back away, but your foe presses in — you cannot get clear!');
     toRoom(p.roomId, 'combat', `${p.name} gives ground, but cannot break away.`, p);
     p.nextAttackAt = Math.max(p.nextAttackAt, Date.now() + 2500);
+    combat.sendCooldown(p);
     return;
   }
   const now = Date.now();

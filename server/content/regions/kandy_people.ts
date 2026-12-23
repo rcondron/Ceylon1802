@@ -37,7 +37,7 @@ export const kandyPeople: NpcDef[] = [
     knowledge: ['No stranger may go up the pass without a leaf from him (ASK ABOUT PASS).', 'Strangers must present themselves to the King’s secretary at the Great Gate in the city.', 'The rules of the King’s country: no riding, uncover before temples, give way to chiefs, harm no elephant, cut no tree.', 'Robert Knox was held captive in the kingdom for nineteen years in the 1600s.'],
   },
   {
-    id: 'kandy_tavalam_master', name: 'Slema Lebbe Vidane', short: 'a broad, deep-chested Moorman', pronoun: 'he', keywords: ['slema', 'lebbe', 'vidane', 'moorman', 'carrier', 'trader', 'tavalam', 'master', 'driver'],
+    id: 'kandy_tavalam_master', name: 'Slema Lebbe Vidane', short: 'a broad deep-chested Moorman', pronoun: 'he', keywords: ['slema', 'lebbe', 'vidane', 'moorman', 'carrier', 'trader', 'tavalam', 'master', 'driver'],
     desc: 'A broad, deep-chested man of fifty, burned nearly black, in a checked cloth and a skull-cap, with a bunch of knotted tally-cords at his belt and a brass bullock-bell slung from one shoulder. He is a headman of the Madige, the King’s carriers, who are Moors to a man, and he has walked from this pass to the sea and back four times a year since he was nine.',
     room: 'kandy_kadugannawa', doing: 'is going down a line of pack-bullocks, running a hand along each back to feel for galls', faction: 'merchants',
     schedule: [
@@ -127,7 +127,7 @@ export const kandyPeople: NpcDef[] = [
     knowledge: ['Brass is cast by the lost-wax method at Gadaladeniya; each mould is broken, so nothing is made twice.', 'The stone temple on the rock was built in 1344 by a south Indian master-builder.', 'He serves the King four months a year and teaches the making of the hanging lamp to those with smithing skill.'],
   },
   {
-    id: 'kandy_woodcarver', name: 'Mangalagama Mulachari', short: 'a stooped, soft-voiced old carver', pronoun: 'he', keywords: ['mulachari', 'mangalagama', 'carver', 'woodcarver', 'wood-carver', 'old', 'master'],
+    id: 'kandy_woodcarver', name: 'Mangalagama Mulachari', short: 'a stooped soft-voiced old carver', pronoun: 'he', keywords: ['mulachari', 'mangalagama', 'carver', 'woodcarver', 'wood-carver', 'old', 'master'],
     desc: 'A stooped old man with a white top-knot, a chest like a bird’s, and forearms that belong to somebody twice his size. He keeps a chisel behind one ear as a clerk keeps a pen. His family have oiled, mended and guarded the pillars of the hall for longer than they can count, and he speaks of the men who carved them as of neighbours who have stepped out.',
     room: 'kandy_embekke', doing: 'is rubbing oil into the foot of a pillar with a rag, working it into the grain with his thumb', faction: 'kandy',
     greeting: [
@@ -182,7 +182,7 @@ export const kandyPeople: NpcDef[] = [
 
   // ─────────────────────────────── The Great City ───────────────────────────────
   {
-    id: 'kandy_innkeeper', name: 'Dingiri Amma', short: 'a stout, quick-eyed woman', pronoun: 'she', keywords: ['dingiri', 'amma', 'keeper', 'innkeeper', 'woman', 'cook'],
+    id: 'kandy_innkeeper', name: 'Dingiri Amma', short: 'a stout quick-eyed woman', pronoun: 'she', keywords: ['dingiri', 'amma', 'keeper', 'innkeeper', 'woman', 'cook'],
     desc: 'A stout woman of fifty in a white cloth and a tight jacket, with her hair in a knot skewered by a silver pin and a long-handled coconut-shell ladle carried through her waist-knot like a sword. She keeps the strangers’ rest-hall, by appointment of the headman of the street, and nothing happens under its roof that she has not been told about first.',
     room: 'kandy_hetti_vidiya', doing: 'is turning oil-cakes in a pan at the rest-hall’s cooking-place, and watching the street over the top of it', faction: 'kandy',
     greeting: [
@@ -213,7 +213,7 @@ export const kandyPeople: NpcDef[] = [
     knowledge: ['Strangers must stay in Hetti Vidiya and report to the King’s secretary at the Great Gate.', 'Nobody goes out after the evening drum without a torch.', 'The young King was chosen by the chief minister, and the two are no longer easy with each other.', 'She keeps the rest-hall (REST), plays pancha, and teaches cooking.'],
   },
   {
-    id: 'kandy_chetty', name: 'Ramanathan Chetty', short: 'a grave, spare merchant', pronoun: 'he', keywords: ['ramanathan', 'chetty', 'merchant', 'cloth-seller', 'banker', 'hetti'],
+    id: 'kandy_chetty', name: 'Ramanathan Chetty', short: 'a grave spare merchant', pronoun: 'he', keywords: ['ramanathan', 'chetty', 'merchant', 'cloth-seller', 'banker', 'hetti'],
     desc: 'A spare, grave, very clean man of sixty, bare to the waist, with three stripes of holy ash across his forehead, a single gold stud in each ear, and a rosary of dark berries round his neck. He sits cross-legged before a sloping brass-bound box, with bolts of cloth stacked behind him to the roof, and gives the impression of having been in that position since the house was built round him.',
     room: 'kandy_hetti_vidiya', doing: 'is sitting cross-legged behind an account-box, measuring off muslin against his forearm', faction: 'merchants',
     schedule: [
@@ -275,7 +275,7 @@ export const kandyPeople: NpcDef[] = [
     knowledge: ['He lends a third of an item’s value on pledge and keeps unredeemed pledges (PAWN, REDEEM, PLEDGES).', 'The King’s guard is largely Malay, descended from soldiers and exiles the Dutch brought from Java.', 'A Malay does not sell his kris, though he may pledge it.'],
   },
   {
-    id: 'kandy_storekeeper', name: 'Punchi Etana', short: 'a small, brisk countrywoman', pronoun: 'she', keywords: ['punchi', 'etana', 'storekeeper', 'seller', 'woman', 'market-woman'],
+    id: 'kandy_storekeeper', name: 'Punchi Etana', short: 'a small brisk countrywoman', pronoun: 'she', keywords: ['punchi', 'etana', 'storekeeper', 'seller', 'woman', 'market-woman'],
     desc: 'A small, brown, brisk woman of forty with betel-red lips and a half coconut shell hung round her wrist on a cord, which is her measure, her scoop and occasionally her argument. She sits in the largest shed of the Great Street behind a rampart of leaf bags, pots and bundles, and can lay her hand on any article in it without turning her head.',
     room: 'kandy_dalada_vidiya', doing: 'is sitting among leaf bags of rice and salt, levelling a measure with the side of her hand', faction: 'kandy',
     greeting: [
@@ -487,7 +487,7 @@ export const kandyPeople: NpcDef[] = [
 
   // ─────────────────────────────── Palace, monastery and fields ───────────────────────────────
   {
-    id: 'kandy_lekam', name: 'Amunugama Lekam', short: 'a smooth, heavy-lidded secretary', pronoun: 'he', keywords: ['amunugama', 'lekam', 'secretary', 'clerk', 'official'],
+    id: 'kandy_lekam', name: 'Amunugama Lekam', short: 'a smooth heavy-lidded secretary', pronoun: 'he', keywords: ['amunugama', 'lekam', 'secretary', 'clerk', 'official'],
     desc: 'A smooth, plump, heavy-lidded man of forty in a great deal of white muslin, a jacket with puffed sleeves, and a round flat hat, sitting on a mat in the Hall of Audience behind a writing-box. His voice is low and without edges. He is the secretary to whom strangers are sent, which means that he has been lied to in eleven languages, and enjoys it.',
     room: 'kandy_palace', doing: 'is sitting on a mat among the pillars of the Hall of Audience, with a writing-box before him and a line of petitioners not quite daring to look at him', faction: 'kandy',
     schedule: [
@@ -522,7 +522,7 @@ export const kandyPeople: NpcDef[] = [
     secrets: ['He believes the runaway of the casket-tusker was contrived by the first minister’s party to give the young King a bad omen.'],
   },
   {
-    id: 'kandy_monk', name: 'the Venerable Ratanapala', short: 'a tall, spare elder monk', pronoun: 'he', keywords: ['ratanapala', 'venerable', 'monk', 'elder', 'priest', 'thera', 'hamuduruwo'],
+    id: 'kandy_monk', name: 'the Venerable Ratanapala', short: 'a tall spare elder monk', pronoun: 'he', keywords: ['ratanapala', 'venerable', 'monk', 'elder', 'priest', 'thera', 'hamuduruwo'],
     desc: 'A tall, spare monk of sixty with a shaven head, a robe the colour of turmeric, and a fan of palm-leaf that he holds before his face when he walks abroad. He has the stillness of a man who has sat for forty years; but his eyes are quick and a little amused, and he is the monastery’s physician, so that half the city has been dosed by him at one time or another.',
     room: 'kandy_malwatte', doing: 'is sitting on the verandah of the library with a leaf book open on his knee, and a tray of drying herbs beside him', faction: 'sangha',
     greeting: [

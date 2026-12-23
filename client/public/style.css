@@ -311,7 +311,7 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
   background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 0.35rem 0.55rem 0.4rem;
 }
-.hd-g .meter { width: 100%; }
+.hd-g .meter { width: 40px; }
 .hd-g .hd-num { font-size: 0.74rem; color: var(--dim); font-variant-numeric: tabular-nums; }
 .hd-info { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 0.9rem; align-items: baseline; }
 .hd-info > .k {
@@ -330,6 +330,25 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .hd-skill:hover { border-color: var(--brass); }
 .hd-skill b { color: var(--brass); margin-left: 0.15em; font-variant-numeric: tabular-nums; }
 .hd-train { color: var(--jade); font-style: italic; font-size: 0.78rem; margin-top: 0.2rem; }
+
+/* The recovery countdown: a strip over the foot of the story while a blow or a failed run is paid for. */
+.cooldown {
+  position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.45rem;
+  display: flex; align-items: center; gap: 0.55rem;
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.3rem 0.65rem; pointer-events: none;
+}
+.cooldown[hidden] { display: none; }
+.cooldown-lab {
+  font-family: var(--ui); font-size: 0.66rem; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--red); white-space: nowrap;
+}
+.cooldown-track {
+  flex: 1; height: 6px; border-radius: 4px; overflow: hidden;
+  background: color-mix(in srgb, var(--text) 13%, transparent);
+}
+#cooldown-fill { display: block; height: 100%; border-radius: inherit; background: var(--red); }
 .meter.wt i { background: var(--brass); }
 .conditions { display: flex; gap: 0.1rem; align-items: center; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .conditions::-webkit-scrollbar { display: none; }
@@ -543,4 +562,4 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
   background: var(--panel); color: var(--text); font-size: 1.1rem; line-height: 1;
 }
 
-.log b[data-cmd] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.log [data-cmd], .log [data-fill] { cursor: pointer; -webkit-tap-highlight-color: transparent; }

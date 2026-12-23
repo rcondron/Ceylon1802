@@ -1009,7 +1009,7 @@ export type PackKind = (typeof PACK_KINDS)[number];
 
 export type MessageType =
   | 'text' | 'room' | 'combat' | 'system' | 'chat' | 'error' | 'inventory' | 'status'
-  | 'quest' | 'skill' | 'npc' | 'event' | 'vitals' | 'loot' | 'player';
+  | 'quest' | 'skill' | 'npc' | 'event' | 'vitals' | 'loot' | 'player' | 'cooldown';
 
 export interface GameMessage {
   type: MessageType;

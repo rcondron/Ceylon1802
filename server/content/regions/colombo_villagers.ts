@@ -311,7 +311,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── Colpetty ───────────────────────────────
   {
-    id: 'colombo_tapper', name: 'Girigoris', short: 'a wiry, grinning toddy-tapper', pronoun: 'he', keywords: ['tapper', 'girigoris', 'toddy', 'climber'],
+    id: 'colombo_tapper', name: 'Girigoris', short: 'a wiry grinning toddy-tapper', pronoun: 'he', keywords: ['tapper', 'girigoris', 'toddy', 'climber'],
     desc: 'A wiry, grinning man made entirely of sinew and scar, in a loincloth and a leather belt hung with a broad knife, a mallet of bone and a blackened clay pot. The soles of his feet are as hard as hooves. He looks at the crowns of the palms the way a sailor looks at rigging.',
     room: 'colombo_colpetty', doing: 'is halfway up a toddy palm, singing, a clay pot swinging at his hip', faction: 'merchants',
     schedule: [{ from: 19, to: 5, room: 'colombo_colpetty', doing: 'squats by the still-shed fire, tending a bubbling pot and sampling the result' }],
@@ -429,7 +429,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── The cinnamon gardens ───────────────────────────────
   {
-    id: 'colombo_peeler', name: 'Simon de Zoysa Arachchi', short: 'a lean, upright headman', pronoun: 'he', keywords: ['arachchi', 'peeler', 'simon', 'zoysa', 'overseer', 'headman'],
+    id: 'colombo_peeler', name: 'Simon de Zoysa Arachchi', short: 'a lean upright headman', pronoun: 'he', keywords: ['arachchi', 'peeler', 'simon', 'zoysa', 'overseer', 'headman'],
     desc: 'An arachchi (headman) of the cinnamon peelers: a lean, upright, watchful man of fifty with a brass-bound staff of office and a peeling knife in his belt worn thin with whetting. His hands smell permanently of the bark, and his eyes count the bushes as he talks.',
     room: 'colombo_gardens', doing: 'walks the rows with a brass-bound staff, counting shoots and watching the peelers', faction: 'cinnamon',
     schedule: [{ from: 19, to: 5, room: 'colombo_gardens', doing: 'sits in the door of the peeling-shed among bundled quills, with a lantern and a tally-stick' }],
@@ -479,7 +479,7 @@ export const colomboVillagers: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_hunter', name: 'Ukku Rala', short: 'a spare, quiet hunter', pronoun: 'he', keywords: ['hunter', 'ukku', 'rala', 'tracker', 'watcher'],
+    id: 'colombo_hunter', name: 'Ukku Rala', short: 'a spare quiet hunter', pronoun: 'he', keywords: ['hunter', 'ukku', 'rala', 'tracker', 'watcher'],
     desc: 'A spare, slow-moving man with a hunter’s stillness and a face creased by a lifetime of looking into leaf-shadow. He carries a plain bow, a quiver of reed arrows and a short broad knife, and wears nothing that could rustle. He is paid to keep the pigs and deer off the cinnamon, and appears to do so by thinking about it.',
     room: 'colombo_gardens', doing: 'squats at the edge of the scrub with a bow across his knees, watching the tree-line', faction: 'cinnamon',
     schedule: [
@@ -543,7 +543,7 @@ export const colomboVillagers: NpcDef[] = [
 
   // ─────────────────────────────── The cove ───────────────────────────────
   {
-    id: 'colombo_fence', name: 'Kalu Rodrigo', short: 'a dark, easy man', pronoun: 'he', keywords: ['kalu', 'rodrigo', 'smuggler', 'fence', 'stranger', 'trader'],
+    id: 'colombo_fence', name: 'Kalu Rodrigo', short: 'a dark easy man', pronoun: 'he', keywords: ['kalu', 'rodrigo', 'smuggler', 'fence', 'stranger', 'trader'],
     desc: 'A dark, broad, easy-moving man of forty with a gold tooth, a seaman’s knife and a boatman’s shoulders, dressed a little better than anyone on a beach at night has reason to be. He smiles readily. His eyes do not join in until they have finished adding you up.',
     room: 'colombo_cove', doing: 'sits on an upturned canoe, a shuttered lantern at his feet, watching the sea', faction: 'smugglers',
     schedule: [

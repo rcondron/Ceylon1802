@@ -332,6 +332,12 @@ export function cooldownLeft(p: Player): number {
   return Math.max(0, Math.ceil((p.nextAttackAt - Date.now()) / 1000));
 }
 
+/** Tell the client how long the recovery runs, so it can draw the countdown bar. */
+export function sendCooldown(p: Player): void {
+  const ms = p.nextAttackAt - Date.now();
+  if (ms > 250) p.send('cooldown', '', { ms });
+}
+
 /**
  * One deliberate blow, struck because the player asked for it. `named` is a weapon the player
  * called for by name ("swing crab with dagger"); otherwise the favoured hand's weapon serves.
@@ -343,7 +349,7 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
   const now = Date.now();
   if (now < p.busyUntil) { p.send('error', 'You are too busy to strike.'); return; }
   if (now < p.nextAttackAt) {
-    if (kindIn !== 'auto') p.send('text', `You are still recovering — ready to strike again in ${cooldownLeft(p)}s.`);
+    if (kindIn !== 'auto') { p.send('text', `You are still recovering — ready to strike again in ${cooldownLeft(p)}s.`); sendCooldown(p); }
     return;
   }
 
@@ -410,6 +416,7 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
   }
 
   p.nextAttackAt = now + strikeCooldownMs(p, { ...w, spec }, kind);
+  sendCooldown(p);
   p.lastCombatAt = now;
   p.sp = Math.max(0, p.sp - (spec.twoHanded || kind === 'kick' ? 3 : 2));
 
@@ -524,6 +531,7 @@ export function throwWeapon(p: Player, inst: items.Inst, mob: Mob | undefined, f
   const wasAiming = p.aiming;
   p.aiming = false; p.ambush = false;
   p.nextAttackAt = now + 2200;
+  sendCooldown(p);
   p.lastCombatAt = now;
   p.sp = Math.max(0, p.sp - 3);
 

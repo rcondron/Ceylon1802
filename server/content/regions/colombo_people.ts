@@ -389,7 +389,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_sergeant', name: 'Sergeant Amos Kettle', short: 'a square, brick-red sergeant', pronoun: 'he', keywords: ['sergeant', 'kettle', 'amos', 'drill'],
+    id: 'colombo_sergeant', name: 'Sergeant Amos Kettle', short: 'a square brick-red sergeant', pronoun: 'he', keywords: ['sergeant', 'kettle', 'amos', 'drill'],
     desc: 'A square, brick-red man with a pace-stick under his arm, a chest like a rum-cask and a voice that has been known to stop bullock carts in the Pettah. Twenty-two years a soldier; every one of them is written on his face.',
     room: 'colombo_parade', doing: 'is drilling a sweating squad up and down the parade', faction: 'crown',
     schedule: [
@@ -558,7 +558,7 @@ export const colomboPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'colombo_hopper_woman', name: 'Podi Menike', short: 'a small, quick woman', pronoun: 'she', keywords: ['woman', 'hopper', 'podi', 'menike', 'cook', 'vendor'],
+    id: 'colombo_hopper_woman', name: 'Podi Menike', short: 'a small quick woman', pronoun: 'she', keywords: ['woman', 'hopper', 'podi', 'menike', 'cook', 'vendor'],
     desc: 'A small, quick, cheerful woman of forty with her hair in a tight knot and her cloth tucked up, squatting behind a clay stove on which three little round pans are going at once. She can flip a hopper, take a coin, slap a child and carry on two conversations without looking at any of them.',
     room: 'colombo_pettah', doing: 'is frying hoppers three at a time and scolding everyone within reach', faction: 'merchants',
     schedule: [

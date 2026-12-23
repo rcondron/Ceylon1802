@@ -142,11 +142,16 @@ test('no walking out of a fight: RETREAT disengages after a roll, and then the w
   assert.match(t.cmd(dir), /in the middle of a fight!.*RETREAT.*FLEE/s);
   assert.equal(t.room, ARENA);
 
-  // A failed roll keeps you in it.
+  // A failed roll keeps you in it (once the strike recovery has run).
+  t.ready();
   assert.match(withRandom(0.99, () => t.cmd('retreat')), /cannot get clear/);
   assert.ok(t.p.target, 'still engaged after a failed retreat');
 
+  // Too soon after the failed try, every move is still recovering.
+  assert.match(t.cmd('retreat'), /still recovering/);
+
   // A good roll backs you out, and the room then lets you go.
+  t.ready();
   assert.match(withRandom(0.01, () => t.cmd('retreat')), /back away, guard up, out of the fight/i);
   assert.equal(t.p.target, null);
   assert.equal(rat.targetId, null, 'the creature lets you go for the moment');

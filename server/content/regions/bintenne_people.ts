@@ -11,7 +11,7 @@ const seeking: Cond = { any: [{ questActive: 'bintenne_paper_forest' }, { questD
 export const bintennePeople: NpcDef[] = [
   // ─────────────────────────────── The stair, the smiths and the ferry ───────────────────────────────
   {
-    id: 'bintenne_gate_watcher', name: 'Ambagolle Kankanama', short: 'a grizzled, barrel-chested man', pronoun: 'he', keywords: ['ambagolle', 'kankanama', 'watcher', 'gate-keeper', 'gatekeeper', 'keeper', 'guard'],
+    id: 'bintenne_gate_watcher', name: 'Ambagolle Kankanama', short: 'a grizzled barrel-chested man', pronoun: 'he', keywords: ['ambagolle', 'kankanama', 'watcher', 'gate-keeper', 'gatekeeper', 'keeper', 'guard'],
     desc: 'A broad, grizzled man of fifty-odd in a soldier’s short cloth, with a chest like a rice-mortar and a left leg that was broken once and set by somebody in a hurry. He leans on what was a spear before it lost its head, and has since become a walking-staff, a pointer and a means of keeping bullocks in line. Two clay pots stand on a shelf of the watch-hut beside him, and he drops a pebble into one or the other for everything on two legs that passes the thorn.',
     room: 'bintenne_ford', doing: 'is dropping a pebble into one of two clay pots beside the thorn gate, and looking you over while he does it', faction: 'kandy',
     greeting: [
@@ -42,7 +42,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['The stair of two thousand steps is the only road from the Kandyan hills down into Bintenne; no cart or bullock can use it.', 'Every stranger must show himself to Taldena Korala at Alutnuwara, east across the ferry.', 'A young Englishman with a pass under the First Adigar’s seal came down twenty days ago to gather plants, and counted the steps.', 'The King fled down this stair in the year the Dutch burned Kandy, thirty-seven years ago, and is said to have hidden three nights near the ford.'],
   },
   {
-    id: 'bintenne_smith', name: 'Dingitta Naide', short: 'a short, thick-armed smith', pronoun: 'he', keywords: ['dingitta', 'naide', 'smith', 'blacksmith', 'ironsmith', 'master'],
+    id: 'bintenne_smith', name: 'Dingitta Naide', short: 'a short thick-armed smith', pronoun: 'he', keywords: ['dingitta', 'naide', 'smith', 'blacksmith', 'ironsmith', 'master'],
     desc: 'A short, immensely thick-armed man of forty-five, black to the elbows with scale, in a leather apron scorched full of holes, with a rag bound round his brow and a way of looking at any piece of metal about your person before he looks at your face. He is the head of the smiths of Hasalaka, who hold their village from the King on condition of so much iron a year; and he is the one whom the forest trusts, which is a thing nobody appointed him to, and which he values above the other.',
     room: 'bintenne_hasalaka', doing: 'is drawing a bar of iron out to a point on a boulder anvil: three blows and a turn, three blows and a turn', faction: 'kandy',
     greeting: [
@@ -105,7 +105,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['A firing of the furnace eats four baskets of red ore from the ridge behind Hasalaka.', 'The blowers’ song has a hundred and eight verses.', 'She once left her comb on the barter stone and found a blue feather in its place.'],
   },
   {
-    id: 'bintenne_ferryman', name: 'Balaya', short: 'a long, sinewy man', pronoun: 'he', keywords: ['balaya', 'ferryman', 'boatman', 'ferry-man'],
+    id: 'bintenne_ferryman', name: 'Balaya', short: 'a long sinewy man', pronoun: 'he', keywords: ['balaya', 'ferryman', 'boatman', 'ferry-man'],
     desc: 'A long, sinewy man of fifty in nothing but a kilted cloth and a head-cloth, with forearms corded like the rope of cane he has hauled on since he was twelve, and feet that grip wet plank like hands. He has the ferry of the great river from his fathers, with a rice-field free of tax for the keeping of it; and he reads the water as other men read a face they have been married to for thirty years.',
     room: 'bintenne_weragantota', doing: 'is bailing one of the ferry canoes with half a coconut shell, and watching the far bank', faction: 'kandy',
     greeting: [
@@ -135,7 +135,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['The ferry crosses free to Alutnuwara; his family holds a tax-free field for keeping it.', 'Two great crocodiles came down with the last flood and lie in the pools of the old weir at Minipe.', 'The river can be waded at the sand island below the ferry from the new year until the hot wind.', 'The Englishman at the rest-hall asked in which months the ford can be waded, and wrote it down.'],
   },
   {
-    id: 'bintenne_rest_keeper', name: 'Lama Etana', short: 'a broad, brisk woman', pronoun: 'she', keywords: ['lama', 'etana', 'keeper', 'cook', 'hostess', 'woman'],
+    id: 'bintenne_rest_keeper', name: 'Lama Etana', short: 'a broad brisk woman', pronoun: 'she', keywords: ['lama', 'etana', 'keeper', 'cook', 'hostess', 'woman'],
     desc: 'A broad, brisk woman of forty with a brass ladle stuck through her waist-cloth like a sword, who keeps the rest-hall of the ferry: sweeps it, cooks at one end of it, spreads the mats, and decides who shall sleep next to whom. The King’s ordinance gives every traveller a roof here for nothing. The rice is another matter, and hers.',
     room: 'bintenne_weragantota', doing: 'is stirring a great pot at the end of the rest-hall, and keeping one eye on a row of drying weeds', faction: 'kandy',
     greeting: [
@@ -166,7 +166,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['The rest-hall is free to all travellers; she sells the food and a night’s comfort.', 'An English plant-collector, Mr. Pell, has had a corner of the hall for twenty days, with a Malay servant.', 'Great crocodiles have come down the river; nobody should bathe above the tamarinds.'],
   },
   {
-    id: 'bintenne_botanist', name: 'Mr. Ignatius Pell', short: 'a bony, sunburnt young Englishman', pronoun: 'he', keywords: ['ignatius', 'pell', 'botanist', 'englishman', 'gentleman', 'naturalist', 'collector', 'doctor'],
+    id: 'bintenne_botanist', name: 'Mr. Ignatius Pell', short: 'a bony sunburnt young Englishman', pronoun: 'he', keywords: ['ignatius', 'pell', 'botanist', 'englishman', 'gentleman', 'naturalist', 'collector', 'doctor'],
     desc: 'A bony young man of six-and-twenty, burned brick-red where he is not peeling, in a nankeen jacket whose pockets have been pulled out of shape by stones, roots and seed-heads. A lens hangs round his neck on a black ribbon, and his fingers are stained green to the wrist. He handles a pressed flower with real tenderness. He also stands, when he forgets himself, exactly as a man stands who has been drilled; and he measures every distance with his eye before he walks it.',
     room: 'bintenne_weragantota', doing: 'is laying a wilted lily between two sheets of blotting-paper with the tips of his fingers', faction: 'crown',
     greeting: [
@@ -216,7 +216,7 @@ export const bintennePeople: NpcDef[] = [
     secrets: ['He is a lieutenant of Engineers making a military survey of the roads, the ferry and the great stair under cover of botany; the left-hand pages of his field-book hold it.'],
   },
   {
-    id: 'bintenne_orderly', name: 'Jumaat', short: 'a compact, grave Malay', pronoun: 'he', keywords: ['jumaat', 'malay', 'orderly', 'servant', 'soldier'],
+    id: 'bintenne_orderly', name: 'Jumaat', short: 'a compact grave Malay', pronoun: 'he', keywords: ['jumaat', 'malay', 'orderly', 'servant', 'soldier'],
     desc: 'A compact, grave man of thirty-five in a soldier’s green jacket from which the facings and the buttons have been carefully picked, so that it is only a jacket. He moves without noise and sits without fidgeting, with a kris in a plain wooden sheath pushed through his sash behind, where the hand falls on it. He is, so far as the King’s pass is concerned, a botanist’s servant. He cleans the botanist’s fowling-piece as a soldier cleans a firelock: by numbers.',
     room: 'bintenne_weragantota', doing: 'is cleaning the lock of a fowling-piece with a feather and a rag, one part at a time', faction: 'crown',
     greeting: [
@@ -247,7 +247,7 @@ export const bintennePeople: NpcDef[] = [
   },
   // ─────────────────────────────── Alutnuwara, the dagoba and the devale ───────────────────────────────
   {
-    id: 'bintenne_korala', name: 'Taldena Korala', short: 'a heavy, slow-moving Kandyan', pronoun: 'he', keywords: ['taldena', 'korala', 'officer', 'headman', 'chief'],
+    id: 'bintenne_korala', name: 'Taldena Korala', short: 'a heavy slow-moving Kandyan', pronoun: 'he', keywords: ['taldena', 'korala', 'officer', 'headman', 'chief'],
     desc: 'A heavy man of sixty, slow in all his movements and very quick in his eyes, who sits cross-legged on a mat in the shade of the tribute-store with a betel-tray at one knee and a bundle of ola leaves at the other. His lips are red with betel; an iron style is thrust through the knot of his grey hair, where another man would wear a comb; and he has the trick of looking at the street while he listens, so that whoever is speaking to him says rather more than was intended. He is the Korala of Bintenne, and answers for forty leagues of forest to a Disava who has never seen it.',
     room: 'bintenne_alutnuwara', doing: 'is sitting on a mat in the shade of the tribute-store, scratching a tally on a strip of ola without looking at it', faction: 'kandy',
     greeting: [
@@ -299,7 +299,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['All elephants are the King’s; somebody is shooting them for ivory at the salt-lick east of the Vedda country.', 'The Englishman at the ferry holds a pass under the First Adigar’s seal that the Korala cannot question.', 'The Vedda elder is at Dambana, a day east past the chenas and the park country.', 'Uva and Badulla lie three days south; the Batticaloa caravans halt four days east beyond the hot wells.'],
   },
   {
-    id: 'bintenne_trader', name: 'Adam Kandu', short: 'a spare, hawk-nosed Moor', pronoun: 'he', keywords: ['adam', 'kandu', 'trader', 'moor', 'moorman', 'merchant', 'shopkeeper'],
+    id: 'bintenne_trader', name: 'Adam Kandu', short: 'a spare hawk-nosed Moor', pronoun: 'he', keywords: ['adam', 'kandu', 'trader', 'moor', 'moorman', 'merchant', 'shopkeeper'],
     desc: 'A spare, hawk-nosed man of fifty-five whose beard is dyed red with henna, in a long white shirt and a checked waist-cloth, with a brass cubit-rod tucked under his arm as another man would carry a stick. His stall is the largest of the row: bolts of cloth, bags of salt, beads, mirrors, knives, and a beam-scale hung where everybody can see both pans. He came up from Batticaloa with the caravans thirty years ago, to stay one season.',
     room: 'bintenne_alutnuwara', doing: 'is measuring blue cloth along a brass rod, cubit by cubit, for a woman who is counting with him', faction: 'merchants',
     greeting: [
@@ -337,7 +337,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['He buys forest produce at half its worth, more for hides and horn, and carries it eight days to Batticaloa.', 'His cousin Naina Mohammadu keeps the shed at the caravan halt, east beyond the hot wells.', 'The Vedda trade through a woman named Tandi at Dambana, who prefers cloth, salt and beads to money.'],
   },
   {
-    id: 'bintenne_pawnbroker', name: 'Hendala Upasaka', short: 'a thin, shaven-headed old man', pronoun: 'he', keywords: ['hendala', 'upasaka', 'pawnbroker', 'lender', 'devotee'],
+    id: 'bintenne_pawnbroker', name: 'Hendala Upasaka', short: 'a thin shaven-headed old man', pronoun: 'he', keywords: ['hendala', 'upasaka', 'pawnbroker', 'lender', 'devotee'],
     desc: 'A thin old man with a shaven head, dressed in the white cloth of one who has taken the lay vows for life, and wearing, somewhat at odds with it, a bunch of iron keys on a cord at his waist. He came to Mahiyangana twenty years ago as a pilgrim from the low country, took a fever, and could not pay his way home; and having found out in his own person what a stranded pilgrim will take for his wife’s bangles, he has made it his work to give a little more. Behind him is a shelf of small things, each tied with a strip of leaf that bears a name and a date.',
     room: 'bintenne_alutnuwara', doing: 'is tying a slip of leaf to a brass anklet, and writing a name upon it with great care', faction: 'sangha',
     greeting: [
@@ -361,7 +361,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['He lends on pledge and keeps a thing a full season before selling it.', 'He keeps the eight precepts daily and does not eat after noon.', 'The great dagoba needs lime for its north side.'],
   },
   {
-    id: 'bintenne_physician', name: 'Bibile Vedarala', short: 'a small, dry, quick-fingered man', pronoun: 'he', keywords: ['bibile', 'vedarala', 'physician', 'doctor', 'healer'],
+    id: 'bintenne_physician', name: 'Bibile Vedarala', short: 'a small dry quick-fingered man', pronoun: 'he', keywords: ['bibile', 'vedarala', 'physician', 'doctor', 'healer'],
     desc: 'A small dry man of fifty with quick fingers and a slow, considering way of speaking, who carries a satchel of roots on one shoulder and chews, at all hours, a twig of some bitter wood. He is the only physician between the stair and the sea, and is sent for from the coast. He takes the pulse at both wrists with three fingers, like a man playing a flute; and he has never been known to say what he found there until he has also looked at the tongue, the eyes, and the house.',
     room: 'bintenne_alutnuwara', doing: 'is sorting dried fruits into three heaps on a mat, and rejecting about one in four', faction: 'kandy',
     greeting: [
@@ -389,7 +389,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['The three fruits aralu, bulu and nelli grow wild at Nilgala, south of the hot wells; bears haunt it.', 'The seven hot wells must be taken in order: frog, child, elder, brass, rice; never the dry well or the serpent’s.', 'The fever of Bintenne takes strangers who sleep on the ground near standing water.', 'The Man-Eater kills clumsily, like a beast in pain.'],
   },
   {
-    id: 'bintenne_monk', name: 'the Venerable Medhankara', short: 'a tall, stooped monk', pronoun: 'he', keywords: ['medhankara', 'venerable', 'monk', 'priest', 'thera', 'bhikkhu'],
+    id: 'bintenne_monk', name: 'the Venerable Medhankara', short: 'a tall stooped monk', pronoun: 'he', keywords: ['medhankara', 'venerable', 'monk', 'priest', 'thera', 'bhikkhu'],
     desc: 'A tall, stooped monk of seventy whose robe has faded from saffron to the colour of a dry leaf, and whose hands, when he is not telling his beads, are white to the wrist with lime: he has been patching the dome himself, a basket at a time, for eleven years. He was trained in the King’s great monastery in the hills, and was sent down to this court of cracked paving at his own asking, which nobody at the time could understand.',
     room: 'bintenne_dagoba', doing: 'is sweeping fallen bo-leaves from the pavement of the court with a broom of twigs, one flagstone at a time', faction: 'sangha',
     greeting: [
@@ -418,7 +418,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['The dagoba is said to enshrine a lock of the Buddha’s hair and his collar-bone, and is the first of the sixteen holy places.', 'It needs lime, mortar, bamboo, rope and cut stone to be whitened; PROJECTS shows what is wanted.', 'Flowers bought of Malhami may be laid on the altar: WORSHIP AT THE ALTAR.', 'The inscription under the Vedda rock shelter gives the cave to the monks of the four quarters.'],
   },
   {
-    id: 'bintenne_flower_seller', name: 'Malhami', short: 'a quick, bird-boned girl', pronoun: 'she', keywords: ['malhami', 'flower-seller', 'girl', 'seller', 'flower-girl'],
+    id: 'bintenne_flower_seller', name: 'Malhami', short: 'a quick bird-boned girl', pronoun: 'she', keywords: ['malhami', 'flower-seller', 'girl', 'seller', 'flower-girl'],
     desc: 'A quick, bird-boned girl of eighteen whose hair is always wet, because she has been to her waist in the tank since before light, and who sits on the lowest step of the dagoba court with a flat basket of jasmine, lotus-buds and blue water-lilies on her hip. She lays out each offering on a square of plantain leaf with three movements, and does not let anybody smell them.',
     room: 'bintenne_dagoba', doing: 'is laying out jasmine and blue lilies on squares of plantain leaf, and slapping away a hand that wants to smell them', faction: 'sangha',
     greeting: [
@@ -444,7 +444,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['She picks her flowers before dawn in Sorabora tank, north of the dagoba.', 'An offering is laid on the altar before the dome: WORSHIP AT THE ALTAR.', 'Her grandmother said the giant Bulata’s wages still lie under the last slab of the rock sluice at the tank.'],
   },
   {
-    id: 'bintenne_kapurala', name: 'Ganegoda Kapurala', short: 'a stout, smooth-faced priest', pronoun: 'he', keywords: ['ganegoda', 'kapurala', 'priest', 'kapua'],
+    id: 'bintenne_kapurala', name: 'Ganegoda Kapurala', short: 'a stout smooth-faced priest', pronoun: 'he', keywords: ['ganegoda', 'kapurala', 'priest', 'kapua'],
     desc: 'A stout, smooth-faced man of fifty in a white cloth so clean that it seems to give light, with a fan of peacock feathers in one hand and the unhurried manner of a person whose family has stood between a god and the public for thirty generations. He goes behind the painted curtain twice a day; nobody else goes at all. What he says there is in a language older than Sinhalese, which he has by heart, does not entirely understand, and is not in the least troubled by.',
     room: 'bintenne_devale', doing: 'is fanning the smoke of a clay censer toward the painted curtain with a bunch of peacock feathers', faction: 'kandy',
     greeting: [
@@ -471,7 +471,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['Saman is the guardian god of the holy mountain and of Mahiyangana; an oath before his curtain is binding in Bintenne.', 'The god’s golden arrow was carried away to be hidden in the year the Dutch burned Kandy, thirty-seven years ago, and never returned.', 'The Vedda come in procession once a season and are served in the yard, not under the roof.'],
   },
   {
-    id: 'bintenne_treasurer', name: 'Mapakada Vannaku Nilame', short: 'a narrow, anxious man', pronoun: 'he', keywords: ['mapakada', 'vannaku', 'nilame', 'treasurer'],
+    id: 'bintenne_treasurer', name: 'Mapakada Vannaku Nilame', short: 'a narrow anxious man', pronoun: 'he', keywords: ['mapakada', 'vannaku', 'nilame', 'treasurer'],
     desc: 'A narrow, anxious, exact man of forty-five in a finely pleated white cloth, with the key of the god’s strong-room hung round his neck on a chain, where his hand goes to it every few minutes of its own accord. He is the Vannaku Nilame, the treasurer of the devale, as his father was, and his grandfather. He can tell you to a grain what the god owns; and he lives, visibly, under the weight of the one thing in the inventory that is entered and is not there.',
     room: 'bintenne_devale', doing: 'is checking a row of sealed bags against an ola inventory, touching the key at his neck between one bag and the next', faction: 'kandy',
     greeting: [
@@ -512,7 +512,7 @@ export const bintennePeople: NpcDef[] = [
   },
   // ─────────────────────────────── The chena and the forest people ───────────────────────────────
   {
-    id: 'bintenne_gamarala', name: 'Ulhitiye Gamarala', short: 'a gaunt, grey-stubbled farmer', pronoun: 'he', keywords: ['ulhitiye', 'gamarala', 'farmer', 'headman', 'cultivator'],
+    id: 'bintenne_gamarala', name: 'Ulhitiye Gamarala', short: 'a gaunt grey-stubbled farmer', pronoun: 'he', keywords: ['ulhitiye', 'gamarala', 'farmer', 'headman', 'cultivator'],
     desc: 'A gaunt man of fifty-five, grey-stubbled, burned nearly black, with the red-rimmed eyes of a person who has not slept a whole night since the grain began to fill. A wooden clapper hangs from his wrist by a string. He is the Gamarala of Ulhitiya: the oldest cultivator of the village, who says when the forest shall be cut, when it shall be burned, and who shall sit in which watch-hut; and this year he has had to say it three times over, for huts whose watchers did not come down in the morning.',
     room: 'bintenne_chena', doing: 'is sitting on the ladder of a watch-hut, rubbing an ear of millet between his palms and blowing away the chaff', faction: 'kandy',
     greeting: [
@@ -541,7 +541,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['A lame old leopard has taken three people from the watch-huts of the Ulhitiya chena.', 'The Vedda say it has a quill in its left forepaw and lies up in the fallen rocks east of the honey cliffs.', 'The kurakkan is ripe and must be reaped by hand with a sickle.', 'Solitary boars raid the chena at dusk and by night.'],
   },
   {
-    id: 'bintenne_elder', name: 'Poromala Wanniya', short: 'a small, straight, very old man', pronoun: 'he', keywords: ['poromala', 'wanniya', 'elder', 'old man', 'grandfather', 'vedda'],
+    id: 'bintenne_elder', name: 'Poromala Wanniya', short: 'a small straight very old man', pronoun: 'he', keywords: ['poromala', 'wanniya', 'elder', 'old man', 'grandfather', 'vedda'],
     desc: 'A small, straight old man, bare but for a strip of cloth, with a white beard, a mass of grey hair that has never been cut, and a little axe hooked over his left shoulder, where it has ridden for sixty years. He sits on his heels on the bare rock at the door of a hut, perfectly still. Nothing about him says chief; there is no word for chief in his language. He is the old man of the Unapane people, to whom the others listen, because he has been right more often than anybody now living.',
     room: 'bintenne_dambana', doing: 'is sitting on his heels on the bare rock, binding an arrow-blade into its shaft with bark thread, and watching you come the whole way', faction: 'vedda',
     greeting: [
@@ -583,7 +583,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['Four ivory poachers from the east lie up by day in the thorn south of the salt-lick, on the way to the dry river, and shoot elephants at the lick at dusk.', 'The Vedda do not kill elephants and own no guns.', 'His people trade for iron at the barter stone by Hasalaka and carry honey to the King once a year of their own will.', 'The dead become the Na Yakku, kindly ancestors who are danced for when the hunting fails.'],
   },
   {
-    id: 'bintenne_bowyer', name: 'Badena', short: 'a deep-chested, silent man', pronoun: 'he', keywords: ['badena', 'bowyer', 'bowman', 'bow-maker', 'archer'],
+    id: 'bintenne_bowyer', name: 'Badena', short: 'a deep-chested silent man', pronoun: 'he', keywords: ['badena', 'bowyer', 'bowman', 'bow-maker', 'archer'],
     desc: 'A deep-chested man of forty with a quiet face, and a left forearm ridged white from wrist to elbow by thirty years of bowstring. He works a stave of kobbe wood across his knee with the edge of a river-shell, taking off a shaving as thin as an onion-skin at each stroke; and now and then he puts the stave to his ear and bends it, as if it might say something. He is the best shot of the Unapane people. He will tell you, if asked, that he is the second best, and that the best is dead.',
     room: 'bintenne_dambana', doing: 'is scraping a bow-stave across his knee with the edge of a river-shell, and bending it against his ear', faction: 'vedda',
     greeting: [
@@ -613,7 +613,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['A Vedda bow is scraped, never cut, from one stave of kobbe wood, and strung with bark or deer sinew.', 'Kobbe wood grows in the glade of the barter stone near Hasalaka.', 'The Man-Eater has a quill in its left forepaw and lies up in the fallen rocks east of the honey cliffs.'],
   },
   {
-    id: 'bintenne_gobetween', name: 'Tandi', short: 'a lean, laughing woman', pronoun: 'she', keywords: ['tandi', 'trader', 'trader-woman', 'go-between', 'woman'],
+    id: 'bintenne_gobetween', name: 'Tandi', short: 'a lean laughing woman', pronoun: 'she', keywords: ['tandi', 'trader', 'trader-woman', 'go-between', 'woman'],
     desc: 'A lean, quick woman of thirty-five with a string of blue glass beads at her throat: the only thing on the rock that was not made within a day’s walk of it. A carrying-net of bark cord hangs down her back from a band across her forehead, and out of it she can produce honey, wax, horn, hide and dried meat in the time it takes a Moorman to find his scale. She was born in a village of the settled Vedda by the river, speaks Sinhalese like a market-woman, and married into the forest; so that she stands with a foot on each bank, and makes both banks pay for the bridge.',
     room: 'bintenne_dambana', doing: 'is sorting cakes of dark wax out of a bark carrying-net, and humming', faction: 'vedda',
     greeting: [
@@ -652,7 +652,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['She sells bows, arrows, honey, wax and dried meat, and pays best for cloth, salt and iron arrow-blades.', 'The old men still trade for iron at the barter stone by Hasalaka.', 'Hudi, under the rock shelter north of Dambana, makes the best honey-cured venison.', 'Adam Kandu at Alutnuwara once tried to cheat her and has been honest with her since.'],
   },
   {
-    id: 'bintenne_tracker', name: 'Tuta', short: 'a slight, watchful youth', pronoun: 'he', keywords: ['tuta', 'tracker', 'youth', 'boy', 'lad'],
+    id: 'bintenne_tracker', name: 'Tuta', short: 'a slight watchful youth', pronoun: 'he', keywords: ['tuta', 'tracker', 'youth', 'boy', 'lad'],
     desc: 'A slight youth of seventeen or so, the colour of a shadow under leaves, with a quiver of monitor-skin and a bow he has not yet grown into. He stands so still that the eye slides off him; when he moves, he has arrived before you saw him start. He has the forest people’s whole schooling, which is to say that he can tell you what passed a given tree last night, of what sex, in what temper, and how long before the dew; and he is at the age when it is a grief to him that nobody asks.',
     room: 'bintenne_dambana', doing: 'is fitting feathers to an arrow-shaft with gum and bark thread, and watching your feet', faction: 'vedda',
     greeting: [
@@ -684,7 +684,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['He has laid three twigs beside a line of tracks in the dry river-bed south of the tall forest, as a lesson to be read.', 'The four poachers keep no watch by day in their camp in the thorn south of the salt-lick.', 'The elephants can be watched from the platform at the salt-lick at dusk.'],
   },
   {
-    id: 'bintenne_elders_wife', name: 'Hudi', short: 'a tiny, upright old woman', pronoun: 'she', keywords: ['hudi', 'old woman', 'wife', 'grandmother', 'granny'],
+    id: 'bintenne_elders_wife', name: 'Hudi', short: 'a tiny upright old woman', pronoun: 'she', keywords: ['hudi', 'old woman', 'wife', 'grandmother', 'granny'],
     desc: 'A tiny old woman, as upright as her own digging-stick, with a face creased like the palm of a hand and a voice much larger than she is. She keeps the first hearth under the rock, by right of having outlived everybody who might dispute it; and the children of the whole clan come to it to be fed, scolded, and told what the ash-drawings on the wall mean. She is the old man’s wife. Under the rock, it is rather that he is her husband.',
     room: 'bintenne_rock_shelter', doing: 'is packing strips of dark meat into a length of hollow log, and pouring honey over each layer from a gourd', faction: 'vedda',
     greeting: [
@@ -711,7 +711,7 @@ export const bintennePeople: NpcDef[] = [
     knowledge: ['Honey-cured venison is deer meat cut with the grain, smoke-dried a day, and packed under honey in a hollow log sealed with clay.', 'The clan gathers under the rock in the rains; each family has its own hearth-place.', 'A monk once came to read the old letters cut under the drip-ledge of the rock.'],
   },
   {
-    id: 'bintenne_honey_man', name: 'Kaira', short: 'a wiry, bee-stung man', pronoun: 'he', keywords: ['kaira', 'honey-man', 'climber', 'honey-cutter', 'cutter'],
+    id: 'bintenne_honey_man', name: 'Kaira', short: 'a wiry bee-stung man', pronoun: 'he', keywords: ['kaira', 'honey-man', 'climber', 'honey-cutter', 'cutter'],
     desc: 'A wiry man of thirty with rope-scars round both ankles, and a face that is never quite the same shape two days running: one eyelid, or the other, or a lip, is always swollen. He goes over the edge of the honey cliff on sixty feet of cane, in the dark, into a cloud of the great rock bees, with a smouldering bundle of leaves and a wooden blade; and he sings the whole time, loudly, in words the bees are believed to follow. On the ground he is the gentlest and most nervous person under the rock.',
     room: 'bintenne_rock_shelter', doing: 'is splicing a new rung into a ladder of cane, and testing every knot with his whole weight', faction: 'vedda',
     greeting: [
@@ -740,7 +740,7 @@ export const bintennePeople: NpcDef[] = [
   },
   // ─────────────────────────────── The edge of two kingdoms ───────────────────────────────
   {
-    id: 'bintenne_caravan_trader', name: 'Naina Mohammadu', short: 'a burly, loud-voiced Moor', pronoun: 'he', keywords: ['naina', 'mohammadu', 'trader', 'moor', 'moorman', 'caravan-master', 'merchant'],
+    id: 'bintenne_caravan_trader', name: 'Naina Mohammadu', short: 'a burly loud-voiced Moor', pronoun: 'he', keywords: ['naina', 'mohammadu', 'trader', 'moor', 'moorman', 'caravan-master', 'merchant'],
     desc: 'A burly man of forty-five with a voice trained on bullocks, in a striped turban and a waist-cloth hitched up for walking, with a goad of thorn-wood stuck through his sash like a pistol. He has walked between the Batticaloa lagoon and the great river more times than he has fingers and toes to count on, and now keeps the shed at the halting-place, where the caravans leave what the forest wants and load what it gives. His accounts are in his head, and are never wrong; his temper is all on the surface, and is mostly for the benefit of the bullocks.',
     room: 'bintenne_tavalam_halt', doing: 'is walking down a line of stacked salt-bags, slapping each one and shouting its number to nobody', faction: 'merchants',
     greeting: [

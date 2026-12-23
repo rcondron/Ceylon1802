@@ -9,7 +9,7 @@ const deciding: Cond = { all: [{ objectiveOpen: ['kelani_areca', 'decide'] }, { 
 export const kelaniPeople: NpcDef[] = [
   // ─────────────────────────────── The ferry and the temple ───────────────────────────────
   {
-    id: 'kelani_ferryman', name: 'Baba Appu', short: 'a broad, bow-legged ferryman', pronoun: 'he', keywords: ['ferryman', 'ferry-master', 'baba', 'appu', 'boatman'],
+    id: 'kelani_ferryman', name: 'Baba Appu', short: 'a broad bow-legged ferryman', pronoun: 'he', keywords: ['ferryman', 'ferry-master', 'baba', 'appu', 'boatman'],
     desc: 'A broad, bow-legged man burnt nearly black, in a loincloth and a palm-leaf hat the size of a cart-wheel. His forearms are corded like the hawser he hauls on, and he has the placid, measuring eye of someone who has watched everybody in the low country cross a river.',
     room: 'kelani_ferry', doing: 'is coiling a wet line on the ferry deck and counting heads for the next crossing', faction: 'merchants',
     schedule: [
@@ -88,7 +88,7 @@ export const kelaniPeople: NpcDef[] = [
     secrets: ['He knows there is a cavity under the offering-stone, and has never opened it, on the principle that the riddle was not addressed to him.'],
   },
   {
-    id: 'kelani_painter', name: 'Appu Naide', short: 'a spare, paint-spattered man', pronoun: 'he', keywords: ['painter', 'sittara', 'appu', 'naide', 'artist'],
+    id: 'kelani_painter', name: 'Appu Naide', short: 'a spare paint-spattered man', pronoun: 'he', keywords: ['painter', 'sittara', 'appu', 'naide', 'artist'],
     desc: 'A spare man of fifty with a cloth round his head and paint to the elbows, perched cross-legged on a bamboo scaffold with a row of coconut-shell pots before him. He works with his face a hand’s breadth from the wall, and talks to it.',
     room: 'kelani_temple', doing: 'is laying a red line along a painted lotus with a brush of squirrel hair', faction: 'kandy',
     schedule: [
@@ -115,7 +115,7 @@ export const kelaniPeople: NpcDef[] = [
   },
   // ─────────────────────────────── The fields and Kaduwela ───────────────────────────────
   {
-    id: 'kelani_farmer', name: 'Punchi Appuhamy', short: 'a lean, sun-dried farmer', pronoun: 'he', keywords: ['farmer', 'cultivator', 'punchi', 'appuhamy', 'goviya'],
+    id: 'kelani_farmer', name: 'Punchi Appuhamy', short: 'a lean sun-dried farmer', pronoun: 'he', keywords: ['farmer', 'cultivator', 'punchi', 'appuhamy', 'goviya'],
     desc: 'A lean, sun-dried man with mud to the knees and the patient, sidelong look of someone who has argued with weather all his life. A betel-pouch hangs at his waist, and a wooden clapper on a cord round his neck.',
     room: 'kelani_paddy', doing: 'is mending a bund with his hands, knee-deep in paddy mud',
     schedule: [
@@ -151,7 +151,7 @@ export const kelaniPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'kelani_keeper', name: 'Engeltina Hamine', short: 'a stout, brisk widow', pronoun: 'she', keywords: ['keeper', 'widow', 'engeltina', 'hamine', 'landlady', 'hostess', 'woman'],
+    id: 'kelani_keeper', name: 'Engeltina Hamine', short: 'a stout brisk widow', pronoun: 'she', keywords: ['keeper', 'widow', 'engeltina', 'hamine', 'landlady', 'hostess', 'woman'],
     desc: 'A stout, brisk woman of fifty in a white jacket with lace at the cuffs, a comb in her hair and a bunch of keys at her waist that rings like a harness when she walks. Carters twice her size get out of her way.',
     room: 'kelani_kaduwela', doing: 'is ladling rice onto plantain leaves for a row of hungry carters', faction: 'merchants',
     greeting: [
@@ -257,7 +257,7 @@ export const kelaniPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'kelani_raftmaster', name: 'Sardiel Baas', short: 'a huge, slow-moving raftsman', pronoun: 'he', keywords: ['raftmaster', 'raft-master', 'raftsman', 'sardiel', 'baas', 'timber'],
+    id: 'kelani_raftmaster', name: 'Sardiel Baas', short: 'a huge slow-moving raftsman', pronoun: 'he', keywords: ['raftmaster', 'raft-master', 'raftsman', 'sardiel', 'baas', 'timber'],
     desc: 'A huge, slow-moving man with a chest like a cask and a white scar the length of his left shin, in a loincloth and a red headcloth. He walks on floating logs as other men walk on a road, and gives orders in a voice that carries across the river without being raised.',
     room: 'kelani_timber_reach', doing: 'is walking the logs of a moored raft, testing each lashing with his heel', faction: 'merchants',
     schedule: [
@@ -335,7 +335,7 @@ export const kelaniPeople: NpcDef[] = [
   },
   // ─────────────────────────────── Hanwella ───────────────────────────────
   {
-    id: 'kelani_ensign', name: 'Ensign Hugh Fenwick', short: 'a very young, very sunburnt officer', pronoun: 'he', keywords: ['ensign', 'officer', 'fenwick', 'hugh', 'commandant'],
+    id: 'kelani_ensign', name: 'Ensign Hugh Fenwick', short: 'a very young very sunburnt officer', pronoun: 'he', keywords: ['ensign', 'officer', 'fenwick', 'hugh', 'commandant'],
     desc: 'A boy of nineteen with a peeling nose and a red coat faded pink at the shoulders, commanding thirty men, two guns and forty miles of frontier. He has a pencil behind his ear, a half-finished map under his hand and the careful gravity of someone determined not to be found out.',
     room: 'kelani_hanwella', doing: 'is frowning over a sketch-map of the frontier pinned down with pistol-balls', faction: 'crown',
     schedule: [
@@ -379,7 +379,7 @@ export const kelaniPeople: NpcDef[] = [
     secrets: ['He suspects Colombo wants a pretext for war and would bury evidence that the Kandyans are blameless.'],
   },
   {
-    id: 'kelani_armourer', name: 'Baas Lodewyk Jansz', short: 'a bald, soot-freckled old armourer', pronoun: 'he', keywords: ['armourer', 'gunsmith', 'baas', 'lodewyk', 'jansz', 'smith'],
+    id: 'kelani_armourer', name: 'Baas Lodewyk Jansz', short: 'a bald soot-freckled old armourer', pronoun: 'he', keywords: ['armourer', 'gunsmith', 'baas', 'lodewyk', 'jansz', 'smith'],
     desc: 'A bald old Burgher in a leather apron, his scalp and forearms freckled with powder-burns and his spectacles mended with brass wire. He has kept the firelocks of Hanwella for the Dutch Company and for King George, and makes it plain that the firelocks were the better for the first.',
     room: 'kelani_hanwella', doing: 'is squinting down the bore of a musket barrel held up to the light', faction: 'crown',
     schedule: [
@@ -457,7 +457,7 @@ export const kelaniPeople: NpcDef[] = [
     secrets: ['He knows the answer to the Lion’s Door is “Mulleriyawa” and has never used it, out of loyalty to his ancestors’ kings.'],
   },
   {
-    id: 'kelani_areca_trader', name: 'Cassim Lebbe', short: 'a thin, quick merchant', pronoun: 'he', keywords: ['trader', 'merchant', 'cassim', 'lebbe', 'moor', 'shopkeeper'],
+    id: 'kelani_areca_trader', name: 'Cassim Lebbe', short: 'a thin quick merchant', pronoun: 'he', keywords: ['trader', 'merchant', 'cassim', 'lebbe', 'moor', 'shopkeeper'],
     desc: 'A thin, quick, hook-nosed Moorman in a striped sarong and an embroidered cap, with a reed pen behind his ear and ink on three fingers. He does four sums at once and can tell a short measure by the sound a sack makes when it is set down.',
     room: 'kelani_hanwella_bazaar', doing: 'is counting sacks onto a padda-boat and losing his temper with the tally', faction: 'merchants',
     schedule: [
@@ -523,7 +523,7 @@ export const kelaniPeople: NpcDef[] = [
     secrets: ['He half suspects his carriers lied to him about the seizure, and prefers not to ask.'],
   },
   {
-    id: 'kelani_smith', name: 'Hendrick Achari', short: 'a wiry, soot-black smith', pronoun: 'he', keywords: ['smith', 'blacksmith', 'hendrick', 'achari', 'ironworker'],
+    id: 'kelani_smith', name: 'Hendrick Achari', short: 'a wiry soot-black smith', pronoun: 'he', keywords: ['smith', 'blacksmith', 'hendrick', 'achari', 'ironworker'],
     desc: 'A wiry man of forty, black with soot and shining with sweat, his forearms tattooed with old burns. He works squatting, in the island fashion, with the anvil between his knees, and hums the same four notes over and over as he strikes.',
     room: 'kelani_hanwella_bazaar', doing: 'is drawing out a glowing bar on the anvil with quick, ringing blows',
     schedule: [
@@ -567,7 +567,7 @@ export const kelaniPeople: NpcDef[] = [
     ],
   },
   {
-    id: 'kelani_tapper', name: 'Ranhamy', short: 'a small, knotted old man', pronoun: 'he', keywords: ['tapper', 'ranhamy', 'jaggery', 'old', 'man', 'climber'],
+    id: 'kelani_tapper', name: 'Ranhamy', short: 'a small knotted old man', pronoun: 'he', keywords: ['tapper', 'ranhamy', 'jaggery', 'old', 'man', 'climber'],
     desc: 'A small old man, knotted and brown as a kitul root, with a tapping-knife in his waistcloth and the soles of his feet as hard as hooves. He has gone up and down these palms twice a day for fifty years, and smells permanently of burnt sugar.',
     room: 'kelani_kitul_hills', doing: 'is skimming a wide pan of boiling kitul sap with a coconut-shell ladle',
     schedule: [
@@ -601,7 +601,7 @@ export const kelaniPeople: NpcDef[] = [
     secrets: ['The paste he rubs on the cut flower is lime, pepper, salt and ash.'],
   },
   {
-    id: 'kelani_hunter', name: 'Kalu Banda', short: 'a lean, silent tracker', pronoun: 'he', keywords: ['hunter', 'tracker', 'kalu', 'banda', 'archer'],
+    id: 'kelani_hunter', name: 'Kalu Banda', short: 'a lean silent tracker', pronoun: 'he', keywords: ['hunter', 'tracker', 'kalu', 'banda', 'archer'],
     desc: 'A lean man with a tracker’s unhurried eyes, naked to the waist, a long bow across his knees and a string of boar-tusks round his neck. He sits so still that a lizard is sunning itself on his shadow.',
     room: 'kelani_elephant_ford', doing: 'is squatting at the water’s edge, reading the mud like a letter',
     greeting: [
@@ -635,7 +635,7 @@ export const kelaniPeople: NpcDef[] = [
     secrets: ['He suspects the pearl is hidden under the roots of the great kumbuk tree at the ford and has deliberately never searched.'],
   },
   {
-    id: 'kelani_gemmer', name: 'Babun Appu', short: 'a bent, bright-eyed old man', pronoun: 'he', keywords: ['gemmer', 'washer', 'babun', 'appu', 'old', 'man'],
+    id: 'kelani_gemmer', name: 'Babun Appu', short: 'a bent bright-eyed old man', pronoun: 'he', keywords: ['gemmer', 'washer', 'babun', 'appu', 'old', 'man'],
     desc: 'A bent old man in a wet loincloth, his legs wrinkled white from a lifetime in the river, with eyes as bright and quick as a bird’s. A leather bag no bigger than a fig hangs round his neck, and he touches it when he is thinking.',
     room: 'kelani_river_gorge', doing: 'is standing thigh-deep in the eddy, swirling gravel round and round in a basket', faction: 'gemmers',
     schedule: [

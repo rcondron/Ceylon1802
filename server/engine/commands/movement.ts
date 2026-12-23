@@ -377,6 +377,12 @@ export function flee(p: Player, arg = ''): void {
     const foe = players.get(p.duel.opponentId);
     if (foe) { p.send('text', 'You turn and run from the duel!'); combat.endDuel(foe, p, 'forfeit'); return; }
   }
+  // Every combat move shares the one recovery: no bolting between blows.
+  if (Date.now() < p.nextAttackAt) {
+    p.send('combat', `You gather yourself to run, but you are still recovering — ${combat.cooldownLeft(p)}s before your next move.`);
+    combat.sendCooldown(p);
+    return;
+  }
   // The ways a panicked run could take.
   const ways: { ex: ExitDef; dir: Dir | null }[] = [];
   for (const d of DIRS) {
@@ -401,6 +407,7 @@ export function flee(p: Player, arg = ''): void {
     p.send('combat', 'You try to break away, but cannot get clear!');
     toRoom(p.roomId, 'combat', `${p.name} tries to run, but is cut off.`, p);
     p.nextAttackAt = Date.now() + 2500;
+    combat.sendCooldown(p);
     return;
   }
   for (const m of mobsInRoom(p.roomId)) {
