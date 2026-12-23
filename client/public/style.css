@@ -414,7 +414,8 @@ dialog p { font-family: var(--ui); font-size: 0.88rem; color: var(--dim); line-h
 .m-room .ln-items .item { color: var(--brass); }
 .m-room .ln-act { color: var(--sea); font-style: italic; }
 .m-room .ln-ways .way { color: var(--jade); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.m-combat { color: color-mix(in srgb, var(--red) 62%, var(--text)); }
+.m-combat { color: color-mix(in srgb, var(--fp) 62%, var(--text)); }
+.m-hurt { color: color-mix(in srgb, var(--red) 82%, var(--text)); }
 .m-system { color: var(--brass); font-style: italic; }
 .m-system i { color: inherit; }
 .m-error { color: var(--red); }

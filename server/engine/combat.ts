@@ -475,6 +475,7 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
     if (foe) ch.gainSkill(foe, shieldOf(foe) || wielded(foe).spec.parry ? 'defense' : 'dodge', 2, p.level * 2.5);
     p.aiming = false; p.ambush = false;
     if (offInst) offhandBlow(p, offInst, mob, foe);
+    sayRecovery(p);
     return;
   }
 
@@ -501,12 +502,19 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
   if (mob) {
     woundMob(p, mob, dmg, spec.type, roll.crit);
   } else if (foe) {
-    foe.send('combat', `${p.name} ${shot ? 'shoots' : VERBS[spec.type][1]} you with ${w.inst && spec !== UNARMED ? `${p.name === foe.name ? 'a' : 'their'} ${weaponName}` : 'bare fists'} — ${how}. (${dmg})`);
+    foe.send('hurt', `${p.name} ${shot ? 'shoots' : VERBS[spec.type][1]} you with ${w.inst && spec !== UNARMED ? `${p.name === foe.name ? 'a' : 'their'} ${weaponName}` : 'bare fists'} — ${how}. (${dmg})`);
     toRoom(p.roomId, 'combat', `${p.name} lands ${how} on ${foe.name}.`, [p, foe]);
     ch.gainSkill(foe, 'dodge', 1, p.level * 2.5);
     hurtPlayer(foe, dmg, p);
   }
   if (offInst) offhandBlow(p, offInst, mob, foe);
+  sayRecovery(p);
+}
+
+/** The little italic line under each blow: how long until the next. */
+function sayRecovery(p: Player): void {
+  const secs = Math.ceil((p.nextAttackAt - Date.now()) / 1000);
+  if (secs > 0) p.send('text', `*You recover for ${secs}s.*`);
 }
 
 /** The off hand's blow, struck in the same breath as the main hand's: one recovery covers both. */
@@ -538,7 +546,7 @@ function offhandBlow(p: Player, inst: items.Inst, mob: Mob | undefined, foe: Pla
   if (mob) {
     woundMob(p, mob, dmg, spec.type, false);
   } else if (foe) {
-    foe.send('combat', `${p.name} ${VERBS[spec.type][1]} you with their ${name} — ${severity(dmg, maxHp)}. (${dmg})`);
+    foe.send('hurt', `${p.name} ${VERBS[spec.type][1]} you with their ${name} — ${severity(dmg, maxHp)}. (${dmg})`);
     hurtPlayer(foe, dmg, p);
   }
 }
@@ -608,7 +616,7 @@ export function throwWeapon(p: Player, inst: items.Inst, mob: Mob | undefined, f
     dmg = Math.max(1, Math.round(dmg * (1 - armourTurns(armorSoak(foe), p.level)) * (1 - armorResist(foe, spec.type)) * 0.7));
     const how = severity(dmg, ch.maxHp(foe));
     p.send('combat', `Your ${name} strikes ${targetName} — ${how}. (${dmg})`);
-    foe.send('combat', `${p.name}'s thrown ${name} strikes you — ${how}. (${dmg})`);
+    foe.send('hurt', `${p.name}'s thrown ${name} strikes you — ${how}. (${dmg})`);
     hurtPlayer(foe, dmg, p);
   }
 }
@@ -772,7 +780,7 @@ function mobAttack(mob: Mob, p: Player): void {
   const line = attack?.msg
     ? attackLine(attack.msg, cap(mobName(mob)))
     : `${cap(mobName(mob))} ${verb}`;
-  p.send('combat', `${line} — ${how}. (${dmg})`);
+  p.send('hurt', `${line} — ${how}. (${dmg})`);
   ch.gainSkill(p, defSkill, 2, def.level * 2.5);
   if (attack?.status && chance(attack.status[2])) ch.addStatus(p, attack.status[0], attack.status[1]);
   hurtPlayer(p, dmg, null, mob);
@@ -804,7 +812,7 @@ export function downPlayer(p: Player, by: Player | null, mob?: Mob): void {
   p.hidden = false;
   p.session = {};
   if (p.duel) cancelDuel(p, `${p.name} can fight no more.`);
-  p.send('combat', '**The world tilts and goes dark. You fall senseless to the ground.**\nA companion could TEND you; otherwise you will be carried to safety shortly. (RELEASE to go now.)');
+  p.send('hurt', '**The world tilts and goes dark. You fall senseless to the ground.**\nA companion could TEND you; otherwise you will be carried to safety shortly. (RELEASE to go now.)');
   toRoom(p.roomId, 'combat', `**${p.name} crumples to the ground, senseless!**`, p);
   for (const m of mobsInRoom(p.roomId)) {
     if (m.targetId === p.id) { m.targetId = null; m.threat.delete(p.id); }
