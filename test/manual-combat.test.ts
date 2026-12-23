@@ -80,6 +80,7 @@ test('each manoeuvre has its own recovery; heavier weapons recover slower; never
     return t.p.nextAttackAt - Date.now();
   };
 
+  for (const w of items.carriedDeep(t.p.id)) if (w.def.weapon) items.destroyItem(w); // one sword at a time: the pair is tested below
   t.give('iron_cutlass'); t.cmd('hold cutlass');
   const swing = cdOf('swing rat');
   const jab = cdOf('jab rat');
@@ -88,7 +89,7 @@ test('each manoeuvre has its own recovery; heavier weapons recover slower; never
   assert.ok(jab < swing, `a jab (${jab}ms) recovers faster than a swing (${swing}ms)`);
   assert.ok(punch < kick, `a punch (${punch}ms) recovers faster than a kick (${kick}ms)`);
   for (const ms of [swing, jab, punch, kick]) {
-    assert.ok(ms >= 1500 && ms <= 30000, `recovery ${ms}ms stays between 1.5s and 30s`);
+    assert.ok(ms >= 2500 && ms <= 30000, `recovery ${ms}ms stays between 2.5s and 30s`);
   }
 
   // The same swing with something heavier takes longer to recover from.
@@ -189,4 +190,38 @@ test('the game never swings for a player: ready and engaged, time passes, no blo
   assert.equal(rat.hp, hp, `no automatic blow fell: ${quiet}`);
   assert.ok(players.has(t.p.id));
   assert.ok(mobsInRoom(ARENA).length > 0);
+});
+
+test('a blade in each hand strikes with both on one combined recovery; a two-handed weapon wants the other hand empty', () => {
+  const t = freshFighter('Dumas');
+  const rat = aRat(t);
+  t.cmd(`attack ${rat.def.name}`);
+  for (const w of items.carriedDeep(t.p.id)) if (w.def.weapon) items.destroyItem(w);
+
+  // One cutlass alone first, for the measure of it.
+  t.give('iron_cutlass');
+  t.ready();
+  withRandom(0.99, () => t.cmd('swing rat'));
+  const one = t.p.nextAttackAt - Date.now();
+
+  // The pair: both blades strike in the same breath, and the recovery is the two together.
+  t.give('worn_cutlass');
+  t.ready();
+  const out = withRandom(0.99, () => t.cmd('swing rat'));
+  assert.match(out, /\(off hand\)/, 'the off hand strikes too');
+  const pair = t.p.nextAttackAt - Date.now();
+  assert.ok(pair > one * 1.5, `the pair recovers slower (${pair}ms) than one blade (${one}ms)`);
+
+  // A two-handed weapon refuses while the other hand is full.
+  for (const w of items.carriedDeep(t.p.id)) if (w.def.weapon) items.destroyItem(w);
+  t.give('felling_axe');
+  t.give('torch');
+  t.ready();
+  const refused = withRandom(0.99, () => t.cmd('swing rat'));
+  assert.match(refused, /You need both hands for the felling axe/);
+  const torch = items.heldBy(t.p.id).find(i => i.defId === 'torch');
+  if (torch) items.destroyItem(torch);
+  t.ready();
+  const swung = withRandom(0.99, () => t.cmd('swing rat'));
+  assert.doesNotMatch(swung, /You need both hands/);
 });

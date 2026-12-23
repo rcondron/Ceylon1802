@@ -275,7 +275,7 @@ export function engageMob(p: Player, mob: Mob): void {
   sendCooldown(p);
   if (!mob.targetId) mob.targetId = p.id;
   if (!mob.threat.has(p.id)) mob.threat.set(p.id, 0);
-  if (mob.nextAttackAt < Date.now()) mob.nextAttackAt = Date.now() + rand(900, 1800);
+  if (mob.nextAttackAt < Date.now()) mob.nextAttackAt = Date.now() + rand(3000, 6000);
   if (p.hidden) { p.hidden = false; p.ambush = true; }
 }
 
@@ -329,10 +329,13 @@ const MOVES: Record<Exclude<StrikeKind, 'auto'>, { dmg: number; cd: number; acc:
  */
 export function strikeCooldownMs(p: Player, w: Wielded, kind: Exclude<StrikeKind, 'auto'>): number {
   const weight = w.inst?.def.weight ?? 0;
-  let secs = (w.spec.speed + weight * 0.22) * MOVES[kind].cd;
-  secs *= 1 - (ch.attr(p, 'agility') - 10) * 0.012 - (ch.attr(p, 'strength') - 10) * (weight >= 4 ? 0.012 : 0.004) - ch.skillRank(p, w.spec.skill) * 0.004;
+  const base = (w.spec.speed + weight * 0.25) * MOVES[kind].cd;
+  // Skill is the great divider: an unskilled arm waits half a minute between blows with a middling
+  // sword; a practised one, a few breaths. Heft slows the blow; agility and strength buy a little back.
+  let secs = (6 + base * 6) * clamp(1 - ch.skillRank(p, w.spec.skill) / 110, 0.08, 1);
+  secs *= 1 - (ch.attr(p, 'agility') - 10) * 0.012 - (ch.attr(p, 'strength') - 10) * (weight >= 4 ? 0.012 : 0.004);
   if (p.sp <= 0) secs *= 1.4;
-  return Math.round(clamp(secs, 1.5, 30) * 1000);
+  return Math.round(clamp(secs, 2.5, 30) * 1000);
 }
 
 /** Seconds until the player may strike again, or 0 if they are ready. */
@@ -400,6 +403,13 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
       p.send('combat', `Your ${items.bareName(w.inst)} is not loaded — you swing it like a club. (LOAD it when you get a moment.)`);
     }
   }
+  if (spec.twoHanded && w.inst) {
+    const other = items.heldBy(p.id).find(i => i !== w.inst);
+    if (other) {
+      p.send('error', `You need both hands for the ${items.bareName(w.inst)} — put away the ${items.bareName(other)} first. (STOW or DROP it.)`);
+      return;
+    }
+  }
   if (spec.ranged && !spec.ranged.firearm) {
     const ammo = takeAmmo(p, spec.ranged.ammo);
     if (!ammo) {
@@ -413,25 +423,19 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
       if (chance(0.5)) items.place(items.createItem(ammo.id, 1, { nowhere: true }), { room: p.roomId });
     }
   }
-  if (spec.twoHanded && w.inst) {
-    const other = items.heldBy(p.id).find(i => i !== w.inst);
-    if (other) {
-      if (!p.session.twoHandHint || now - (p.session.twoHandHint as number) > 20000) {
-        p.session.twoHandHint = now;
-        p.send('combat', `You need both hands for the ${items.bareName(w.inst)} — the ${items.bareName(other)} in your other hand spoils your grip. (STOW it.)`);
-      }
-    }
-  }
+  // A blade in each hand strikes with both in the same breath, on one combined recovery.
+  const offInst = !named && kind === 'swing' && w.inst && !spec.ranged && !spec.twoHanded
+    ? items.heldBy(p.id).find(i => i !== w.inst && !!i.def.weapon && !i.def.weapon.twoHanded && !i.def.weapon.ranged)
+    : undefined;
 
-  p.nextAttackAt = now + strikeCooldownMs(p, { ...w, spec }, kind);
+  p.nextAttackAt = now + strikeCooldownMs(p, { ...w, spec }, kind)
+    + (offInst ? strikeCooldownMs(p, asWielded(offInst), kind) : 0);
   sendCooldown(p);
   p.lastCombatAt = now;
   p.sp = Math.max(0, p.sp - (spec.twoHanded || kind === 'kick' ? 3 : 2));
 
   let accuracy = playerAccuracy(p, { ...w, spec }) + move.acc;
   if (offHand) accuracy -= 8;
-  const handicapped = spec.twoHanded && w.inst && items.heldBy(p.id).length > 1;
-  if (handicapped) accuracy -= 10;
 
   // Firearms: flash in the pan?
   let fired = false;
@@ -470,12 +474,12 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
     ch.gainSkill(p, spec.skill, 1, level * 2.5);
     if (foe) ch.gainSkill(foe, shieldOf(foe) || wielded(foe).spec.parry ? 'defense' : 'dodge', 2, p.level * 2.5);
     p.aiming = false; p.ambush = false;
+    if (offInst) offhandBlow(p, offInst, mob, foe);
     return;
   }
 
   const roll = rollPlayerDamage(p, { ...w, spec });
   let dmg = Math.max(1, Math.round(roll.dmg * move.dmg)) + ammoBonus;
-  if (handicapped) dmg = Math.round(dmg * 0.6);
   if (mob) {
     dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * mobResist(mob.def, spec.type)));
   } else if (foe) {
@@ -502,6 +506,41 @@ export function strike(p: Player, kindIn: StrikeKind, named?: items.Inst | null)
     ch.gainSkill(foe, 'dodge', 1, p.level * 2.5);
     hurtPlayer(foe, dmg, p);
   }
+  if (offInst) offhandBlow(p, offInst, mob, foe);
+}
+
+/** The off hand's blow, struck in the same breath as the main hand's: one recovery covers both. */
+function offhandBlow(p: Player, inst: items.Inst, mob: Mob | undefined, foe: Player | undefined): void {
+  const spec = inst.def.weapon;
+  if (!spec) return;
+  if (mob && (!mobs.get(mob.uid) || mob.hp <= 0 || mob.roomId !== p.roomId)) return;
+  if (foe && (foe.roomId !== p.roomId || foe.isDown)) return;
+  const name = items.bareName(inst);
+  const targetName = mob ? mobName(mob) : (foe as Player).name;
+  const level = mob ? mob.def.level : (foe as Player).level;
+  const accuracy = playerAccuracy(p, { spec, inst }) - 8;
+  const defense = mob ? mobDefense(mob.def) : playerDefense(foe as Player);
+  if (rand(1, 100) > hitChance(accuracy - defense, PLAYER_EVEN, PLAYER_WORST, PLAYER_BEST)) {
+    p.send('combat', `Your ${name} cuts only air (off hand).`);
+    ch.gainSkill(p, spec.skill, 1, level * 2.5);
+    return;
+  }
+  const roll = rollPlayerDamage(p, { spec, inst });
+  let dmg = Math.max(1, Math.round(roll.dmg * 0.8));
+  if (mob) {
+    dmg = Math.max(1, Math.round((dmg - rand(0, mobArmor(mob.def))) * mobResist(mob.def, spec.type)));
+  } else if (foe) {
+    dmg = Math.max(1, Math.round(dmg * (1 - armourTurns(armorSoak(foe), p.level)) * (1 - armorResist(foe, spec.type)) * 0.7));
+  }
+  const maxHp = mob ? mob.maxHp : ch.maxHp(foe as Player);
+  p.send('combat', `You ${VERBS[spec.type][0]} ${targetName} with your ${name} — ${severity(dmg, maxHp)} (off hand). (${dmg})`);
+  ch.gainSkill(p, spec.skill, 2, level * 2.5);
+  if (mob) {
+    woundMob(p, mob, dmg, spec.type, false);
+  } else if (foe) {
+    foe.send('combat', `${p.name} ${VERBS[spec.type][1]} you with their ${name} — ${severity(dmg, maxHp)}. (${dmg})`);
+    hurtPlayer(foe, dmg, p);
+  }
 }
 
 /** A player's blow lands on a creature: threat, bleeding, stuns, death and flight. */
@@ -511,7 +550,7 @@ function woundMob(p: Player, mob: Mob, dmg: number, type: DamageType, crit: bool
   mob.threat.set(p.id, (mob.threat.get(p.id) ?? 0) + dmg);
   const current = mob.targetId ? players.get(mob.targetId) : undefined;
   if (!current || current.roomId !== mob.roomId) mob.targetId = p.id;
-  if (mob.nextAttackAt < now) mob.nextAttackAt = now + rand(600, 1500);
+  if (mob.nextAttackAt < now) mob.nextAttackAt = now + rand(2500, 5000);
   if (type === 'slash' && crit) mob.bleed = [Math.max(1, Math.round(dmg * 0.15)), 4];
   if (type === 'crush' && crit && mob.def.behavior !== 'boss') mob.stunnedUntil = now + 2500;
   if (mob.hp <= 0) { killMob(mob, p); return; }
@@ -702,7 +741,8 @@ export function attackLine(msg: string, creature: string): string {
 function mobAttack(mob: Mob, p: Player): void {
   const def = mob.def;
   const now = Date.now();
-  mob.nextAttackAt = now + (def.speed ?? 3) * 1000 + rand(-300, 300);
+  // Creatures keep the same measured pace as the people they fight: a blow every dozen seconds or so.
+  mob.nextAttackAt = now + (def.speed ?? 3) * 4000 + rand(-1000, 1000);
   const attack = def.attacks?.length ? weightedPick(def.attacks, a => a.weight ?? 1) : undefined;
   const dmgRange = attack?.dmg ?? def.attack;
   const type = attack?.type ?? def.damageType ?? 'bite';
@@ -977,7 +1017,7 @@ export function combatTick(): void {
         if (now - first >= patience) {
           mob.targetId = p.id;
           mob.threat.set(p.id, mob.threat.get(p.id) ?? 0);
-          mob.nextAttackAt = now + rand(300, 900);
+          mob.nextAttackAt = now + rand(1500, 3000);
           p.send('combat', `**${cap(mobName(mob))} attacks you!**`);
           toRoom(roomId, 'combat', `${cap(mobName(mob))} attacks ${p.name}!`, p);
           rallyPack(mob, p);
@@ -1075,7 +1115,7 @@ export function fightCost(p: Player, mob: Mob): number {
     ? def.attacks.reduce((sum, a) => sum + ((a.dmg[0] + a.dmg[1]) / 2) * (a.weight ?? 1), 0) / def.attacks.reduce((sum, a) => sum + (a.weight ?? 1), 0)
     : (def.attack[0] + def.attack[1]) / 2;
   const landed = hitChance(mobAccuracy(def) - playerDefense(p)) / 100;
-  const hurt = (bite * landed * (1 - armourTurns(armorSoak(p), def.level))) / (def.speed ?? 3);
+  const hurt = (bite * landed * (1 - armourTurns(armorSoak(p), def.level))) / ((def.speed ?? 3) * 4);
   return (hurt * seconds) / Math.max(1, p.hp);
 }
 

@@ -162,6 +162,17 @@ const SCHEMA = `
   CREATE INDEX IF NOT EXISTS idx_inst_owner ON item_instances(owner_id);
   CREATE INDEX IF NOT EXISTS idx_inst_container ON item_instances(container_id);
   CREATE INDEX IF NOT EXISTS idx_inst_room ON item_instances(room_id);
+  CREATE TABLE IF NOT EXISTS discard_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    at INTEGER NOT NULL,
+    character_id TEXT NOT NULL,
+    character_name TEXT NOT NULL,
+    def_id TEXT NOT NULL,
+    qty INTEGER NOT NULL DEFAULT 1,
+    state TEXT NOT NULL DEFAULT '{}',
+    room_id TEXT,
+    restored_at INTEGER
+  );
   CREATE UNIQUE INDEX IF NOT EXISTS idx_inst_fixture ON item_instances(fixture_key) WHERE fixture_key IS NOT NULL;
 
   -- Admin / AI edits layered over the built-in content. kind = pack kind ("rooms", "npcs"…).

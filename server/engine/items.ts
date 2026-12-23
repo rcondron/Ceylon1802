@@ -95,7 +95,6 @@ const byContainer = new Map<number, Set<Inst>>();
 const byRoom = new Map<Id, Set<Inst>>();
 const byFixture = new Map<string, Inst>();
 
-const DEFAULT_DECAY_SECONDS = 1800;
 const EMPTY: Inst[] = [];
 
 function index(inst: Inst): void {
@@ -150,8 +149,10 @@ function locColumns(loc: Loc): [string | null, string | null, number | null, str
 }
 
 function decayFor(def: ItemDef, loc: Loc): number | null {
+  // What a player sets down stays where it was put: only things that spoil by nature (meat,
+  // carcasses, oysters) carry their own decay. Rooms are never swept or reset.
   if (!('room' in loc) || def.fixed) return null;
-  const secs = def.decay ?? DEFAULT_DECAY_SECONDS;
+  const secs = def.decay ?? 0;
   return secs > 0 ? Date.now() + secs * 1000 : null;
 }
 

@@ -163,7 +163,7 @@
   const LOADERS = {
     overview: () => Promise.all([loadOverview(), loadPlayers()]),
     people: () => Promise.all([loadInvites(), loadAccounts(), loadCharacters()]),
-    moderation: () => Promise.all([loadReports(), loadChat()]),
+    moderation: () => Promise.all([loadReports(), loadDiscards(), loadChat()]),
     world: () => loadWorld(),
     living: () => Promise.all([loadEvents(), loadLiving()]),
     ai: () => loadAi(),
@@ -360,6 +360,22 @@
     ], data.reports, 'Nothing has been reported.');
   }
   $('reports-all').addEventListener('change', loadReports);
+
+  async function loadDiscards() {
+    const data = await act('GET', '/discards');
+    if (!data) return;
+    const restore = d => async () => {
+      if (await act('POST', `/discards/${d.id}/restore`, {}, 'Restored to their bank strongbox.')) loadDiscards();
+    };
+    table('table-discards', [
+      { head: 'When', cell: d => when(d.at) },
+      { head: 'Who', cell: d => d.character },
+      { head: 'What', cell: d => (d.qty > 1 ? `${d.qty} × ${d.item}` : d.item) },
+      { head: 'Where', cell: d => d.room },
+      { head: 'State', cell: d => (d.restoredAt ? tag('restored', 'good') : tag('gone', 'note')) },
+      { head: '', cell: d => (d.restoredAt ? '' : button('Restore', restore(d))) },
+    ], data.discards, 'Nothing has been cast away.');
+  }
 
   async function loadChat() {
     const params = new URLSearchParams({ limit: '200' });

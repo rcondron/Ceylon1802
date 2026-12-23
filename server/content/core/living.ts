@@ -342,7 +342,8 @@ HELP alone lists every topic. Good fortune go with you, ayubowan.`),
   help('hands', 'Hands and inventory', ['inventory', 'hand', 'holding', 'carry', 'items', 'get', 'drop', 'swap', 'wield', 'wear'],
     `You have two hands, and everything you pick up goes into one of them. To pick up something else, you must first put what you hold somewhere: on the ground, into a pack, onto your belt.
   GET <thing>, pick it up (GET 3 COCONUTS, GET ALL). GET <thing> FROM <container> takes it out of a bag or chest.
-  DROP <thing>, put it on the ground.
+  DROP <thing>, put it on the ground. What you set down stays where you put it.
+  DISCARD <thing>, be rid of something for good. (The keepers note what is cast away, and can bring it back if it was a mistake.)
   PUT <thing> IN <container>, into a sack, pouch, chest, or onto a table. STOW <thing> finds a place for it in whatever you are wearing.
   SWAP, change what is in your right and left hands.
   WIELD <weapon>, draw a weapon into your right hand. SHEATHE puts it away, if you wear a scabbard or sling.
@@ -373,7 +374,8 @@ HELP alone lists every topic. Good fortune go with you, ayubowan.`),
   help('combat', 'Fighting', ['fight', 'attack', 'kill', 'combat', 'battle', 'weapons', 'stance', 'flee', 'aim', 'swing', 'jab', 'punch', 'kick', 'retreat'],
     `ATTACK <creature> (or KILL, or just K), square up to a foe. Closing takes a few seconds; the quick and the practised close faster.
   **Every blow is yours to call.** SWING <target> is a full blow with your weapon; JAB is a quick thrust, lighter but soon recovered; PUNCH a bare-knuckle blow, quickest of all; KICK slow but heavy; SHOOT looses a bow, blowpipe or firelock. Name the iron if you care which: SWING CRAB WITH HAMMER, JAB CRAB WITH DAGGER.
-  After each blow you must **recover** before the next, longer for heavy weapons and big swings, shorter as your strength, quickness and skill grow, never more than half a minute. Your foe does not wait for you.
+  After each blow you must **recover** before the next: an untrained arm waits near half a minute between swings, a practised one a few breaths. Heavy weapons and big swings take longer; strength and quickness buy a little back. Your foe does not wait for you.
+  A one-handed blade in each hand strikes with both in the same breath, on one combined recovery: two swords cost twice the wait of one. A two-handed weapon wants the other hand empty, or it will not swing at all.
   You favour one hand (chosen when you first step ashore). A weapon in the other hand is clumsier and misses more.
   CONSIDER <creature>, size it up first. It is an honest judgment of the fight as you stand: your weapon, your armour, your skill, your wounds. Believe it.
   A creature of your own level is a real fight: expect to win and to bleed. Two at once, or one a few levels above you, can put you on the ground. The great beasts and the named villains are more than one person's work unless that person is very good indeed.

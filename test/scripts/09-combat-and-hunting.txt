@@ -27,6 +27,7 @@ drop both
 # The boar: weighed up, engaged, run from, and come back to.
 get kris from sack
 get shield from sack
+@spawn wild_boar
 consider boar
 !expect The wild boar (level 5,
 !expect It is plainly hostile.

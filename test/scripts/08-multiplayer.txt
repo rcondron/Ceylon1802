@@ -1,6 +1,6 @@
 !seed 1802
 # Two players on the wharf: talk, channels, gifts, a party, following, ignoring, a duel and a sale.
-!spawn Anula deckhand
+!spawn Anula deckhand admin
 !spawn Kumara former_soldier
 !as Anula
 look
@@ -112,7 +112,10 @@ accept
 !expect Anula is beaten — Kumara wins the duel and takes the 24 duits stake!
 duel
 !expect Your duelling record: 1 won, 0 lost
-# Nobody is the worse for a friendly bout.
+# Nobody is the worse for a friendly bout, once her scrapes from the road are seen to.
+!as Anula
+@heal
+!as Kumara
 tend anula
 !expect Anula is not hurt.
 

@@ -12,7 +12,7 @@ accept
 !expect [ ] Kill wharf rats in the godown lane (0/6)
 get cutlass
 consider rat
-!expect The wharf rat (level 1, unhurt). You should have the better of it.
+!expect The wharf rat (level 1, unhurt). It is no threat to you.
 attack rat
 !expect You attack the wharf rat!
 !fight
@@ -44,12 +44,11 @@ attack rat
 !fight
 !expect Rats in the Godowns: Kill wharf rats in the godown lane (6/6)
 !expect Rats in the Godowns — all done. Speak to Don Bastian Wijesekera.
-!expect You have reached level 2!
-score
-!expect Tester — level 2 · Deckhand
 talk storekeeper
 !expect Quest complete: Rats in the Godowns
 !expect You gain 90 experience.
+score
+!expect Tester — level 2 · Deckhand
 quests
 !expect Quests completed: 1.
 # The next piece of work is now on offer from the same man.

@@ -325,6 +325,36 @@ adminRouter.post('/reports/:id/resolve', h((req, res) => {
   res.json({ ok: true });
 }));
 
+adminRouter.get('/discards', h((_req, res) => {
+  const rows = db.prepare('SELECT * FROM discard_log ORDER BY at DESC LIMIT 200').all() as Record<string, unknown>[];
+  res.json({
+    discards: rows.map(r => ({
+      id: r.id, at: r.at, character: r.character_name, characterId: r.character_id,
+      item: world.items.get(r.def_id as string)?.name ?? r.def_id, defId: r.def_id, qty: r.qty,
+      room: world.rooms.get(r.room_id as string)?.title ?? r.room_id, restoredAt: r.restored_at,
+    })),
+  });
+}));
+
+adminRouter.post('/discards/:id/restore', h((req, res) => {
+  const row = db.prepare('SELECT * FROM discard_log WHERE id = ?').get(req.params.id) as Record<string, unknown> | undefined;
+  if (!row) { bad(res, 'No such entry.', 404); return; }
+  if (row.restored_at) { bad(res, 'That has already been restored.'); return; }
+  if (!world.items.has(row.def_id as string)) { bad(res, 'That kind of item no longer exists.'); return; }
+  const owner = db.prepare('SELECT id, name FROM characters WHERE id = ?').get(row.character_id) as { id: string; name: string } | undefined;
+  if (!owner) { bad(res, 'That character no longer exists.', 404); return; }
+  // Into the character's bank strongbox, where it waits safely whether they are in the game or not.
+  const vault = items.vaultOf(owner.id);
+  let state: items.InstState = {};
+  try { state = JSON.parse(String(row.state ?? '{}')) as items.InstState; } catch { /* a fresh state will do */ }
+  items.createItem(row.def_id as string, Number(row.qty) || 1, { container: vault.id }, state);
+  db.prepare('UPDATE discard_log SET restored_at = ? WHERE id = ?').run(Date.now(), row.id);
+  audit('discard_restored', { id: row.id, character: owner.name, item: row.def_id, qty: row.qty });
+  const online = [...players.values()].find(pl => pl.id === owner.id);
+  if (online) online.send('system', '*Something you had cast away has been returned to your bank strongbox.*');
+  res.json({ ok: true });
+}));
+
 adminRouter.get('/chat', h((req, res) => {
   const channel = String(req.query.channel ?? '').trim().slice(0, 20) || null;
   const q = like(req.query.q);

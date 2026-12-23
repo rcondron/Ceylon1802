@@ -1047,12 +1047,30 @@ function empty(p: Player, arg: string): void {
 
 // ─────────────────────────────── Commands ───────────────────────────────
 
+/** Cast a carried thing away entirely. It is logged, so a keeper can bring it back. */
+function discard(p: Player, arg: string): void {
+  const ref = arg.trim();
+  if (!ref) { p.send('text', 'Discard what? (DISCARD <thing> destroys it for good.)'); return; }
+  const inst = items.heldBy(p.id).find(i => items.matchesRef(i, ref)) ?? items.findCarried(p.id, ref);
+  if (!inst) { p.send('error', 'You are not carrying that.'); return; }
+  if (inst.def.bound) { p.send('error', 'That is yours in a way that cannot be thrown away.'); return; }
+  if (inst.def.container && items.contentsOf(inst).length) { p.send('error', 'It is not empty. Take out what is in it first.'); return; }
+  const name = items.nameOf(inst, { qty: inst.qty });
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const db = (require('../../db') as typeof import('../../db')).default;
+  db.prepare('INSERT INTO discard_log (at, character_id, character_name, def_id, qty, state, room_id) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .run(Date.now(), p.id, p.name, inst.defId, inst.qty, JSON.stringify(inst.state), p.roomId);
+  items.destroyItem(inst);
+  p.send('text', `You cast away ${name}, and it is gone for good.`);
+}
+
 register(['get', 'take', 'grab', 'pickup'], (p, arg) => {
   const m = arg.match(/^off\s+(.+)$/i);
   if (m) { remove(p, m[1]); return; }
   get(p, arg.replace(/^up\s+/i, ''));
 }, { cat: 'Hands & inventory', usage: 'GET <thing> — pick something up into a free hand. GET <thing> FROM <container>. GET 5 ARROWS, GET ALL.' });
 register(['drop'], (p, arg) => drop(p, arg), { cat: 'Hands & inventory', usage: 'DROP <thing|LEFT|RIGHT|ALL> — put down something you are holding. DROP 3 COCONUTS, DROP LEFT, DROP ALL.' });
+register(['discard'], (p, arg) => discard(p, arg), { cat: 'Hands & inventory', usage: 'DISCARD <thing> — be rid of something you carry, for good. (The keepers note what is cast away, and can bring it back.)' });
 register(['put', 'place'], (p, arg) => {
   if (/^(on|out)\s/i.test(arg)) { const w = arg.replace(/^on\s+/i, ''); if (/^out\s/i.test(arg)) light(p, arg.replace(/^out\s+/i, ''), false); else wear(p, w); return; }
   put(p, arg);
