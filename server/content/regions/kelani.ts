@@ -289,7 +289,24 @@ const rooms: RoomDef[] = [
     },
     nodes: ['kelani_shallow_seam', 'plumbago_seam', 'iron_outcrop', { node: 'nitre_earth', desc: 'The floor of the old adit is deep in the droppings of its bats, crusted white with nitre.' }, 'copper_vein'],
     spawns: [{ creature: 'scorpion', max: 2, respawn: 300 }, { creature: 'giant_centipede', max: 1, respawn: 400 }, { creature: 'fruit_bat', max: 2, respawn: 300, if: { time: ['night', 'dusk'] } }],
+    gates: [{ key: 'adit', aliases: ['old adit', 'tunnel'], label: 'the old adit', to: 'kelani_plumbago_gallery', crawl: true,
+      msg: 'You go in under the hill on your hands and knees, through a steady cold draught that smells of bats, until the timbering opens out around you.' }],
     discover: ['The plumbago pits', 20],
+  },
+  {
+    id: 'kelani_plumbago_gallery', region: 'kelani', title: 'The Dutch Gallery', terrain: 'mine', flags: ['dark', 'indoors', 'nocamp'], xy: [4, -2],
+    ambient: ['Bats pour past overhead in a soft, leathery river.', 'Water ticks from the roof timbers, one drop at a time.', 'Far back in the hill, rock settles with a sound like a cart on a bridge.'],
+    desc: 'The adit opens into a gallery the Dutch drove and abandoned: a room of rough-hewn rock held up by timbers gone soft as cheese, never high enough to stand in. Whatever they were after, they found plumbago, and did not want it; the vein runs glittering along one wall where their picks left it. Broken gear lies where it was dropped a lifetime ago. The only way out is the low adit, back toward the daylight.',
+    details: {
+      timbers: 'Jungle poles and sawn Dutch planks together, furred with white mould. You would not lean on them.',
+      gear: 'A broken windlass drum, a rotted basket, the rusted blade of a pick with no haft. Nothing worth the carrying.',
+      vein: 'A band of plumbago as wide as a hand, soft and silver-black, running along the wall at a crawler\'s height.',
+    },
+    nodes: [{ node: 'plumbago_seam', desc: 'The abandoned vein glitters along the wall, soft enough to cut with a knife.' }, 'nitre_earth'],
+    items: [{ item: 'plumbago', qty: 3, respawn: 1800 }],
+    spawns: [{ creature: 'fruit_bat', max: 2, respawn: 300 }],
+    exits: { out: { to: 'kelani_plumbago_pits', crawl: true, msg: 'You crawl out along the adit, chasing the grey coin of daylight until it opens into the clearing.' } },
+    discover: ['The Dutch gallery under the plumbago pits', 35],
   },
   // ─────────────────────────────── Hanwella ───────────────────────────────
   {

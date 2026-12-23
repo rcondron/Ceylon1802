@@ -334,7 +334,7 @@ HELP alone lists every topic. Good fortune go with you, ayubowan.`),
   help('movement', 'Moving about', ['move', 'walk', 'directions', 'travel', 'exits', 'go'],
     `Type a direction to walk: NORTH, SOUTH, EAST, WEST, NORTHEAST (NE), NORTHWEST (NW), SOUTHEAST (SE), SOUTHWEST (SW), UP, DOWN, IN, OUT, or just the short form (N, S, E, W, U, D).
   EXITS, list the ways out. SCAN, glance into the rooms around you.
-  Some ways are barred, locked, hidden, or need a skill: a cliff to CLIMB, a river to swim. Some doors want a key (UNLOCK <door>) or a lockpick.
+  Some ways are barred, locked, hidden, or need a skill: a cliff to CLIMB, a river to swim. Some doors want a key (UNLOCK <door>) or a lockpick. And some ways are too low to walk: get down (KNEEL) and go through on hands and knees, or CRAWL <way> in one word. A crawler moves slowly. Sitting or lying down, you go nowhere until you STAND.
   FOLLOW <name>, walk where another goes. LOSE shakes off followers.
   WHERE, which part of the island you are in. DISCOVERIES, the notable places you have found.
   Long journeys are quicker by boat, cart or palanquin: ASK a boatman or carter about TRAVEL, or type TRAVEL to see where they go.

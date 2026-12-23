@@ -257,9 +257,14 @@ export function pvpAllowed(a: Player, b: Player): string | null {
   return `You cannot attack ${b.name} here. Challenge them to a DUEL, or settle it somewhere lawless.`;
 }
 
-/** Closing with a foe takes a moment — fewer for the quick and the practised. */
+/** Closing with a foe takes a moment — ten slow seconds for the clumsy, two for the quick and practised. */
 export function engageDelayMs(p: Player): number {
-  return clamp(3600 - (ch.attr(p, 'agility') - 10) * 180 - ch.skillRank(p, 'tactics') * 25, 1500, 5000);
+  return clamp(10000 - (ch.attr(p, 'agility') - 8) * 700 - ch.skillRank(p, 'tactics') * 60, 2000, 10000);
+}
+
+/** Getting clear again takes a moment too, on the same legs. */
+export function disengageDelayMs(p: Player): number {
+  return clamp(8000 - (ch.attr(p, 'agility') - 8) * 550 - ch.skillRank(p, 'acrobatics') * 120, 2000, 8000);
 }
 
 export function engageMob(p: Player, mob: Mob): void {
@@ -267,6 +272,7 @@ export function engageMob(p: Player, mob: Mob): void {
   p.lastCombatAt = Date.now();
   if (p.pose !== 'standing') { p.pose = 'standing'; p.send('text', 'You scramble to your feet.'); }
   p.nextAttackAt = Math.max(p.nextAttackAt, Date.now() + engageDelayMs(p));
+  sendCooldown(p);
   if (!mob.targetId) mob.targetId = p.id;
   if (!mob.threat.has(p.id)) mob.threat.set(p.id, 0);
   if (mob.nextAttackAt < Date.now()) mob.nextAttackAt = Date.now() + rand(900, 1800);
@@ -278,12 +284,14 @@ export function engagePlayer(p: Player, other: Player): void {
   p.lastCombatAt = Date.now();
   if (p.pose !== 'standing') p.pose = 'standing';
   p.nextAttackAt = Math.max(p.nextAttackAt, Date.now() + engageDelayMs(p));
+  sendCooldown(p);
   if (p.hidden) { p.hidden = false; p.ambush = true; }
   if (!other.target && !other.isDown) {
     other.target = { kind: 'player', id: p.id };
     other.lastCombatAt = Date.now();
     if (other.pose !== 'standing') other.pose = 'standing';
     other.nextAttackAt = Math.max(other.nextAttackAt, Date.now() + engageDelayMs(other));
+    sendCooldown(other);
   }
 }
 

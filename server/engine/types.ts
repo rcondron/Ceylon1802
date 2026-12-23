@@ -215,6 +215,8 @@ export interface ExitDef {
   msg?: string;
   /** Skill check needed to pass (climbing a cliff, swimming a channel). */
   check?: { skill: Id; difficulty: number; fail: string; damage?: number };
+  /** Too low to walk through: only someone kneeling can crawl it. */
+  crawl?: boolean;
   /** Extra stamina cost. */
   stamina?: number;
 }

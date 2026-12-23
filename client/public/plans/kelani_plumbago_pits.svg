@@ -35,6 +35,7 @@
   <g fill="#7a5c2e">
     <path d="M230 92 l-4 9 h8 z" stroke="none"/>
     <text x="230" y="84" font-family="Georgia, serif" font-size="9" text-anchor="middle" letter-spacing="0.8" fill="#7a5c2e">N · LABUGAMA FOREST</text>
+    <text x="32" y="300" font-family="Georgia, serif" font-size="8.5" letter-spacing="0.6" fill="#7a5c2e">BY THE OLD ADIT · DUTCH GALLERY</text>
   </g>
   <g>
     <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>

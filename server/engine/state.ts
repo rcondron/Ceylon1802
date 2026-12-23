@@ -91,7 +91,7 @@ export interface DuelState {
 }
 
 export type Stance = 'aggressive' | 'balanced' | 'defensive';
-export type Pose = 'standing' | 'sitting' | 'resting' | 'sleeping';
+export type Pose = 'standing' | 'sitting' | 'kneeling' | 'resting' | 'sleeping';
 
 export class Player {
   conn: Conn | null = null;

@@ -659,6 +659,22 @@
           node.append(d);
           return;
         }
+        // The things worth picking up: the label plain, each item named in brass; a tap starts GET.
+        const itemsLine = /^Items: (.*?)\.?$/.exec(line);
+        if (itemsLine) {
+          const d = el('div', 'ln ln-items');
+          d.append(el('b', '', 'Items:'), ' ');
+          itemsLine[1].split(', ').forEach((n, j) => {
+            if (j) d.append(', ');
+            if (n === 'and more besides') { d.append(n); return; }
+            const it = el('span', 'item', n);
+            it.dataset.fill = `get ${n.replace(/^(a|an|the|some) /i, '')}`;
+            d.append(it);
+          });
+          d.append('.');
+          node.append(d);
+          return;
+        }
         let cls = 'ln';
         if (/^Items:/.test(line)) cls += ' ln-items';
         else if (/^\(.*\)$/.test(line) || /\([A-Z][A-Z0-9 <>:,.''-]*\)[.!]?\s*$/.test(line)) cls += ' ln-act';
@@ -1250,7 +1266,6 @@
   });
   for (const evName of ['pointerup', 'pointercancel']) zoomBody.addEventListener(evName, () => { zoomDrag = null; zoomBody.classList.remove('dragging'); });
   $('island').addEventListener('click', () => openZoom($('island').cloneNode(true), Math.max(window.innerWidth * 1.8, 1500)));
-  $('chart').addEventListener('click', () => openZoom($('chart').cloneNode(true), Math.max(window.innerWidth * 1.6, 1100)));
   $('plan-img').addEventListener('click', () => {
     const img = el('img');
     img.src = $('plan-img').src;

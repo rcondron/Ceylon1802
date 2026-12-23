@@ -9,6 +9,7 @@ import { cap, clamp, money, parseMoney, parseTarget } from '../text';
 import * as voc from '../vocations';
 import { world } from '../world';
 import { fetchToHand } from './inventory';
+import * as movement from './movement';
 import { isDark } from './movement';
 import { register } from './registry';
 import { findMob, findNpc, findPlayerHere, notWhileFighting, splitOn } from './util';
@@ -134,14 +135,14 @@ function itemNamed(i: items.Inst, text: string): boolean {
 }
 
 /** Try to back out of the fight without running: a roll, and once clear you may walk away. */
-function retreat(p: Player): void {
+function retreat(p: Player, opts: { sure?: boolean; quickMs?: number } = {}): void {
   const hostile = mobsInRoom(p.roomId).filter(m => m.targetId === p.id);
   if (!p.target && !hostile.length) { p.send('text', 'You are not fighting anyone.'); return; }
   if (p.duel?.active) {
     const foe = players.get(p.duel.opponentId);
     if (foe) { p.send('text', 'You step back and lower your guard — the duel is forfeit.'); combat.endDuel(foe, p, 'forfeit'); return; }
   }
-  if (Date.now() < p.nextAttackAt) {
+  if (!opts.sure && Date.now() < p.nextAttackAt) {
     p.send('combat', `You look for your moment, but you are still recovering — ${combat.cooldownLeft(p)}s before your next move.`);
     combat.sendCooldown(p);
     return;
@@ -151,7 +152,7 @@ function retreat(p: Player): void {
   else if (p.target?.kind === 'player') foeLevel = players.get(p.target.id)?.level ?? 1;
   else if (hostile.length) foeLevel = Math.max(...hostile.map(m => m.def.level));
   const odds = clamp(60 + (ch.attr(p, 'agility') - 10) * 3 + ch.skillRank(p, 'dodge') / 3 - (foeLevel - p.level) * 3 - (ch.hasStatus(p, 'stunned') ? 30 : 0), 20, 94);
-  if (Math.random() * 100 >= odds) {
+  if (!opts.sure && Math.random() * 100 >= odds) {
     p.send('combat', 'You try to back away, but your foe presses in — you cannot get clear!');
     toRoom(p.roomId, 'combat', `${p.name} gives ground, but cannot break away.`, p);
     p.nextAttackAt = Math.max(p.nextAttackAt, Date.now() + 2500);
@@ -166,8 +167,44 @@ function retreat(p: Player): void {
     m.noticed.set(p.id, now + 4000); // A few clear moments to withdraw before it takes new notice.
   }
   combat.stopFighting(p);
-  p.send('combat', '**You back away, guard up, out of the fight.** You may withdraw while the moment lasts.');
-  toRoom(p.roomId, 'combat', `${p.name} backs out of the fight, guard up.`, p);
+  p.nextAttackAt = opts.quickMs ? Date.now() + opts.quickMs : Math.max(p.nextAttackAt, Date.now() + combat.disengageDelayMs(p));
+  combat.sendCooldown(p);
+  if (opts.quickMs) {
+    p.send('combat', '**You throw yourself backward, flip clean over, and come down upright out of reach.**');
+    toRoom(p.roomId, 'combat', `${p.name} flips backward out of the fight and lands upright.`, p);
+  } else {
+    p.send('combat', '**You back away, guard up, out of the fight.** You may withdraw while the moment lasts.');
+    toRoom(p.roomId, 'combat', `${p.name} backs out of the fight, guard up.`, p);
+  }
+}
+
+/** A bound that closes the distance in a breath: for those with the trick of it. */
+function leap(p: Player, arg: string): void {
+  if (ch.skillRank(p, 'acrobatics') < 1) { p.send('error', 'You do not have the trick of it. (Acrobatics can be learned — HELP ACROBATICS.)'); return; }
+  const text = arg.trim();
+  if (!text) { p.send('text', 'Leap at what? (LEAP <creature>)'); return; }
+  const before = p.nextAttackAt;
+  if (!engage(p, text)) return;
+  if (p.nextAttackAt === before && !p.target) return;
+  p.nextAttackAt = Math.min(p.nextAttackAt, Date.now() + 2000);
+  combat.sendCooldown(p);
+  p.sp = Math.max(0, p.sp - 3);
+  p.send('combat', '**You leap in like a cat, already within reach.**');
+  toRoom(p.roomId, 'combat', `${p.name} leaps in like a cat.`, p);
+  ch.gainSkill(p, 'acrobatics', 2, 5);
+}
+
+/** The flip: out of a fight in a single spring, ignoring the moment everyone else must wait for. */
+function flip(p: Player, arg: string): void {
+  const rank = ch.skillRank(p, 'acrobatics');
+  if (rank < 1) { p.send('error', 'You do not have the trick of it. (Acrobatics can be learned — HELP ACROBATICS.)'); return; }
+  if (rank < 10) { p.send('error', 'You know the leap, but not yet the flip: that wants Acrobatics 10.'); return; }
+  const fighting = p.target || mobsInRoom(p.roomId).some(m => m.targetId === p.id);
+  if (!fighting) { p.send('text', 'You are not fighting anyone.'); return; }
+  const word = arg.trim().toLowerCase().replace(/^(to\s+the|to)\s+/, '');
+  ch.gainSkill(p, 'acrobatics', 3, 12);
+  if (!word || word === 'back') { retreat(p, { sure: true, quickMs: 1000 }); return; }
+  movement.flee(p, word, { sure: true, quickMs: 1000 });
 }
 
 function assist(p: Player, arg: string): void {
@@ -404,10 +441,11 @@ function setPose(p: Player, pose: Pose): void {
   if (p.hidden) p.hidden = false;
   const sheltered = voc.isSheltered(p);
   const text = pose === 'sitting' ? 'You sit down.'
-    : pose === 'resting' ? `You stretch out to rest${voc.hasFire(p.roomId) ? ' by the fire' : ''}.`
-      : `You lie down and close your eyes.${sheltered ? '' : ' (With no roof, tent or fire you will sleep poorly.)'}`;
+    : pose === 'kneeling' ? 'You get down on your knees.'
+      : pose === 'resting' ? `You stretch out to rest${voc.hasFire(p.roomId) ? ' by the fire' : ''}.`
+        : `You lie down and close your eyes.${sheltered ? '' : ' (With no roof, tent or fire you will sleep poorly.)'}`;
   p.send('text', text);
-  toRoom(p.roomId, 'text', `${p.name} ${pose === 'sitting' ? 'sits down' : pose === 'resting' ? 'stretches out to rest' : 'lies down to sleep'}.`, p);
+  toRoom(p.roomId, 'text', `${p.name} ${pose === 'sitting' ? 'sits down' : pose === 'kneeling' ? 'gets down on hands and knees' : pose === 'resting' ? 'stretches out to rest' : 'lies down to sleep'}.`, p);
 }
 
 function wake(p: Player, arg: string): void {
@@ -554,6 +592,8 @@ register(['punch'], (p, arg) => strikeCmd(p, arg, 'punch'), { cat: 'Fighting', u
 register(['kick'], (p, arg) => strikeCmd(p, arg, 'kick'), { cat: 'Fighting', usage: 'KICK <target> — a heavy kick: slow, but it lands harder than a fist.' });
 register(['shoot', 'fire', 'loose'], (p, arg) => strikeCmd(p, arg, 'shoot'), { cat: 'Fighting', usage: 'SHOOT <target> — loose a bow, blowpipe or firelock at your mark. (AIM first for a truer shot.)' });
 register(['retreat', 'disengage'], p => retreat(p), { cat: 'Fighting', usage: 'RETREAT — try to back out of the fight without running. Once clear, you may walk away.' });
+register(['leap', 'pounce'], (p, arg) => leap(p, arg), { cat: 'Fighting', usage: 'LEAP <creature> — spring on a foe and be in reach in a breath. (Wants the Acrobatics skill.)' });
+register(['flip', 'flipback'], (p, arg) => flip(p, arg), { cat: 'Fighting', usage: 'FLIP [BACK | <direction>] — spring out of a fight in one motion. (Wants Acrobatics 10.)' });
 register(['assist'], (p, arg) => assist(p, arg), { cat: 'Fighting', usage: 'ASSIST [player] — join a companion against whatever they are fighting.' });
 register(['stance'], (p, arg) => stance(p, arg), { cat: 'Fighting', usage: 'STANCE [aggressive|balanced|defensive] — how you carry the fight.', busy: true });
 register(['aim'], (p, arg) => aim(p, arg), { cat: 'Fighting', usage: 'AIM [target] — steady a bow, blowpipe or firelock (or a throw) for a truer, harder shot.' });
@@ -568,6 +608,7 @@ register(['release'], p => {
 register(['hide', 'sneak'], p => hide(p), { cat: 'Fighting', usage: 'HIDE — slip out of sight. Creatures overlook you and your first blow from hiding strikes harder.' });
 register(['unhide', 'reveal', 'emerge'], p => unhide(p), {});
 register(['sit'], p => setPose(p, 'sitting'), { cat: 'Rest', usage: 'SIT — sit down; you recover a little faster.' });
+register(['kneel'], p => setPose(p, 'kneeling'), { cat: 'Movement', usage: 'KNEEL — get down on your knees. Kneeling, you move at a crawl.' });
 register(['rest'], p => setPose(p, 'resting'), { cat: 'Rest', usage: 'REST — stretch out and recover faster (best by a fire or under shelter).' });
 register(['sleep'], p => setPose(p, 'sleeping'), { cat: 'Rest', usage: 'SLEEP — sleep until whole. A bed, tent or fire makes all the difference.' });
 register(['stand', 'rise', 'getup'], p => setPose(p, 'standing'), { cat: 'Rest', usage: 'STAND — get to your feet.', asleep: true });

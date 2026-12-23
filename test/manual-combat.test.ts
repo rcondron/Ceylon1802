@@ -55,7 +55,7 @@ test('attack squares up: no blow lands until the fighter is ready, and the first
   assert.match(out, /ready to strike in about \d+s/i);
   assert.equal(rat.hp, hpBefore, 'squaring up struck no blow');
   assert.ok(t.p.nextAttackAt > Date.now() + 1000, 'engaging takes a few seconds');
-  assert.ok(t.p.nextAttackAt <= Date.now() + 5000, 'but no more than five');
+  assert.ok(t.p.nextAttackAt <= Date.now() + 10000, 'but no more than ten');
 
   // Still closing in: a typed blow is refused with the time left.
   assert.match(t.cmd('swing rat'), /still recovering — ready to strike again in \d+s/i);

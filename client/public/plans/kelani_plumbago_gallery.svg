@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-label="A surveyor's plan of The Dutch Gallery">
+  <defs>
+    <pattern id="stone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d4ac"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a744e" stroke-width="1"/>
+    </pattern>
+    <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="7" fill="#eedfba"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a08354" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grass" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#ecdfb6"/>
+      <path d="M2 7 l2 -3 l2 3 M8 5 l1.6 -2.6 l1.6 2.6" fill="none" stroke="#9a8a58" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="furrow" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#ecdfb6"/>
+      <line x1="0" y1="5" x2="14" y2="5" stroke="#b19c62" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="420" fill="#f2e5c2"/>
+  <path d="M380.1 202 L351.4 246.3 L318 273.1 L263.3 308.1 L200.8 300.4 L140.2 273.8 L117.7 248.9 L86.6 202 L113.7 159.7 L138 118.2 L198.2 103 L261.6 108.4 L309.1 127.4 L354.6 156.4 Z" fill="#eedfba" stroke="#4a3826" stroke-width="3"/>
+  <path d="M380.1 202 L351.4 246.3 L318 273.1 L263.3 308.1 L200.8 300.4 L140.2 273.8 L117.7 248.9 L86.6 202 L113.7 159.7 L138 118.2 L198.2 103 L261.6 108.4 L309.1 127.4 L354.6 156.4 Z" fill="none" stroke="#8a744e" stroke-width="7" opacity="0.35"/>
+  <g stroke="#4a3826" stroke-width="1.6"><line x1="187.9" y1="123.5" x2="187.9" y2="107.5"/><line x1="197.9" y1="123.5" x2="197.9" y2="107.5"/><line x1="185.9" y1="107.5" x2="199.9" y2="107.5"/></g>
+  <g stroke="#4a3826" stroke-width="1.6"><line x1="297.8" y1="152.9" x2="297.8" y2="136.9"/><line x1="307.8" y1="152.9" x2="307.8" y2="136.9"/><line x1="295.8" y1="136.9" x2="309.8" y2="136.9"/></g>
+  <g stroke="#4a3826" stroke-width="1.6"><line x1="263.2" y1="233.4" x2="263.2" y2="217.4"/><line x1="273.2" y1="233.4" x2="273.2" y2="217.4"/><line x1="261.2" y1="217.4" x2="275.2" y2="217.4"/></g>
+  <text x="230" y="330" font-family="Georgia, serif" font-size="8.5" font-style="italic" text-anchor="middle" fill="#4a3826">timbered workings</text>
+  <text x="230" y="104" font-family="Georgia, serif" font-size="8" font-style="italic" text-anchor="middle" fill="#6b5736">no light but what is carried</text>
+  <g>
+    <circle cx="230" cy="208" r="5" fill="none" stroke="#a83a22" stroke-width="2"/>
+    <circle cx="230" cy="208" r="1.8" fill="#a83a22"/>
+    <text x="240" y="194" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#a83a22">you stand here</text>
+  </g>
+  <g stroke="#7a5c2e" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+    
+  </g>
+  <g fill="#7a5c2e">
+    <text x="32" y="300" font-family="Georgia, serif" font-size="9" letter-spacing="0.8" fill="#7a5c2e">OUT · PLUMBAGO PITS</text>
+  </g>
+  <g>
+    <rect x="150" y="376" width="200" height="26" fill="#f2e5c2" stroke="#5a4729" stroke-width="1.2"/>
+    <text x="160" y="388" font-family="Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#3f311c">THE DUTCH GALLERY</text>
+    <text x="160" y="398" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#6b5736">from the Surveyor-General's books · 1802</text>
+  </g>
+  <g transform="translate(422,52)">
+    <circle r="16" fill="none" stroke="#4a3826" stroke-width="1"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" fill="#4a3826"/>
+    <path d="M-15 0 L0 4 L15 0 L0 -4 Z" fill="#b09a66"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#4a3826">N</text>
+  </g>
+  <g transform="translate(366,392)">
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <line x1="36" y1="-3" x2="36" y2="3" stroke="#4a3826" stroke-width="1"/>
+    <line x1="72" y1="-3" x2="72" y2="3" stroke="#4a3826" stroke-width="1.4"/>
+    <text x="36" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#4a3826">0 — 20 — 40 feet</text>
+  </g>
+  <rect x="6" y="6" width="448" height="408" fill="none" stroke="#5a4729" stroke-width="2.4"/>
+  <rect x="11" y="11" width="438" height="398" fill="none" stroke="#5a4729" stroke-width="0.8"/>
+</svg>

@@ -160,18 +160,24 @@ function passable(p: Player, ex: ExitDef): string | null {
   return null;
 }
 
-function standUp(p: Player): boolean {
-  if (p.pose === 'sleeping') { p.send('error', 'You are asleep. (WAKE first.)'); return false; }
-  if (p.pose !== 'standing') { p.pose = 'standing'; p.send('text', 'You get to your feet.'); }
-  return true;
-}
-
-function travel(p: Player, ex: ExitDef, leaveMsg: string, arriveMsg: string, dir: Dir | null): boolean {
+function travel(p: Player, ex: ExitDef, leaveMsgIn: string, arriveMsgIn: string, dir: Dir | null): boolean {
+  let leaveMsg = leaveMsgIn;
+  let arriveMsg = arriveMsgIn;
   const room = world.rooms.get(p.roomId);
   const dest = world.rooms.get(ex.to);
   if (!room || !dest) { p.send('error', 'That way leads nowhere yet.'); return false; }
   if (p.target || mobsInRoom(p.roomId).some(m => m.targetId === p.id)) { p.send('error', 'You are in the middle of a fight! (RETREAT to back out of it, or FLEE <direction> to run for it.)'); return false; }
-  if (!standUp(p)) return false;
+  if (p.pose === 'sleeping') { p.send('error', 'You are asleep. (WAKE first.)'); return false; }
+  if (p.pose === 'sitting') { p.send('error', 'You are sitting. (STAND first.)'); return false; }
+  if (p.pose === 'resting') { p.send('error', 'You are stretched out at your ease. (STAND first.)'); return false; }
+  const crawling = p.pose === 'kneeling';
+  if (ex.crawl && !crawling) { p.send('text', 'The passage is too low to walk through.'); return false; }
+  if (crawling && Date.now() < p.busyUntil) {
+    p.send('text', `You are still crawling along — ${Math.ceil((p.busyUntil - Date.now()) / 1000)}s before you can move on.`);
+    p.send('cooldown', '', { ms: p.busyUntil - Date.now() });
+    return false;
+  }
+  if (crawling) { leaveMsg = `${p.name} crawls away.`; arriveMsg = `${p.name} crawls in on hands and knees.`; }
   const blocked = passable(p, ex);
   if (blocked) { p.send('text', blocked); return false; }
   const weight = items.carriedWeight(p.id);
@@ -214,6 +220,11 @@ function travel(p: Player, ex: ExitDef, leaveMsg: string, arriveMsg: string, dir
   if (ex.msg) p.send('text', ex.msg);
   if (!unseen) toRoom(dest.id, 'text', arriveMsg, p);
   if (weight > limit) p.send('text', '*You stagger under your load.*');
+  if (crawling) {
+    p.busyUntil = Date.now() + 2500;
+    p.send('cooldown', '', { ms: 2500 });
+    p.send('text', '*You make your way through on hands and knees.*');
+  }
   arrive(p, room);
 
   if (dir || followers.length) {
@@ -368,7 +379,7 @@ export function visibleExits(p: Player, room: RoomDef): { dir: string; label: st
 
 // ─────────────────────────────── Fleeing ───────────────────────────────
 
-export function flee(p: Player, arg = ''): void {
+export function flee(p: Player, arg = '', opts: { sure?: boolean; quickMs?: number } = {}): void {
   const hunted = mobsInRoom(p.roomId).some(m => m.targetId === p.id);
   if (!p.target && !hunted) { p.send('text', 'You are not fighting anyone.'); return; }
   const room = world.rooms.get(p.roomId);
@@ -377,8 +388,8 @@ export function flee(p: Player, arg = ''): void {
     const foe = players.get(p.duel.opponentId);
     if (foe) { p.send('text', 'You turn and run from the duel!'); combat.endDuel(foe, p, 'forfeit'); return; }
   }
-  // Every combat move shares the one recovery: no bolting between blows.
-  if (Date.now() < p.nextAttackAt) {
+  // Every combat move shares the one recovery: no bolting between blows. An acrobat's flip ignores it.
+  if (!opts.sure && Date.now() < p.nextAttackAt) {
     p.send('combat', `You gather yourself to run, but you are still recovering — ${combat.cooldownLeft(p)}s before your next move.`);
     combat.sendCooldown(p);
     return;
@@ -403,7 +414,7 @@ export function flee(p: Player, arg = ''): void {
   else if (p.target?.kind === 'player') foeLevel = players.get(p.target.id)?.level ?? 1;
   else foeLevel = Math.max(1, ...mobsInRoom(p.roomId).filter(m => m.targetId === p.id).map(m => m.def.level));
   const odds = clamp(55 + (ch.attr(p, 'agility') - 10) * 3 + ch.skillRank(p, 'dodge') / 3 - (foeLevel - p.level) * 3 - (ch.hasStatus(p, 'stunned') ? 30 : 0), 15, 92);
-  if (!chance(odds / 100)) {
+  if (!opts.sure && !chance(odds / 100)) {
     p.send('combat', 'You try to break away, but cannot get clear!');
     toRoom(p.roomId, 'combat', `${p.name} tries to run, but is cut off.`, p);
     p.nextAttackAt = Date.now() + 2500;
@@ -420,7 +431,9 @@ export function flee(p: Player, arg = ''): void {
   }
   combat.stopFighting(p);
   p.sp = Math.max(0, p.sp - 6);
-  p.send('combat', '**You break away and run for it!**');
+  p.nextAttackAt = opts.quickMs ? Date.now() + opts.quickMs : Math.max(p.nextAttackAt, Date.now() + combat.disengageDelayMs(p));
+  combat.sendCooldown(p);
+  p.send('combat', opts.quickMs ? '**You flip clear, land running, and are away!**' : '**You break away and run for it!**');
   const label = way.dir ? `${way.dir}` : 'away';
   travel(p, way.ex, `${p.name} flees ${label}!`, `${p.name} comes running in, breathless.`, null);
 }
@@ -435,6 +448,18 @@ for (const [alias, d] of Object.entries(DIR_ALIASES)) {
   register(alias, p => { move(p, d); }, { exact: true });
 }
 
+register(['crawl'], (p, arg) => {
+  const word = arg.trim().toLowerCase().replace(/^(to\s+the|to)\s+/, '');
+  if (!word) { p.send('text', 'Crawl which way? (CRAWL <direction or way>)'); return; }
+  if (p.pose === 'sleeping') { p.send('error', 'You are asleep. (WAKE first.)'); return; }
+  if (p.pose !== 'kneeling') {
+    p.pose = 'kneeling';
+    p.send('text', 'You get down on your knees.');
+    toRoom(p.roomId, 'text', `${p.name} gets down on hands and knees.`, p);
+  }
+  const dir = (DIR_ALIASES as Record<string, Dir>)[word] ?? (DIRS.includes(word as Dir) ? (word as Dir) : undefined);
+  if (dir) move(p, dir); else go(p, arg);
+}, { cat: 'Movement', usage: 'CRAWL <direction or way> — get down and go on hands and knees. Slow, but a low way is no bar to a crawler.' });
 register(['go', 'enter', 'walk', 'travelto'], (p, arg) => go(p, arg), { cat: 'Movement', usage: 'GO <direction or place> — walk somewhere. Plain directions work too: N, S, E, W, NE, NW, SE, SW, UP, DOWN, IN, OUT.' });
 register(['leave', 'exit'], p => { move(p, 'out'); }, { cat: 'Movement', exact: true });
 register(['flee', 'run', 'escape'], (p, arg) => flee(p, arg), { cat: 'Fighting', usage: 'FLEE <direction> — try to break away from a fight and run that way.' });

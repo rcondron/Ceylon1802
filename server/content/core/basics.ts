@@ -15,6 +15,7 @@ export const skills: SkillDef[] = [
   s('defense', 'Parrying', 'combat', 'endurance', 'Turning blows with shield, staff or blade.'),
   s('dodge', 'Dodging', 'combat', 'agility', 'Not being where the blow lands.'),
   s('tactics', 'Tactics', 'combat', 'intellect', 'Reading a fight: telling blows come more often to those who think.'),
+  s('acrobatics', 'Acrobatics', 'combat', 'agility', 'Leaps, rolls and vaults: closing on a foe in one bound (LEAP), and flipping clear of one (FLIP).'),
   // ── Living off the land ──
   s('foraging', 'Foraging', 'survival', 'perception', 'Finding fruit, herbs, roots and useful things in wild places.'),
   s('fishing', 'Fishing', 'survival', 'willpower', 'Rod, hand-line and cast net, in river, lagoon and open sea.'),

@@ -414,7 +414,7 @@ export const colomboVillagers: NpcDef[] = [
     },
     react: { weapon: 'In the lines, a blade is drawn for drill or for blood. Which is it? …Then sheathe it.', returning: 'You return. Stand straight.', friend: 'My pupil. Come up onto the verandah; there is coffee.' },
     services: {
-      train: { skills: ['blades', 'dodge', 'unarmed'], max: 25, cost: 6 },
+      train: { skills: ['blades', 'dodge', 'unarmed', 'acrobatics'], max: 25, cost: 6 },
       recipes: [{ recipe: 'r_malay_kris', cost: 250, if: { skill: ['smithing', 25] } }],
     },
     persona: 'A stern, courteous, deeply proud Malay native officer and master swordsman of about fifty. Speaks with exact, formal economy. Devout Muslim. Honourable, hard to impress, privately anguished that kinsmen serve on both sides of the coming war. Despises anger and boasting.',
